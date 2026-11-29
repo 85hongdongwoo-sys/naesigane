@@ -16,6 +16,7 @@ CFG = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
 RELEASED = []  # main()에서 채움: 공개된 지역 전체
 FOOD_PAGES = []
 import hashlib
+import random
 def V(name):  # 정적 파일 캐시 갱신용 버전
     return hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', name), 'rb').read()).hexdigest()[:8]
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()  # 한국 날짜
@@ -880,6 +881,7 @@ def guide_page(kind, region, ctx=None):
 {'' if kind in SLIM else slot_fig(kind, 'warn', region)}
 {live}
 {fix_teaser(kind, gu)}
+{related_box(kind, kind + region, f"{gu} {G['name']} 관련 상품")}
 {'' if kind in SLIM else view_section(gu, [(r[3], r[4], i + 1) for i, r in enumerate(stores[:60]) if len(r) > 4], ctx.get('center'))}
 {frost_box(region) if kind in ('수도-동파', '보일러-고장') else ''}
 {gas_section(region) if kind == '보일러-고장' else ''}
@@ -912,7 +914,7 @@ def guide_page(kind, region, ctx=None):
     # 동네 업체가 3곳 미만인 안내 페이지는 지역 이름만 다른 비슷한 글이 되기 쉬워서 검색에서 빼 둬요
     thin = len(ctx.get('stores') or []) < 3
     if kind in SLIM and not thin:
-        _t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', '', body, flags=re.S)))).strip()
+        _t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>|<nav class="card rel".*?</nav>', '', body, flags=re.S)))).strip()
         _ap = len([a for a in (ctx.get('apts') or []) if a[2]])
         thin = len(_t) < 3100 or _ap < 25
     return path, page(title, desc, path, body, crumbs, [faq_ld(faqs)], noindex=thin)
@@ -994,6 +996,7 @@ def guide_index(kind, regions):
 {warn}
 <section class="card"><h2>{E(G['steps_title'])}</h2><ol class="steps">{steps}</ol></section>
 {fix_teaser(kind)}
+{related_box(kind, kind, f"{G['name']} 관련 상품 전체", 0)}
 {f'<section class="card"><h2>업체가 올 때까지 이렇게 하세요</h2><ol class="steps">{wait}</ol></section>' if wait else ''}
 <section class="card"><h2>이럴 땐 업체를 부르세요</h2><ul class="plain">{when}</ul></section>
 {f'<section class="card"><h2>건물 나이로 보는 {E(G["name"])}</h2><ul class="steps age">{age}</ul></section>' if age else ''}
@@ -1675,6 +1678,7 @@ def fix_page(F):
             f'<section class="card" id="steps"><h2>{E(F["name"])} 혼자 해결하는 순서</h2><ol class="steps">{steps}</ol></section>'
             f'<section class="card" id="picks"><h2>{E(F["name"])}에 필요한 물건 {total}가지</h2>'
             f'<div class="picks">{picks}</div>{disclosure_html()}</section>'
+            f'{related_box(FIX_TOPIC.get(F["slug"]) or F.get("kind", ""), path, F["name"] + " 관련 상품 전체", 0)}'
             f'<section class="card" id="cost"><h2>{E(F["name"])}, 혼자 vs 업체 비용</h2><p>{E(F["cost"])}</p></section>'
             f'<section class="card"><h2>{E(F["name"])}, 이럴 땐 전문가에게</h2><ul class="plain">{call}</ul></section>'
             f'{pro}'
@@ -1791,6 +1795,46 @@ def llms_txt():
     lines += [f'- [{G["name"]} 지역별 안내]({abs_url(url_path("안내", k))})' for k, G in GUIDES.items()]
     return '\n'.join(lines) + '\n'
 
+_PP = os.path.join(ROOT, 'data', 'products.json')
+PRODUCTS = {k: v for k, v in json.load(open(_PP, encoding='utf-8')).items() if not k.startswith('_')} if os.path.exists(_PP) else {}
+FIX_TOPIC = {'결로-곰팡이': 'apt', '와이퍼-교체': 'car', '차-배터리-방전': 'car', '외풍-문풍지': '창호-샷시',
+             '보일러-에러': '보일러-고장', '도어락-배터리': '열쇠-도어락', '누전-차단기': '전기-고장', '욕실-실리콘': '줄눈-탄성코트',
+             '수도꼭지-물샘': '수전-교체', '세탁기-청소': '가전-수리'}
+
+def all_product_kws():
+    return [kw for groups in PRODUCTS.values() for _, items in groups for _, kw in items]
+
+def related_box(topic, seed, title, n=8):
+    """관련 상품 묶음. seed(페이지 주소 등)에 따라 n개를 골라 페이지마다 조금씩 다르게 보여줘요. n=0 이면 전부."""
+    groups = PRODUCTS.get(topic)
+    if not groups:
+        return ''
+    flat = [(gi, name, kw) for gi, (_, items) in enumerate(groups) for name, kw in items]
+    if n and len(flat) > n:
+        rnd = random.Random(int(hashlib.md5(seed.encode()).hexdigest()[:8], 16))
+        pick = set(rnd.sample(range(len(flat)), n))
+        flat = [x for i, x in enumerate(flat) if i in pick]
+    out = []
+    for gi, (gname, _) in enumerate(groups):
+        rows = [(nm, kw) for g, nm, kw in flat if g == gi]
+        if not rows:
+            continue
+        lis = ''.join(f'<li><span class="rl-n">{E(nm)}</span><a class="rl-cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">쿠팡</a>'
+                      f'<a class="rl-nv" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버</a></li>' for nm, kw in rows)
+        out.append(f'<h3 class="rl-g">{E(gname)}</h3><ul class="rl">{lis}</ul>')
+    return (f'<nav class="card rel" aria-label="관련 상품"><h2>{E(title)}</h2><p class="muted">버튼을 누르면 판매처 검색 결과에서 지금 가격을 비교할 수 있어요.</p>'
+            f'{"".join(out)}{disclosure_html()}</nav>')
+
+def inject_after_teaser(h, box):
+    if not box:
+        return h
+    i = h.find('<nav class="card teaser"')
+    if i >= 0:
+        j = h.find('</nav>', i)
+        if j >= 0:
+            return h[:j + 6] + box + h[j + 6:]
+    return inject_before_faq(h, box)
+
 def write(path, content):
     fp = os.path.join(OUT, path.strip('/'), 'index.html') if path != '/' else os.path.join(OUT, 'index.html')
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -1834,7 +1878,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -1842,7 +1886,7 @@ def main():
     urls = []
     for r in released:
         p, h = region_page(r, by_region[r], set(released), centers)
-        h = inject_before_faq(h, CAR_TEASER)
+        h = inject_before_faq(h, CAR_TEASER + related_box('car', '정비' + r, f'{r} 운전자 자주 찾는 차량 용품'))
         write(p, h); urls.append(p)
     guides = []
     apts, apt_date = load_apts()
@@ -1879,7 +1923,7 @@ def main():
         actx = {'paths': apaths, 'apt_date': apt_date, 'stores': sdata['kinds'], 'near_dongs': nd[:40]}
         for d, _ in nd:
             p, h = apt_dong_page(reg, d, L, actx); apt_out.append((p, h))
-        p, h, n = apt_region_page(reg, L, apaths); write(p, h)
+        p, h, n = apt_region_page(reg, L, apaths); write(p, inject_before_faq(h, related_box('apt', p, f'{reg} 집 관리 용품')))
         if n: urls.append(p); areg.append((reg, n))
     bad = apt_overlap(apt_out)
     for p, h in apt_out:
@@ -1887,7 +1931,7 @@ def main():
             h = h.replace('<meta name="viewport"', '<meta name="robots" content="noindex,follow"><meta name="viewport"', 1)
         else:
             urls.append(p)
-        write(p, h)
+        write(p, inject_before_faq(h, related_box('apt', p, '우리 집 관리 용품')))
     print(f'아파트 동 페이지 {len(apt_out)}쪽 중 짧거나 비슷한 글 20% 넘어 검색 제외 {len(bad)}쪽')
     p, h = apt_home(areg); write(p, h); urls.append(p)
     p, h = voice_page(gregs); write(p, h); urls.append(p)
@@ -1898,7 +1942,7 @@ def main():
         p, h = article_page(slug, a); write(p, h); urls.append(p)
     p, h = article_index(); write(p, h); urls.append(p)
     for k, D in DIAG.items():
-        p, h = diag_page(k, D); write(p, h); urls.append(p)
+        p, h = diag_page(k, D); write(p, inject_before_faq(h, related_box(k, 'diag' + k, f"{GUIDES[k]['name'] if k in GUIDES else k} 관련 상품", 0))); urls.append(p)
     p, h = diag_index(); write(p, h); urls.append(p)
     p, h = checklist_page(); write(p, h); urls.append(p)
     fp = os.path.join(ROOT, 'data', 'food.json')
