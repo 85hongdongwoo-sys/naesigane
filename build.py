@@ -187,15 +187,15 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="28" height="28"><b>내시간에</b></a><a class="top-owner" href="{E(url_path('사장님'))}">사장님이세요?</a></header>
+<header class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="28" height="28"><b>내시간에</b></a><nav class="top-nav"><a class="top-owner" href="{E(url_path('고치기'))}">혼자 고치기</a><a class="top-owner" href="{E(url_path('비교'))}">비교·계산</a></nav></header>
 <main>
 {crumb_html}
 {body}
 </main>
 <footer class="foot">
-<p><b>내시간에</b> · 원하는 시간을 먼저 정하면, 동네 업체가 맞춰 답해 드려요.</p>
+<p><b>내시간에</b> · 생활 문제를 혼자 해결하는 법과 딱 맞는 물건, 안 되면 동네 업체까지.</p>
 <p><a href="{E(url_path('소개'))}">소개</a> · <a href="{E(url_path('정보'))}">생활 정보</a> · <a href="{E(url_path('정보-수정-삭제-요청'))}">정보 수정·삭제 요청</a> · <a href="{E(url_path('개인정보처리방침'))}">개인정보처리방침</a></p>
-<p class="muted">업체 정보는 공공데이터를 바탕으로 하며 실제와 다를 수 있어요.</p>
+<p class="muted">업체 정보는 공공데이터를 바탕으로 하며 실제와 다를 수 있어요. 일부 링크는 쿠팡 파트너스 등 제휴 링크로, 이를 통해 구매하면 내시간에가 일정액의 수수료를 받을 수 있어요(구매 가격은 같아요).</p>
 </footer>
 <script>window.NSG={{kakao:{json.dumps(CFG.get('kakao_js_key') or '')},api:{json.dumps(CFG.get('supabase_url') or '')},key:{json.dumps(CFG.get('supabase_anon_key') or '')},regions:{json.dumps(sorted(RELEASED) if path.startswith(url_path('요청')) else [], ensure_ascii=False)},sms:{'true' if CFG.get('sms_enabled') else 'false'},reqLive:{'true' if CFG.get('requests_live') else 'false'}}};
 window.NSG.call=function(fn,args){{return fetch(NSG.api+'/rest/v1/rpc/'+fn,{{method:'POST',headers:Object.assign({{'apikey':NSG.key,'Content-Type':'application/json'}},/^eyJ/.test(NSG.key)?{{'Authorization':'Bearer '+NSG.key}}:{{}}),body:JSON.stringify(args)}}).then(function(r){{return r.json().then(function(j){{if(!r.ok)throw new Error((j&&j.message)||'잠시 뒤 다시 해 주세요');return j}})}})}};</script>
@@ -879,6 +879,7 @@ def guide_page(kind, region, ctx=None):
 {warn}
 {'' if kind in SLIM else slot_fig(kind, 'warn', region)}
 {live}
+{fix_teaser(kind, gu)}
 {'' if kind in SLIM else view_section(gu, [(r[3], r[4], i + 1) for i, r in enumerate(stores[:60]) if len(r) > 4], ctx.get('center'))}
 {frost_box(region) if kind in ('수도-동파', '보일러-고장') else ''}
 {gas_section(region) if kind == '보일러-고장' else ''}
@@ -992,6 +993,7 @@ def guide_index(kind, regions):
     body = f'''<section class="hero"><h1>{E(G['name'])}, {E(G['h1_tail'])}</h1><p class="lead">아래에서 사는 지역을 고르면 그 지역 업체 목록과 아파트·동네 정보까지 맞춰서 볼 수 있어요. 먼저 어디서나 통하는 방법부터 정리했어요. 급할수록 순서대로 보고, 위험하다 싶으면 바로 전문가를 부르세요.</p></section>
 {warn}
 <section class="card"><h2>{E(G['steps_title'])}</h2><ol class="steps">{steps}</ol></section>
+{fix_teaser(kind)}
 {f'<section class="card"><h2>업체가 올 때까지 이렇게 하세요</h2><ol class="steps">{wait}</ol></section>' if wait else ''}
 <section class="card"><h2>이럴 땐 업체를 부르세요</h2><ul class="plain">{when}</ul></section>
 {f'<section class="card"><h2>건물 나이로 보는 {E(G["name"])}</h2><ul class="steps age">{age}</ul></section>' if age else ''}
@@ -1217,6 +1219,9 @@ def home(regions_count, region_centers, guides):
     for sec, g, reg, dpth in DIR_PAGES:
         ctr = region_centers.get(reg, (0, 0)); gm = DIRM[sec]['groups'][g]
         idx.append({'t': DIRM[sec]['label'], 'n': f'{short_region(reg)} {gm["name"]}', 's': '전화·위치', 'u': dpth, 'k': f'{gm["name"]} {reg}', 'lat': ctr[0], 'lng': ctr[1]})
+    for F in FIX:
+        idx.append({'t': '혼자 고치기', 'n': F['name'] + ' 혼자 고치기', 's': F['steps'][0][0], 'u': fix_path(F),
+                    'k': F['name'] + ' ' + ' '.join(p['name'] for p in F['picks']) + ' ' + F.get('kind', '').replace('-', ' '), 'lat': 0, 'lng': 0})
     live = {'자동차 정비': url_path('자동차정비')}
     for kind, g in guides:
         live.setdefault(GUIDES[kind]['tile'], url_path('안내', kind) if CFG.get('guides_all') else g)
@@ -1240,13 +1245,20 @@ def home(regions_count, region_centers, guides):
     else:
         sc = Counter(r.split()[0] for r in regions_count)
         open_regions = ''.join(f'<a href="{E(url_path("자동차정비"))}#{E(sd)}">{E(SIDO_SHORT.get(sd, sd))} <span class="muted">{n}개 지역</span></a>' for sd, n in sorted(sc.items(), key=lambda x: -x[1]))
-    body = f'''<section class="hero home"><h1>내 시간에<br><span class="hl">예약방문, 전화</span>하세요</h1><p class="lead">출장 수리·자동차 정비부터 음식점 단체 예약, 병원·세무·법률 사무소까지 동네 업체를 모았어요. 원하는 시간에 맞춰 예약하고 방문하거나, 지금 바로 전화하세요.</p></section>
-<section class="card find"><h2>무엇이 필요하세요?</h2>
+    fx_tile = lambda F: (f'<a class="fx" href="{E(fix_path(F))}"><span class="ic" aria-hidden="true">{F["icon"]}</span>'
+                         f'<b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>')
+    fx_w = ''.join(fx_tile(F) for F in FIX if F.get('season') == '겨울')
+    fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
+    body = f'''<section class="hero home"><h1>고장 났을 때,<br><span class="hl">혼자 고치고 똑똑하게</span> 사세요</h1><p class="lead">수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·차 배터리 방전처럼 자주 생기는 문제를 원인 확인 → 혼자 고치는 순서 → 딱 맞는 물건까지 한 번에 정리했어요. 혼자 안 되면 동네 업체에 바로 전화하세요.</p></section>
+<section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{fx_w}</div></section>
+<section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{fx_r}</div><a class="btn ghost wide" href="{E(url_path('고치기'))}">혼자 고치기 전체 보기</a></section>
+<section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path('비교', '공기청정기-5년-총비용'))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>싸게 샀는데 필터값이 더 들 수도 있어요</span></span></a></section>
+<section class="card find"><h2>동네 업체 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
 <button type="button" id="near" class="btn ghost wide">내 위치에서 가까운 곳</button>
 <div id="results" class="results" aria-live="polite"></div></section>
 <section class="card recent" hidden><h2>최근 본 페이지</h2><ul class="plain recent-list"></ul></section>
-<section class="card"><h2>지금 바로 찾을 수 있어요</h2><div class="hots">{hot_html}</div></section>
+<section class="card"><h2>업종별 동네 업체</h2><div class="hots">{hot_html}</div></section>
 <section class="card"><h2>업체 부르기 전에</h2><div class="toolz">
 <a href="{E(url_path('진단'))}"><b>자가진단</b><span>증상 고르면 할 일 안내</span></a>
 <a href="{E(url_path('연락처카드'))}"><b>비상 연락처 카드</b><span>가스·수도·전기 번호 한 장</span></a>
@@ -1258,12 +1270,11 @@ def home(regions_count, region_centers, guides):
 {('<section class="card"><h2>음식점 단체 예약·포장</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path("음식점", g))}"><span class="ic" aria-hidden="true">{M["icon"]}</span><b>{E(M["name"])}</b></a>' for g, M in FOOD.items()) + '</div></section>') if FOOD_PAGES else ''}
 <section class="card"><h2>집 수리·청소·상가 업종</h2>{more}</section>
 {''.join(f'<section class="card"><h2>{E(S["label"])}</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path(sec, g))}"><span class="ic" aria-hidden="true">{gm["icon"]}</span><b>{E(gm["name"])}</b></a>' for g, gm in S['groups'].items()) + '</div></section>' for sec, S in DIRM.items()) if DIR_PAGES else ''}
-{f'<section class="card"><h2>곧 열려요</h2>{soon}</section>' if soon else ''}
-{owner_cta('동네 업체')}
+<p class="aff-note">{E(DISCLOSURE)}</p>
 <script type="application/json" id="regions" data-src="/search.json">[]</script>'''
     open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': BASE + '/'}]
-    return '/', page('내시간에 - 내 시간에 예약방문, 전화하세요 | 동네 정비소·출장 업체', '내 시간에 예약방문, 전화하세요. 보일러·하수구·누수·열쇠 같은 출장 수리와 자동차 정비소를 동네별로 찾고, 원하는 시간에 맞춰 예약하세요.', '/', body, None, ld)
+    return '/', page('내시간에 - 고장 났을 때 혼자 고치는 법과 딱 맞는 물건 | 동네 업체까지', '수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·도어락·차 배터리 방전을 혼자 고치는 순서와 필요한 물건 고르는 법, 가전 총비용 계산기, 전국 동네 출장 수리 업체·정비소까지 한 번에.', '/', body, None, ld)
 
 # ---------------------------------------------------------------- write
 
@@ -1562,6 +1573,224 @@ def voice_page(regions):
                       scripts=f'<script src="/voice.js?v={V("voice.js")}" defer></script>')
 
 
+# ---------------------------------------------------------------- 혼자 고치기 · 총비용 비교 (제휴 링크)
+
+_FP = os.path.join(ROOT, 'data', 'fix.json')
+FIX = json.load(open(_FP, encoding='utf-8'))['pages'] if os.path.exists(_FP) else []
+FIX_BY_KIND = {}
+for _F in FIX:
+    if _F.get('kind'):
+        FIX_BY_KIND.setdefault(_F['kind'], _F)
+DISCLOSURE = ('이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. '
+              '수수료는 구매 가격에 더해지지 않아요. 가격과 재고는 판매처에서 수시로 바뀌니 구매 전에 꼭 확인하세요.')
+CP_LINKS = {}  # 쿠팡 검색 주소 -> 파트너스 링크 (API 키가 있을 때 자동으로 채워져요)
+
+def cp_search(kw):
+    return 'https://www.coupang.com/np/search?q=' + quote(kw)
+
+def nv_search(kw):
+    return 'https://search.shopping.naver.com/search/all?query=' + quote(kw)
+
+def cp_href(kw):
+    u = cp_search(kw)
+    return CP_LINKS.get(u, u)
+
+def coupang_deeplinks(urls):
+    """쿠팡 파트너스 API로 검색 주소를 파트너스 링크로 바꿔요.
+    환경변수 COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 가 있을 때만 돌아요 (GitHub 저장소 Secrets 에 넣으면 돼요).
+    실패하면 조용히 넘어가고 일반 쿠팡 검색 링크를 그대로 써요."""
+    ak, sk = os.environ.get('COUPANG_ACCESS_KEY'), os.environ.get('COUPANG_SECRET_KEY')
+    if not (ak and sk and urls):
+        return
+    import hmac, urllib.request
+    path = '/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink'
+    urls = list(dict.fromkeys(urls))
+    for i in range(0, len(urls), 20):
+        chunk = urls[i:i + 20]
+        dt = datetime.datetime.now(datetime.timezone.utc).strftime('%y%m%dT%H%M%SZ')
+        sig = hmac.new(sk.encode(), (dt + 'POST' + path).encode(), hashlib.sha256).hexdigest()
+        req = urllib.request.Request('https://api-gateway.coupang.com' + path, data=json.dumps({'coupangUrls': chunk}).encode(),
+                                     headers={'Authorization': f'CEA algorithm=HmacSHA256, access-key={ak}, signed-date={dt}, signature={sig}',
+                                              'Content-Type': 'application/json;charset=UTF-8'}, method='POST')
+        try:
+            res = json.load(urllib.request.urlopen(req, timeout=20))
+            for d in res.get('data') or []:
+                if d.get('originalUrl') and d.get('shortenUrl'):
+                    CP_LINKS[d['originalUrl']] = d['shortenUrl']
+        except Exception as e:
+            print('쿠팡 파트너스 링크 변환을 건너뛰었어요:', e)
+            return
+    print(f'쿠팡 파트너스 링크 {len(CP_LINKS)}개 변환')
+
+def fix_path(F):
+    return url_path('고치기', F['slug'])
+
+def shop_btns(kw, label='쿠팡에서 보기'):
+    return (f'<div class="pk-btns"><a class="btn cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a>'
+            f'<a class="btn ghost" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버 최저가</a></div>')
+
+def pick_card(p, i):
+    return (f'<article class="pick"><div class="pk-head"><span class="pk-n">{i}</span><h3>{E(p["name"])}</h3></div>'
+            f'<p class="pk-use">{E(p["use"])}</p>'
+            f'<dl class="pk-dl"><dt>고르는 법</dt><dd>{E(p["how"])}</dd><dt>주의할 점</dt><dd>{E(p["care"])}</dd></dl>'
+            f'{shop_btns(p["kw"])}</article>')
+
+def disclosure_html():
+    return f'<p class="aff-note">{E(DISCLOSURE)}</p>'
+
+def fix_teaser(kind, where=''):
+    F = FIX_BY_KIND.get(kind)
+    if not F:
+        return ''
+    first = F['steps'][0]
+    names = ', '.join(p['name'] for p in F['picks'][:2])
+    return (f'<section class="card teaser"><p class="tz-k">업체 부르기 전에 5분</p>'
+            f'<h2>{E(where + " " if where else "")}{E(F["name"])}, 혼자 먼저 해 볼 수 있어요</h2>'
+            f'<p><b>먼저 이것부터:</b> {E(first[0])} — {E(first[1])}</p>'
+            f'<p class="muted">필요한 물건: {E(names)} 등</p>'
+            f'<a class="btn blue wide" href="{E(fix_path(F))}">혼자 고치는 순서와 필요한 물건 보기</a></section>')
+
+def fix_page(F):
+    path = fix_path(F)
+    check = ''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in F['check'])
+    steps = ''.join(f'<li><b>{E(t)}</b><span>{E(d)}</span></li>' for t, d in F['steps'])
+    picks = ''.join(pick_card(p, i + 1) for i, p in enumerate(F['picks']))
+    call = ''.join(f'<li>{E(c)}</li>' for c in F['call'])
+    kind = F.get('kind')
+    pro = ''
+    if kind and kind in GUIDES:
+        pro = (f'<section class="card"><h2>동네 {E(GUIDES[kind]["name"])} 업체 찾기</h2>'
+               f'<p>혼자 해 보고 안 되면 사는 지역을 골라 가까운 업체에 바로 전화할 수 있어요.</p>'
+               f'<a class="btn ghost wide" href="{E(url_path("안내", kind))}">지역별 {E(GUIDES[kind]["name"])} 업체 보기</a></section>')
+    elif F['slug'] in ('와이퍼-교체',):
+        pro = (f'<section class="card"><h2>동네 자동차 정비소 찾기</h2><p>와이퍼 팔·모터 문제는 정비소에서 봐야 해요.</p>'
+               f'<a class="btn ghost wide" href="{E(url_path("자동차정비"))}">지역별 자동차 정비소 보기</a></section>')
+    others = ''.join(f'<a class="hot" href="{E(fix_path(G))}"><span class="ic" aria-hidden="true">{G["icon"]}</span><b>{E(G["name"])}</b></a>' for G in FIX if G is not F)
+    total = sum(1 for _ in F['picks'])
+    body = (f'<section class="hero"><h1>{F["h1"]}</h1><p class="lead">{E(F["lead"])}</p>'
+            f'<p class="meta">내시간에 편집 · 제조사·공공기관 일반 안내 기준 · {TODAY.year}년 {TODAY.month}월 확인</p></section>'
+            f'<nav class="card toc" aria-label="이 페이지 차례"><b>이 페이지 차례</b><ol><li><a href="#check">어떤 경우인가요</a></li><li><a href="#steps">혼자 고치는 순서</a></li><li><a href="#picks">필요한 물건 {total}가지</a></li><li><a href="#cost">혼자 vs 업체</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>'
+            f'<div class="warn">{F["warn"]}</div>'
+            f'<section class="card" id="check"><h2>먼저 확인: 어떤 경우인가요?</h2><div class="tbl ck-tbl"><table><thead><tr><th scope="col">이런 증상이면</th><th scope="col">이런 원인이에요</th></tr></thead><tbody>{check}</tbody></table></div></section>'
+            f'<section class="card" id="steps"><h2>혼자 고치는 순서</h2><ol class="steps">{steps}</ol></section>'
+            f'<section class="card" id="picks"><h2>필요한 물건 {total}가지</h2><p class="muted">순서대로 꼭 필요한 것부터 적었어요. 버튼을 누르면 판매처 검색 결과로 가서 지금 가격을 비교할 수 있어요.</p>'
+            f'<div class="picks">{picks}</div>{disclosure_html()}</section>'
+            f'<section class="card" id="cost"><h2>혼자 할까, 업체를 부를까</h2><p>{E(F["cost"])}</p></section>'
+            f'<section class="card"><h2>이럴 땐 혼자 하지 말고 전문가를 부르세요</h2><ul class="plain">{call}</ul></section>'
+            f'{pro}'
+            f'<div id="faq">{faq_html(F["faqs"])}</div>'
+            f'<section class="card"><h2>다른 생활 문제 혼자 고치기</h2><div class="hots">{others}</div></section>'
+            '<p class="source">이 안내는 일반적인 정보예요. 집과 제품 상태에 따라 방법이 다를 수 있고, 위험하다고 느껴지면 혼자 하지 말고 전문가를 부르세요. 내시간에는 제품을 직접 시험하지 않았으며, 제조사 공개 정보와 공공기관 안내를 바탕으로 정리했어요.</p>')
+    howto = {'@context': 'https://schema.org', '@type': 'HowTo', 'name': re.sub(r'<[^>]+>', ' ', F['h1']).strip(),
+             'description': F['desc'], 'tool': [{'@type': 'HowToTool', 'name': p['name']} for p in F['picks']],
+             'step': [{'@type': 'HowToStep', 'name': t, 'text': d} for t, d in F['steps']]}
+    crumbs = [('홈', '/'), ('혼자 고치기', url_path('고치기')), (F['name'], path)]
+    return path, page(F['title'] + ' | 내시간에', F['desc'], path, body, crumbs, [howto, faq_ld(F['faqs'])])
+
+def fix_index():
+    path = url_path('고치기')
+    winter = [F for F in FIX if F.get('season') == '겨울']
+    rest = [F for F in FIX if F.get('season') != '겨울']
+    tile = lambda F: (f'<a class="fx" href="{E(fix_path(F))}"><span class="ic" aria-hidden="true">{F["icon"]}</span>'
+                      f'<b>{E(F["name"])}</b><span>{E(F["picks"][0]["name"])} 외 {len(F["picks"]) - 1}가지</span></a>')
+    body = ('<section class="hero"><h1>혼자 고치기<br><small>업체 부르기 전에, 필요한 물건까지 한 번에</small></h1>'
+            '<p class="lead">집과 차에서 자주 생기는 문제를 증상별로 원인 확인 → 혼자 고치는 순서 → 꼭 필요한 물건 순서로 정리했어요. 물건마다 고르는 법과 주의할 점을 적어 두었으니, 사기 전에 한 번 읽어 보세요.</p></section>'
+            f'<section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{"".join(tile(F) for F in winter)}</div></section>'
+            f'<section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{"".join(tile(F) for F in rest)}</div></section>'
+            f'<section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path("비교", "공기청정기-5년-총비용"))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>구매가에 필터값·전기료까지 더해 두 제품 비교</span></span></a></section>'
+            '<section class="card"><h2>이 페이지들은 이렇게 만들어요</h2><ul class="plain">'
+            '<li>제조사 설명서와 공공기관(수도사업소·한국전력·소방 등)의 일반 안내를 바탕으로 써요.</li>'
+            '<li>제품을 직접 써 본 것처럼 쓰지 않아요. 고를 때 확인할 숫자와 주의할 점만 정리해요.</li>'
+            '<li>특정 상품 하나를 밀지 않고, 판매처 검색으로 연결해 지금 가격을 직접 비교하게 해요.</li>'
+            '<li>위험한 작업(가스·전기·높은 곳)은 혼자 하지 말라고 먼저 적어요.</li></ul>'
+            f'{disclosure_html()}</section>')
+    return path, page('혼자 고치기 - 업체 부르기 전에 해 볼 것과 필요한 물건 | 내시간에',
+                      '수도 동파·보일러 에러·결로 곰팡이·문풍지·하수구 막힘·도어락·차 배터리 방전까지, 혼자 고치는 순서와 꼭 필요한 물건 고르는 법을 정리했어요.',
+                      path, body, [('홈', '/'), ('혼자 고치기', path)])
+
+def purifier_calc_page():
+    path = url_path('비교', '공기청정기-5년-총비용')
+    def col(k, name, price, fprice, cyc, watt):
+        return (f'<fieldset class="cc-col"><legend>{name}</legend>'
+                f'<label>구매가 (원)<input type="number" inputmode="numeric" id="{k}-price" value="{price}" min="0" step="1000"></label>'
+                f'<label>필터 1개 가격 (원)<input type="number" inputmode="numeric" id="{k}-fp" value="{fprice}" min="0" step="1000"></label>'
+                f'<label>필터 교체 주기 (개월)<input type="number" inputmode="numeric" id="{k}-cyc" value="{cyc}" min="1" max="60"></label>'
+                f'<label>소비전력 (W, 자주 쓰는 바람 세기 기준)<input type="number" inputmode="numeric" id="{k}-w" value="{watt}" min="0" step="1"></label></fieldset>')
+    faqs = [('소비전력은 어디서 봐요?', '제품 설명서나 판매 페이지의 사양표에 "소비전력"으로 적혀 있어요. 최대 바람 세기 기준 숫자인 경우가 많아서, 평소엔 그보다 적게 써요. 정확히 하려면 자주 쓰는 세기의 숫자를 넣으세요.'),
+            ('필터 교체 주기는 제조사 숫자대로 하면 되나요?', '제조사 권장 주기는 하루 사용 시간·공기 상태를 가정한 값이에요. 하루 종일 켜 두거나 미세먼지가 심한 지역은 더 빨리 바꿔야 할 수 있어요. 필터 교체 알림이 있는 제품이면 그 알림을 따르세요.'),
+            ('정품 필터와 호환 필터 중 뭐가 나아요?', '호환 필터는 싸지만 성능(등급)과 크기가 정품과 같은지 확인해야 해요. 계산기에 두 가격을 각각 넣어 보면 5년 동안 얼마 차이가 나는지 바로 보여요.'),
+            ('전기요금 단가는 얼마로 넣어요?', '집마다, 계절마다, 사용량 구간마다 달라요. 전기요금 고지서의 사용량(kWh)과 전력량 요금을 보고 대략적인 1kWh당 금액을 넣으면 가장 정확해요. 기본값은 예시예요.')]
+    body = ('<section class="hero"><h1>공기청정기 5년 총비용 계산기<br><small>싸게 샀는데 필터값이 더 들 수도 있어요</small></h1>'
+            '<p class="lead">공기청정기는 사는 값보다 필터값과 전기료가 오래 쌓여요. 두 제품의 구매가·필터 가격·교체 주기·소비전력을 넣으면 몇 년 동안 실제로 얼마가 드는지 바로 비교해 드려요.</p>'
+            f'<p class="meta">내시간에 계산기 · 입력값은 이 기기에만 쓰이고 저장되지 않아요</p></section>'
+            '<section class="card cc"><h2>두 제품 넣고 비교하기</h2>'
+            '<p class="muted">처음 들어 있는 숫자는 계산 예시예요. 실제 제품의 숫자로 바꿔 넣으세요.</p>'
+            f'<div class="cc-cols">{col("a", "제품 A", 200000, 40000, 12, 40)}{col("b", "제품 B", 150000, 60000, 6, 45)}</div>'
+            '<fieldset class="cc-common"><legend>사용 조건 (두 제품 같음)</legend>'
+            '<label>하루 사용 시간<input type="number" inputmode="numeric" id="c-h" value="10" min="0" max="24"></label>'
+            '<label>몇 년 쓸 건가요<input type="number" inputmode="numeric" id="c-y" value="5" min="1" max="15"></label>'
+            '<label>전기요금 (원/kWh)<input type="number" inputmode="numeric" id="c-r" value="150" min="0"></label></fieldset>'
+            '<div id="cc-out" class="cc-out" aria-live="polite"></div></section>'
+            '<section class="card"><h2>이렇게 계산해요</h2><ol class="steps">'
+            '<li><b>구매가</b><span>처음 살 때 내는 값이에요. 첫 필터는 제품에 들어 있다고 봐요.</span></li>'
+            '<li><b>필터값</b><span>(사용 개월 ÷ 교체 주기)만큼 바꾸는 횟수를 구하고, 첫 필터를 뺀 횟수 × 필터 1개 가격으로 계산해요.</span></li>'
+            '<li><b>전기료</b><span>소비전력(W) ÷ 1,000 × 하루 사용 시간 × 365일 × 사용 연수 × 1kWh당 요금이에요.</span></li>'
+            '<li><b>총비용</b><span>구매가 + 필터값 + 전기료예요. 1년에 평균 얼마가 드는지도 함께 보여 드려요.</span></li></ol></section>'
+            '<section class="card"><h2>공기청정기 고를 때 볼 숫자 5가지</h2><div class="tbl"><table><thead><tr><th scope="col">숫자</th><th scope="col">뜻과 보는 법</th></tr></thead><tbody>'
+            '<tr><th scope="row">적용 면적</th><td>몇 ㎡(평) 공간까지 맞는지예요. 실제 방보다 넉넉한 제품이 낮은 바람 세기로도 충분해서 조용하고 전기도 덜 써요.</td></tr>'
+            '<tr><th scope="row">청정 능력(CADR)</th><td>1분(또는 1시간)에 깨끗한 공기를 얼마나 내보내는지예요. 숫자가 클수록 빨리 깨끗해져요.</td></tr>'
+            '<tr><th scope="row">소음(dB)</th><td>침실에 둘 거면 가장 약한 바람 세기의 소음 숫자를 꼭 보세요.</td></tr>'
+            '<tr><th scope="row">필터 등급·가격·주기</th><td>등급(H13 등), 1개 가격, 교체 주기를 함께 봐야 해요. 이 세 숫자가 5년 총비용을 좌우해요.</td></tr>'
+            '<tr><th scope="row">소비전력(W)</th><td>하루 종일 켜 두는 가전이라 몇 W 차이도 해가 지나면 쌓여요.</td></tr></tbody></table></div>'
+            '<p>인증 표시도 함께 보세요. 한국공기청정협회의 CA 인증처럼 성능을 확인받은 제품인지, 전기용품 KC 인증이 있는지가 기본이에요.</p></section>'
+            '<section class="card"><h2>지금 가격 보러 가기</h2><p>계산에 넣을 숫자는 판매 페이지의 사양표에서 찾을 수 있어요.</p>'
+            f'<h3 class="sub">공기청정기</h3>{shop_btns("공기청정기", "쿠팡에서 공기청정기 보기")}'
+            f'<h3 class="sub">필터(정품·호환)</h3>{shop_btns("공기청정기 필터", "쿠팡에서 필터 가격 보기")}'
+            f'{disclosure_html()}</section>'
+            f'{faq_html(faqs)}'
+            '<p class="source">이 계산기는 입력한 숫자로만 계산하는 참고용 도구예요. 실제 비용은 사용 습관, 바람 세기, 전기요금 구간, 판매 가격에 따라 달라질 수 있어요.</p>')
+    crumbs = [('홈', '/'), ('비교·계산', url_path('비교')), ('공기청정기 5년 총비용', path)]
+    app = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': '공기청정기 5년 총비용 계산기', 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'}}
+    return path, page('공기청정기 5년 총비용 계산기 - 구매가+필터값+전기료 비교 | 내시간에',
+                      '공기청정기 두 제품의 구매가·필터 가격·교체 주기·소비전력을 넣으면 5년 동안 실제로 드는 총비용을 비교해요. 싸게 샀는데 필터값이 더 드는 제품을 미리 걸러 보세요.',
+                      path, body, crumbs, [app, faq_ld(faqs)], scripts=f'<script src="/aff.js?v={V("aff.js")}" defer></script>')
+
+def compare_index():
+    path = url_path('비교')
+    body = ('<section class="hero"><h1>비교·계산<br><small>사는 값 말고 쓰는 동안 드는 돈까지</small></h1>'
+            '<p class="lead">가전은 구매가만 보면 손해 볼 때가 많아요. 필터·소모품·전기료까지 더한 총비용으로 비교할 수 있는 계산기를 차례로 만들고 있어요.</p></section>'
+            f'<section class="card"><a class="v-home" href="{E(url_path("비교", "공기청정기-5년-총비용"))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>구매가 + 필터값 + 전기료로 두 제품 비교</span></span></a></section>'
+            '<section class="card"><h2>곧 추가돼요</h2><p class="soon-row"><b>제습기</b> 장마 전 · <b>가습기</b> 필터·전기료 · <b>정수기</b> 렌탈 vs 구매 · <b>프린터</b> 장당 잉크값</p></section>')
+    return path, page('비교·계산 - 가전 총비용 계산기 | 내시간에', '공기청정기·제습기·가습기·정수기를 구매가와 필터·전기료까지 더한 총비용으로 비교하는 계산기 모음이에요.',
+                      path, body, [('홈', '/'), ('비교·계산', path)])
+
+def inject_before_faq(h, box):
+    if not box:
+        return h
+    i = h.find('<section class="card"><h2>자주 묻는 질문</h2>')
+    if i < 0:
+        i = h.find('</main>')
+    return h[:i] + box + h[i:] if i >= 0 else h
+
+
+def car_teaser():
+    cars = [F for F in FIX if F['slug'] in ('차-배터리-방전', '와이퍼-교체')]
+    if not cars:
+        return ''
+    links = ''.join(f'<a class="fx" href="{E(fix_path(F))}"><span class="ic" aria-hidden="true">{F["icon"]}</span><b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>' for F in cars)
+    return ('<section class="card teaser"><p class="tz-k">정비소 가기 전에 5분</p><h2>이런 건 혼자 해결할 수 있어요</h2>'
+            f'<div class="fxs">{links}</div></section>')
+
+def llms_txt():
+    lines = ['# 내시간에 (naesigane.co.kr)', '',
+             '> 한국의 생활 문제(수도 동파, 보일러 에러, 결로·곰팡이, 하수구 막힘, 도어락, 자동차 배터리 방전 등)를 혼자 해결하는 순서와 필요한 물건 고르는 법, 가전 총비용 계산기, 전국 시·군·구별 출장 수리 업체·자동차 정비소 안내를 제공하는 사이트입니다.',
+             '', '모든 안내는 제조사 설명서와 공공기관 안내를 바탕으로 정리했으며, 제품을 직접 시험한 후기는 아닙니다. 일부 상품 링크는 쿠팡 파트너스 제휴 링크입니다.', '', '## 혼자 고치기']
+    lines += [f'- [{F["name"]}]({abs_url(fix_path(F))}): {F["desc"]}' for F in FIX]
+    lines += ['', '## 비교·계산', f'- [공기청정기 5년 총비용 계산기]({abs_url(url_path("비교", "공기청정기-5년-총비용"))}): 구매가·필터값·전기료를 더해 두 제품의 총비용을 비교합니다.',
+              '', '## 업체 찾기', f'- [지역별 자동차 정비소]({abs_url(url_path("자동차정비"))})', f'- [아파트 단지별 고장·수리 안내]({abs_url(url_path("아파트"))})']
+    lines += [f'- [{G["name"]} 지역별 안내]({abs_url(url_path("안내", k))})' for k, G in GUIDES.items()]
+    return '\n'.join(lines) + '\n'
+
 def write(path, content):
     fp = os.path.join(OUT, path.strip('/'), 'index.html') if path != '/' else os.path.join(OUT, 'index.html')
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -1605,12 +1834,15 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')])
+    globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, 'static'), OUT)
     urls = []
     for r in released:
         p, h = region_page(r, by_region[r], set(released), centers)
+        h = inject_before_faq(h, CAR_TEASER)
         write(p, h); urls.append(p)
     guides = []
     apts, apt_date = load_apts()
@@ -1705,6 +1937,12 @@ def main():
     rc = {r: len(by_region[r]) for r in released}
     p, h = trade_index(rc); write(p, h); urls.append(p)
     p, h = card_page(centers); write(p, h); urls.append(p)
+    for F in FIX:
+        p, h = fix_page(F); write(p, h); urls.append(p)
+    if FIX:
+        p, h = fix_index(); write(p, h); urls.append(p)
+    p, h = purifier_calc_page(); write(p, h); urls.append(p)
+    p, h = compare_index(); write(p, h); urls.append(p)
     p, h = home(rc, centers, guides); write(p, h); urls.insert(0, p)
     for p, h in static_pages().items():
         write(p, h)
@@ -1714,7 +1952,9 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{E(abs_url(u))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
-    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    ai = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Bingbot', 'Yeti']
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ai) + f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt())
     host = re.sub(r'^https?://', '', BASE)
     if not host.endswith('github.io'):
         open(os.path.join(OUT, 'CNAME'), 'w').write(host + '\n')
