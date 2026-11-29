@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 build.py
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
       - name: 유사도 5% 미만 페이지만 검색에 남기기 (data-sim keep 목록)
         run: |
           git fetch -q --depth 1 origin data-sim && git show FETCH_HEAD:sim.json > /tmp/sim.json || echo "no sim data"
