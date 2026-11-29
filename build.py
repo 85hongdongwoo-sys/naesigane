@@ -1626,8 +1626,8 @@ def fix_path(F):
     return url_path('고치기', F['slug'])
 
 def shop_btns(kw, label='쿠팡에서 보기'):
-    return (f'<div class="pk-btns"><a class="btn cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a>'
-            f'<a class="btn ghost" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버 최저가</a></div>')
+    return (f'<nav class="pk-btns" aria-label="구매처"><a class="btn cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a>'
+            f'<a class="btn ghost" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버 최저가</a></nav>')
 
 def pick_card(p, i):
     return (f'<article class="pick"><div class="pk-head"><span class="pk-n">{i}</span><h3>{E(p["name"])}</h3></div>'
@@ -1636,7 +1636,7 @@ def pick_card(p, i):
             f'{shop_btns(p["kw"])}</article>')
 
 def disclosure_html():
-    return f'<p class="aff-note">{E(DISCLOSURE)}</p>'
+    return f'<footer class="aff-note">{E(DISCLOSURE)}</footer>'
 
 def fix_teaser(kind, where=''):
     F = FIX_BY_KIND.get(kind)
@@ -1644,11 +1644,11 @@ def fix_teaser(kind, where=''):
         return ''
     first = F['steps'][0]
     names = ', '.join(p['name'] for p in F['picks'][:2])
-    return (f'<section class="card teaser"><p class="tz-k">업체 부르기 전에 5분</p>'
+    return (f'<nav class="card teaser" aria-label="혼자 고치기 안내"><p class="tz-k">업체 부르기 전에 5분</p>'
             f'<h2>{E(where + " " if where else "")}{E(F["name"])}, 혼자 먼저 해 볼 수 있어요</h2>'
             f'<p><b>먼저 이것부터:</b> {E(first[0])} — {E(first[1])}</p>'
             f'<p class="muted">필요한 물건: {E(names)} 등</p>'
-            f'<a class="btn blue wide" href="{E(fix_path(F))}">혼자 고치는 순서와 필요한 물건 보기</a></section>')
+            f'<a class="btn blue wide" href="{E(fix_path(F))}">혼자 고치는 순서와 필요한 물건 보기</a></nav>')
 
 def fix_page(F):
     path = fix_path(F)
@@ -1659,28 +1659,28 @@ def fix_page(F):
     kind = F.get('kind')
     pro = ''
     if kind and kind in GUIDES:
-        pro = (f'<section class="card"><h2>동네 {E(GUIDES[kind]["name"])} 업체 찾기</h2>'
+        pro = (f'<nav class="card" aria-label="동네 업체 찾기"><h2>동네 {E(GUIDES[kind]["name"])} 업체 찾기</h2>'
                f'<p>혼자 해 보고 안 되면 사는 지역을 골라 가까운 업체에 바로 전화할 수 있어요.</p>'
-               f'<a class="btn ghost wide" href="{E(url_path("안내", kind))}">지역별 {E(GUIDES[kind]["name"])} 업체 보기</a></section>')
+               f'<a class="btn ghost wide" href="{E(url_path("안내", kind))}">지역별 {E(GUIDES[kind]["name"])} 업체 보기</a></nav>')
     elif F['slug'] in ('와이퍼-교체',):
-        pro = (f'<section class="card"><h2>동네 자동차 정비소 찾기</h2><p>와이퍼 팔·모터 문제는 정비소에서 봐야 해요.</p>'
-               f'<a class="btn ghost wide" href="{E(url_path("자동차정비"))}">지역별 자동차 정비소 보기</a></section>')
+        pro = (f'<nav class="card" aria-label="동네 정비소 찾기"><h2>동네 자동차 정비소 찾기</h2><p>와이퍼 팔·모터 문제는 정비소에서 봐야 해요.</p>'
+               f'<a class="btn ghost wide" href="{E(url_path("자동차정비"))}">지역별 자동차 정비소 보기</a></nav>')
     others = ''.join(f'<a class="hot" href="{E(fix_path(G))}"><span class="ic" aria-hidden="true">{G["icon"]}</span><b>{E(G["name"])}</b></a>' for G in FIX if G is not F)
     total = sum(1 for _ in F['picks'])
     body = (f'<section class="hero"><h1>{F["h1"]}</h1><p class="lead">{E(F["lead"])}</p>'
-            f'<p class="meta">내시간에 편집 · 제조사·공공기관 일반 안내 기준 · {TODAY.year}년 {TODAY.month}월 확인</p></section>'
+            f'<footer class="meta">내시간에 편집 · 제조사·공공기관 일반 안내 기준 · {TODAY.year}년 {TODAY.month}월 확인</footer></section>'
             f'<nav class="card toc" aria-label="이 페이지 차례"><b>이 페이지 차례</b><ol><li><a href="#check">어떤 경우인가요</a></li><li><a href="#steps">혼자 고치는 순서</a></li><li><a href="#picks">필요한 물건 {total}가지</a></li><li><a href="#cost">혼자 vs 업체</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>'
             f'<div class="warn">{F["warn"]}</div>'
-            f'<section class="card" id="check"><h2>먼저 확인: 어떤 경우인가요?</h2><div class="tbl ck-tbl"><table><thead><tr><th scope="col">이런 증상이면</th><th scope="col">이런 원인이에요</th></tr></thead><tbody>{check}</tbody></table></div></section>'
-            f'<section class="card" id="steps"><h2>혼자 고치는 순서</h2><ol class="steps">{steps}</ol></section>'
-            f'<section class="card" id="picks"><h2>필요한 물건 {total}가지</h2><p class="muted">순서대로 꼭 필요한 것부터 적었어요. 버튼을 누르면 판매처 검색 결과로 가서 지금 가격을 비교할 수 있어요.</p>'
+            f'<section class="card" id="check"><h2>{E(F["name"])}, 어떤 경우인가요?</h2><div class="tbl ck-tbl"><table><thead><tr><th scope="col">증상</th><th scope="col">원인과 확인</th></tr></thead><tbody>{check}</tbody></table></div></section>'
+            f'<section class="card" id="steps"><h2>{E(F["name"])} 혼자 해결하는 순서</h2><ol class="steps">{steps}</ol></section>'
+            f'<section class="card" id="picks"><h2>{E(F["name"])}에 필요한 물건 {total}가지</h2>'
             f'<div class="picks">{picks}</div>{disclosure_html()}</section>'
-            f'<section class="card" id="cost"><h2>혼자 할까, 업체를 부를까</h2><p>{E(F["cost"])}</p></section>'
-            f'<section class="card"><h2>이럴 땐 혼자 하지 말고 전문가를 부르세요</h2><ul class="plain">{call}</ul></section>'
+            f'<section class="card" id="cost"><h2>{E(F["name"])}, 혼자 vs 업체 비용</h2><p>{E(F["cost"])}</p></section>'
+            f'<section class="card"><h2>{E(F["name"])}, 이럴 땐 전문가에게</h2><ul class="plain">{call}</ul></section>'
             f'{pro}'
             f'<div id="faq">{faq_html(F["faqs"])}</div>'
-            f'<section class="card"><h2>다른 생활 문제 혼자 고치기</h2><div class="hots">{others}</div></section>'
-            '<p class="source">이 안내는 일반적인 정보예요. 집과 제품 상태에 따라 방법이 다를 수 있고, 위험하다고 느껴지면 혼자 하지 말고 전문가를 부르세요. 내시간에는 제품을 직접 시험하지 않았으며, 제조사 공개 정보와 공공기관 안내를 바탕으로 정리했어요.</p>')
+            f'<nav class="card" aria-label="다른 생활 문제"><h2>다른 생활 문제 혼자 고치기</h2><div class="hots">{others}</div></nav>'
+            '<footer class="source">이 안내는 일반적인 정보예요. 집과 제품 상태에 따라 방법이 다를 수 있고, 위험하다고 느껴지면 혼자 하지 말고 전문가를 부르세요. 내시간에는 제품을 직접 시험하지 않았으며, 제조사 공개 정보와 공공기관 안내를 바탕으로 정리했어요.</footer>')
     howto = {'@context': 'https://schema.org', '@type': 'HowTo', 'name': re.sub(r'<[^>]+>', ' ', F['h1']).strip(),
              'description': F['desc'], 'tool': [{'@type': 'HowToTool', 'name': p['name']} for p in F['picks']],
              'step': [{'@type': 'HowToStep', 'name': t, 'text': d} for t, d in F['steps']]}
@@ -1778,8 +1778,8 @@ def car_teaser():
     if not cars:
         return ''
     links = ''.join(f'<a class="fx" href="{E(fix_path(F))}"><span class="ic" aria-hidden="true">{F["icon"]}</span><b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>' for F in cars)
-    return ('<section class="card teaser"><p class="tz-k">정비소 가기 전에 5분</p><h2>이런 건 혼자 해결할 수 있어요</h2>'
-            f'<div class="fxs">{links}</div></section>')
+    return ('<nav class="card teaser" aria-label="혼자 고치기 안내"><p class="tz-k">정비소 가기 전에 5분</p><h2>이런 건 혼자 해결할 수 있어요</h2>'
+            f'<div class="fxs">{links}</div></nav>')
 
 def llms_txt():
     lines = ['# 내시간에 (naesigane.co.kr)', '',
