@@ -434,3 +434,12 @@ h3.sub{color:var(--sub);font-weight:600;font-size:13px;text-transform:none;margi
 .rl a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none}
 .rl-cp{background:#E52528;color:#fff}
 .rl-nv{background:var(--fill);color:var(--text)}
+.lead-box p{margin:0;font-size:16px;line-height:1.75}
+.post h2{margin:26px 0 10px;font-size:19px;line-height:1.4}
+.post h2:first-child{margin-top:0}
+.post h3{margin:18px 0 6px;font-size:16.5px}
+.post p{line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--fill);font-size:13px;color:var(--sub)}
+.posts{display:flex;flex-direction:column;gap:10px}
+.post .tbl th,.post .tbl td{white-space:normal !important;word-break:keep-all}.post .tbl th[scope=row]{min-width:4.5em}

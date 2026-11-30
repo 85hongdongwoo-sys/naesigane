@@ -188,7 +188,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="28" height="28"><b>내시간에</b></a><nav class="top-nav"><a class="top-owner" href="{E(url_path('고치기'))}">혼자 고치기</a><a class="top-owner" href="{E(url_path('비교'))}">비교·계산</a></nav></header>
+<header class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="28" height="28"><b>내시간에</b></a><nav class="top-nav"><a class="top-owner" href="{E(url_path('고치기'))}">혼자 고치기</a><a class="top-owner" href="{E(url_path('생활정보'))}">생활정보</a></nav></header>
 <main>
 {crumb_html}
 {body}
@@ -882,6 +882,7 @@ def guide_page(kind, region, ctx=None):
 {live}
 {fix_teaser(kind, gu)}
 {related_box(kind, kind + region, f"{gu} {G['name']} 관련 상품")}
+{post_teaser(kind)}
 {'' if kind in SLIM else view_section(gu, [(r[3], r[4], i + 1) for i, r in enumerate(stores[:60]) if len(r) > 4], ctx.get('center'))}
 {frost_box(region) if kind in ('수도-동파', '보일러-고장') else ''}
 {gas_section(region) if kind == '보일러-고장' else ''}
@@ -997,6 +998,7 @@ def guide_index(kind, regions):
 <section class="card"><h2>{E(G['steps_title'])}</h2><ol class="steps">{steps}</ol></section>
 {fix_teaser(kind)}
 {related_box(kind, kind, f"{G['name']} 관련 상품 전체", 0)}
+{post_teaser(kind)}
 {f'<section class="card"><h2>업체가 올 때까지 이렇게 하세요</h2><ol class="steps">{wait}</ol></section>' if wait else ''}
 <section class="card"><h2>이럴 땐 업체를 부르세요</h2><ul class="plain">{when}</ul></section>
 {f'<section class="card"><h2>건물 나이로 보는 {E(G["name"])}</h2><ul class="steps age">{age}</ul></section>' if age else ''}
@@ -1255,6 +1257,7 @@ def home(regions_count, region_centers, guides):
     body = f'''<section class="hero home"><h1>고장 났을 때,<br><span class="hl">혼자 고치고 똑똑하게</span> 사세요</h1><p class="lead">수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·차 배터리 방전처럼 자주 생기는 문제를 원인 확인 → 혼자 고치는 순서 → 딱 맞는 물건까지 한 번에 정리했어요. 혼자 안 되면 동네 업체에 바로 전화하세요.</p></section>
 <section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{fx_w}</div></section>
 <section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{fx_r}</div><a class="btn ghost wide" href="{E(url_path('고치기'))}">혼자 고치기 전체 보기</a></section>
+{''.join(f'<section class="card"><h2>생활정보</h2><a class="v-home" href="{E(post_path(P))}"><span class="v-mi" aria-hidden="true">📄</span><span><b>{E(P["title"].split("｜")[0])}</b><span>{E(P["title"].split("｜")[-1])}</span></span></a></section>' for P in POSTS[:1])}
 <section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path('비교', '공기청정기-5년-총비용'))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>싸게 샀는데 필터값이 더 들 수도 있어요</span></span></a></section>
 <section class="card find"><h2>동네 업체 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
@@ -1835,6 +1838,68 @@ def inject_after_teaser(h, box):
             return h[:j + 6] + box + h[j + 6:]
     return inject_before_faq(h, box)
 
+_PO = os.path.join(ROOT, 'data', 'posts.json')
+POSTS = json.load(open(_PO, encoding='utf-8'))['posts'] if os.path.exists(_PO) else []
+
+def post_path(P):
+    return url_path('생활정보', P['slug'])
+
+def post_page(P):
+    path = post_path(P)
+    heads = re.findall(r'<h2>(.*?)</h2>', P['body'])
+    body_html = P['body']
+    for i, hd in enumerate(heads):
+        body_html = body_html.replace(f'<h2>{hd}</h2>', f'<h2 id="s{i + 1}">{hd}</h2>', 1)
+    toc = ''.join(f'<li><a href="#s{i + 1}">{hd}</a></li>' for i, hd in enumerate(heads))
+    rel = []
+    for u in P.get('related', []):
+        name = {'/고치기/': '혼자 고치기 전체'}.get(u)
+        if not name:
+            k = u.strip('/').split('/')[-1]
+            name = (GUIDES[k]['name'] + ' 업체 찾기') if k in GUIDES else k
+        rel.append(f'<a class="hot" href="{E(quote(u))}"><b>{E(name)}</b></a>')
+    others = [Q for Q in POSTS if Q is not P][:6]
+    rel += [f'<a class="hot" href="{E(post_path(Q))}"><b>{E(Q["title"].split("｜")[0])}</b></a>' for Q in others]
+    outs = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in P.get('links_out', []))
+    prods = ''
+    if P.get('products'):
+        lis = ''.join(f'<li><span class="rl-n">{E(nm)}</span><a class="rl-cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">쿠팡</a>'
+                      f'<a class="rl-nv" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버</a></li>' for nm, kw in P['products'])
+        prods = f'<nav class="card rel" aria-label="함께 보면 좋은 물건"><h2>함께 보면 좋은 물건</h2><ul class="rl">{lis}</ul>{disclosure_html()}</nav>'
+    tags = ''.join(f'<span class="tag">#{E(t)}</span>' for t in P.get('tags', []))
+    body = (f'<article><section class="hero"><h1>{P["h1"]}</h1>'
+            f'<footer class="meta">내시간에 생활정보 · 작성 {E(P["date"])} · 수수료 자료 기준일 {E(P.get("data_date", ""))}</footer></section>'
+            f'<section class="card lead-box"><p>{P["lead"]}</p></section>'
+            f'<nav class="card toc" aria-label="이 글 차례"><b>이 글 차례</b><ol>{toc}<li><a href="#faq">자주 묻는 질문</a></li></ol></nav>'
+            f'<section class="card post">{body_html}</section>'
+            f'{prods}'
+            f'<div id="faq">{faq_html(P["faqs"])}</div>'
+            f'<section class="card"><h2>출처</h2><ul class="plain">{outs}</ul><p class="muted">수수료는 지자체 조례에 따라 바뀔 수 있어요. 배출 전에 우리 구청 안내를 꼭 확인하세요.</p></section>'
+            f'<nav class="card" aria-label="관련 글"><h2>관련 글·업체</h2><div class="hots">{"".join(rel)}</div></nav>'
+            f'<nav class="card tags" aria-label="태그">{tags}</nav></article>')
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': P['title'], 'description': P['desc'], 'datePublished': P['date'],
+           'dateModified': P['date'], 'keywords': ', '.join(P.get('tags', [])), 'author': {'@type': 'Organization', 'name': '내시간에'}, 'inLanguage': 'ko'}
+    crumbs = [('홈', '/'), ('생활정보', url_path('생활정보')), (P['title'].split('｜')[0], path)]
+    kw = f'<meta name="keywords" content="{E(", ".join(P.get("tags", [])))}">'
+    return path, page(P['title'] + ' | 내시간에', P['desc'], path, body, crumbs, [art, faq_ld(P['faqs'])], extra_head=kw)
+
+POST_KINDS = {'폐기물-철거': ['매트리스-침대-버리는법'], '사다리차': ['매트리스-침대-버리는법'], '입주청소': ['매트리스-침대-버리는법'], '집수리': ['매트리스-침대-버리는법']}
+
+def post_teaser(kind):
+    ps = [P for P in POSTS if P['slug'] in POST_KINDS.get(kind, [])]
+    if not ps:
+        return ''
+    links = ''.join(f'<a class="v-home" href="{E(post_path(P))}"><span class="v-mi" aria-hidden="true">📄</span><span><b>{E(P["title"].split("｜")[0])}</b><span>{E(P["title"].split("｜")[-1])}</span></span></a>' for P in ps)
+    return f'<nav class="card" aria-label="생활정보">{links}</nav>'
+
+def posts_index():
+    path = url_path('생활정보')
+    items = ''.join(f'<a class="v-home" href="{E(post_path(P))}"><span class="v-mi" aria-hidden="true">📄</span><span><b>{E(P["title"])}</b><span>{E(P["desc"])}</span></span></a>' for P in POSTS)
+    body = ('<section class="hero"><h1>생활정보<br><small>버리는 법·고치는 법·관리하는 법을 실제 숫자로</small></h1>'
+            '<p class="lead">대형폐기물 수수료처럼 지역마다 답이 다른 생활 정보를 공공데이터로 정리해요.</p></section>'
+            f'<section class="card"><div class="posts">{items}</div></section>')
+    return path, page('생활정보 - 버리는 법·스티커 비용·관리 방법 | 내시간에', '매트리스·침대 등 대형폐기물 버리는 법과 지역별 스티커 비용, 생활 속 관리 방법을 공공데이터로 정리했어요.', path, body, [('홈', '/'), ('생활정보', path)])
+
 def write(path, content):
     fp = os.path.join(OUT, path.strip('/'), 'index.html') if path != '/' else os.path.join(OUT, 'index.html')
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -1987,6 +2052,10 @@ def main():
         p, h = fix_index(); write(p, h); urls.append(p)
     p, h = purifier_calc_page(); write(p, h); urls.append(p)
     p, h = compare_index(); write(p, h); urls.append(p)
+    for P in POSTS:
+        p, h = post_page(P); write(p, h); urls.append(p)
+    if POSTS:
+        p, h = posts_index(); write(p, h); urls.append(p)
     p, h = home(rc, centers, guides); write(p, h); urls.insert(0, p)
     for p, h in static_pages().items():
         write(p, h)
