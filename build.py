@@ -371,7 +371,7 @@ def dir_index(sec, g, regions):
 def dir_home(sec):
     S = DIRM[sec]; path = url_path(sec)
     tiles = ''.join(f'<a class="hot" href="{E(url_path(sec, g))}"><span class="ic" aria-hidden="true">{gm["icon"]}</span><b>{E(gm["name"])}</b></a>' for g, gm in S['groups'].items())
-    body = f'<section class="hero"><h1>{E(S["label"])}</h1><p class="lead">{E(S["intro"])}</p></section><section class="card"><div class="hots">{tiles}</div></section>'
+    body = f'<section class="hero"><h1>{E(S["label"])}</h1><p class="lead">{E(S["intro"])}</p></section><section class="card"><div class="hots">{tiles}</div></section><section class="card"><a class="v-home" href="/%EC%A0%95%EB%B3%B4/%EC%A7%80%EA%B8%88-%EB%AC%B8-%EC%97%B0-%EA%B0%80%EA%B9%8C%EC%9A%B4-%EA%B3%B3-%EC%B0%BE%EA%B8%B0/"><span class="v-mi" aria-hidden="true">🌙</span><span><b>밤·주말에 문 연 곳 찾기</b><span>상황만 고르면 병원·약국·업체 연락처와 순서를 바로 알려 드려요</span></span></a></section>'
     return path, page(f'{S["label"]} 지역별 찾기 | 내시간에', f'동네 {S["label"]} 위치와 전화번호를 시·군·구별로 찾아보세요.', path, body, [('홈', '/'), (S['label'], path)])
 
 def store_card(rec, i, trade, region):
@@ -1038,9 +1038,11 @@ def article_page(slug, a):
             head, *rows = s['table']
             inner = ('<div class="tbl"><table><thead><tr>' + ''.join(f'<th scope="col">{E(h)}</th>' for h in head) + '</tr></thead><tbody>'
                      + ''.join('<tr>' + ''.join(f'<td>{E(c)}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>')
+        if s.get('html'):
+            inner += s['html']
         if s.get('note'):
             inner += f'<p class="muted">{E(s["note"])}</p>'
-        secs += f'<section class="card"><h2>{E(s["h"])}</h2>{inner}</section>'
+        secs += f'<section class="card"{(" id=" + chr(34) + E(s["id"]) + chr(34)) if s.get("id") else ""}><h2>{E(s["h"])}</h2>{inner}</section>'
     kind = a.get('kind')
     G = GUIDES.get(kind, {})
     when = ''.join(f'<li>{E(w)}</li>' for w in a.get('call_when', []))
@@ -1049,6 +1051,7 @@ def article_page(slug, a):
     src = ''.join(f'<li><a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(t)}</a></li>' for t, u in a.get('sources', []))
     body = f"""<section class="hero"><h1>{E(a['h1'])}</h1><p class="lead">{E(a['lead'])}</p></section>
 <div class="warn">{a['warn']}</div>
+{a.get('top_html','')}
 {secs}
 {extra_html('정보/' + slug)}
 {photo_section(kind, (G.get('name') or '') + ' 현장은 이렇게 해요') if kind else ''}
@@ -1253,6 +1256,7 @@ def home(regions_count, region_centers, guides):
     fx_w = ''.join(fx_tile(F) for F in FIX if F.get('season') == '겨울')
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
     body = f'''<section class="hero home"><h1>고장 났을 때,<br><span class="hl">혼자 고치고 똑똑하게</span> 사세요</h1><p class="lead">수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·차 배터리 방전처럼 자주 생기는 문제를 원인 확인 → 혼자 고치는 순서 → 딱 맞는 물건까지 한 번에 정리했어요. 혼자 안 되면 동네 업체에 바로 전화하세요.</p></section>
+<section class="card"><a class="v-home" href="/%EC%A0%95%EB%B3%B4/%EC%A7%80%EA%B8%88-%EB%AC%B8-%EC%97%B0-%EA%B0%80%EA%B9%8C%EC%9A%B4-%EA%B3%B3-%EC%B0%BE%EA%B8%B0/"><span class="v-mi" aria-hidden="true">🌙</span><span><b>밤·주말에 문 연 곳 찾기</b><span>상황만 고르면 병원·약국·업체 연락처와 순서를 바로 알려 드려요</span></span></a></section>
 <section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{fx_w}</div></section>
 <section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{fx_r}</div><a class="btn ghost wide" href="{E(url_path('고치기'))}">혼자 고치기 전체 보기</a></section>
 <section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path('비교', '공기청정기-5년-총비용'))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>싸게 샀는데 필터값이 더 들 수도 있어요</span></span></a></section>

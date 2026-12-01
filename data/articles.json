@@ -108,5 +108,122 @@
       ["한국경제 · 경동나비엔 AI 에러코드 안내 서비스", "https://www.hankyung.com/article/2026072160161"],
       ["서울특별시 · 한파 시민행동요령", "https://news.seoul.go.kr/safe/?p=45220"]
     ]
+  },
+  "지금-문-연-가까운-곳-찾기": {
+    "title": "지금 문 연 가까운 병원·약국·업체 찾는 법 (야간·주말·공휴일)",
+    "h1": "밤·주말에 문 연 가까운 곳, 이렇게 찾으세요",
+    "desc": "밤이나 주말·공휴일에 문 연 병원·약국·치과·열쇠·보일러 업체를 빨리 찾는 방법. 상황을 고르면 연락할 곳과 순서를 바로 알려 드려요. 119·129·120 차이도 정리했어요.",
+    "lead": "\"가까운 약국\", \"야간진료 한의원\"을 검색해도 지금 문을 열었는지는 잘 안 나와요. 아래에서 상황과 시간만 고르면, 지금 연락할 곳과 순서를 바로 알려 드려요.",
+    "warn": "<b>숨쉬기 힘들거나 의식이 흐리면 찾지 말고 바로 119에 전화하세요.</b> 가슴이 심하게 아프거나 피가 멈추지 않을 때도 마찬가지예요.",
+    "top_html": "<section class=\"card\" id=\"nf-card\"><h2>내 상황 고르기</h2><style>\n.nf{display:grid;gap:12px}\n.nf-q{font-weight:800;font-size:15px;margin:0}\n.nf-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n@media(min-width:560px){.nf-opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}\n.nf-opt{min-height:48px;padding:8px 10px;border-radius:12px;border:1.5px solid #D9E2F2;background:#fff;color:#191F28;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center}\n.nf-opt[aria-pressed=\"true\"]{border-color:#4F46E5;background:#EEF0FF;color:#3730A3}\n.nf-out{padding:16px;border-radius:14px;background:linear-gradient(0deg,#F5F3FF,#EEF4FF);border:1px solid #DCDDFB}\n.nf-out h3{margin:0 0 8px;font-size:17px;color:#312E81}\n.nf-out ol{margin:0;padding-left:20px}\n.nf-out li{margin:4px 0}\n.nf-out .nf-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}\n.nf-out .btn{flex:1 1 180px;min-height:46px}\n.nf-red{background:#FFF0F0;border-color:#F4C7C7}\n.nf-red h3{color:#A61B1B}\n</style>\n<div class=\"nf\" id=\"nf\">\n<p class=\"nf-q\">1. 무엇이 필요한가요?</p>\n<div class=\"nf-opts c4\" role=\"group\" aria-label=\"필요한 것\">\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"er\">숨쉬기 힘듦·의식 흐림</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"kid\">아이가 열·구토</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"adult\">어른 감기·장염·통증</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"pharm\">약만 사면 돼요</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"dent\">이가 너무 아파요</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"lock\">문이 안 열려요</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"house\">보일러·물·전기</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"what\" data-v=\"car\">자동차 고장</button>\n</div>\n<p class=\"nf-q\">2. 지금은 언제인가요?</p>\n<div class=\"nf-opts\" role=\"group\" aria-label=\"시간대\">\n<button type=\"button\" class=\"nf-opt\" data-k=\"when\" data-v=\"night\">평일 밤</button>\n<button type=\"button\" class=\"nf-opt\" data-k=\"when\" data-v=\"holi\">주말·공휴일·명절</button>\n</div>\n<div class=\"nf-out\" id=\"nf-out\" aria-live=\"polite\"><h3>위에서 두 가지를 골라 주세요</h3><p class=\"muted\" style=\"margin:0\">지금 상황에 맞는 연락처와 순서를 바로 알려 드려요.</p></div>\n</div>\n<script>\n(function(){\nvar S={what:'',when:''},out=document.getElementById('nf-out');\nvar EG='<a class=\"btn blue\" href=\"https://www.e-gen.or.kr\" target=\"_blank\" rel=\"noopener nofollow\">응급의료포털 E-Gen 열기</a>';\nvar T={\ner:{red:1,t:'지금 바로 119에 전화하세요',s:['찾아보기보다 신고가 먼저예요. 숨쉬기 힘들거나 의식이 흐리면 119로 전화해요.','통화하면서 주소(아파트 동·호수)를 또렷하게 말해요.','먹은 약, 지병이 있으면 메모해서 챙겨요.'],go:'<a class=\"btn dark\" href=\"tel:119\">119 전화하기</a>'},\nkid:{t:'달빛어린이병원부터 찾아보세요',s:['달빛어린이병원은 밤과 휴일에 아이의 가벼운 증상을 보는 곳이에요.','E-Gen에서 [달빛어린이병원]을 누르고 내 위치로 찾아요.','가기 전에 전화해서 지금 접수가 되는지 꼭 확인해요.','경련, 숨 가쁨, 처짐이 있으면 119가 먼저예요.'],go:EG+'<a class=\"btn ghost\" href=\"/병원/내과-소아과/\">우리 동네 소아과 목록</a>'},\nadult:{t:'문 연 동네 의원을 먼저 찾아보세요',s:['E-Gen [병원 찾기]에서 지금 진료 중인 곳을 거리순으로 봐요.','가벼운 증상으로 큰 병원 응급실에 가면 진료비를 훨씬 많이 낼 수 있어요.','찾기 어려우면 129(보건복지상담센터)나 120(지역 콜센터)에 물어봐요.'],go:EG+'<a class=\"btn ghost\" href=\"tel:129\">129 전화하기</a>'},\npharm:{t:'문 연 약국을 찾아보세요',s:['E-Gen [약국 찾기]에서 지금 문 연 약국을 봐요.','지역마다 밤늦게까지 여는 공공심야약국도 있어요.','처방전이 있으면 조제가 되는지 전화로 먼저 물어봐요.'],go:EG+'<a class=\"btn ghost\" href=\"/안내/약국/\">약국 안내 보기</a>'},\ndent:{t:'당직 치과를 찾아보세요',s:['E-Gen [병원 찾기]에서 진료과목을 치과로 골라요.','얼굴이 붓거나 열이 나고 숨쉬기 불편하면 응급실로 가요.','아침에 갈 수 있게 동네 치과 목록도 미리 봐 둬요.'],go:EG+'<a class=\"btn ghost\" href=\"/병원/치과/\">우리 동네 치과 목록</a>'},\nlock:{t:'열쇠·도어락 업체에 바로 전화하세요',s:['도어락이면 배터리부터 의심해요. 9V 배터리를 아래 단자에 대면 열리는 모델이 많아요.','업체에 전화할 때 출장비와 야간 추가 요금을 먼저 물어봐요.','집 안에 아이·불·가스가 있으면 119에 도움을 요청해요.'],go:'<a class=\"btn blue\" href=\"/안내/열쇠-도어락/\">동네 열쇠·도어락 업체</a><a class=\"btn ghost\" href=\"/말로-찾기/\">말로 찾기</a>'},\nhouse:{t:'먼저 위험부터 막고, 업체를 부르세요',s:['가스 냄새가 나면 밸브를 잠그고 창문을 연 뒤 가스회사나 119에 연락해요.','물이 새면 계량기 옆 메인 밸브를 잠가요.','보일러 에러 숫자를 사진으로 찍어 두면 상담이 빨라요.'],go:'<a class=\"btn blue\" href=\"/고치기/\">혼자 먼저 고쳐 보기</a><a class=\"btn ghost\" href=\"/안내/보일러-고장/\">보일러 업체 안내</a>'},\ncar:{t:'안전한 곳에 세우고 보험사 긴급출동부터',s:['비상등을 켜고 차 밖 안전한 곳으로 나가요.','자동차보험 긴급출동(견인·배터리·타이어)을 먼저 확인해요. 대부분 무료 횟수가 있어요.','고칠 곳은 문 여는 시간을 보고 정비소에 전화해요.'],go:'<a class=\"btn blue\" href=\"/자동차정비/\">우리 동네 정비소</a><a class=\"btn ghost\" href=\"/안내/타이어-출동/\">타이어 출동 안내</a>'}\n};\nvar H={night:'평일 밤에는 문 연 곳이 적어요. 가기 전에 꼭 전화해서 접수 마감 시간을 확인하세요.',holi:'주말·공휴일·명절에는 당직으로 여는 곳만 문을 열어요. 명절 당일은 단축 운영하는 곳이 많아요.'};\nfunction draw(){\n if(!S.what){return}\n var x=T[S.what];\n out.className='nf-out'+(x.red?' nf-red':'');\n out.innerHTML='<h3>'+x.t+'</h3><ol>'+x.s.map(function(v){return '<li>'+v+'</li>'}).join('')+'</ol>'+(S.when&&!x.red?'<p class=\"muted\" style=\"margin:10px 0 0\">'+H[S.when]+'</p>':'')+'<div class=\"nf-go\">'+x.go+'</div>';\n}\ndocument.querySelectorAll('#nf .nf-opt').forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){\n var k=b.dataset.k;document.querySelectorAll('#nf .nf-opt[data-k=\"'+k+'\"]').forEach(function(o){o.setAttribute('aria-pressed','false')});\n b.setAttribute('aria-pressed','true');S[k]=b.dataset.v;draw();});});\n})();\n</script></section>",
+    "sections": [
+      {
+        "h": "어디에 물어봐야 하나요? 번호별 차이",
+        "note": "지역 콜센터 120은 휴대폰으로 걸면 지역번호를 앞에 붙여야 하는 곳도 있어요 (예: 032-120).",
+        "html": "<style>.rc{display:grid;gap:10px}.rc-i{border:1px solid #E3E6F5;border-radius:14px;padding:12px 14px;background:#FAFBFF}.rc-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:#312E81}.rc-h .n{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:2px 10px;border-radius:999px;background:#4F46E5;color:#fff;font-size:14px}.rc dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}.rc dt{color:#6B7684;font-weight:700}.rc dd{margin:0}@media(min-width:620px){.rc.rc2{grid-template-columns:1fr 1fr}}</style><div class=\"rc rc2\"><div class=\"rc-i\"><div class=\"rc-h\"><span class=\"n\">119</span></div><dl><dt>이럴 때</dt><dd>위급할 때, 문 연 병원·약국을 모를 때</dd><dt>알려 주는 것</dt><dd>구급차 출동, 문 연 병원·약국 안내, 응급처치 상담</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\"><span class=\"n\">129 (보건복지상담센터)</span></div><dl><dt>이럴 때</dt><dd>밤·휴일 진료하는 곳이 궁금할 때</dd><dt>알려 주는 것</dt><dd>문 연 병·의원과 약국 안내</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\"><span class=\"n\">120 (지역 콜센터)</span></div><dl><dt>이럴 때</dt><dd>우리 시·도 당직 병원, 수도·생활 민원</dd><dt>알려 주는 것</dt><dd>지역 당직 의료기관, 수도 계량기 등 생활 민원</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\"><span class=\"n\">응급의료포털 E-Gen</span></div><dl><dt>이럴 때</dt><dd>지도로 직접 찾고 싶을 때</dd><dt>알려 주는 것</dt><dd>지금 진료 중인 병원·약국·응급실, 달빛어린이병원</dd></dl></div></div>"
+      },
+      {
+        "h": "E-Gen에서 1분 만에 찾는 순서",
+        "ol": [
+          [
+            "응급의료포털(e-gen.or.kr)에 들어가요",
+            "휴대폰에서는 '응급의료정보제공' 앱을 받아도 돼요."
+          ],
+          [
+            "[병원 찾기]나 [약국 찾기]를 눌러요",
+            "아이라면 [달빛어린이병원] 메뉴를 먼저 보세요."
+          ],
+          [
+            "내 위치로 찾고, 지금 진료 중인 곳만 봐요",
+            "거리순으로 보면 가장 가까운 곳이 위로 와요."
+          ],
+          [
+            "가기 전에 꼭 전화해요",
+            "문을 열어도 접수를 일찍 마감하는 곳이 있어요. 헛걸음을 막는 가장 확실한 방법이에요."
+          ]
+        ]
+      },
+      {
+        "h": "응급실 대신 갈 곳을 먼저 보세요",
+        "ul": [
+          "감기·장염처럼 가벼운 증상으로 큰 병원 응급실에서 진료받으면, 진료비의 90%를 본인이 내도록 바뀌었어요.",
+          "아이가 밤에 열이 나면 달빛어린이병원이 비용과 대기 시간 모두 유리한 경우가 많아요.",
+          "약만 필요하면 공공심야약국이나 E-Gen의 문 연 약국을 먼저 찾아보세요.",
+          "그래도 판단이 서지 않으면 119에 상담 전화를 하면 돼요."
+        ]
+      },
+      {
+        "h": "집·자동차 문제는 업체 부르기 전에 이것부터",
+        "note": "업체에 전화할 때는 출장비, 밤·휴일 추가 요금, 도착 예상 시간을 먼저 물어보면 나중에 다툼이 줄어요.",
+        "html": "<div class=\"rc rc2\"><div class=\"rc-i\"><div class=\"rc-h\">가스 냄새</div><dl><dt>먼저 할 일</dt><dd>밸브 잠그고 창문 열기, 불·전기 스위치 만지지 않기</dd><dt>그다음</dt><dd>도시가스 회사 또는 119</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\">물이 샐 때</div><dl><dt>먼저 할 일</dt><dd>계량기 옆 메인 밸브 잠그기</dd><dt>그다음</dt><dd>누수·배관 업체</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\">보일러가 안 될 때</div><dl><dt>먼저 할 일</dt><dd>전원·가스 밸브 확인, 에러 숫자 사진 찍기</dd><dt>그다음</dt><dd>제조사 서비스센터 또는 보일러 업체</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\">문이 안 열릴 때</div><dl><dt>먼저 할 일</dt><dd>도어락 배터리 확인 (9V 비상 단자)</dd><dt>그다음</dt><dd>열쇠·도어락 업체 (출장비 먼저 확인)</dd></dl></div><div class=\"rc-i\"><div class=\"rc-h\">차가 멈췄을 때</div><dl><dt>먼저 할 일</dt><dd>비상등 켜고 안전한 곳으로 피하기</dd><dt>그다음</dt><dd>보험사 긴급출동 → 정비소</dd></dl></div></div>"
+      },
+      {
+        "h": "미리 해 두면 좋은 3가지",
+        "ol": [
+          [
+            "E-Gen 앱을 미리 깔아 두세요",
+            "급할 때는 앱을 찾는 시간도 아까워요."
+          ],
+          [
+            "우리 집 비상 연락처를 한 장에 모아 두세요",
+            "가스·수도·전기·관리사무소 번호를 냉장고에 붙여 두면 가족 누구나 바로 연락할 수 있어요."
+          ],
+          [
+            "동네 당직 약국·소아과를 한 곳씩 알아 두세요",
+            "자주 가는 곳의 야간·휴일 운영 시간을 미리 알면 밤에 덜 당황해요."
+          ]
+        ]
+      }
+    ],
+    "call_when": [
+      "가스 냄새가 계속 나거나 불꽃·연기가 보일 때 (119)",
+      "물이 아랫집으로 새거나 전기 차단기가 계속 내려갈 때",
+      "문이 잠겼는데 집 안에 아이나 켜 둔 불이 있을 때 (119)"
+    ],
+    "ask": [
+      "지금 바로 올 수 있는지, 몇 분 걸리는지",
+      "출장비와 밤·휴일 추가 요금이 얼마인지",
+      "고치지 못하면 출장비만 내는지"
+    ],
+    "faqs": [
+      [
+        "밤에 문 연 약국은 어떻게 찾나요?",
+        "응급의료포털 E-Gen의 [약국 찾기]에서 지금 문 연 약국을 지도로 볼 수 있어요. 129나 119에 물어봐도 알려 줘요."
+      ],
+      [
+        "주말·공휴일에 진료하는 병원은 어디서 확인하나요?",
+        "E-Gen [병원 찾기], 보건복지상담센터 129, 지역 콜센터 120에서 확인할 수 있어요. 가기 전에 꼭 전화로 접수 여부를 확인하세요."
+      ],
+      [
+        "아이가 밤에 열이 나면 응급실로 가야 하나요?",
+        "경련, 숨 가쁨, 처짐 같은 위험 신호가 없으면 달빛어린이병원을 먼저 찾아보세요. 위험 신호가 있으면 119가 먼저예요."
+      ],
+      [
+        "가벼운 증상으로 응급실에 가면 비용이 많이 나오나요?",
+        "큰 병원 응급실에서 비응급·경증으로 분류된 뒤 진료를 받으면 진료비의 90%를 본인이 내요. 동네 당직 의원이나 달빛어린이병원이 대체로 부담이 적어요."
+      ],
+      [
+        "119에 전화하면 문 연 병원도 알려 주나요?",
+        "네. 119는 구급차 출동뿐 아니라 문 연 병원·약국 안내와 응급처치 상담도 해 줘요."
+      ]
+    ],
+    "sources": [
+      [
+        "중앙응급의료센터 · 응급의료포털 E-Gen",
+        "https://www.e-gen.or.kr"
+      ],
+      [
+        "서울특별시 · 야간·휴일 진료 가능 병의원 및 동네 문여는 병의원 현황 (2026.8.3. 수정)",
+        "https://news.seoul.go.kr/welfare/archives/560083"
+      ],
+      [
+        "노컷뉴스 · 보건복지부 'E-Gen으로 가까운 응급실 확인' 캠페인 (129·119·120 안내)",
+        "https://www.nocutnews.co.kr/news/6019168"
+      ],
+      [
+        "머니투데이 · 경증환자 응급실 본인부담 90% 적용 기준",
+        "https://www.mt.co.kr/thebio/2024/09/13/2024091310054833855"
+      ]
+    ]
   }
 }
