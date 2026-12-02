@@ -1073,6 +1073,71 @@ def article_index():
     body = f'<section class="hero"><h1>생활 정보</h1><p class="lead">집에 문제가 생겼을 때 업체 부르기 전에 볼 것들을 공공기관 안내를 바탕으로 정리했어요.</p></section><section class="card"><ul class="steps">{items}</ul></section>' + extra_html('정보') + mixed_photos('업체를 부르기 전에 먼저 확인해요', [('수도-동파', 1), ('보일러-고장', 2)])
     return path, page('생활 정보 | 내시간에', '수도 동파, 보일러 에러처럼 집에 문제가 생겼을 때 먼저 볼 것들을 정리했어요.', path, body, [('홈', '/'), ('생활 정보', path)])
 
+# ---------------------------------------------------------------- 경제 카드뉴스
+_ep = os.path.join(ROOT, 'data', 'econ.json')
+ECON = json.load(open(_ep, encoding='utf-8')) if os.path.exists(_ep) else {'intro': '', 'editions': []}
+
+ECON_CSS = ('<style>'
+    '.ec-wrap{display:grid;gap:14px;margin-top:16px}'
+    '.ec{position:relative;overflow:hidden;background:linear-gradient(135deg,#F4F1FD,#EAF0FB);'
+    'border:1px solid rgba(99,102,241,.15);border-radius:20px;padding:18px 18px 16px 22px;'
+    'box-shadow:0 1px 2px rgba(49,46,129,.04),0 8px 22px rgba(49,46,129,.05)}'
+    '.ec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#6366F1,#3B82F6)}'
+    '.ec-cat{display:inline-block;background:#4F46E5;color:#fff;font-size:12px;font-weight:700;'
+    'padding:3px 11px;border-radius:999px;margin-bottom:9px;letter-spacing:-.01em}'
+    '.ec h2{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.42;color:#1E1B4B}'
+    '.ec p{margin:0 0 11px;font-size:15px;line-height:1.66;color:#374151}'
+    '.ec-src{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;'
+    'color:#4F46E5;text-decoration:none;background:rgba(79,70,229,.09);padding:6px 12px;border-radius:10px}'
+    '.ec-src:hover{background:rgba(79,70,229,.16)}'
+    '.ec-n{position:absolute;right:15px;top:14px;font-size:22px;font-weight:800;color:rgba(99,102,241,.28);line-height:1}'
+    '.ec-date{display:block;font-size:14px;font-weight:600;color:#6366F1;margin-top:6px;letter-spacing:.02em}'
+    '.ec-more{margin-top:18px}.ec-more a{color:#4F46E5}'
+    '</style>')
+
+def _econ_card(c, i):
+    src = ''
+    if c.get('src'):
+        t, u = c['src']
+        src = f'<a class="ec-src" href="{E(u)}" rel="nofollow noopener" target="_blank">{E(t)} 바로가기 →</a>'
+    return (f'<article class="ec"><span class="ec-n">{i:02d}</span>'
+            f'<span class="ec-cat">{E(c["cat"])}</span>'
+            f'<h2>{E(c["title"])}</h2><p>{E(c["body"])}</p>{src}</article>')
+
+def econ_edition_page(ed):
+    date = ed['date']
+    path = url_path('경제', date)
+    cards = ''.join(_econ_card(c, i + 1) for i, c in enumerate(ed['cards']))
+    others = [e for e in ECON['editions'] if e['date'] != date][:6]
+    more = ''
+    if others:
+        more = ('<section class="card ec-more"><h2>다른 날짜 경제 카드뉴스</h2><ul class="plain">'
+                + ''.join(f'<li><a href="{E(url_path("경제", e["date"]))}">{E(e["date"])} · {E(e.get("title","오늘의 경제 카드뉴스"))}</a></li>' for e in others)
+                + f'<li><a href="{E(url_path("경제"))}">경제 카드뉴스 전체 보기</a></li></ul></section>')
+    title = f"{ed.get('title','오늘의 경제 카드뉴스')} ({date})"
+    desc = f"{date} 경제 카드뉴스 10장 — " + ', '.join(c['cat'] for c in ed['cards'][:6]) + " 등 오늘 꼭 알아야 할 경제 키워드를 쉽게 풀었어요."
+    body = (f'<section class="hero"><h1>{E(ed.get("title","오늘의 경제 카드뉴스"))}<span class="ec-date">{E(date)} 기준</span></h1>'
+            f'<p class="lead">{E(ECON.get("intro",""))}</p></section>'
+            f'<div class="ec-wrap">{cards}</div>'
+            '<p class="muted" style="margin-top:14px">쉽게 풀어 쓴 설명이에요. 실시간 수치·세부 조건은 각 카드의 공식 출처에서 확인하세요. 투자 권유가 아니며, 결정은 본인 책임이에요.</p>'
+            + more)
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'description': desc,
+           'datePublished': date, 'dateModified': date, 'inLanguage': 'ko', 'mainEntityOfPage': abs_url(path),
+           'author': {'@type': 'Organization', 'name': '내시간에'}, 'publisher': {'@type': 'Organization', 'name': '내시간에'}}
+    return path, page(f"{title} | 내시간에", desc, path, body, [('홈', '/'), ('경제 카드뉴스', url_path('경제')), (date, path)], [art], extra_head=ECON_CSS)
+
+def econ_index():
+    path = url_path('경제')
+    eds = sorted(ECON['editions'], key=lambda e: e['date'], reverse=True)
+    items = ''.join(
+        f'<li><a href="{E(url_path("경제", e["date"]))}"><b>{E(e["date"])} · {E(e.get("title","오늘의 경제 카드뉴스"))}</b></a>'
+        f'<span>{E(", ".join(c["cat"] for c in e["cards"][:8]))}</span></li>' for e in eds)
+    body = (f'<section class="hero"><h1>경제 카드뉴스</h1><p class="lead">{E(ECON.get("intro",""))}</p></section>'
+            f'<section class="card"><ul class="steps">{items}</ul></section>')
+    return path, page('경제 카드뉴스 — 매일 10장으로 보는 경제 | 내시간에',
+                      '기준금리·환율·코스피·예적금·물가·연말정산 등 검색 많이 하는 경제 키워드를 매일 카드 10장으로 쉽게 정리해요.',
+                      path, body, [('홈', '/'), ('경제 카드뉴스', path)])
+
 EXTRA = json.load(open(os.path.join(ROOT, 'data', 'extra_content.json'), encoding='utf-8'))
 
 def extra_html(key):
@@ -1271,6 +1336,7 @@ def home(regions_count, region_centers, guides):
 <a href="{E(url_path('연락처카드'))}"><b>비상 연락처 카드</b><span>가스·수도·전기 번호 한 장</span></a>
 <a href="{E(url_path('정보', '겨울-집-점검'))}"><b>겨울 집 점검</b><span>체크하면 기억돼요</span></a>
 <a href="{E(url_path('정보'))}"><b>생활 정보</b><span>동파·보일러 에러</span></a>
+<a href="{E(url_path('경제'))}"><b>경제 카드뉴스</b><span>매일 10장, 쉽게</span></a>
 </div></section>
 {f'<section class="card req-cta"><h2>원하는 시간을 먼저 정하세요</h2><p>날짜·시간·예산을 정해 요청하면, 동네 업체 사장님이 가능한 시간과 가격으로 답해요.</p><a class="btn blue wide" href="{E(url_path(chr(50836)+chr(52397)))}">시간 정해 예약 요청하기</a></section>' if LIVE else f'<section class="card"><a class="v-home" href="{E(url_path(chr(47568)+chr(47196)+chr(45)+chr(52286)+chr(44592)))}"><span class="v-mi" aria-hidden="true">🎤</span><span><b>말로 찾기</b><span>"보일러 고장, 송도동 가까운 데" 말하면 바로 전화 연결</span></span></a></section><section class="card"><h2>우리 아파트 수리 안내</h2><p>개별난방인지 지역난방인지, 지은 지 몇 년인지에 따라 고장 났을 때 먼저 연락할 곳이 달라요.</p><a class="btn blue wide" href="{E(url_path(chr(50500)+chr(54028)+chr(53944)))}">동네 아파트 찾기</a></section>'}
 <section class="card"><h2>열린 동네</h2><div class="links">{open_regions}</div><p class="muted">동네와 업종은 차례로 늘어나요.</p></section>
@@ -1945,6 +2011,10 @@ def main():
     for slug, a in ARTICLES.items():
         p, h = article_page(slug, a); write(p, h); urls.append(p)
     p, h = article_index(); write(p, h); urls.append(p)
+    for ed in ECON.get('editions', []):
+        p, h = econ_edition_page(ed); write(p, h); urls.append(p)
+    if ECON.get('editions'):
+        p, h = econ_index(); write(p, h); urls.append(p)
     for k, D in DIAG.items():
         p, h = diag_page(k, D); write(p, inject_before_faq(h, related_box(k, 'diag' + k, f"{GUIDES[k]['name'] if k in GUIDES else k} 관련 상품", 0))); urls.append(p)
     p, h = diag_index(); write(p, h); urls.append(p)
