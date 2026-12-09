@@ -2038,7 +2038,7 @@ SHOP_JS = """(function(){
     else l.sort(function(a,b){return b.pop-a.pop;});
     return l;
   }
-  function mall(kind,price,best){var label=kind==='cp'?'쿠팡':'네이버';return '<a class="mall '+kind+(best?' best':'')+'" href="#" rel="nofollow sponsored" onclick="return false"><span class="dot"></span><span class="mn">'+label+'</span><span class="mp">'+W(price)+'원</span>'+(best?'<span class="tag">최저</span>':'')+'</a>';}
+  function mall(kind,price,best){var label=kind==='cp'?'쿠팡':'네이버';return '<a class="mall '+kind+(best?' best':'')+'" href="#" rel="nofollow sponsored" onclick="return false"><span class="dot"></span><span class="mn">'+label+'</span>'+(best?'<span class="tag">최저</span>':'')+'<span class="mp">'+W(price)+'원</span></a>';}
   function render(){
     var l=cur(),g=$('#sgrid');
     $('#scount').textContent=l.length+'개 상품 \\u00B7 가격은 예시입니다';
