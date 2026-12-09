@@ -1951,8 +1951,13 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .chip:hover{border-color:var(--ink)}
 #shop .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #shop .catpanel{border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:12px 0 4px;background:var(--bg2)}
+#shop .panelhd{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.08em;margin:0 0 16px}
+#shop .pgroup{margin-bottom:20px}
+#shop .pgroup:last-child{margin-bottom:0}
+#shop .pgt{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.06em;margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.shopdate{font-size:12.5px;color:#8a8578;font-weight:600;margin:0 2px 12px;text-align:right}
 #shop .megagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 24px}
-#shop .mgroup h4{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 10px;cursor:pointer;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--line)}
+#shop .mgroup h4{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 8px;cursor:pointer;color:var(--ink)}
 #shop .mgroup h4:hover{color:var(--acc)}
 #shop .mgroup ul{list-style:none;margin:0;padding:0}
 #shop .mgroup a{display:block;font-size:13px;color:var(--mut);text-decoration:none;padding:4px 0;cursor:pointer;transition:.12s}
@@ -2018,7 +2023,8 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #lbx .lbopen.off{background:#efeae0;color:var(--mut);cursor:default}
 </style>"""
 
-SHOP_BODY = """<section class="shop-hero"><p class="eyebrow">최저가 비교 · 내시간에 쇼핑</p>
+SHOP_BODY = """<div class="shopdate" id="shopdate"></div>
+<section class="shop-hero"><p class="eyebrow">최저가 비교 · 내시간에 쇼핑</p>
 <h1>좋은 물건을,<br>가장 좋은 가격에.</h1>
 <p>쿠팡과 네이버쇼핑의 가격을 한자리에서 비교해 드려요. 요즘 주목받는 생활·리빙 아이템을 가장 합리적인 곳에서 만나보세요.</p></section>
 <div id="shop">
@@ -2052,11 +2058,20 @@ SHOP_JS = """(function(){
     }else{b.onclick=function(){pick(c);};}
     catsEl.appendChild(b);
   });
-  panel.innerHTML='<div class="megagrid">'+CATS.map(function(c){
-    var subs=(SUBS[c]||[]).map(function(s){return '<li><a data-c="'+c+'">'+s+'</a></li>';}).join('');
-    return '<div class="mgroup"><h4 data-c="'+c+'">'+c+'</h4><ul>'+subs+'</ul></div>';
-  }).join('')+'</div>';
+  var GROUPS=[
+    {g:'홈 · 리빙',cats:['생활·주방','겨울·난방']},
+    {g:'가전 · 디지털',cats:['가전·디지털','자동차·공구']},
+    {g:'레저 · 반려',cats:['캠핑·아웃도어','반려·육아']},
+    {g:'뷰티 · 패션 · 푸드',cats:['뷰티·건강','패션·잡화','식품·간식']}
+  ];
+  panel.innerHTML='<div class="panelhd">쇼핑 카테고리</div>'+GROUPS.map(function(G){
+    return '<div class="pgroup"><div class="pgt">'+G.g+'</div><div class="megagrid">'+G.cats.map(function(c){
+      var subs=(SUBS[c]||[]).map(function(s){return '<li><a data-c="'+c+'">'+s+'</a></li>';}).join('');
+      return '<div class="mgroup"><h4 data-c="'+c+'">'+c+'</h4><ul>'+subs+'</ul></div>';
+    }).join('')+'</div></div>';
+  }).join('');
   panel.addEventListener('click',function(e){var t=e.target.closest('[data-c]');if(t)pick(t.dataset.c);});
+  (function(){var d=new Date(),wk=['일','월','화','수','목','금','토'][d.getDay()],el=$('#shopdate');if(el)el.textContent='오늘 '+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+wk+') \\u00B7 가격 비교';})();
   $('#ssort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.sort=b.dataset.s;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b);});render();});
   $('#sq').addEventListener('input',function(){st.q=this.value.trim();render();});
   function cur(){
