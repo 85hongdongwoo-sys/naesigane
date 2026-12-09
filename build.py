@@ -1963,12 +1963,22 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .sort button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:5px 10px;border-radius:999px}
 #shop .sort button[aria-pressed=true]{color:var(--ink);background:var(--accw)}
 #shop .count{font-size:12.5px;color:var(--mut);margin-bottom:12px}
-#shop .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:18px}
-#shop .card2{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.18s}
+#shop .railwrap{position:relative}
+#shop .grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#shop .grid::-webkit-scrollbar{height:6px}
+#shop .grid::-webkit-scrollbar-thumb{background:#ddd6c8;border-radius:999px}
+#shop .card2{flex:0 0 234px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.18s}
+#shop .navbtn{position:absolute;top:36%;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.28);display:grid;place-items:center}
+#shop .navbtn.prev{left:-8px}
+#shop .navbtn.next{right:-8px}
+#shop .navbtn:disabled{opacity:0;pointer-events:none}
+@media(max-width:720px){#shop .navbtn{display:none}}
 #shop .card2:hover{border-color:#d8d0c0;box-shadow:0 12px 32px -16px rgba(28,27,24,.3);transform:translateY(-2px)}
-#shop .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#f5f1e8,#efeae0);display:grid;place-items:center;position:relative}
-#shop .thumb .big{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--acc);line-height:1;text-align:center}
-#shop .thumb .big small{display:block;font-family:var(--serif);font-size:10px;letter-spacing:.24em;color:var(--mut);font-weight:600;margin-bottom:5px}
+#shop .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#f0ece2,#e6e0d3);position:relative;cursor:pointer;overflow:hidden}
+#shop .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);color:#1c1b18;display:grid;place-items:center;font-size:17px;padding-left:3px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:.15s}
+#shop .thumb:hover .play{background:#fff;transform:translate(-50%,-50%) scale(1.07)}
+#shop .salebadge{position:absolute;left:12px;bottom:12px;background:rgba(28,27,24,.9);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+#shop .vlabel{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#1c1b18;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
 #shop .rank{position:absolute;top:12px;left:12px;background:rgba(28,27,24,.9);color:#fff;font-size:12px;font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
 #shop .flag{position:absolute;top:12px;right:12px;background:#fff;color:var(--hot);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #f0d9d4}
 #shop .cb{padding:15px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
@@ -1983,13 +1993,29 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .mall .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 #shop .mall.cp .dot{background:var(--cp)}
 #shop .mall.nv .dot{background:var(--nv)}
-#shop .mall .mn{font-size:12.5px;font-weight:600;color:var(--mut)}
-#shop .mall .mp{margin-left:auto;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+#shop .mall .mn{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+#shop .mall .mp{margin-left:auto;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #shop .mall .tag{font-size:10px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 7px}
 #shop .mall.best{border-color:var(--acc);background:var(--accw)}
 #shop .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0;font-weight:600}
 #shop .pnote{font-size:12px;color:var(--mut);margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;line-height:1.6;background:var(--bg2)}
-@media(max-width:520px){#shop .grid{grid-template-columns:repeat(2,1fr);gap:11px}#shop .pr .now{font-size:17px}#shop .cname{font-size:13px}#shop .thumb .big{font-size:24px}.shop-hero{padding:34px 24px}}
+@media(max-width:520px){#shop .card2{flex:0 0 80vw;max-width:330px}.shop-hero{padding:34px 24px}}
+#lbx{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;--ink:#1c1b18;--mut:#8a8578;--acc:#9c7a46;--line:#e8e4db;--serif:'Noto Serif KR',serif}
+#lbx[hidden]{display:none}
+#lbx .lbbg{position:absolute;inset:0;background:rgba(20,18,14,.72)}
+#lbx .lbbox{position:relative;background:#fff;border-radius:18px;max-width:380px;width:100%;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+#lbx .lbxc{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#lbx .lbmedia{aspect-ratio:9/16;max-height:54vh;background:linear-gradient(160deg,#2a2640,#51324f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}
+#lbx .lbplay{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);color:#1c1b18;display:grid;place-items:center;font-size:22px;padding-left:4px}
+#lbx .lbmedia p{margin:0;font-size:13px;opacity:.85}
+#lbx .lbinfo{padding:16px 18px 20px}
+#lbx .lbinfo .ctag{font-size:11px;font-weight:600;color:var(--acc)}
+#lbx .lbinfo h3{font-family:var(--serif);font-size:17px;margin:5px 0 10px;color:var(--ink);line-height:1.4}
+#lbx .lbinfo .pr{display:flex;align-items:baseline;gap:8px}
+#lbx .lbinfo .now{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+#lbx .lbinfo .was{font-size:13px;color:var(--mut);text-decoration:line-through}
+#lbx .lbopen{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:0;cursor:pointer}
+#lbx .lbopen.off{background:#efeae0;color:var(--mut);cursor:default}
 </style>"""
 
 SHOP_BODY = """<section class="shop-hero"><p class="eyebrow">최저가 비교 · 내시간에 쇼핑</p>
@@ -2002,7 +2028,9 @@ SHOP_BODY = """<section class="shop-hero"><p class="eyebrow">최저가 비교 ·
   <div class="shead"><h2>오늘의 최저가 랭킹</h2>
     <div class="sort" id="ssort"><button data-s="pop" aria-pressed="true">인기순</button><button data-s="low">낮은가격순</button><button data-s="save">할인순</button></div></div>
   <div class="count" id="scount"></div>
-  <div class="grid" id="sgrid"></div>
+  <div class="railwrap"><button class="navbtn prev" id="sprev" type="button" aria-label="이전">‹</button>
+  <div class="grid" id="sgrid" aria-label="상품 목록 (좌우로 넘겨 보세요)"></div>
+  <button class="navbtn next" id="snext" type="button" aria-label="다음">›</button></div>
   <p class="pnote" id="spnote"></p>
 </div>"""
 
@@ -2011,7 +2039,7 @@ SHOP_JS = """(function(){
   D.cats.forEach(function(c){SUBS[c.name]=c.subs||[];});
   function W(n){return n.toLocaleString('ko-KR');}
   P.forEach(function(x){x.low=Math.min(x.coupang,x.naver);x.best=x.coupang<=x.naver?'cp':'nv';x.disc=Math.round((1-x.low/x.was)*100);});
-  var st={cat:'전체',q:'',sort:'pop'},$=function(s){return document.querySelector(s);};
+  var st={cat:'전체',q:'',sort:'pop'},LAST=[],$=function(s){return document.querySelector(s);};
   var catsEl=$('#scats'),panel=$('#spanel'),allChip;
   function syncChips(){[].forEach.call(catsEl.children,function(e){e.setAttribute('aria-pressed',e.dataset.c===st.cat);});}
   function closePanel(){panel.hidden=true;if(allChip){allChip.setAttribute('aria-expanded','false');allChip.textContent='전체 \\u25BE';}}
@@ -2040,16 +2068,33 @@ SHOP_JS = """(function(){
   }
   function mall(kind,price,best){var label=kind==='cp'?'쿠팡':'네이버';return '<a class="mall '+kind+(best?' best':'')+'" href="#" rel="nofollow sponsored" onclick="return false"><span class="dot"></span><span class="mn">'+label+'</span>'+(best?'<span class="tag">최저</span>':'')+'<span class="mp">'+W(price)+'원</span></a>';}
   function render(){
-    var l=cur(),g=$('#sgrid');
-    $('#scount').textContent=l.length+'개 상품 \\u00B7 가격은 예시입니다';
-    if(!l.length){g.innerHTML='<div class="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</div>';return;}
+    var l=cur(),g=$('#sgrid');LAST=l;
+    $('#scount').textContent=l.length+'개 상품 \\u00B7 좌우로 넘겨 보세요 \\u00B7 가격은 예시';
+    if(!l.length){g.innerHTML='<div class="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</div>';updateNav();return;}
     g.innerHTML=l.map(function(x,i){
-      return '<article class="card2"><div class="thumb"><span class="big"><small>SALE</small>\\u2212'+x.disc+'%</span><span class="rank">'+(i+1)+'</span>'+(x.badge?'<span class="flag">'+x.badge+'</span>':'')+'</div>'+
+      return '<article class="card2"><div class="thumb" data-i="'+i+'"><span class="rank">'+(i+1)+'</span>'+(x.badge?'<span class="flag">'+x.badge+'</span>':'')+'<span class="play">\\u25B6</span><span class="salebadge">\\u2212'+x.disc+'%</span><span class="vlabel">쇼츠</span></div>'+
       '<div class="cb"><div class="ctag">'+x.cat+'</div><div class="cname">'+x.name+'</div>'+
       '<div class="pr"><span class="now">'+W(x.low)+'원</span><span class="was">'+W(x.was)+'원</span><span class="disc">'+x.disc+'% \\u2193</span></div>'+
       '<div class="malls">'+mall('cp',x.coupang,x.best==='cp')+mall('nv',x.naver,x.best==='nv')+'</div></div></article>';
     }).join('');
+    g.scrollLeft=0;updateNav();
   }
+  var grid=$('#sgrid'),prevB=$('#sprev'),nextB=$('#snext');
+  function updateNav(){if(!prevB||!nextB)return;var max=grid.scrollWidth-grid.clientWidth-2;prevB.disabled=grid.scrollLeft<=2;nextB.disabled=grid.scrollLeft>=max;}
+  function nudge(d){grid.scrollBy({left:d*grid.clientWidth*0.85,behavior:'smooth'});}
+  if(prevB)prevB.onclick=function(){nudge(-1);};
+  if(nextB)nextB.onclick=function(){nudge(1);};
+  grid.addEventListener('scroll',updateNav,{passive:true});
+  grid.setAttribute('tabindex','0');
+  grid.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){nudge(1);e.preventDefault();}else if(e.key==='ArrowLeft'){nudge(-1);e.preventDefault();}});
+  var lb=document.createElement('div');lb.id='lbx';lb.hidden=true;
+  lb.innerHTML='<div class="lbbg"></div><div class="lbbox"><button class="lbxc" type="button" aria-label="닫기">\\u00D7</button><div class="lbmedia"><span class="lbplay">\\u25B6</span><p>쇼츠 영상이 들어갈 자리예요</p></div><div class="lbinfo"></div></div>';
+  document.body.appendChild(lb);
+  function openLB(x){var btn=x.video?'<a class="lbopen" href="'+x.video+'" target="_blank" rel="noopener">새 창에서 영상 보기 \\u2197</a>':'<span class="lbopen off">쇼츠 영상 준비 중</span>';lb.querySelector('.lbinfo').innerHTML='<div class="ctag">'+x.cat+'</div><h3>'+x.name+'</h3><div class="pr"><span class="now">'+W(x.low)+'원</span><span class="was">'+W(x.was)+'원</span></div>'+btn;lb.hidden=false;}
+  function closeLB(){lb.hidden=true;}
+  lb.addEventListener('click',function(e){if(e.target.classList.contains('lbbg')||e.target.closest('.lbxc'))closeLB();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
+  grid.addEventListener('click',function(e){var t=e.target.closest('.thumb');if(!t)return;var x=LAST[+t.dataset.i];if(x)openLB(x);});
   $('#spnote').textContent='표시된 상품명\\u00B7가격\\u00B7할인율은 준비 중인 예시이며 실제 판매 정보와 다를 수 있어요. 구매 전 각 쇼핑몰에서 실제 가격을 확인하세요. 일부 링크는 제휴(쿠팡 파트너스) 링크일 수 있어요.';
   render();
 })();"""
