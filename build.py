@@ -1761,26 +1761,78 @@ def fix_page(F):
     crumbs = [('홈', '/'), ('혼자 고치기', url_path('고치기')), (F['name'], path)]
     return path, page(F['title'] + ' | 내시간에', F['desc'], path, body, crumbs, [howto, faq_ld(F['faqs'])])
 
+FIX_GROUPS = [
+    ('수도·배관', ['수도-동파', '하수구-막힘', '수도꼭지-물샘']),
+    ('난방·단열', ['보일러-에러', '결로-곰팡이', '외풍-문풍지']),
+    ('전기·보안', ['누전-차단기', '도어락-배터리']),
+    ('자동차', ['차-배터리-방전', '와이퍼-교체']),
+    ('욕실·세탁', ['욕실-실리콘', '세탁기-청소']),
+]
+
+FIX_CSS = """<style>
+#fixpage,.fx-hero{--ink:#1b1b1e;--mut:#86868b;--line:#e8e8e6;--bg2:#f6f6f5;--acc:#ef5a0c;--accw:#fff1e8;--disp:'Pretendard','Noto Sans KR',system-ui,sans-serif}
+.topdate{font-size:12.5px;color:#86868b;font-weight:600;margin:0 2px 12px;text-align:right}
+.fx-hero{position:relative;background:radial-gradient(130% 150% at 85% 0%,#2c2c31,#141416);color:#f3f2f0;border-radius:18px;padding:46px 36px;margin-bottom:24px;overflow:hidden}
+.fx-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#ff8a3d}
+.fx-hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
+.fx-hero p{margin:16px 0 0;color:#c7c6c4;font-size:14px;line-height:1.65;max-width:48ch}
+.fx-hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,138,61,.28)}
+#fixpage{color:var(--ink)}
+#fixpage .fxgroup{margin-bottom:26px}
+#fixpage .fxgt{font-family:var(--disp);font-size:18px;font-weight:800;color:var(--ink);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+#fixpage .fxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#fixpage a.fx{display:flex;flex-direction:column;gap:7px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);transition:.18s}
+#fixpage a.fx:hover{border-color:#dad9d6;box-shadow:0 12px 32px -16px rgba(20,20,22,.3);transform:translateY(-2px)}
+#fixpage a.fx .ic{font-size:26px;line-height:1}
+#fixpage a.fx b{font-family:var(--disp);font-size:16px;font-weight:700}
+#fixpage a.fx .sub{font-size:12.5px;color:var(--mut)}
+#fixpage a.fx .go{margin-top:2px;font-size:12px;font-weight:700;color:var(--acc)}
+#fixpage .calc-cta{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 20px;text-decoration:none;color:var(--ink)}
+#fixpage .calc-cta .ic{font-size:28px;flex:0 0 auto}
+#fixpage .calc-cta b{font-family:var(--disp);font-size:16px;font-weight:700;display:block;margin-bottom:3px}
+#fixpage .calc-cta .d{font-size:13px;color:var(--mut)}
+#fixpage .infocard{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:20px 22px;margin-top:22px}
+#fixpage .infocard h2{font-family:var(--disp);font-size:17px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+#fixpage .infocard ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.7}
+#fixpage .affnote{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.6}
+@media(max-width:520px){.fx-hero{padding:34px 24px}}
+</style>"""
+
+FIX_DATE_JS = """<script>(function(){var d=new Date(),wk=['일','월','화','수','목','금','토'][d.getDay()],el=document.getElementById('fixdate');if(el)el.textContent='오늘 '+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+wk+') \\u00B7 혼자 고치기';})();</script>"""
+
 def fix_index():
     path = url_path('고치기')
-    winter = [F for F in FIX if F.get('season') == '겨울']
-    rest = [F for F in FIX if F.get('season') != '겨울']
+    by_slug = {F['slug']: F for F in FIX}
     tile = lambda F: (f'<a class="fx" href="{E(fix_path(F))}"><span class="ic" aria-hidden="true">{F["icon"]}</span>'
-                      f'<b>{E(F["name"])}</b><span>{E(F["picks"][0]["name"])} 외 {len(F["picks"]) - 1}가지</span></a>')
-    body = ('<section class="hero"><h1>혼자 고치기<br><small>업체 부르기 전에, 필요한 물건까지 한 번에</small></h1>'
-            '<p class="lead">집과 차에서 자주 생기는 문제를 증상별로 원인 확인 → 혼자 고치는 순서 → 꼭 필요한 물건 순서로 정리했어요. 물건마다 고르는 법과 주의할 점을 적어 두었으니, 사기 전에 한 번 읽어 보세요.</p></section>'
-            f'<section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{"".join(tile(F) for F in winter)}</div></section>'
-            f'<section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{"".join(tile(F) for F in rest)}</div></section>'
-            f'<section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path("비교", "공기청정기-5년-총비용"))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>구매가에 필터값·전기료까지 더해 두 제품 비교</span></span></a></section>'
-            '<section class="card"><h2>이 페이지들은 이렇게 만들어요</h2><ul class="plain">'
-            '<li>제조사 설명서와 공공기관(수도사업소·한국전력·소방 등)의 일반 안내를 바탕으로 써요.</li>'
-            '<li>제품을 직접 써 본 것처럼 쓰지 않아요. 고를 때 확인할 숫자와 주의할 점만 정리해요.</li>'
-            '<li>특정 상품 하나를 밀지 않고, 판매처 검색으로 연결해 지금 가격을 직접 비교하게 해요.</li>'
-            '<li>위험한 작업(가스·전기·높은 곳)은 혼자 하지 말라고 먼저 적어요.</li></ul>'
-            f'{disclosure_html()}</section>')
+                      f'<b>{E(F["name"])}</b><span class="sub">{E(F["picks"][0]["name"])} 외 {len(F["picks"]) - 1}가지</span>'
+                      f'<span class="go">혼자 고치는 법 →</span></a>')
+    used, gparts = set(), []
+    for gname, slugs in FIX_GROUPS:
+        items = [by_slug[s] for s in slugs if s in by_slug]
+        used.update(slugs)
+        if items:
+            gparts.append(f'<div class="fxgroup"><div class="fxgt">{E(gname)}</div><div class="fxs">{"".join(tile(F) for F in items)}</div></div>')
+    leftover = [F for F in FIX if F['slug'] not in used]
+    if leftover:
+        gparts.append(f'<div class="fxgroup"><div class="fxgt">그 밖의 생활 문제</div><div class="fxs">{"".join(tile(F) for F in leftover)}</div></div>')
+    body = ('<div class="topdate" id="fixdate"></div>'
+            '<section class="fx-hero"><p class="eyebrow">업체 부르기 전에 · 혼자 고치기</p>'
+            '<h1>고장 났을 때,<br>먼저 5분만 해보세요.</h1>'
+            '<p>집과 차에서 자주 생기는 문제를 증상 확인 → 혼자 고치는 순서 → 꼭 필요한 물건까지 정리했어요. 물건마다 고르는 법·주의점을 적어 두었으니 사기 전에 한 번 읽어 보세요.</p></section>'
+            '<div id="fixpage">'
+            + ''.join(gparts)
+            + f'<a class="calc-cta" href="{E(url_path("비교", "공기청정기-5년-총비용"))}"><span class="ic" aria-hidden="true">🧮</span>'
+              f'<span><b>사기 전에 계산해 보세요</b><span class="d">공기청정기 5년 총비용 — 구매가에 필터값·전기료까지 더해 두 제품 비교</span></span></a>'
+            + '<div class="infocard"><h2>이 페이지들은 이렇게 만들어요</h2><ul>'
+              '<li>제조사 설명서와 공공기관(수도사업소·한국전력·소방 등)의 일반 안내를 바탕으로 써요.</li>'
+              '<li>제품을 직접 써 본 것처럼 쓰지 않아요. 고를 때 확인할 숫자와 주의할 점만 정리해요.</li>'
+              '<li>특정 상품 하나를 밀지 않고, 판매처 검색으로 연결해 지금 가격을 직접 비교하게 해요.</li>'
+              '<li>위험한 작업(가스·전기·높은 곳)은 혼자 하지 말라고 먼저 적어요.</li></ul>'
+              f'<p class="affnote">{E(DISCLOSURE)}</p></div>'
+            + '</div>')
     return path, page('혼자 고치기 - 업체 부르기 전에 해 볼 것과 필요한 물건 | 내시간에',
                       '수도 동파·보일러 에러·결로 곰팡이·문풍지·하수구 막힘·도어락·차 배터리 방전까지, 혼자 고치는 순서와 꼭 필요한 물건 고르는 법을 정리했어요.',
-                      path, body, [('홈', '/'), ('혼자 고치기', path)])
+                      path, body, [('홈', '/'), ('혼자 고치기', path)], extra_head=FIX_CSS, scripts=FIX_DATE_JS)
 
 def purifier_calc_page():
     path = url_path('비교', '공기청정기-5년-총비용')
@@ -1934,14 +1986,13 @@ def release_list(by_region, centers):
         n = 0 if days < 0 else plan.get('first', 50) + plan.get('per_day', 30) * days
     return order[:max(n, len(pinned))]
 
-SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
-<style>
-#shop,.shop-hero{--ink:#1c1b18;--mut:#8a8578;--line:#e8e4db;--bg2:#faf8f3;--acc:#9c7a46;--accw:#f6efe2;--cp:#ff5a3c;--nv:#1aa24a;--hot:#c0392b;--serif:'Noto Serif KR',serif}
-.shop-hero{position:relative;background:radial-gradient(130% 150% at 85% 0%,#2a2824,#15140f);color:#f3efe6;border-radius:18px;padding:46px 36px;margin-bottom:24px;overflow:hidden}
-.shop-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.24em;font-weight:700;color:#c7a564}
-.shop-hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.6vw,40px);line-height:1.24;margin:0;color:#fff;letter-spacing:-.01em}
-.shop-hero p{margin:16px 0 0;color:#c7c2b5;font-size:14px;line-height:1.65;max-width:46ch}
-.shop-hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(199,165,100,.22)}
+SHOP_CSS = """<style>
+#shop,.shop-hero{--ink:#1b1b1e;--mut:#86868b;--line:#e8e8e6;--bg2:#f6f6f5;--acc:#ef5a0c;--accw:#fff1e8;--cp:#ff5a3c;--nv:#1aa24a;--hot:#e23b1e;--serif:'Pretendard','Noto Sans KR',system-ui,sans-serif}
+.shop-hero{position:relative;background:radial-gradient(130% 150% at 85% 0%,#2c2c31,#141416);color:#f3f2f0;border-radius:18px;padding:46px 36px;margin-bottom:24px;overflow:hidden}
+.shop-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#ff8a3d}
+.shop-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
+.shop-hero p{margin:16px 0 0;color:#c7c6c4;font-size:14px;line-height:1.65;max-width:46ch}
+.shop-hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,138,61,.28)}
 #shop *{box-sizing:border-box}
 #shop .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 #shop .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:999px;padding:11px 18px;background:#fff}
@@ -1955,7 +2006,7 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .pgroup{margin-bottom:20px}
 #shop .pgroup:last-child{margin-bottom:0}
 #shop .pgt{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.06em;margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-.shopdate{font-size:12.5px;color:#8a8578;font-weight:600;margin:0 2px 12px;text-align:right}
+.shopdate{font-size:12.5px;color:#86868b;font-weight:600;margin:0 2px 12px;text-align:right}
 #shop .megagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 24px}
 #shop .mgroup h4{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 8px;cursor:pointer;color:var(--ink)}
 #shop .mgroup h4:hover{color:var(--acc)}
@@ -1971,21 +2022,21 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .railwrap{position:relative}
 #shop .grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #shop .grid::-webkit-scrollbar{height:6px}
-#shop .grid::-webkit-scrollbar-thumb{background:#ddd6c8;border-radius:999px}
+#shop .grid::-webkit-scrollbar-thumb{background:#d8d8d5;border-radius:999px}
 #shop .card2{flex:0 0 234px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.18s}
 #shop .navbtn{position:absolute;top:36%;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.28);display:grid;place-items:center}
 #shop .navbtn.prev{left:-8px}
 #shop .navbtn.next{right:-8px}
 #shop .navbtn:disabled{opacity:0;pointer-events:none}
 @media(max-width:720px){#shop .navbtn{display:none}}
-#shop .card2:hover{border-color:#d8d0c0;box-shadow:0 12px 32px -16px rgba(28,27,24,.3);transform:translateY(-2px)}
-#shop .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#f0ece2,#e6e0d3);position:relative;cursor:pointer;overflow:hidden}
+#shop .card2:hover{border-color:#dad9d6;box-shadow:0 12px 32px -16px rgba(20,20,22,.3);transform:translateY(-2px)}
+#shop .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#f3f2f0,#e8e7e4);position:relative;cursor:pointer;overflow:hidden}
 #shop .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);color:#1c1b18;display:grid;place-items:center;font-size:17px;padding-left:3px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:.15s}
 #shop .thumb:hover .play{background:#fff;transform:translate(-50%,-50%) scale(1.07)}
 #shop .salebadge{position:absolute;left:12px;bottom:12px;background:rgba(28,27,24,.9);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
 #shop .vlabel{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.85);color:#1c1b18;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
 #shop .rank{position:absolute;top:12px;left:12px;background:rgba(28,27,24,.9);color:#fff;font-size:12px;font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
-#shop .flag{position:absolute;top:12px;right:12px;background:#fff;color:var(--hot);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #f0d9d4}
+#shop .flag{position:absolute;top:12px;right:12px;background:#fff;color:var(--hot);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #ffd9c9}
 #shop .cb{padding:15px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
 #shop .ctag{font-size:11px;font-weight:600;color:var(--acc);letter-spacing:.04em}
 #shop .cname{font-size:14.5px;font-weight:600;line-height:1.4;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
@@ -2005,7 +2056,7 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #shop .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0;font-weight:600}
 #shop .pnote{font-size:12px;color:var(--mut);margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;line-height:1.6;background:var(--bg2)}
 @media(max-width:520px){#shop .card2{flex:0 0 80vw;max-width:330px}.shop-hero{padding:34px 24px}}
-#lbx{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;--ink:#1c1b18;--mut:#8a8578;--acc:#9c7a46;--line:#e8e4db;--serif:'Noto Serif KR',serif}
+#lbx{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;--ink:#1b1b1e;--mut:#86868b;--acc:#ef5a0c;--line:#e8e8e6;--serif:'Pretendard','Noto Sans KR',system-ui,sans-serif}
 #lbx[hidden]{display:none}
 #lbx .lbbg{position:absolute;inset:0;background:rgba(20,18,14,.72)}
 #lbx .lbbox{position:relative;background:#fff;border-radius:18px;max-width:380px;width:100%;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
@@ -2020,7 +2071,7 @@ SHOP_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 #lbx .lbinfo .now{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 #lbx .lbinfo .was{font-size:13px;color:var(--mut);text-decoration:line-through}
 #lbx .lbopen{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:0;cursor:pointer}
-#lbx .lbopen.off{background:#efeae0;color:var(--mut);cursor:default}
+#lbx .lbopen.off{background:#ececeb;color:var(--mut);cursor:default}
 </style>"""
 
 SHOP_BODY = """<div class="shopdate" id="shopdate"></div>
