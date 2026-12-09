@@ -1934,6 +1934,123 @@ def release_list(by_region, centers):
         n = 0 if days < 0 else plan.get('first', 50) + plan.get('per_day', 30) * days
     return order[:max(n, len(pinned))]
 
+SHOP_CSS = """<style>
+.shop-hero{background:linear-gradient(135deg,#1B64DA,#5a7bff);color:#fff;border-radius:18px;padding:24px 22px;margin-bottom:18px}
+.shop-hero h1{font-size:clamp(22px,4.5vw,32px);line-height:1.12;margin:0}
+.shop-hero p{margin:8px 0 0;opacity:.95;font-size:14px}
+#shop{--sb:#1B64DA;--shot:#ff3b30;--smut:#6c6a63;--sline:#e7e4dd;--schip:#f1efe9;--scp:#ff5a3c;--snv:#19a24a}
+#shop *{box-sizing:border-box}
+#shop .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#shop .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:2px solid #1b1a17;border-radius:999px;padding:9px 16px;background:#fff}
+#shop .search input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:15px;background:transparent}
+#shop .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+#shop .chip{flex:0 0 auto;border:1px solid var(--sline);background:var(--schip);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#1b1a17}
+#shop .chip[aria-pressed=true]{background:#1b1a17;color:#fff;border-color:#1b1a17}
+#shop .catpanel{border:1px solid var(--sline);border-radius:14px;padding:16px;margin:10px 0 4px;background:#fff}
+#shop .megagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 22px}
+#shop .mgroup h4{font-size:14px;font-weight:800;margin:0 0 8px;cursor:pointer;color:#1b1a17}
+#shop .mgroup h4:hover{color:var(--sb)}
+#shop .mgroup ul{list-style:none;margin:0;padding:0}
+#shop .mgroup a{display:block;font-size:13px;color:var(--smut);text-decoration:none;padding:3px 0;cursor:pointer}
+#shop .mgroup a:hover{color:var(--sb)}
+#shop .shead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 10px}
+#shop .shead h2{font-size:19px;margin:0}
+#shop .sort{display:flex;gap:4px}
+#shop .sort button{border:0;background:transparent;color:var(--smut);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:8px}
+#shop .sort button[aria-pressed=true]{color:#1b1a17;background:var(--schip)}
+#shop .count{font-size:13px;color:var(--smut);font-weight:600;margin-bottom:8px}
+#shop .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+#shop .card2{border:1px solid var(--sline);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+#shop .thumb{aspect-ratio:1/1;background:linear-gradient(135deg,#eef2ff,#f6f0ff);display:grid;place-items:center;position:relative}
+#shop .thumb .disc{font-size:30px;font-weight:900;color:var(--shot)}
+#shop .rank{position:absolute;top:10px;left:10px;background:#1b1a17;color:#fff;font-size:13px;font-weight:800;width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+#shop .flag{position:absolute;top:10px;right:10px;background:var(--shot);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+#shop .cb{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+#shop .ctag{font-size:11px;font-weight:700;color:var(--sb)}
+#shop .cname{font-size:14px;font-weight:700;line-height:1.35;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#shop .pr{display:flex;align-items:baseline;gap:6px}
+#shop .pr .now{font-size:19px;font-weight:900}
+#shop .pr .was{font-size:12px;color:var(--smut);text-decoration:line-through}
+#shop .malls{display:flex;gap:6px;margin-top:auto}
+#shop .mall{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-decoration:none;border-radius:9px;padding:7px 5px;color:#fff;font-weight:800;font-size:13px}
+#shop .mall small{font-size:10px;font-weight:700;opacity:.92}
+#shop .mall.cp{background:var(--scp)}
+#shop .mall.nv{background:var(--snv)}
+#shop .mall.best{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(255,59,48,.55)}
+#shop .empty{grid-column:1/-1;text-align:center;color:var(--smut);padding:36px 0;font-weight:700}
+#shop .pnote{font-size:12px;color:var(--smut);margin-top:14px;background:var(--schip);border-radius:10px;padding:10px 12px;line-height:1.5}
+@media(max-width:520px){#shop .grid{grid-template-columns:repeat(2,1fr);gap:10px}#shop .pr .now{font-size:17px}#shop .cname{font-size:13px}}
+</style>"""
+
+SHOP_BODY = """<section class="shop-hero"><h1>가격은 비교하고,<br>클릭은 최저가로.</h1>
+<p>쿠팡·네이버쇼핑 가격을 한 번에 비교해 드려요. 요즘 뜨는 상품을 제일 싼 곳에서 사세요.</p></section>
+<div id="shop">
+  <div class="bar"><label class="search"><input id="sq" type="search" placeholder="상품 검색 (예: 가습기, 캠핑 램프)" autocomplete="off" aria-label="상품 검색"></label></div>
+  <div class="cats" id="scats"></div>
+  <div class="catpanel" id="spanel" hidden></div>
+  <div class="shead"><h2>오늘의 최저가 랭킹</h2>
+    <div class="sort" id="ssort"><button data-s="pop" aria-pressed="true">인기순</button><button data-s="low">낮은가격순</button><button data-s="save">할인순</button></div></div>
+  <div class="count" id="scount"></div>
+  <div class="grid" id="sgrid"></div>
+  <p class="pnote" id="spnote"></p>
+</div>"""
+
+SHOP_JS = """(function(){
+  var D=SHOPDATA,P=D.products,CATS=D.cats.map(function(c){return c.name;}),SUBS={};
+  D.cats.forEach(function(c){SUBS[c.name]=c.subs||[];});
+  function W(n){return n.toLocaleString('ko-KR');}
+  P.forEach(function(x){x.low=Math.min(x.coupang,x.naver);x.best=x.coupang<=x.naver?'cp':'nv';x.disc=Math.round((1-x.low/x.was)*100);});
+  var st={cat:'전체',q:'',sort:'pop'},$=function(s){return document.querySelector(s);};
+  var catsEl=$('#scats'),panel=$('#spanel'),allChip;
+  function syncChips(){[].forEach.call(catsEl.children,function(e){e.setAttribute('aria-pressed',e.dataset.c===st.cat);});}
+  function closePanel(){panel.hidden=true;if(allChip){allChip.setAttribute('aria-expanded','false');allChip.textContent='전체 \\u25BE';}}
+  function pick(c){st.cat=c;closePanel();syncChips();render();var a=[].filter.call(catsEl.children,function(e){return e.dataset.c===c;})[0];if(a)a.scrollIntoView({inline:'center',block:'nearest'});}
+  ['전체'].concat(CATS).forEach(function(c){
+    var b=document.createElement('button');b.className='chip';b.dataset.c=c;
+    b.textContent=c==='전체'?'전체 \\u25BE':c;b.setAttribute('aria-pressed',c===st.cat);
+    if(c==='전체'){allChip=b;b.setAttribute('aria-expanded','false');
+      b.onclick=function(){var o=panel.hidden;panel.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'전체 \\u25B4':'전체 \\u25BE';st.cat='전체';syncChips();render();};
+    }else{b.onclick=function(){pick(c);};}
+    catsEl.appendChild(b);
+  });
+  panel.innerHTML='<div class="megagrid">'+CATS.map(function(c){
+    var subs=(SUBS[c]||[]).map(function(s){return '<li><a data-c="'+c+'">'+s+'</a></li>';}).join('');
+    return '<div class="mgroup"><h4 data-c="'+c+'">'+c+'</h4><ul>'+subs+'</ul></div>';
+  }).join('')+'</div>';
+  panel.addEventListener('click',function(e){var t=e.target.closest('[data-c]');if(t)pick(t.dataset.c);});
+  $('#ssort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.sort=b.dataset.s;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b);});render();});
+  $('#sq').addEventListener('input',function(){st.q=this.value.trim();render();});
+  function cur(){
+    var l=P.filter(function(x){var okc=st.cat==='전체'||x.cat===st.cat;var okq=!st.q||x.name.toLowerCase().indexOf(st.q.toLowerCase())>=0||x.cat.indexOf(st.q)>=0;return okc&&okq;});
+    if(st.sort==='low')l.sort(function(a,b){return a.low-b.low;});
+    else if(st.sort==='save')l.sort(function(a,b){return b.disc-a.disc;});
+    else l.sort(function(a,b){return b.pop-a.pop;});
+    return l;
+  }
+  function mall(kind,price,best){var label=kind==='cp'?'쿠팡':'네이버';return '<a class="mall '+kind+(best?' best':'')+'" href="#" rel="nofollow sponsored" onclick="return false"><small>'+label+(best?' \\u00B7 최저':'')+'</small><span>'+W(price)+'원</span></a>';}
+  function render(){
+    var l=cur(),g=$('#sgrid');
+    $('#scount').textContent=l.length+'개 상품 \\u00B7 가격은 예시입니다';
+    if(!l.length){g.innerHTML='<div class="empty">검색 결과가 없어요. 다른 키워드로 찾아보세요.</div>';return;}
+    g.innerHTML=l.map(function(x,i){
+      return '<article class="card2"><div class="thumb"><span class="disc">\\u2212'+x.disc+'%</span><span class="rank">'+(i+1)+'</span>'+(x.badge?'<span class="flag">'+x.badge+'</span>':'')+'</div>'+
+      '<div class="cb"><div class="ctag">'+x.cat+'</div><div class="cname">'+x.name+'</div>'+
+      '<div class="pr"><span class="now">'+W(x.low)+'원</span><span class="was">'+W(x.was)+'원</span></div>'+
+      '<div class="malls">'+mall('cp',x.coupang,x.best==='cp')+mall('nv',x.naver,x.best==='nv')+'</div></div></article>';
+    }).join('');
+  }
+  $('#spnote').textContent='표시된 상품명\\u00B7가격\\u00B7할인율은 준비 중인 예시이며 실제 판매 정보와 다를 수 있어요. 구매 전 각 쇼핑몰에서 실제 가격을 확인하세요. 일부 링크는 제휴(쿠팡 파트너스) 링크일 수 있어요.';
+  render();
+})();"""
+
+def shop_page():
+    p = url_path('쇼핑')
+    data = json.load(open(os.path.join(ROOT, 'data', 'shop.json'), encoding='utf-8'))
+    desc = '쿠팡과 네이버쇼핑 가격을 한 번에 비교하는 내시간에 쇼핑. 요즘 뜨는 생활·가전·캠핑·겨울 상품을 최저가로 찾아보세요.'
+    js = '<script>var SHOPDATA=' + json.dumps({'cats': data['cats'], 'products': data['products']}, ensure_ascii=False) + ';\n' + SHOP_JS + '</script>'
+    return p, page('내시간에 쇼핑 | 쿠팡·네이버 최저가 비교', desc, p, SHOP_BODY,
+                   crumbs=[('내시간에', '/'), ('쇼핑', p)], extra_head=SHOP_CSS, scripts=js)
+
 def main():
     shops = load_shops()
     by_region = defaultdict(list)
@@ -2061,6 +2178,7 @@ def main():
         p, h = fix_index(); write(p, h); urls.append(p)
     p, h = purifier_calc_page(); write(p, h); urls.append(p)
     p, h = compare_index(); write(p, h); urls.append(p)
+    p, h = shop_page(); write(p, h); urls.append(p)
     p, h = home(rc, centers, guides); write(p, h); urls.insert(0, p)
     for p, h in static_pages().items():
         write(p, h)
