@@ -96,6 +96,10 @@ CSS = """<style>
 .kbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#191919;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
 .kbtn.ghost{background:#fff;color:#191919}
 .cd{font-variant-numeric:tabular-nums;color:var(--hot);font-weight:800}
+.kbar{position:fixed;left:50%;bottom:14px;z-index:30;transform:translateX(-50%);width:min(92vw,520px);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:999px;background:#FEE500;color:#191919;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);text-decoration:none}
+.kbar b{flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar span{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font-size:13px;font-weight:800}
+.dl{padding-bottom:70px}
 .dl-note{margin-top:14px;font-size:12.5px;color:var(--mut);line-height:1.65}
 .tips li{margin:6px 0}
 .fb{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
@@ -187,8 +191,9 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>평소보다 확실히 쌀 때만 골라서 하루 한 번 올려 드려요. 언제든 나갈 수 있어요.</p>'
-                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기</a></section>')
+        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>매일 한 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a></section>'
+                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 매일 핫딜, 카톡으로 받기</b><span>무료 입장</span></a>' if where in ('hub', 'cat') else ''))
 
     def toss_tiles():
         out = []
