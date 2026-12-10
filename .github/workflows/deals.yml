@@ -1,8 +1,8 @@
-name: 생필품 핫딜 가격 모으기 (하루 1번)
+name: 생필품 핫딜 가격 모으기 (쿠팡, 새벽 4번)
 on:
   workflow_dispatch:
   schedule:
-    - cron: '31 15 * * *'   # 매일 새벽 0시 31분(한국) — 토스 특가가 자정에 바뀐 직후
+    - cron: '31 15,16,17,18 * * *'   # 한국 새벽 0시 31분~3시 31분 매시 — 쿠팡 호출 제한(실행당 10번) 안에서 품목을 나눠 받기
 permissions:
   contents: write
   actions: write
@@ -21,10 +21,8 @@ jobs:
       - name: 지난 가격 기록 받기
         run: |
           git fetch -q --depth 1 origin data-deals && git show FETCH_HEAD:hist.json > /tmp/hist.json || echo "첫 실행이라 기록이 없어요"
-      - name: 네이버·쿠팡 가격 모으기
+      - name: 쿠팡 가격 모으기
         env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
           COUPANG_MAX_CALLS: '10'
