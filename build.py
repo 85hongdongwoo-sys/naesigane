@@ -151,6 +151,12 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
+GNB = [('홈', '/'), ('핫딜', '/핫딜/'), ('혼자 고치기', '/고치기/'), ('비교·계산', '/비교/'), ('생활 정보', '/정보/')]
+
+def gnb(path):
+    cur = max((u for _, u in GNB if path == u or (u != '/' and path.startswith(u))), key=len, default='/' if path == '/' else '')
+    return ''.join(f'<a href="{E(u)}"' + (' class="on" aria-current="page"' if u == cur else '') + f'>{E(n)}</a>' for n, u in GNB)
+
 def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noindex=False, scripts=''):
     canonical = abs_url(path)
     ld = ''
@@ -188,7 +194,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="28" height="28"><b>내시간에</b></a><nav class="top-nav"><a class="top-owner" href="{E(url_path('핫딜'))}">핫딜</a><a class="top-owner" href="{E(url_path('고치기'))}">혼자 고치기</a><a class="top-owner" href="{E(url_path('비교'))}">비교·계산</a></nav></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><div class="top-r"><a class="top-ic" href="/#q" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(url_path('핫딜'))}">오늘의 핫딜</a></div></div></header>
 <main>
 {crumb_html}
 {body}

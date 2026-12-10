@@ -434,3 +434,27 @@ h3.sub{color:var(--sub);font-weight:600;font-size:13px;text-transform:none;margi
 .rl a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none}
 .rl-cp{background:#E52528;color:#fff}
 .rl-nv{background:var(--fill);color:var(--text)}
+
+/* 머리말 (2026-12 개편: 로고 | 메뉴 | 검색·핫딜 버튼) */
+.top{display:block;padding:0}
+.top-in{max-width:1200px;margin:0 auto;min-height:64px;display:flex;align-items:center;gap:18px;padding:0 20px}
+.top .brand{gap:10px;font-size:19px;min-height:44px}
+.top .brand b{font-weight:800;letter-spacing:-.02em}
+.top .logo{width:32px;height:32px;border-radius:9px}
+.top-bar{width:1px;height:22px;background:#E5E8EB}
+.gnb{display:flex;align-items:center;gap:2px}
+.gnb a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;font-size:15px;font-weight:500;color:#4E5968;text-decoration:none;white-space:nowrap}
+.gnb a:hover{background:#F2F4F6;color:#191F28}
+.gnb a.on{color:#191F28;font-weight:800}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.top-ic{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px}
+.top-ic:hover{background:#F2F4F6}
+.top-cta{display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#191F28;color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){
+.top-in{flex-wrap:wrap;gap:0 8px;padding:6px 12px 0}
+.top-bar{display:none}
+.gnb{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding-bottom:4px}
+.gnb::-webkit-scrollbar{display:none}
+.gnb a{padding:0 11px;font-size:14.5px;min-height:38px}
+.top-cta{min-height:34px;padding:0 13px;font-size:13px}
+}

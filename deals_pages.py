@@ -37,6 +37,8 @@ def kdate(iso, t=''):
         return iso
 
 
+OG = '<meta property="og:image" content="https://naesigane.co.kr/img/og-hotdeal.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+
 CSS = """<style>
 .dl{--ink:#191F28;--mut:#6B7684;--line:#E5E8EB;--soft:#F2F4F6;--blue:#3182F6;--vio:#6B5CFF;--hot:#F04452;--up:#F04452;--down:#3182F6}
 .dl-hero{margin-top:14px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#2B3A8C 0%,#5B4BD6 100%);color:#fff}
@@ -96,6 +98,40 @@ CSS = """<style>
 .cd{font-variant-numeric:tabular-nums;color:var(--hot);font-weight:800}
 .dl-note{margin-top:14px;font-size:12.5px;color:var(--mut);line-height:1.65}
 .tips li{margin:6px 0}
+.fb{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:760px){.fb{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.fb-main{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#3B49DF 0%,#5B4BD6 55%,#7A5CFF 100%);color:#fff;min-height:300px;padding:26px 22px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.fb-main .chip{align-self:flex-start;color:#fff;padding:5px 11px;border-radius:999px;background:rgba(15,20,60,.55);font-size:12px;font-weight:800}
+.fb-main .txt{position:relative;z-index:2;max-width:54%}
+.fb-main .txt p{margin:0 0 6px;font-size:clamp(15px,3.6vw,21px);font-weight:600;opacity:.92}
+.fb-main .txt h1{margin:0;color:#fff;font-size:clamp(24px,6vw,34px);line-height:1.22;font-weight:900;letter-spacing:-.03em}
+.fb-main .txt small{display:block;margin-top:10px;font-size:clamp(12px,2.8vw,14.5px);opacity:.88;line-height:1.5}
+.fb-main .icon{position:relative;z-index:2;width:58px;height:58px;border-radius:16px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);border:3px solid #fff;background:#fff}
+.fb-phone{position:absolute;right:-6%;top:22px;width:46%;max-width:290px;aspect-ratio:9/17;border-radius:36px;background:#111;padding:9px;box-shadow:0 24px 50px -18px rgba(10,10,40,.7)}
+@media(min-width:760px){.fb-phone{right:5%;width:40%}}
+.fb-scr{width:100%;height:100%;border-radius:28px;background:#F4F5FA;overflow:hidden;color:#191F28;display:flex;flex-direction:column}
+.fb-notch{width:36%;height:16px;margin:6px auto 4px;border-radius:999px;background:#111}
+.fb-hd{display:flex;align-items:center;gap:6px;padding:4px 12px 8px;font-size:12px;font-weight:900;color:#3B49DF}
+.fb-hd img{width:16px;height:16px;border-radius:4px}
+.fb-row{margin:0 8px 7px;padding:8px 9px;border-radius:12px;background:#fff;display:flex;gap:7px;align-items:center;min-width:0}
+.fb-row i{flex:0 0 26px;height:26px;border-radius:8px;background:#EEF0FF;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.fb-row span{min-width:0;display:flex;flex-direction:column}
+.fb-row b{font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-row em{font-style:normal;font-size:10px;font-weight:800;color:#F04452}
+.fb-stamp{position:absolute;right:calc(40% - 26px);top:auto;bottom:26px;z-index:3;width:62px;height:62px;border-radius:50%;border:2px dashed #F04452;color:#F04452;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:900;line-height:1.15;transform:rotate(-12deg)}
+@media(min-width:560px){.fb-stamp{right:calc(45% - 36px);top:auto;bottom:14px}}
+.fb-side{display:flex;flex-direction:column;gap:10px}
+.fb-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid #E5E8EB;text-decoration:none;color:#191F28;min-width:0}
+.fb-card .ic{flex:0 0 52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.fb-card b{display:block;font-size:15px;font-weight:800;color:#191F28}
+.fb-card span{display:block;font-size:12.5px;color:#6B7684;line-height:1.4}
+.fb-dark{padding:16px;border-radius:18px;background:linear-gradient(135deg,#141A3A,#2E2A6B);color:#fff;text-decoration:none;display:block}
+.fb-dark small{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:800}
+.fb-dark b{display:block;color:#fff;margin-top:8px;font-size:17px;line-height:1.35;font-weight:900}
+.fb-dark b em{font-style:normal;color:#FEE500}
+.fb-dark span{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:999px;background:#fff;color:#191F28;font-size:12.5px;font-weight:800}
+@media(min-width:560px){.fb-main .txt h1{font-size:28px}}
+.fb-cap{margin:8px 4px 0;font-size:12.5px;color:#6B7684;font-weight:600}
 </style>"""
 
 JS = """<script>
@@ -180,6 +216,32 @@ def build_deals(H):
         return cpd, hot
 
     CATMAP = {c['slug']: c for c in cat}
+
+    ICON = {'생수': '💧', '탄산수': '🫧', '라면': '🍜', '컵라면': '🍜', '즉석밥': '🍚', '참치캔': '🐟', '통조림햄': '🥫', '우유': '🥛', '두유': '🥛', '계란': '🥚', '쌀': '🌾',
+            '삼겹살': '🥓', '닭가슴살': '🍗', '커피믹스': '☕', '캡슐커피': '☕', '물티슈': '🧻', '화장지': '🧻', '키친타월': '🧻', '각티슈': '🧻', '세탁세제': '🧺',
+            '섬유유연제': '🧺', '주방세제': '🧽', '샴푸': '🧴', '치약': '🪥', '기저귀': '👶', '생리대': '🌸', '지퍼백': '🛍', '쓰레기봉투': '🗑', '건전지': '🔋'}
+
+    def banner(hub_items, tt, cp_all):
+        rows = []
+        for x in hub_items[:5]:
+            rows.append((ICON.get(x['c'], '🛒'), x['n'], x.get('hot') or f"{x.get('pl', '')} {uwon(x.get('up'))}"))
+        if len(rows) < 5:
+            for c in cat:
+                if len(rows) >= 5: break
+                cc = (D.get('cats') or {}).get(c['slug']) or {}
+                rows.append((ICON.get(c['slug'], '🛒'), f"{c['name']} {c['per_label']} 최저", uwon(cc['min']) if cc.get('min') else '매일 비교'))
+        phone = ''.join(f'<div class="fb-row"><i>{ic}</i><span><b>{E(n)}</b><em>{E(t)}</em></span></div>' for ic, n, t in rows)
+        tc = len(tt); cc = len(cp_all)
+        side = (f'<a class="fb-card" href="#toss"><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
+                f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>하루 한 번 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                   f'<a class="fb-dark" href="#share"><small>카톡 공유</small><b>오늘 핫딜을 <em>카톡 글</em>로<br>정리해 드려요</b><span>글 복사하러 가기 →</span></a>'))
+        return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
+                f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
+                f'<img class="icon" src="/favicon.svg" alt="" width="58" height="58">'
+                f'<div class="fb-phone" aria-hidden="true"><div class="fb-scr"><div class="fb-notch"></div><div class="fb-hd"><img src="/favicon.svg" alt="">내시간에 핫딜</div>{phone}</div></div>'
+                f'<div class="fb-stamp" aria-hidden="true">평소보다<br>싸요</div></section>'
+                f'<p class="fb-cap">생활 · 생필품 최저가 · {E(when) + " 확인" if when else "매일 새벽 확인"}</p></div><div class="fb-side">{side}</div></div>')
 
     # ------------------------------------------------ 품목 페이지
     cat_tiles = []
@@ -267,7 +329,7 @@ def build_deals(H):
                  'offers': {'@type': 'Offer', 'price': x['p'], 'priceCurrency': 'KRW', 'url': x['l']}}} for i, x in enumerate(ups[:10])]})
         index_ok = live and cc.get('n', 0) >= 10
         write(p, page(title, desc, p, body, crumbs=[('내시간에', '/'), ('생필품 핫딜', hub), (c['name'], p)], jsonld=ld,
-                      extra_head=CSS, noindex=not index_ok, scripts=JS))
+                      extra_head=OG + CSS, noindex=not index_ok, scripts=JS))
         if index_ok:
             urls.append(p)
 
@@ -313,22 +375,22 @@ def build_deals(H):
     lines += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ 쿠팡 파트너스·토스쇼핑 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 가격은 수시로 바뀌니 구매 전에 확인하세요.']
     ktext = '\n'.join(lines) if n else ''
     total = D.get('total', 0)
-    body = (f'<div class="dl"><section class="dl-hero"><p class="ey">생필품 핫딜 · 하루 한 번 확인</p><h1>평소보다 확실히 쌀 때만<br>골라 드려요</h1>'
-            f'<p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 싼 것만 핫딜로 띄워요.</p></section>'
+    body = (f'<div class="dl">{banner(hub_items, tt, cp_all)}'
+            f'<section class="card"><h2>평소보다 확실히 쌀 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 싼 것만 핫딜로 띄워요.</p></section>'
             + (f'<div class="dl-stats"><div><b>{total:,}개</b><span>오늘 비교한 상품</span></div><div><b>{len(D.get("hub", []))}개</b><span>오늘 핫딜</span></div>'
                f'<div><b>{len(cat)}가지</b><span>생필품 품목</span></div><div><b>{E(when)}</b><span>마지막 확인</span></div></div>' if live else
                '<section class="card"><h2>첫 가격을 모으는 중이에요</h2><p>매일 새벽 가격을 모아요. 며칠 기록이 쌓이면 ‘평소보다 싼 상품’이 표시되기 시작해요. 그 사이에도 아래 품목 페이지에서 오늘 가격 순위를 볼 수 있어요.</p></section>')
-            + (('<section class="card"><h2>토스 선착순 특가</h2><p class="sub">수량·시간이 정해진 특가예요. 남은 시간이 실시간으로 줄어들어요.</p><div class="dl-grid">' + ''.join(tt) + '</div></section>') if tt else '')
+            + (('<section class="card" id="toss"><h2>토스 선착순 특가</h2><p class="sub">수량·시간이 정해진 특가예요. 남은 시간이 실시간으로 줄어들어요.</p><div class="dl-grid">' + ''.join(tt) + '</div></section>') if tt else '')
             + (('<section class="card"><h2>쿠팡 핫딜</h2><p class="sub">이 품목의 평소 단위 가격보다 10% 넘게 싼 쿠팡 상품이에요.</p><div class="dl-grid">' + ''.join(cp_tiles) + '</div></section>') if cp_tiles else '')
             + (('<section class="card"><h2>오늘 평소보다 싼 상품</h2><p class="sub">네이버 쇼핑 가격 기준, 지난 2주 가격보다 15% 넘게 내렸거나 품목 평소 단위 가격보다 확실히 낮은 상품이에요.</p><div class="dl-grid">' + ''.join(hub_tiles) + '</div></section>') if hub_tiles else '')
             + room_btn('hub')
-            + f'<section class="card"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
-            + (f'<section class="card kbox"><h2>단톡방·카톡에 공유하기</h2><p>오늘 핫딜을 카톡에 맞게 정리했어요. 복사해서 붙여넣기만 하면 돼요.</p><textarea id="ktext" readonly aria-label="카톡방용 글">{E(ktext)}</textarea><button type="button" class="kbtn" id="kcopy">카톡방용 글 복사하기</button></section>' if ktext else '')
+            + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
+            + (f'<section class="card kbox" id="share"><h2>단톡방·카톡에 공유하기</h2><p>오늘 핫딜을 카톡에 맞게 정리했어요. 복사해서 붙여넣기만 하면 돼요.</p><textarea id="ktext" readonly aria-label="카톡방용 글">{E(ktext)}</textarea><button type="button" class="kbtn" id="kcopy">카톡방용 글 복사하기</button></section>' if ktext else '')
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 네이버 쇼핑 가격은 네이버 검색 API 결과예요.</p></div>')
     write(hub, page('생필품 핫딜 - 생수·라면·물티슈 오늘 최저가 모음 | 내시간에',
                     f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 싼 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
-                    hub, body, crumbs=[('내시간에', '/'), ('생필품 핫딜', hub)], jsonld=[H['faq_ld'](HUB_FAQ)], extra_head=CSS, scripts=JS))
+                    hub, body, crumbs=[('내시간에', '/'), ('생필품 핫딜', hub)], jsonld=[H['faq_ld'](HUB_FAQ)], extra_head=OG + CSS, scripts=JS))
     urls.insert(0, hub)
     return urls
 
