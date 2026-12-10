@@ -13,6 +13,7 @@ ap.add_argument('--slot', default='am')
 ap.add_argument('--out', default='out')
 ap.add_argument('--used', default='')          # 이미 쓴 상품 id 목록(json 배열)
 ap.add_argument('--fps', type=int, default=24)
+ap.add_argument('--toss', default='')        # data/deals/toss.json — 오늘 것이 있으면 토스 위주
 ap.add_argument('--noimg', action='store_true')  # 이미지 못 받는 환경에서 시험용
 a = ap.parse_args()
 
@@ -22,6 +23,12 @@ os.makedirs(a.out, exist_ok=True)
 D = json.load(open(a.deals, encoding='utf-8'))
 used = set(json.load(open(a.used)) if a.used and os.path.exists(a.used) else [])
 
+TOSS = []
+if a.toss and os.path.exists(a.toss):
+    tj = json.load(open(a.toss, encoding='utf-8'))
+    if tj.get('date') == now.strftime('%Y-%m-%d'):
+        TOSS = [t for t in tj.get('items', []) if t.get('url') and t.get('img') and not t.get('soldout')]
+MODE = 'toss' if len(TOSS) >= 3 else 'coupang'
 SKIP = ('체크인', '입장권', '스튜디오', '스위트', '객실', '호텔', '리조트', '항공')
 cands = []
 for it in (D.get('gold') or {}).get('items', []):
@@ -33,6 +40,10 @@ fresh = [c for c in cands if c['id'] not in used]
 if len(fresh) < 4:
     fresh = cands
 pick = (fresh[4:8] if a.slot == 'pm' and len(fresh) >= 8 else fresh[:4])
+if MODE == 'toss':
+    tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': 0, 'l': t['url'], 'i': t['img'], 'r': False,
+           'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
+    pick = tl[4:8] if a.slot == 'pm' and len(tl) >= 8 else tl[:4]
 if len(pick) < 3:
     print('상품이 부족해요:', len(pick)); sys.exit(2)
 
@@ -63,8 +74,11 @@ def short(n, k=22):
     return n if len(n) <= k else n[:k - 1] + '…'
 
 
-items = [{'n': short(it['n']), 'p': f"{it['p']:,}원", 'img': img64(it['i'], k), 'rocket': it.get('r')} for k, it in enumerate(pick)]
+items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'img': img64(it['i'], k), 'rocket': it.get('r'),
+          'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
+if MODE == 'toss':
+    HOOKS = {'am': ('토스 하루특가', '선착순 품절 전에'), 'pm': ('오늘 밤 12시', '특가 끝나요')}
 h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
 masc64 = 'data:image/png;base64,' + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
@@ -82,14 +96,17 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .timer{margin-top:6px;font-size:150px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 8px 0 rgba(0,0,0,.25)}
 .sc{position:absolute;left:0;right:0;top:710px;bottom:260px;display:none}
 .hook{text-align:center;padding-top:120px}
-.hook .a{font-size:150px;font-weight:900;line-height:1.1}
-.hook .b{font-size:150px;font-weight:900;line-height:1.1;color:#ffe76a}
+.hook .a{font-size:128px;font-weight:900;line-height:1.1}
+.hook .b{font-size:128px;font-weight:900;line-height:1.1;color:#ffe76a}
 .hook .c{margin-top:60px;display:inline-block;background:#f04452;font-size:60px;font-weight:900;padding:16px 40px;border-radius:24px;transform:rotate(-3deg)}
 .card{position:absolute;left:80px;right:80px;top:0;height:960px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
-.card .im{height:600px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
+.card .im{height:560px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
 .card .no{position:absolute;left:40px;top:40px;background:#191f28;color:#fff;font-size:52px;font-weight:900;padding:8px 30px;border-radius:999px}
 .card .rk{position:absolute;right:40px;top:40px;background:#3b49df;color:#fff;font-size:44px;font-weight:800;padding:10px 26px;border-radius:999px}
-.card .nm{padding:0 50px;font-size:58px;font-weight:800;line-height:1.2;height:140px;overflow:hidden}
+.card .nm{padding:0 50px;font-size:58px;font-weight:800;line-height:1.18;height:150px;overflow:hidden;word-break:keep-all}
+.card .tp{padding:6px 50px 0;font-size:62px;font-weight:900;color:#3182f6}
+.card .rt{padding:0 50px;font-size:40px;font-weight:700;color:#4e5968;letter-spacing:-1px}
+.card .lw{position:absolute;left:40px;top:120px;background:#f04452;color:#fff;font-size:44px;font-weight:900;padding:8px 26px;border-radius:999px}
 .card .pr{padding:10px 50px 0;font-size:120px;font-weight:900;color:#f04452;letter-spacing:-4px}
 .out{text-align:center;padding-top:0}
 .out .m{width:300px;height:300px;border-radius:50%;margin:0 auto 40px;background:#fff center/cover}
@@ -99,11 +116,11 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .bot{position:absolute;left:0;right:0;top:648px;text-align:center;font-size:30px;font-weight:700;opacity:.85;letter-spacing:0}
 </style></head><body>
 <div class="top"><div class="date">__DATE__</div><div class="dl">오늘 밤 12시 마감까지</div><div class="timer" id="tm">--:--:--</div></div>
-<div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">쿠팡 골드박스 특가 __N__개</div></div>
+<div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">__CHIP__</div></div>
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>
 <div class="q">상품 링크 + 카톡 핫딜방<br>받고 싶으면 댓글에</div><div class="kw">내시간에</div><div class="s">남겨주세요 · DM으로 보내드려요</div></div>
-<div class="bot">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요</div>
+<div class="bot">__BOT__</div>
 <script>
 const L0=__LEFT__, TI=__TI__, TT=__TT__, N=__N__;
 function pad(x){return String(x).padStart(2,'0')}
@@ -121,14 +138,20 @@ window.render=function(t){
   e.style.transformOrigin='50% 0%';
   e.style.opacity=pop;
 };
+document.querySelectorAll('.nm').forEach(e=>{const sc=e.closest('.sc');sc.style.display='block';let f=58;while(e.scrollHeight>e.clientHeight+1&&f>30){f-=2;e.style.fontSize=f+'px'}sc.style.display='none'});
 render(0);
 </script></body></html>'''
 cards = []
 for k, it in enumerate(items):
     cards.append(f'''<div class="sc" id="s{k+1}"><div class="card"><div class="no">{k+1}/{len(items)}</div>
-{'<div class="rk">로켓배송</div>' if it['rocket'] else ''}
-<div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div><div class="pr">{it['p']}</div></div></div>''')
+{'<div class="rk">로켓배송</div>' if it['rocket'] else ('<div class="rk">토스 선착순</div>' if MODE == 'toss' else '')}
+{'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
+<div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
+{f'<div class="pr">{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 토스 앱에서 공개</div>'}
+{f'<div class="rt">★ {it["rating"][0]} · 후기 {it["rating"][1]}개</div>' if it.get('rating') else ''}</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
+        .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
+        .replace('__BOT__', '토스쇼핑 쉐어링크 활동으로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
         .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
@@ -156,13 +179,17 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(a.fps), 
                 '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', mp4], check=True)
 shutil.rmtree(fr, ignore_errors=True)
 
-lines = '\n'.join(f'{k+1}. {it["n"]} — {it["p"]}' for k, it in enumerate(items))
-caption = (f'📅 {DATE} 쿠팡 골드박스 · 오늘 밤 12시 마감\n\n{lines}\n\n'
+lines = '\n'.join(f'{k+1}. {it["n"]}' + (f' — {it["p"]}' if it['p'] else '') for k, it in enumerate(items))
+DIS = ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss'
+       else '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
+SRC = '토스 하루특가(선착순)' if MODE == 'toss' else '쿠팡 골드박스'
+caption = (f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
            '👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n'
            '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
-           '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n'
-           '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에')
-meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'made': now.isoformat(), 'caption': caption,
-        'items': [{'id': it['id'], 'n': it['n'], 'p': it['p'], 'l': it['l']} for it in pick]}
+           f'{DIS}\n\n'
+           + ('#토스쇼핑 #토스특가 #선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #내시간에' if MODE == 'toss'
+              else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
+meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE, 'dis': DIS, 'made': now.isoformat(), 'caption': caption,
+        'items': [{'id': it['id'], 'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'l': it['l']} for it in pick]}
 json.dump(meta, open(os.path.join(a.out, 'reel.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('완성', mp4, f'{DUR:.1f}초', len(items), '개')
+print('완성', MODE, mp4, f'{DUR:.1f}초', len(items), '개')

@@ -56,17 +56,17 @@ def publish(a):
     print('릴스 올림:', mid)
     if a.state:                              # 어떤 영상에 어떤 링크를 보낼지 기록
         s = json.load(open(a.state)) if os.path.exists(a.state) else {}
-        s.setdefault('media', {})[mid] = {'date': meta['date'], 'slot': meta['slot'], 'items': meta['items']}
+        s.setdefault('media', {})[mid] = {'date': meta['date'], 'slot': meta['slot'], 'items': meta['items'], 'dis': meta.get('dis', DIS)}
         json.dump(s, open(a.state, 'w'), ensure_ascii=False, indent=1)
 
 
 def dm_text(info):
     lines = [f"📅 {info['date']} 오늘의 특가 링크예요"]
     for k, it in enumerate(info['items']):
-        lines.append(f"{k+1}. {it['n']} {it['p']}\n{it['l']}")
+        lines.append(f"{k+1}. {it['n']} {it['p']}".rstrip() + f"\n{it['l']}")
     lines.append(f'💬 매일 아침·저녁 특가 받는 카톡 핫딜방 👉 {ROOM}')
     lines.append(f'오늘 특가 한눈에 보기 👉 {SITE}')
-    lines.append(DIS)
+    lines.append(info.get('dis', DIS))
     return '\n\n'.join(lines)
 
 

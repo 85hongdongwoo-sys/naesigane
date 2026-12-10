@@ -45,7 +45,7 @@ jobs:
           ids=[i['id'] for m in list(s.get('media',{}).values())[-4:] for i in m['items']]
           print(json.dumps(ids))
           PY
-          python3 tools/reel_make.py --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json
+          python3 tools/reel_make.py --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
           cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
