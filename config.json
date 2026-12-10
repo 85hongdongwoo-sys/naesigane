@@ -27,5 +27,6 @@
   "release_all": true,
   "guides_all": true,
   "ga_id": "G-2MDSJ6P7CY",
-  "requests_live": false
+  "requests_live": false,
+  "kakao_room_url": ""
 }

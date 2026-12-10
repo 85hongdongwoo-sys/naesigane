@@ -1,0 +1,42 @@
+name: 생필품 핫딜 가격 모으기 (하루 1번)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 15 * * *'   # 매일 새벽 0시 31분(한국) — 토스 특가가 자정에 바뀐 직후
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: deals
+  cancel-in-progress: false
+jobs:
+  deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 지난 가격 기록 받기
+        run: |
+          git fetch -q --depth 1 origin data-deals && git show FETCH_HEAD:hist.json > /tmp/hist.json || echo "첫 실행이라 기록이 없어요"
+      - name: 네이버·쿠팡 가격 모으기
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          COUPANG_MAX_CALLS: '10'
+        run: python3 tools/deals_fetch.py deals-out --hist /tmp/hist.json
+      - name: data-deals 브랜치에 저장
+        run: |
+          cd deals-out
+          git init -q && git checkout -q -b data-deals
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add deals.json hist.json && git commit -qm "deals $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-deals
+      - name: 사이트 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo ${{ github.repository }} --ref main
