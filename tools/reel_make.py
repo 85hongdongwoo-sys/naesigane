@@ -44,6 +44,8 @@ if MODE == 'toss':
     tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
     pick = tl[4:8] if a.slot == 'pm' and len(tl) >= 8 else tl[:4]
+    if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
+        g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
 if len(pick) < 3:
     print('상품이 부족해요:', len(pick)); sys.exit(2)
 
@@ -79,7 +81,10 @@ items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
 if MODE == 'toss':
-    HOOKS = {'am': ('하루만 열리는', '선착순 특가'), 'pm': ('오늘 밤 12시', '특가 끝나요')}
+    HOOKS = {'am': ('하루만 열리는', '선착순 특가'), 'pm': ('오늘 밤 12시', '특가 끝나요'),
+             'g1': ('밤 12시면', '가격 원위치'), 'g2': ('지갑이', '웃는 시간')}
+    _off = max([it.get('off', 0) for it in items] + [0])
+    if _off: HOOKS['g0'] = (f'{_off}% 할인', '실화예요?')
 h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
 masc64 = 'data:image/png;base64,' + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
