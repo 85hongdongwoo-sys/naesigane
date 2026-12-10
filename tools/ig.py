@@ -12,6 +12,7 @@ API = 'https://graph.instagram.com/v21.0'
 TOKEN = os.environ.get('IG_TOKEN', '').strip()
 KEY = '내시간에'
 SITE = 'https://naesigane.co.kr/'
+ROOM = 'https://open.kakao.com/o/grwpTR0i'
 DIS = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 
 
@@ -63,7 +64,8 @@ def dm_text(info):
     lines = [f"📅 {info['date']} 오늘의 특가 링크예요"]
     for k, it in enumerate(info['items']):
         lines.append(f"{k+1}. {it['n']} {it['p']}\n{it['l']}")
-    lines.append(f'매일 생필품 특가 모음 👉 {SITE}')
+    lines.append(f'💬 매일 아침·저녁 특가 받는 카톡 핫딜방 👉 {ROOM}')
+    lines.append(f'오늘 특가 한눈에 보기 👉 {SITE}')
     lines.append(DIS)
     return '\n\n'.join(lines)
 
@@ -83,7 +85,7 @@ def dm(a):
             try:
                 call('POST', f'{uid}/messages', recipient=json.dumps({'comment_id': c['id']}),
                      message=json.dumps({'text': dm_text(info)}, ensure_ascii=False))
-                call('POST', f"{c['id']}/replies", message='DM으로 링크 보내드렸어요 📩 (안 보이면 메시지 요청함을 확인해 주세요)')
+                call('POST', f"{c['id']}/replies", message='DM으로 상품 링크랑 카톡 핫딜방 링크 보내드렸어요 📩 (안 보이면 메시지 요청함을 확인해 주세요)')
                 sent += 1
             except SystemExit as e:
                 print('DM 실패', c['id'], e)

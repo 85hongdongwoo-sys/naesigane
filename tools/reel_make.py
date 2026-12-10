@@ -102,7 +102,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 <div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">쿠팡 골드박스 특가 __N__개</div></div>
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>
-<div class="q">링크 받고 싶으면<br>댓글에</div><div class="kw">내시간에</div><div class="s">남겨주세요 · DM으로 보내드려요</div></div>
+<div class="q">상품 링크 + 카톡 핫딜방<br>받고 싶으면 댓글에</div><div class="kw">내시간에</div><div class="s">남겨주세요 · DM으로 보내드려요</div></div>
 <div class="bot">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요</div>
 <script>
 const L0=__LEFT__, TI=__TI__, TT=__TT__, N=__N__;
@@ -158,7 +158,7 @@ shutil.rmtree(fr, ignore_errors=True)
 
 lines = '\n'.join(f'{k+1}. {it["n"]} — {it["p"]}' for k, it in enumerate(items))
 caption = (f'📅 {DATE} 쿠팡 골드박스 · 오늘 밤 12시 마감\n\n{lines}\n\n'
-           '👉 링크는 댓글에 "내시간에" 남겨주시면 DM으로 보내드려요\n'
+           '👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n'
            '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
            '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n'
            '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에')
