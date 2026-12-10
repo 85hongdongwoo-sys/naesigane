@@ -111,7 +111,8 @@ CSS = """<style>
 .fb-main .txt h1{margin:0;color:#fff;font-size:clamp(24px,6vw,34px);line-height:1.22;font-weight:900;letter-spacing:-.03em}
 .fb-main .txt small{display:block;margin-top:10px;font-size:clamp(12px,2.8vw,14.5px);opacity:.88;line-height:1.5}
 .fb-main .icon{position:relative;z-index:2;width:58px;height:58px;border-radius:16px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);border:3px solid #fff;background:#fff}
-.fb-phone{position:absolute;right:-6%;top:22px;width:46%;max-width:290px;aspect-ratio:9/17;border-radius:36px;background:#111;padding:9px;box-shadow:0 24px 50px -18px rgba(10,10,40,.7)}
+.fb-phone{position:absolute;right:-6%;top:78px;width:46%;max-width:290px;aspect-ratio:9/17;border-radius:36px;background:#111;padding:9px;box-shadow:0 24px 50px -18px rgba(10,10,40,.7)}
+@media(min-width:560px){.fb-phone{top:84px}}
 @media(min-width:760px){.fb-phone{right:5%;width:40%}}
 .fb-scr{width:100%;height:100%;border-radius:28px;background:#F4F5FA;overflow:hidden;color:#191F28;display:flex;flex-direction:column}
 .fb-notch{width:36%;height:16px;margin:6px auto 4px;border-radius:999px;background:#111}
@@ -122,8 +123,8 @@ CSS = """<style>
 .fb-row span{min-width:0;display:flex;flex-direction:column}
 .fb-row b{font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-row em{font-style:normal;font-size:10px;font-weight:800;color:#F04452}
-.fb-stamp{position:absolute;right:calc(40% - 26px);top:auto;bottom:26px;z-index:3;width:62px;height:62px;border-radius:50%;border:2px dashed #F04452;color:#F04452;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:900;line-height:1.15;transform:rotate(-12deg)}
-@media(min-width:560px){.fb-stamp{right:calc(45% - 36px);top:auto;bottom:14px}}
+.fb-stamp{position:absolute;right:14px;top:12px;z-index:3;width:80px;height:80px;border-radius:50%;border:3px solid #fff;color:#fff;background:#F04452;box-shadow:0 10px 24px -6px rgba(120,0,20,.55);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:900;line-height:1.15;letter-spacing:-.03em;transform:rotate(-12deg)}
+@media(min-width:560px){.fb-stamp{right:3%;top:12px;width:88px;height:88px;font-size:17px}}
 .fb-side{display:flex;flex-direction:column;gap:10px}
 .fb-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid #E5E8EB;text-decoration:none;color:#191F28;min-width:0}
 .fb-card .ic{flex:0 0 52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px}
