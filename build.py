@@ -1317,7 +1317,7 @@ def home(regions_count, region_centers, guides):
     ]
     soon = ''.join(f'<p class="soon-row"><b>{E(n)}</b> {" · ".join(E(i) for i in items if i not in live)}</p>' for n, items in groups if any(i not in live for i in items))
     GI = {'에어컨-고장': '❄︎', '수전-교체': '🚰', '방수': '☂︎', '정화조-청소': '🚽', '입주청소': '🧽', '줄눈-탄성코트': '🧱', '유품정리': '📦',
-          '방역-해충': '🐜', '비둘기-벌집': '🐦', '사다리차': '🪜', '셔터-자동문': '🚪', '업소용-냉장고': '🧊', '간판-수리': '💡', '팝업-인테리어': '🛋'}
+          '방역-해충': '🐜', '비둘기-벌집': '🐦', '사다리차': '🪜', '셔터-자동문': '🚪', '업소용-냉장고': '🧊', '간판-수리': '💡', '팝업-인테리어': '🛋', '가전-수리': '🔌', '창호-샷시': '🪟', '도배-장판': '🖌', '집수리': '🔨', '폐기물-철거': '🚛', '타이어-출동': '🛞', '동물병원': '🐾', '약국': '💊'}
     more = ''.join(f'<h3 class="sub">{E(n)}</h3><div class="hots">' + ''.join(f'<a class="hot" href="{E(live[GUIDES[k]["tile"]])}"><span class="ic" aria-hidden="true">{GI.get(k, "•")}</span><b>{E(GUIDES[k]["tile"])}</b></a>' for k in ks if k in GUIDES and GUIDES[k]['tile'] in live) + '</div>'
                    for n, ks in GROUPS[1:])
     if len(regions_count) <= 12:
@@ -1329,19 +1329,19 @@ def home(regions_count, region_centers, guides):
                          f'<b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>')
     fx_w = ''.join(fx_tile(F) for F in FIX if F.get('season') == '겨울')
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
-    body = f'''<section class="hero home"><h1>고장 났을 때,<br><span class="hl">혼자 고치고 똑똑하게</span> 사세요</h1><p class="lead">수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·차 배터리 방전처럼 자주 생기는 문제를 원인 확인 → 혼자 고치는 순서 → 딱 맞는 물건까지 한 번에 정리했어요. 혼자 안 되면 동네 업체에 바로 전화하세요.</p></section>
-<section class="card"><a class="v-home" href="/%EC%A0%95%EB%B3%B4/%EC%A7%80%EA%B8%88-%EB%AC%B8-%EC%97%B0-%EA%B0%80%EA%B9%8C%EC%9A%B4-%EA%B3%B3-%EC%B0%BE%EA%B8%B0/"><span class="v-mi" aria-hidden="true">🌙</span><span><b>밤·주말에 문 연 곳 찾기</b><span>상황만 고르면 병원·약국·업체 연락처와 순서를 바로 알려 드려요</span></span></a></section>
-<section class="card"><a class="v-home" href="/"><span class="v-mi" aria-hidden="true">🔥</span><span><b>오늘의 생필품 핫딜</b><span>생수·라면·물티슈를 1L당·1봉당 가격으로 매일 비교해요</span></span></a>{(f'<a class="btn wide" style="margin-top:10px;background:#FEE500;color:#191919;font-weight:800" href="{E(CFG["kakao_room_url"])}" target="_blank" rel="noopener">💬 매일 핫딜 카톡으로 받기 (무료)</a>') if CFG.get('kakao_room_url') else ''}</section>
-<section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{fx_w}</div></section>
-<section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{fx_r}</div><a class="btn ghost wide" href="{E(url_path('고치기'))}">혼자 고치기 전체 보기</a></section>
-<section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path('비교', '공기청정기-5년-총비용'))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>싸게 샀는데 필터값이 더 들 수도 있어요</span></span></a></section>
-<section class="card find"><h2>동네 업체 찾기</h2>
+    body = f'''<section class="hero home"><h1>우리동네 업체,<br><span class="hl">전화 한 번에</span> 찾으세요</h1><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
+<section class="card find"><h2>업종·동네로 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
 <button type="button" id="near" class="btn ghost wide">내 위치에서 가까운 곳</button>
 <div id="results" class="results" aria-live="polite"></div></section>
 <section class="card recent" hidden><h2>최근 본 페이지</h2><ul class="plain recent-list"></ul></section>
 <section class="card"><h2>업종별 동네 업체</h2><div class="hots">{hot_html}</div></section>
+{('<section class="card"><h2>음식점 단체 예약·포장</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path("음식점", g))}"><span class="ic" aria-hidden="true">{M["icon"]}</span><b>{E(M["name"])}</b></a>' for g, M in FOOD.items()) + '</div></section>') if FOOD_PAGES else ''}
+<section class="card"><h2>집 수리·청소·상가 업종</h2>{more}</section>
+{''.join(f'<section class="card"><h2>{E(S["label"])}</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path(sec, g))}"><span class="ic" aria-hidden="true">{gm["icon"]}</span><b>{E(gm["name"])}</b></a>' for g, gm in S['groups'].items()) + '</div></section>' for sec, S in DIRM.items()) if DIR_PAGES else ''}
+<section class="card"><h2>열린 동네</h2><div class="links">{open_regions}</div><p class="muted">동네와 업종은 차례로 늘어나요.</p></section>
 <section class="card"><h2>업체 부르기 전에</h2><div class="toolz">
+<a href="/%EC%A0%95%EB%B3%B4/%EC%A7%80%EA%B8%88-%EB%AC%B8-%EC%97%B0-%EA%B0%80%EA%B9%8C%EC%9A%B4-%EA%B3%B3-%EC%B0%BE%EA%B8%B0/"><b>밤·주말 문 연 곳</b><span>병원·약국·업체 순서</span></a>
 <a href="{E(url_path('진단'))}"><b>자가진단</b><span>증상 고르면 할 일 안내</span></a>
 <a href="{E(url_path('연락처카드'))}"><b>비상 연락처 카드</b><span>가스·수도·전기 번호 한 장</span></a>
 <a href="{E(url_path('정보', '겨울-집-점검'))}"><b>겨울 집 점검</b><span>체크하면 기억돼요</span></a>
@@ -1349,16 +1349,12 @@ def home(regions_count, region_centers, guides):
 <a href="{E(url_path('경제'))}"><b>경제 카드뉴스</b><span>매일 10장, 쉽게</span></a>
 </div></section>
 {f'<section class="card req-cta"><h2>원하는 시간을 먼저 정하세요</h2><p>날짜·시간·예산을 정해 요청하면, 동네 업체 사장님이 가능한 시간과 가격으로 답해요.</p><a class="btn blue wide" href="{E(url_path(chr(50836)+chr(52397)))}">시간 정해 예약 요청하기</a></section>' if LIVE else f'<section class="card"><a class="v-home" href="{E(url_path(chr(47568)+chr(47196)+chr(45)+chr(52286)+chr(44592)))}"><span class="v-mi" aria-hidden="true">🎤</span><span><b>말로 찾기</b><span>"보일러 고장, 송도동 가까운 데" 말하면 바로 전화 연결</span></span></a></section><section class="card"><h2>우리 아파트 수리 안내</h2><p>개별난방인지 지역난방인지, 지은 지 몇 년인지에 따라 고장 났을 때 먼저 연락할 곳이 달라요.</p><a class="btn blue wide" href="{E(url_path(chr(50500)+chr(54028)+chr(53944)))}">동네 아파트 찾기</a></section>'}
-<section class="card"><h2>열린 동네</h2><div class="links">{open_regions}</div><p class="muted">동네와 업종은 차례로 늘어나요.</p></section>
-{('<section class="card"><h2>음식점 단체 예약·포장</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path("음식점", g))}"><span class="ic" aria-hidden="true">{M["icon"]}</span><b>{E(M["name"])}</b></a>' for g, M in FOOD.items()) + '</div></section>') if FOOD_PAGES else ''}
-<section class="card"><h2>집 수리·청소·상가 업종</h2>{more}</section>
-{''.join(f'<section class="card"><h2>{E(S["label"])}</h2><div class="hots">' + ''.join(f'<a class="hot" href="{E(url_path(sec, g))}"><span class="ic" aria-hidden="true">{gm["icon"]}</span><b>{E(gm["name"])}</b></a>' for g, gm in S['groups'].items()) + '</div></section>' for sec, S in DIRM.items()) if DIR_PAGES else ''}
 <p class="aff-note">{E(DISCLOSURE)}</p>
 <script type="application/json" id="regions" data-src="/search.json">[]</script>'''
     open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': BASE + '/'}]
     _hp = url_path('우리동네')
-    return _hp, page('우리동네 업체 - 고장 났을 때 혼자 고치는 법과 동네 출장 업체 | 내시간에', '수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·도어락·차 배터리 방전을 혼자 고치는 순서와 필요한 물건 고르는 법, 가전 총비용 계산기, 전국 동네 출장 수리 업체·정비소까지 한 번에.', _hp, body, [('내시간에', '/'), ('우리동네 업체', _hp)], ld)
+    return _hp, page('우리동네 업체 - 보일러·하수구·누수·열쇠·정비소 전화 한 번에 | 내시간에', '보일러·하수구·누수·열쇠·전기·자동차 정비소 등 급할 때 부르는 전국 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 내 위치에서 가까운 곳, 음식점 단체 예약·포장까지.', _hp, body, [('내시간에', '/'), ('우리동네 업체', _hp)], ld)
 
 # ---------------------------------------------------------------- write
 
