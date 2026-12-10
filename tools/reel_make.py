@@ -136,7 +136,7 @@ window.render=function(t){
   const zoom=1+0.03*lt;                           // 천천히 줌인
   e.style.transform='scale('+(sc*zoom).toFixed(4)+')';
   e.style.transformOrigin='50% 0%';
-  e.style.opacity=pop;
+  e.style.opacity=0.4+0.6*pop;
 };
 document.querySelectorAll('.nm').forEach(e=>{const sc=e.closest('.sc');sc.style.display='block';let f=58;while(e.scrollHeight>e.clientHeight+1&&f>30){f-=2;e.style.fontSize=f+'px'}sc.style.display='none'});
 render(0);
