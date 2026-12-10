@@ -76,6 +76,8 @@ def parse_amount(title, unit):
         pan = [int(n) for n, u in RE_CNT.findall(t) if u == '판' and int(n) <= 20]
         if gu and pan:  # '30구 2판'
             return max(gu) * max(pan)
+        if not RE_CNT.search(t) and not RE_MUL.search(t):
+            return None  # 이름에 개수가 없으면 단위 가격을 내지 않아요
         c = counts(t)
         return c if c and c > 0 else None
     if unit == 'sheet':
