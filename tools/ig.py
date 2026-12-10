@@ -121,8 +121,13 @@ sub = ap.add_subparsers(dest='cmd', required=True)
 p1 = sub.add_parser('publish'); p1.add_argument('--video', required=True); p1.add_argument('--meta', required=True)
 p1.add_argument('--cover', default=''); p1.add_argument('--state', default='')
 p2 = sub.add_parser('dm'); p2.add_argument('--state', required=True)
+p4 = sub.add_parser('check')
 p3 = sub.add_parser('refresh'); p3.add_argument('--out', default='')
 a = ap.parse_args()
 if not TOKEN:
     print('IG_TOKEN이 아직 없어요 — 인스타 연동 전이라 건너뜀'); sys.exit(0)
-{'publish': publish, 'dm': dm, 'refresh': refresh}[a.cmd](a)
+def check(a):
+    uid = me()
+    print('연결 확인:', call('GET', uid, fields='username,media_count'))
+
+{'publish': publish, 'dm': dm, 'refresh': refresh, 'check': check}[a.cmd](a)

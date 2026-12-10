@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: 기록 받기
         run: git clone -q --depth 1 -b data-reels "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rd || echo "아직 릴스가 없어요"
+      - name: 인스타 연결 확인
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/ig.py check || true
       - name: 댓글 확인하고 DM 보내기
         if: ${{ hashFiles('rd/state.json') != '' }}
         env:
