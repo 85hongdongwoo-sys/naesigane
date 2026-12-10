@@ -8,7 +8,9 @@
 """
 import argparse, json, os, sys, time, urllib.parse, urllib.request
 
-API = 'https://graph.instagram.com/v21.0'
+API = os.environ.get('IG_API', '')            # 비우면 자동으로 맞는 주소를 찾음
+HOSTS = ['https://graph.facebook.com/v25.0', 'https://graph.instagram.com/v25.0']
+IG_ID_DEFAULT = '17841432355957721'           # @naesigane
 TOKEN = os.environ.get('IG_TOKEN', '').strip()
 KEY = '내시간에'
 SITE = 'https://naesigane.co.kr/'
@@ -34,8 +36,20 @@ def call(method, path, **params):
 
 
 def me():
-    uid = os.environ.get('IG_USER_ID', '').strip()
-    return uid or call('GET', 'me', fields='user_id,username')['user_id']
+    global API
+    uid = os.environ.get('IG_USER_ID', '').strip() or IG_ID_DEFAULT
+    if not API:
+        for h in HOSTS:                         # 토큰 종류에 맞는 주소 찾기
+            try:
+                q = urllib.parse.urlencode({'fields': 'username', 'access_token': TOKEN})
+                with urllib.request.urlopen(f'{h}/{uid}?{q}', timeout=30) as r:
+                    if json.loads(r.read()).get('username'):
+                        API = h; break
+            except Exception:
+                continue
+        API = API or HOSTS[0]
+        print('API 주소:', API)
+    return uid
 
 
 def publish(a):
