@@ -80,7 +80,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .date{display:inline-block;background:#fff;color:#1d2a8f;font-weight:900;font-size:84px;padding:14px 44px;border-radius:999px}
 .dl{margin-top:30px;font-size:58px;font-weight:800;color:#ffe76a}
 .timer{margin-top:6px;font-size:150px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 8px 0 rgba(0,0,0,.25)}
-.sc{position:absolute;left:0;right:0;top:680px;bottom:260px;display:none}
+.sc{position:absolute;left:0;right:0;top:710px;bottom:260px;display:none}
 .hook{text-align:center;padding-top:120px}
 .hook .a{font-size:150px;font-weight:900;line-height:1.1}
 .hook .b{font-size:150px;font-weight:900;line-height:1.1;color:#ffe76a}
