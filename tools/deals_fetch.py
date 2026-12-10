@@ -113,7 +113,11 @@ def naver(q):
         return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {'items': []}
     cid, sec = os.environ.get('NAVER_CLIENT_ID'), os.environ.get('NAVER_CLIENT_SECRET')
     if not (cid and sec):
-        raise SystemExit('NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 가 없어요 (깃허브 저장소 Secrets 에 넣어 주세요).')
+        global NV_WARNED
+        if not globals().get('NV_WARNED'):
+            print('NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 가 없어서 네이버는 건너뛰어요 (깃허브 저장소 Secrets 에 넣어 주세요).')
+            NV_WARNED = True
+        return {'items': []}
     u = 'https://openapi.naver.com/v1/search/shop.json?' + urllib.parse.urlencode({'query': q, 'display': 100, 'sort': 'sim', 'exclude': 'used:rental:cbshop'})
     req = urllib.request.Request(u, headers={'X-Naver-Client-Id': cid, 'X-Naver-Client-Secret': sec})
     for i in range(3):
