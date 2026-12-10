@@ -236,7 +236,7 @@ def build_deals(H):
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
                 + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>하루 한 번 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
-                   f'<a class="fb-dark" href="#share"><small>카톡 공유</small><b>오늘 핫딜을 <em>카톡 글</em>로<br>정리해 드려요</b><span>글 복사하러 가기 →</span></a>'))
+                   ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
                 f'<img class="icon" src="/favicon.svg" alt="" width="58" height="58">'
@@ -391,21 +391,21 @@ def build_deals(H):
             + room_btn('hub')
             + (f'<section class="card"><h2>쿠팡 카테고리 베스트</h2><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
             + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
-            + (f'<section class="card kbox" id="share"><h2>단톡방·카톡에 공유하기</h2><p>오늘 핫딜을 카톡에 맞게 정리했어요. 복사해서 붙여넣기만 하면 돼요.</p><textarea id="ktext" readonly aria-label="카톡방용 글">{E(ktext)}</textarea><button type="button" class="kbtn" id="kcopy">카톡방용 글 복사하기</button></section>' if ktext else '')
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
     write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
                     f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 싼 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
                     hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS, scripts=JS))
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
-    kp = url_path('카톡글')
+    _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
+    kp = url_path(_ap) if _ap else None
     kbody = ('<div class="dl"><section class="card kbox" style="margin-top:14px"><h2>오늘의 카톡방 글</h2>'
-             + (f'<p>버튼을 누르면 복사돼요. 카톡방에 붙여넣기만 하세요. ({E(when)} 기준)</p>' if ktext else '<p>아직 오늘 글이 없어요. 새벽에 가격을 모은 뒤 생겨요.</p>')
+             + (f'<p>아래 글을 원하는 대로 고친 뒤 버튼을 누르면 고친 그대로 복사돼요. ({E(when)} 기준)</p>' if ktext else '<p>아직 오늘 글이 없어요. 새벽에 가격을 모은 뒤 생겨요.</p>')
              + (f'<button type="button" class="kbtn" id="kcopy" style="min-height:60px;font-size:18px">카톡방용 글 복사하기</button>'
                 f'<a class="kbtn ghost" href="kakaotalk://launch">카카오톡 열기</a>'
-                f'<textarea id="ktext" readonly aria-label="카톡방용 글" style="min-height:420px">{E(ktext)}</textarea>' if ktext else '')
+                f'<textarea id="ktext" aria-label="카톡방용 글 (고쳐서 복사할 수 있어요)" style="min-height:420px">{E(ktext)}</textarea>' if ktext else '')
              + '</section></div>')
-    write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
+    if kp: write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
     urls.insert(0, hub)
     return urls
 
