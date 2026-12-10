@@ -78,7 +78,7 @@ items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'img': img6
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
 if MODE == 'toss':
-    HOOKS = {'am': ('토스 하루특가', '선착순 품절 전에'), 'pm': ('오늘 밤 12시', '특가 끝나요')}
+    HOOKS = {'am': ('하루만 열리는', '선착순 특가'), 'pm': ('오늘 밤 12시', '특가 끝나요')}
 h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
 masc64 = 'data:image/png;base64,' + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
@@ -144,14 +144,14 @@ render(0);
 cards = []
 for k, it in enumerate(items):
     cards.append(f'''<div class="sc" id="s{k+1}"><div class="card"><div class="no">{k+1}/{len(items)}</div>
-{'<div class="rk">로켓배송</div>' if it['rocket'] else ('<div class="rk">토스 선착순</div>' if MODE == 'toss' else '')}
+{'<div class="rk">로켓배송</div>' if it['rocket'] else ('<div class="rk">선착순 특가</div>' if MODE == 'toss' else '')}
 {'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
 <div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
-{f'<div class="pr">{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 토스 앱에서 공개</div>'}
+{f'<div class="pr">{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 핫딜톡방에서 공개</div>'}
 {f'<div class="rt">★ {it["rating"][0]} · 후기 {it["rating"][1]}개</div>' if it.get('rating') else ''}</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
-        .replace('__BOT__', '토스쇼핑 쉐어링크 활동으로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
+        .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
         .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
@@ -180,16 +180,17 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(a.fps), 
 shutil.rmtree(fr, ignore_errors=True)
 
 lines = '\n'.join(f'{k+1}. {it["n"]}' + (f' — {it["p"]}' if it['p'] else '') for k, it in enumerate(items))
-DIS = ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss'
+DIS = ('광고 · 이 게시물은 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss'
        else '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
-SRC = '토스 하루특가(선착순)' if MODE == 'toss' else '쿠팡 골드박스'
+SRC = '하루만 열리는 선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
 caption = (f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
            '👉 댓글에 "내시간에" 남기면 매일 특가 올라오는 핫딜톡방 링크를 DM으로 보내드려요 (오늘 상품 링크도 같이)\n'
            '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
            f'{DIS}\n\n'
-           + ('#토스쇼핑 #토스특가 #선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #내시간에' if MODE == 'toss'
+           + ('#선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #핫딜톡방 #내시간에' if MODE == 'toss'
               else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
-meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE, 'dis': DIS, 'made': now.isoformat(), 'caption': caption,
+meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE,
+        'dis': ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss' else DIS), 'made': now.isoformat(), 'caption': caption,
         'items': [{'id': it['id'], 'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'l': it['l']} for it in pick]}
 json.dump(meta, open(os.path.join(a.out, 'reel.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('완성', MODE, mp4, f'{DUR:.1f}초', len(items), '개')
