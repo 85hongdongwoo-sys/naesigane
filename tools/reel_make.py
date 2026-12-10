@@ -14,6 +14,8 @@ ap.add_argument('--out', default='out')
 ap.add_argument('--used', default='')          # 이미 쓴 상품 id 목록(json 배열)
 ap.add_argument('--fps', type=int, default=24)
 ap.add_argument('--toss', default='')        # data/deals/toss.json — 오늘 것이 있으면 토스 위주
+ap.add_argument('--music', default='')       # 저작권 걱정 없는 기존 음원(mp3 경로)
+ap.add_argument('--credit', default='')      # 음원 출처 표기(CC BY)
 ap.add_argument('--noimg', action='store_true')  # 이미지 못 받는 환경에서 시험용
 a = ap.parse_args()
 
@@ -181,7 +183,8 @@ with sync_playwright() as p:
 
 mp4 = os.path.join(a.out, 'reel.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(a.fps), '-i', os.path.join(fr, '%04d.jpg'),
-                '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
+                *(['-stream_loop', '-1', '-i', a.music, '-af', f'volume=0.55,afade=t=in:d=0.4,afade=t=out:st={DUR-1.2:.2f}:d=1.2'] if a.music and os.path.exists(a.music)
+                  else ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']), '-shortest',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', str(a.fps),
                 '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', mp4], check=True)
 shutil.rmtree(fr, ignore_errors=True)
@@ -193,7 +196,7 @@ SRC = '하루만 열리는 선착순 특가' if MODE == 'toss' else '쿠팡 골�
 caption = (f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
            '👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n'
            '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
-           f'{DIS}\n\n'
+           f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #핫딜톡방 #내시간에' if MODE == 'toss'
               else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
 meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE,

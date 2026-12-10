@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - name: 도구 설치 (한글 글꼴·ffmpeg·크로미움)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra ffmpeg >/dev/null
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk ffmpeg >/dev/null && break; sleep 15; done
           pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
       - name: 오늘 특가·지난 기록 받기
         run: |
@@ -45,7 +45,12 @@ jobs:
           ids=[i['id'] for m in list(s.get('media',{}).values())[-4:] for i in m['items']]
           print(json.dumps(ids))
           PY
-          python3 tools/reel_make.py --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json
+          # 배경음악: Kevin MacLeod(incompetech.com) CC BY 4.0 — 출처는 캡션에 자동 표기
+          MUS=("Fluffing a Duck" "Monkeys Spinning Monkeys" "Wallpaper")
+          T="${MUS[$(( $(date +%j) % 3 ))]}"
+          curl -sfL -o /tmp/bgm.mp3 "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(echo "$T" | sed 's/ /%20/g').mp3" || echo "음악 못 받음 — 무음으로"
+          CREDIT="Music: \"$T\" Kevin MacLeod (incompetech.com) · CC BY 4.0"
+          python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
           cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
