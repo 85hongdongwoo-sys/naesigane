@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""인스타 릴스(세로 9:16) 자동 제작.
+
+deals.json(쿠팡 골드박스) → 상품 4개 → 날짜·마감 타이머가 크게 보이는 13초 영상.
+사용: reel_make.py --deals deals.json --slot am|pm --out out/  [--used used.json]
+결과: out/reel.mp4, out/cover.jpg, out/reel.json(캡션·상품 링크)
+"""
+import argparse, base64, datetime, json, os, shutil, subprocess, sys, urllib.request
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--deals', required=True)
+ap.add_argument('--slot', default='am')
+ap.add_argument('--out', default='out')
+ap.add_argument('--used', default='')          # 이미 쓴 상품 id 목록(json 배열)
+ap.add_argument('--fps', type=int, default=24)
+ap.add_argument('--noimg', action='store_true')  # 이미지 못 받는 환경에서 시험용
+a = ap.parse_args()
+
+KST = datetime.timezone(datetime.timedelta(hours=9))
+now = datetime.datetime.now(KST)
+os.makedirs(a.out, exist_ok=True)
+D = json.load(open(a.deals, encoding='utf-8'))
+used = set(json.load(open(a.used)) if a.used and os.path.exists(a.used) else [])
+
+SKIP = ('체크인', '입장권', '스튜디오', '스위트', '객실', '호텔', '리조트', '항공')
+cands = []
+for it in (D.get('gold') or {}).get('items', []):
+    l = it.get('l', '')
+    if 'AFFTDP' in l or any(s in it.get('n', '') for s in SKIP) or not it.get('i'):
+        continue
+    cands.append(it)
+fresh = [c for c in cands if c['id'] not in used]
+if len(fresh) < 4:
+    fresh = cands
+pick = (fresh[4:8] if a.slot == 'pm' and len(fresh) >= 8 else fresh[:4])
+if len(pick) < 3:
+    print('상품이 부족해요:', len(pick)); sys.exit(2)
+
+
+def img64(url, i):
+    if a.noimg:
+        return ''
+    p = os.path.join(a.out, f'p{i}.jpg')
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=20) as r, open(p, 'wb') as f:
+            f.write(r.read())
+        ext = 'png' if url.lower().endswith('.png') else 'jpeg'
+        return f'data:image/{ext};base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+    except Exception as e:
+        print('이미지 실패', url, e)
+        return ''
+
+
+WD = '월화수목금토일'[now.weekday()]
+DATE = f'{now.month}월 {now.day}일 ({WD})'
+end = now.replace(hour=23, minute=59, second=59, microsecond=0)
+left0 = max(60, int((end - now).total_seconds()))
+
+
+def short(n, k=22):
+    n = n.strip()
+    return n if len(n) <= k else n[:k - 1] + '…'
+
+
+items = [{'n': short(it['n']), 'p': f"{it['p']:,}원", 'img': img64(it['i'], k), 'rocket': it.get('r')} for k, it in enumerate(pick)]
+HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
+h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
+masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
+masc64 = 'data:image/png;base64,' + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
+
+T_INTRO, T_ITEM, T_OUT = 2.4, 2.3, 3.0
+DUR = T_INTRO + T_ITEM * len(items) + T_OUT
+
+html = r'''<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
+ background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 45%,#7a5cff 100%);color:#fff;letter-spacing:-2px}
+.top{position:absolute;left:0;right:0;top:170px;text-align:center}
+.date{display:inline-block;background:#fff;color:#1d2a8f;font-weight:900;font-size:84px;padding:14px 44px;border-radius:999px}
+.dl{margin-top:30px;font-size:58px;font-weight:800;color:#ffe76a}
+.timer{margin-top:6px;font-size:150px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+.sc{position:absolute;left:0;right:0;top:680px;bottom:260px;display:none}
+.hook{text-align:center;padding-top:120px}
+.hook .a{font-size:150px;font-weight:900;line-height:1.1}
+.hook .b{font-size:150px;font-weight:900;line-height:1.1;color:#ffe76a}
+.hook .c{margin-top:60px;display:inline-block;background:#f04452;font-size:60px;font-weight:900;padding:16px 40px;border-radius:24px;transform:rotate(-3deg)}
+.card{position:absolute;left:80px;right:80px;top:0;height:960px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
+.card .im{height:600px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
+.card .no{position:absolute;left:40px;top:40px;background:#191f28;color:#fff;font-size:52px;font-weight:900;padding:8px 30px;border-radius:999px}
+.card .rk{position:absolute;right:40px;top:40px;background:#3b49df;color:#fff;font-size:44px;font-weight:800;padding:10px 26px;border-radius:999px}
+.card .nm{padding:0 50px;font-size:58px;font-weight:800;line-height:1.2;height:140px;overflow:hidden}
+.card .pr{padding:10px 50px 0;font-size:120px;font-weight:900;color:#f04452;letter-spacing:-4px}
+.out{text-align:center;padding-top:0}
+.out .m{width:300px;height:300px;border-radius:50%;margin:0 auto 40px;background:#fff center/cover}
+.out .q{font-size:86px;font-weight:900;line-height:1.25}
+.out .kw{display:inline-block;margin:36px 0 20px;background:#ffe76a;color:#191f28;font-size:150px;font-weight:900;padding:10px 60px;border-radius:40px}
+.out .s{font-size:64px;font-weight:800}
+.bot{position:absolute;left:0;right:0;top:648px;text-align:center;font-size:30px;font-weight:700;opacity:.85;letter-spacing:0}
+</style></head><body>
+<div class="top"><div class="date">__DATE__</div><div class="dl">오늘 밤 12시 마감까지</div><div class="timer" id="tm">--:--:--</div></div>
+<div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">쿠팡 골드박스 특가 __N__개</div></div>
+__CARDS__
+<div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>
+<div class="q">링크 받고 싶으면<br>댓글에</div><div class="kw">내시간에</div><div class="s">남겨주세요 · DM으로 보내드려요</div></div>
+<div class="bot">쿠팡 파트너스 활동으로 수수료를 받을 수 있어요</div>
+<script>
+const L0=__LEFT__, TI=__TI__, TT=__TT__, N=__N__;
+function pad(x){return String(x).padStart(2,'0')}
+window.render=function(t){
+  const s=Math.max(0,Math.floor(L0-t));
+  document.getElementById('tm').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+  let id='sx', lt=0;
+  if(t<TI){id='s0';lt=t}else if(t<TI+TT*N){const k=Math.floor((t-TI)/TT);id='s'+(k+1);lt=t-TI-k*TT}else{lt=t-TI-TT*N}
+  document.querySelectorAll('.sc').forEach(e=>{e.style.display=e.id===id?'block':'none'});
+  const e=document.getElementById(id);
+  const pop=Math.min(1,lt/0.22);                 // 들어올 때 톡 튀는 효과
+  const sc=0.86+0.14*(1-Math.pow(1-pop,3));
+  const zoom=1+0.03*lt;                           // 천천히 줌인
+  e.style.transform='scale('+(sc*zoom).toFixed(4)+')';
+  e.style.transformOrigin='50% 0%';
+  e.style.opacity=pop;
+};
+render(0);
+</script></body></html>'''
+cards = []
+for k, it in enumerate(items):
+    cards.append(f'''<div class="sc" id="s{k+1}"><div class="card"><div class="no">{k+1}/{len(items)}</div>
+{'<div class="rk">로켓배송</div>' if it['rocket'] else ''}
+<div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div><div class="pr">{it['p']}</div></div></div>''')
+html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
+        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__LEFT__', str(left0))
+        .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
+hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
+open(hp, 'w', encoding='utf-8').write(html)
+
+# ---- 프레임 렌더
+fr = os.path.join(a.out, 'fr'); shutil.rmtree(fr, ignore_errors=True); os.makedirs(fr)
+from playwright.sync_api import sync_playwright
+nf = int(DUR * a.fps)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+    pg.goto('file://' + hp); pg.wait_for_timeout(500)
+    for i in range(nf):
+        pg.evaluate(f'render({i / a.fps})')
+        pg.screenshot(path=os.path.join(fr, f'{i:04d}.jpg'), type='jpeg', quality=88)
+    pg.evaluate(f'render({T_INTRO + 0.6})')
+    pg.screenshot(path=os.path.join(a.out, 'cover.jpg'), type='jpeg', quality=90)
+    b.close()
+
+mp4 = os.path.join(a.out, 'reel.mp4')
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(a.fps), '-i', os.path.join(fr, '%04d.jpg'),
+                '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
+                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', str(a.fps),
+                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', mp4], check=True)
+shutil.rmtree(fr, ignore_errors=True)
+
+lines = '\n'.join(f'{k+1}. {it["n"]} — {it["p"]}' for k, it in enumerate(items))
+caption = (f'📅 {DATE} 쿠팡 골드박스 · 오늘 밤 12시 마감\n\n{lines}\n\n'
+           '👉 링크는 댓글에 "내시간에" 남겨주시면 DM으로 보내드려요\n'
+           '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
+           '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n'
+           '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에')
+meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'made': now.isoformat(), 'caption': caption,
+        'items': [{'id': it['id'], 'n': it['n'], 'p': it['p'], 'l': it['l']} for it in pick]}
+json.dump(meta, open(os.path.join(a.out, 'reel.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('완성', mp4, f'{DUR:.1f}초', len(items), '개')

@@ -1,0 +1,27 @@
+name: 인스타 댓글 '내시간에' → 링크 DM (10분마다)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  dm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: 기록 받기
+        run: git clone -q --depth 1 -b data-reels "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rd || echo "아직 릴스가 없어요"
+      - name: 댓글 확인하고 DM 보내기
+        if: ${{ hashFiles('rd/state.json') != '' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python3 tools/ig.py dm --state rd/state.json
+          cd rd && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && (git commit -qm "dm $(date -u +%FT%H%M)" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
