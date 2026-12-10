@@ -153,12 +153,12 @@ JS = """<script>
     });
   }
   tick();setInterval(tick,30000);
-  var b=document.getElementById('kcopy'),ta=document.getElementById('ktext');
-  if(b&&ta){b.addEventListener('click',function(){
+  document.querySelectorAll('.kc').forEach(function(b){var ta=document.getElementById(b.getAttribute('data-t')),lab=b.textContent;
+  if(ta){b.addEventListener('click',function(){
     ta.select();var ok=false;
     try{navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}
-    b.textContent='복사됐어요! 카톡방에 붙여넣기 하세요';setTimeout(function(){b.textContent='카톡방용 글 복사하기'},2500);if(navigator.vibrate)navigator.vibrate(30);
-  })}
+    b.textContent='복사됐어요! 카톡방에 붙여넣기 하세요';setTimeout(function(){b.textContent=lab},2500);if(navigator.vibrate)navigator.vibrate(30);
+  })}});
 })();
 </script>"""
 
@@ -193,7 +193,7 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>매일 한 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>아침·저녁 하루 두 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a></section>'
                 + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 매일 핫딜, 카톡으로 받기</b><span>무료 입장</span></a>' if where in ('hub', 'cat') else ''))
 
@@ -235,7 +235,7 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>하루 한 번 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>아침·저녁 하루 2번 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
@@ -344,7 +344,7 @@ def build_deals(H):
             if len(hub_items) >= 24:
                 break
     hub_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), x.get('pl', ''), x.get('hot', ''), '', f"{x.get('cn', '')} · {x.get('m', '')}", x.get('i', ''), rel='nofollow noopener') for x in hub_items]
-    gold = (D.get('gold') or {}).get('items', [])
+    gold = [x for x in (D.get('gold') or {}).get('items', []) if 'AFFTDP' not in x.get('l', '') and '체크인' not in x.get('n', '')]
     cp_all = gold
     cp_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', ('평소보다 ' + str(x['drop']) + '% 싸요') if (x.get('drop') or 0) >= 5 else '골드박스', '' if (x.get('drop') or 0) >= 5 else 'blue', x.get('m', '쿠팡'), x.get('i', '')) for x in gold[:12]]
     best_html = ''
@@ -377,6 +377,21 @@ def build_deals(H):
         lines += [f'{n}. [쿠팡 골드박스] {x["n"][:40]}', f'   {won(x["p"])}' + (f' (평소 {won(x["usual"])})' if x.get('usual') and x['usual'] > x['p'] else ''), f'   👉 {x["l"]}', '']
     lines += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ ' + CP_DIS, '※ ' + TOSS_DIS, '가격은 수시로 바뀌니 구매 전에 확인하세요.']
     ktext = '\n'.join(lines) if n else ''
+    # 저녁 글: 아침과 겹치지 않게 골드박스 뒷부분 + 카테고리 베스트 1위들 + 토스 내일 예고
+    ev = [f'🌙 저녁 생필품 핫딜 ({kdate(D.get("date", now.date().isoformat()))})', '']
+    m = 0
+    used = {x.get('l') for x in gold[:8]}
+    for x in [g for g in gold if g.get('l') not in used][:5]:
+        m += 1
+        ev += [f'{m}. [쿠팡 골드박스] {x["n"][:40]}', f'   {won(x["p"])}' + (f' (평소 {won(x["usual"])})' if x.get('usual') and x['usual'] > x['p'] else ''), f'   👉 {x["l"]}', '']
+    for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
+        if B['items'] and m < 9:
+            x = B['items'][0]; m += 1
+            ev += [f'{m}. [쿠팡 {B["name"]} 1위] {x["n"][:40]}', f'   {won(x["p"])}', f'   👉 {x["l"]}', '']
+    if toss_page:
+        ev += ['⏰ 토스 선착순 특가는 오늘 밤 12시에 새로 열려요', f'   👉 {toss_page}', '']
+    ev += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ ' + CP_DIS, '※ ' + TOSS_DIS, '가격은 수시로 바뀌니 구매 전에 확인하세요.']
+    etext = '\n'.join(ev) if m else ''
     total = D.get('total', 0)
     body = (f'<div class="dl">{banner(hub_items, tt, cp_all)}'
             + ((f'<section class="card" id="toss" style="border:2px solid #3182F6"><h2>🔥 토스 선착순 특가 <span style="font-size:13px;color:#3182F6;font-weight:800">가장 쌀 때가 많아요</span></h2><p class="sub">매일 밤 12시에 새로 열리는 한정 수량 특가예요. 생수·쌀·간식처럼 자주 사는 물건이 30일 최저가로 자주 올라와요. 가격은 토스 앱에서 보여요(휴대폰에서 누르면 바로 열려요).</p><p class="dl-note" style="margin:0 0 10px;color:#4E5968">※ {E(TOSS_DIS)}</p>'
@@ -399,12 +414,14 @@ def build_deals(H):
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
     kp = url_path(_ap) if _ap else None
-    kbody = ('<div class="dl"><section class="card kbox" style="margin-top:14px"><h2>오늘의 카톡방 글</h2>'
-             + (f'<p>아래 글을 원하는 대로 고친 뒤 버튼을 누르면 고친 그대로 복사돼요. ({E(when)} 기준)</p>' if ktext else '<p>아직 오늘 글이 없어요. 새벽에 가격을 모은 뒤 생겨요.</p>')
-             + (f'<button type="button" class="kbtn" id="kcopy" style="min-height:60px;font-size:18px">카톡방용 글 복사하기</button>'
+    def kbox(title, tid, txt):
+        if not txt:
+            return f'<section class="card kbox" style="margin-top:14px"><h2>{title}</h2><p>아직 글이 없어요. 새벽에 가격을 모은 뒤 생겨요.</p></section>'
+        return (f'<section class="card kbox" style="margin-top:14px"><h2>{title}</h2><p>원하는 대로 고친 뒤 버튼을 누르면 고친 그대로 복사돼요. ({E(when)} 기준)</p>'
+                f'<button type="button" class="kbtn kc" data-t="{tid}" style="min-height:60px;font-size:18px">{title} 복사하기</button>'
                 f'<a class="kbtn ghost" href="kakaotalk://launch">카카오톡 열기</a>'
-                f'<textarea id="ktext" aria-label="카톡방용 글 (고쳐서 복사할 수 있어요)" style="min-height:420px">{E(ktext)}</textarea>' if ktext else '')
-             + '</section></div>')
+                f'<textarea id="{tid}" aria-label="{title}" style="min-height:380px">{E(txt)}</textarea></section>')
+    kbody = '<div class="dl">' + kbox('아침 글', 'ktext', ktext) + kbox('저녁 글', 'etext', etext) + '</div>'
     if kp: write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
     urls.insert(0, hub)
     return urls
