@@ -172,7 +172,7 @@ def build_deals(H):
     live = bool(D.get('cats'))
     when = kdate(D.get('date', ''), D.get('time', '')) if live else ''
     now = datetime.datetime.now(KST)
-    hub = url_path('핫딜')
+    hub = '/'
     urls = []
 
     def img(src, alt=''):
@@ -333,7 +333,7 @@ def build_deals(H):
                 {'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': x['n'], 'image': x.get('i') or None,
                  'offers': {'@type': 'Offer', 'price': x['p'], 'priceCurrency': 'KRW', 'url': x['l']}}} for i, x in enumerate(ups[:10])]})
         index_ok = live and cc.get('n', 0) >= 10
-        write(p, page(title, desc, p, body, crumbs=[('내시간에', '/'), ('생필품 핫딜', hub), (c['name'], p)], jsonld=ld,
+        write(p, page(title, desc, p, body, crumbs=[('생필품 핫딜', hub), (c['name'], p)], jsonld=ld,
                       extra_head=OG + CSS, noindex=not index_ok, scripts=JS))
         if index_ok:
             urls.append(p)
@@ -393,9 +393,9 @@ def build_deals(H):
             + (f'<section class="card kbox" id="share"><h2>단톡방·카톡에 공유하기</h2><p>오늘 핫딜을 카톡에 맞게 정리했어요. 복사해서 붙여넣기만 하면 돼요.</p><textarea id="ktext" readonly aria-label="카톡방용 글">{E(ktext)}</textarea><button type="button" class="kbtn" id="kcopy">카톡방용 글 복사하기</button></section>' if ktext else '')
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 네이버 쇼핑 가격은 네이버 검색 API 결과예요.</p></div>')
-    write(hub, page('생필품 핫딜 - 생수·라면·물티슈 오늘 최저가 모음 | 내시간에',
+    write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
                     f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 싼 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
-                    hub, body, crumbs=[('내시간에', '/'), ('생필품 핫딜', hub)], jsonld=[H['faq_ld'](HUB_FAQ)], extra_head=OG + CSS, scripts=JS))
+                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS, scripts=JS))
     urls.insert(0, hub)
     return urls
 

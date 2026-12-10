@@ -151,10 +151,13 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('홈', '/'), ('핫딜', '/핫딜/'), ('혼자 고치기', '/고치기/'), ('비교·계산', '/비교/'), ('생활 정보', '/정보/')]
+GNB = [('핫딜', '/'), ('우리동네 업체', '/우리동네/'), ('혼자 고치기', '/고치기/'), ('생활 정보', '/정보/')]
+GNB_ALSO = {'/': ['/핫딜/'], '/우리동네/': ['/자동차정비/', '/안내/', '/아파트/', '/음식점/', '/요청/']}
 
 def gnb(path):
-    cur = max((u for _, u in GNB if path == u or (u != '/' and path.startswith(u))), key=len, default='/' if path == '/' else '')
+    def hit(u):
+        return path == u or (u != '/' and path.startswith(u)) or any(path.startswith(a) for a in GNB_ALSO.get(u, []))
+    cur = next((u for _, u in sorted(GNB, key=lambda x: -len(x[1])) if hit(u)), '')
     return ''.join(f'<a href="{E(u)}"' + (' class="on" aria-current="page"' if u == cur else '') + f'>{E(n)}</a>' for n, u in GNB)
 
 def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noindex=False, scripts=''):
@@ -194,7 +197,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><div class="top-r"><a class="top-ic" href="/#q" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(url_path('핫딜'))}">오늘의 핫딜</a></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><div class="top-r"><a class="top-ic" href="/우리동네/#q" aria-label="업체·생활 문제 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>카톡 핫딜방</a></div></div></header>
 <main>
 {crumb_html}
 {body}
@@ -1328,7 +1331,7 @@ def home(regions_count, region_centers, guides):
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
     body = f'''<section class="hero home"><h1>고장 났을 때,<br><span class="hl">혼자 고치고 똑똑하게</span> 사세요</h1><p class="lead">수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·차 배터리 방전처럼 자주 생기는 문제를 원인 확인 → 혼자 고치는 순서 → 딱 맞는 물건까지 한 번에 정리했어요. 혼자 안 되면 동네 업체에 바로 전화하세요.</p></section>
 <section class="card"><a class="v-home" href="/%EC%A0%95%EB%B3%B4/%EC%A7%80%EA%B8%88-%EB%AC%B8-%EC%97%B0-%EA%B0%80%EA%B9%8C%EC%9A%B4-%EA%B3%B3-%EC%B0%BE%EA%B8%B0/"><span class="v-mi" aria-hidden="true">🌙</span><span><b>밤·주말에 문 연 곳 찾기</b><span>상황만 고르면 병원·약국·업체 연락처와 순서를 바로 알려 드려요</span></span></a></section>
-<section class="card"><a class="v-home" href="{E(url_path('핫딜'))}"><span class="v-mi" aria-hidden="true">🔥</span><span><b>오늘의 생필품 핫딜</b><span>생수·라면·물티슈를 1L당·1봉당 가격으로 매일 비교해요</span></span></a>{(f'<a class="btn wide" style="margin-top:10px;background:#FEE500;color:#191919;font-weight:800" href="{E(CFG["kakao_room_url"])}" target="_blank" rel="noopener">💬 매일 핫딜 카톡으로 받기 (무료)</a>') if CFG.get('kakao_room_url') else ''}</section>
+<section class="card"><a class="v-home" href="/"><span class="v-mi" aria-hidden="true">🔥</span><span><b>오늘의 생필품 핫딜</b><span>생수·라면·물티슈를 1L당·1봉당 가격으로 매일 비교해요</span></span></a>{(f'<a class="btn wide" style="margin-top:10px;background:#FEE500;color:#191919;font-weight:800" href="{E(CFG["kakao_room_url"])}" target="_blank" rel="noopener">💬 매일 핫딜 카톡으로 받기 (무료)</a>') if CFG.get('kakao_room_url') else ''}</section>
 <section class="card"><h2>지금(겨울) 많이 찾는 문제</h2><div class="fxs">{fx_w}</div></section>
 <section class="card"><h2>사계절 생활 문제</h2><div class="fxs">{fx_r}</div><a class="btn ghost wide" href="{E(url_path('고치기'))}">혼자 고치기 전체 보기</a></section>
 <section class="card"><h2>사기 전에 계산해 보세요</h2><a class="v-home" href="{E(url_path('비교', '공기청정기-5년-총비용'))}"><span class="v-mi" aria-hidden="true">🧮</span><span><b>공기청정기 5년 총비용 계산기</b><span>싸게 샀는데 필터값이 더 들 수도 있어요</span></span></a></section>
@@ -1354,7 +1357,8 @@ def home(regions_count, region_centers, guides):
 <script type="application/json" id="regions" data-src="/search.json">[]</script>'''
     open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': BASE + '/'}]
-    return '/', page('내시간에 - 고장 났을 때 혼자 고치는 법과 딱 맞는 물건 | 동네 업체까지', '수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·도어락·차 배터리 방전을 혼자 고치는 순서와 필요한 물건 고르는 법, 가전 총비용 계산기, 전국 동네 출장 수리 업체·정비소까지 한 번에.', '/', body, None, ld)
+    _hp = url_path('우리동네')
+    return _hp, page('우리동네 업체 - 고장 났을 때 혼자 고치는 법과 동네 출장 업체 | 내시간에', '수도 동파·보일러 에러·결로 곰팡이·하수구 막힘·도어락·차 배터리 방전을 혼자 고치는 순서와 필요한 물건 고르는 법, 가전 총비용 계산기, 전국 동네 출장 수리 업체·정비소까지 한 번에.', _hp, body, [('내시간에', '/'), ('우리동네 업체', _hp)], ld)
 
 # ---------------------------------------------------------------- write
 
@@ -2310,9 +2314,10 @@ def main():
     from deals_pages import build_deals
     urls += build_deals({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
                          'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG})
-    _hd = url_path('핫딜')
+    _hd = '/'
+    write(url_path('핫딜'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>내시간에 생필품 핫딜</title><link rel="canonical" href="{E(BASE)}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/"></head><body><a href="/">생필품 핫딜로 가기</a></body></html>')
     write(url_path('쇼핑'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생필품 핫딜로 옮겼어요</title><link rel="canonical" href="{E(abs_url(_hd))}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={E(_hd)}"></head><body><a href="{E(_hd)}">생필품 핫딜로 가기</a></body></html>')
-    p, h = home(rc, centers, guides); write(p, h); urls.insert(0, p)
+    p, h = home(rc, centers, guides); write(p, h); urls.append(p)
     for p, h in static_pages().items():
         write(p, h)
         if 'noindex' not in h: urls.append(p)
