@@ -61,10 +61,9 @@ def publish(a):
 
 
 def dm_text(info):
-    lines = [f"📅 {info['date']} 오늘의 특가 링크예요"]
+    lines = [f'💬 핫딜톡방 링크예요 (매일 아침·저녁 특가 올라와요)\n👉 {ROOM}', f"📅 {info['date']} 영상 속 상품 링크"]
     for k, it in enumerate(info['items']):
         lines.append(f"{k+1}. {it['n']} {it['p']}".rstrip() + f"\n{it['l']}")
-    lines.append(f'💬 매일 아침·저녁 특가 받는 카톡 핫딜방 👉 {ROOM}')
     lines.append(f'오늘 특가 한눈에 보기 👉 {SITE}')
     lines.append(info.get('dis', DIS))
     return '\n\n'.join(lines)
@@ -85,7 +84,7 @@ def dm(a):
             try:
                 call('POST', f'{uid}/messages', recipient=json.dumps({'comment_id': c['id']}),
                      message=json.dumps({'text': dm_text(info)}, ensure_ascii=False))
-                call('POST', f"{c['id']}/replies", message='DM으로 상품 링크랑 카톡 핫딜방 링크 보내드렸어요 📩 (안 보이면 메시지 요청함을 확인해 주세요)')
+                call('POST', f"{c['id']}/replies", message='DM으로 핫딜톡방 링크 보내드렸어요 📩 (안 보이면 메시지 요청함을 확인해 주세요)')
                 sent += 1
             except SystemExit as e:
                 print('DM 실패', c['id'], e)
