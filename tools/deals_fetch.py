@@ -138,6 +138,35 @@ def cp_get(path, params):
         return None
 
 
+def cp_post(path, body):
+    global CP_CALLS
+    if FIXTURE:
+        return None
+    ak, sk = os.environ.get('COUPANG_ACCESS_KEY'), os.environ.get('COUPANG_SECRET_KEY')
+    if not (ak and sk) or CP_CALLS >= CP_MAX:
+        return None
+    CP_CALLS += 1
+    full = '/v2/providers/affiliate_open_api/apis/openapi/v1' + path
+    dt = datetime.datetime.now(datetime.timezone.utc).strftime('%y%m%dT%H%M%SZ')
+    sig = hmac.new(sk.encode(), (dt + 'POST' + full).encode(), hashlib.sha256).hexdigest()
+    req = urllib.request.Request('https://api-gateway.coupang.com' + full, data=json.dumps(body).encode(), method='POST',
+                                 headers={'Authorization': f'CEA algorithm=HmacSHA256, access-key={ak}, signed-date={dt}, signature={sig}',
+                                          'Content-Type': 'application/json;charset=UTF-8'})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception as e:
+        print('쿠팡 호출을 건너뛰었어요:', path, e)
+        return None
+
+
+def orig_url(row):
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(row.get('l', '')).query)
+    u = 'https://www.coupang.com/vp/products/' + row['id']
+    if q.get('itemId') and q.get('vendorItemId'):
+        u += f"?itemId={q['itemId'][0]}&vendorItemId={q['vendorItemId'][0]}"
+    return u
+
+
 def cp_list(res):
     d = (res or {}).get('data')
     if isinstance(d, dict):
@@ -212,7 +241,7 @@ if hist['best'].get('d') != TODAY:
 
 # ---------------------------------------------------------------- 3) 품목 검색 (남은 호출 수만큼 돌아가며)
 n = len(CAT); ptr = hist.get('ptr', 0) % n; done = 0
-while CP_CALLS < CP_MAX and done < n:
+while CP_CALLS < CP_MAX - 2 and done < n:
     c = CAT[(ptr + done) % n]
     if hist['last'].get(c['slug'], {}).get('d') == TODAY:
         done += 1; continue
@@ -276,6 +305,34 @@ for c in CAT:
 out['total'] += len(hist['gold'].get('items', [])) + sum(len(v['items']) for v in hist['best'].get('cats', {}).values())
 hist['hot'][TODAY] = sorted(set(hist['hot'].get(TODAY, []) + today_hot))
 out['hub'].sort(key=lambda x: -x['s'])
+
+# 카톡·첫 화면에 쓰는 상품은 짧은 쿠팡 링크로 (link.coupang.com/a/…)
+SH = hist.setdefault('short', {})
+want = [x for x in out['hub']] + hist['gold'].get('items', [])[:14] + [x for B in hist['best'].get('cats', {}).values() for x in B['items'][:6]]
+need = []
+for x in want:
+    if x.get('id') and x['id'] not in SH and x['id'] not in [y['id'] for y in need]:
+        need.append(x)
+for i in range(0, min(len(need), 40), 20):
+    chunk = need[i:i + 20]
+    res = cp_post('/deeplink', {'coupangUrls': [orig_url(x) for x in chunk]})
+    if not res:
+        break
+    by = {d.get('originalUrl'): d.get('shortenUrl') for d in (res.get('data') or []) if d.get('shortenUrl')}
+    for x in chunk:
+        if by.get(orig_url(x)):
+            SH[x['id']] = by[orig_url(x)]
+def use_short(rows):
+    for x in rows:
+        if x.get('id') in SH:
+            x['l'] = SH[x['id']]
+use_short(out['hub']); use_short(hist['gold'].get('items', []))
+for B in hist['best'].get('cats', {}).values():
+    use_short(B['items'])
+for c_ in out['cats'].values():
+    use_short(c_.get('items', []))
+live_ids = set(hist['items'])
+hist['short'] = {k: v for k, v in SH.items() if k in live_ids}
 
 # 오래된 기록 정리
 for pid in list(hist['items']):
