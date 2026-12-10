@@ -41,7 +41,7 @@ if len(fresh) < 4:
     fresh = cands
 pick = (fresh[4:8] if a.slot == 'pm' and len(fresh) >= 8 else fresh[:4])
 if MODE == 'toss':
-    tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': 0, 'l': t['url'], 'i': t['img'], 'r': False,
+    tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
     pick = tl[4:8] if a.slot == 'pm' and len(tl) >= 8 else tl[:4]
 if len(pick) < 3:
@@ -74,7 +74,8 @@ def short(n, k=22):
     return n if len(n) <= k else n[:k - 1] + '…'
 
 
-items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'img': img64(it['i'], k), 'rocket': it.get('r'),
+items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{it['was']:,}원" if it.get('was', 0) > it['p'] > 0 else ''),
+          'off': (round((1 - it['p'] / it['was']) * 100) if it.get('was', 0) > it['p'] > 0 else 0), 'img': img64(it['i'], k), 'rocket': it.get('r'),
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
 if MODE == 'toss':
@@ -99,15 +100,16 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .hook .a{font-size:128px;font-weight:900;line-height:1.1}
 .hook .b{font-size:128px;font-weight:900;line-height:1.1;color:#ffe76a}
 .hook .c{margin-top:60px;display:inline-block;background:#f04452;font-size:60px;font-weight:900;padding:16px 40px;border-radius:24px;transform:rotate(-3deg)}
-.card{position:absolute;left:80px;right:80px;top:0;height:960px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
+.card{position:absolute;left:80px;right:80px;top:0;height:990px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
 .card .im{height:560px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
 .card .no{position:absolute;left:40px;top:40px;background:#191f28;color:#fff;font-size:52px;font-weight:900;padding:8px 30px;border-radius:999px}
 .card .rk{position:absolute;right:40px;top:40px;background:#3b49df;color:#fff;font-size:44px;font-weight:800;padding:10px 26px;border-radius:999px}
-.card .nm{padding:0 50px;font-size:58px;font-weight:800;line-height:1.18;height:150px;overflow:hidden;word-break:keep-all}
+.card .nm{padding:0 50px;font-size:56px;font-weight:800;line-height:1.18;height:136px;overflow:hidden;word-break:keep-all}
+.card .pr .of{color:#f04452;margin-right:18px}.card .pr s{font-size:50px;color:#8b95a1;margin-left:18px;font-weight:700;letter-spacing:-1px}
 .card .tp{padding:6px 50px 0;font-size:62px;font-weight:900;color:#3182f6}
 .card .rt{padding:0 50px;font-size:40px;font-weight:700;color:#4e5968;letter-spacing:-1px}
 .card .lw{position:absolute;left:40px;top:120px;background:#f04452;color:#fff;font-size:44px;font-weight:900;padding:8px 26px;border-radius:999px}
-.card .pr{padding:10px 50px 0;font-size:120px;font-weight:900;color:#f04452;letter-spacing:-4px}
+.card .pr{padding:0 50px;font-size:110px;line-height:1.1;font-weight:900;color:#f04452;letter-spacing:-4px}
 .out{text-align:center;padding-top:0}
 .out .m{width:300px;height:300px;border-radius:50%;margin:0 auto 40px;background:#fff center/cover}
 .out .q{font-size:86px;font-weight:900;line-height:1.25}
@@ -147,8 +149,8 @@ for k, it in enumerate(items):
 {'<div class="rk">로켓배송</div>' if it['rocket'] else ('<div class="rk">선착순 특가</div>' if MODE == 'toss' else '')}
 {'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
 <div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
-{f'<div class="pr">{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 링크에서 공개</div>'}
-{f'<div class="rt">★ {it["rating"][0]} · 후기 {it["rating"][1]}개</div>' if it.get('rating') else ''}</div></div>''')
+{f'<div class="pr">' + (f'<span class="of">{it["off"]}%</span>' if it['off'] else '') + f'{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 링크에서 공개</div>'}
+{('<div class="rt">' + (f'<s>{it["was"]}</s> · ' if it['was'] else '') + (f'★ {it["rating"][0]} · 후기 {it["rating"][1]}개' if it.get('rating') else '') + '</div>') if (it['was'] or it.get('rating')) else ''}</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
