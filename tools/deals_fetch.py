@@ -46,6 +46,9 @@ def counts(t, units=PACK_UNITS):
     """묶음 수: 'x' 곱하기가 있으면 서로 다른 숫자를 곱하고, 없으면 가장 큰 개수"""
     cs = [int(n) for n, u in RE_CNT.findall(t) if u in units and 0 < int(n) <= 1000]
     ms = [int(n) for n in RE_MUL.findall(t) if 0 < int(n) <= 200]
+    if '+' in t and len(cs) >= 2 and not ms:  # '신라면 5봉 + 안성탕면 5봉', '12p + 12p'
+        tot = sum(cs)
+        return tot if tot <= 2000 else None
     if ms:
         tot = 1
         for v in dict.fromkeys(cs + ms):
@@ -80,7 +83,7 @@ def parse_amount(title, unit):
         if not RE_CNT.search(t) and not RE_MUL.search(t):
             return None  # 이름에 개수가 없으면 단위 가격을 내지 않아요
         c = counts(t)
-        return c if c and c > 0 else None
+        return c if c and c > 1 else None  # '1세트·1박스'처럼 1개면 단위 가격을 내지 않아요
     if unit == 'sheet':
         ss = [int(n) for n, u in RE_CNT.findall(t) if u in ('매', '매입') and 5 <= int(n) <= 3000]
         if not ss:
