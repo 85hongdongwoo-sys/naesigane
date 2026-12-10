@@ -414,6 +414,7 @@ def build_deals(H):
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
     kp = url_path(_ap) if _ap else None
+    print('방장 페이지:', ('있음 len=%d h=%s' % (len(_ap), __import__('hashlib').sha1(_ap.encode()).hexdigest()[:8])) if _ap else '없음')
     def kbox(title, tid, txt):
         if not txt:
             return f'<section class="card kbox" style="margin-top:14px"><h2>{title}</h2><p>아직 글이 없어요. 새벽에 가격을 모은 뒤 생겨요.</p></section>'
