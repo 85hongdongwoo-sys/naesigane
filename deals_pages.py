@@ -170,7 +170,7 @@ def build_deals(H):
     D = _load('data/deals/live/deals.json', {})
     toss = [t for t in _load('data/deals/toss.json', {'items': []}).get('items', []) if t.get('url')]
     room = (H['CFG'].get('kakao_room_url') or '').strip()
-    live = bool(D.get('cats'))
+    live = bool(D.get('total'))
     when = kdate(D.get('date', ''), D.get('time', '')) if live else ''
     now = datetime.datetime.now(KST)
     hub = '/'
