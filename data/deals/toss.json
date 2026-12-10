@@ -2,17 +2,6 @@
  "_note": "직접 고른 토스쇼핑 특가. url=토스쇼핑 '쉐어링크 공유하기'로 만든 링크(일반 공유 링크는 수수료가 안 생겨요), price=판매가, was=원래 가격(없으면 빼도 돼요), up=단위 가격, per_label=단위(예: 1L당), ends=마감 시각(한국 시간, 예: 2026-12-11T23:59:00+09:00), img=상품 사진 주소(없으면 빼도 돼요). 마감 하루 지나면 자동으로 안 보여요.",
  "items": [
   {
-   "name": "프로프룻 국내산 골드키위, 특대과, 2kg, 1박스",
-   "url": "https://toss.shopping/_m/Hd4lYa4C",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-27%2F5b372bdf-d229-49e8-8418-4e181bc6fd96.png",
-   "rating": [
-    "4.2",
-    "3,384"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
    "name": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개",
    "url": "https://toss.shopping/_m/7edcpaSl",
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-30%2F6919a14f-e1fa-4202-bc7d-63d2cbf518a7.png",
@@ -21,73 +10,24 @@
     "25,526"
    ],
    "low": true,
-   "ends": "2026-12-11T23:59:59+09:00"
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 4600,
+   "was": 59800,
+   "views": "14만"
   },
   {
-   "name": "대한민국농수산 착한감자탕, 3kg, 1개",
-   "url": "https://toss.shopping/_m/JIx8X3ky",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYTYyY2Uz%2FQVBEb25jd2JIRW5ObXp5enczTWxFaTloTVR4enRqTWs4ZVExMDV4YTBvdGg.png",
-   "rating": [
-    "4.4",
-    "23,813"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
-   "name": "에브리워터 무라벨, 500ml, 80개",
-   "url": "https://toss.shopping/_m/xTbksEH1",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-25%2Fe3a52c6d-fae6-4fb6-a4e5-303ac00c2f1d.jpeg",
-   "rating": [
-    "4.8",
-    "2,098"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
-   "name": "밥클럽 아침밥, 210g, 36개",
-   "url": "https://toss.shopping/_m/Xuy4FXr5",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZTRjZGM2%2FQUpOdWdoNlVuSmxtZCthbDJrcTFqeWwva0RUTHEzVHl1YkJTU0tIZWFZdFc.png",
-   "rating": [
-    "4.6",
-    "5,585"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
-   "name": "고기중독 왕십리 칼집돼지 왕구이, 1kg, 2팩",
-   "url": "https://toss.shopping/_m/9d53TyWc",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-03-19%2Fafab400f-201c-4d79-9f4c-e5eda29d6f19.jpeg",
-   "rating": [
-    "4.5",
-    "2,340"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
-   "name": "실속밥상 싸래기쌀, 20kg, 1개",
-   "url": "https://toss.shopping/_m/xcGXupAk",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-01-30%2F597b18e3-e1cf-4591-8cb4-a105599845ee.png",
+   "name": "프로프룻 국내산 골드키위, 특대과, 2kg, 1박스",
+   "url": "https://toss.shopping/_m/Hd4lYa4C",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-27%2F5b372bdf-d229-49e8-8418-4e181bc6fd96.png",
    "rating": [
     "4.2",
-    "939"
+    "3,384"
    ],
    "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
-  },
-  {
-   "name": "셰프초이스 한돈 더 듬뿍 고기완자, 2kg, 1개",
-   "url": "https://toss.shopping/_m/7HJOUkum",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-23%2F15eb8e22-5e59-4f6e-ad49-deba79122459.png",
-   "rating": [
-    "4.7",
-    "592"
-   ],
-   "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 5830,
+   "was": 49900,
+   "views": "21만"
   },
   {
    "name": "Clear 한장씩 쏙쏙 뽑히는 키친타올, 100매, 3겹, 12팩",
@@ -98,7 +38,94 @@
     "5,682"
    ],
    "low": false,
-   "ends": "2026-12-11T23:59:59+09:00"
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 2000,
+   "was": 14900,
+   "views": "3만"
+  },
+  {
+   "name": "대한민국농수산 착한감자탕, 3kg, 1개",
+   "url": "https://toss.shopping/_m/JIx8X3ky",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYTYyY2Uz%2FQVBEb25jd2JIRW5ObXp5enczTWxFaTloTVR4enRqTWs4ZVExMDV4YTBvdGg.png",
+   "rating": [
+    "4.4",
+    "23,813"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 6900,
+   "was": 38900,
+   "views": "8만"
+  },
+  {
+   "name": "고기중독 왕십리 칼집돼지 왕구이, 1kg, 2팩",
+   "url": "https://toss.shopping/_m/9d53TyWc",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-03-19%2Fafab400f-201c-4d79-9f4c-e5eda29d6f19.jpeg",
+   "rating": [
+    "4.5",
+    "2,340"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 9900,
+   "was": 49900,
+   "views": "3만"
+  },
+  {
+   "name": "에브리워터 무라벨, 500ml, 80개",
+   "url": "https://toss.shopping/_m/xTbksEH1",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-25%2Fe3a52c6d-fae6-4fb6-a4e5-303ac00c2f1d.jpeg",
+   "rating": [
+    "4.8",
+    "2,098"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 7340,
+   "was": 29000,
+   "views": "5만"
+  },
+  {
+   "name": "셰프초이스 한돈 더 듬뿍 고기완자, 2kg, 1개",
+   "url": "https://toss.shopping/_m/7HJOUkum",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-23%2F15eb8e22-5e59-4f6e-ad49-deba79122459.png",
+   "rating": [
+    "4.7",
+    "592"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 11310,
+   "was": 25900,
+   "views": "4만"
+  },
+  {
+   "name": "실속밥상 싸래기쌀, 20kg, 1개",
+   "url": "https://toss.shopping/_m/xcGXupAk",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-01-30%2F597b18e3-e1cf-4591-8cb4-a105599845ee.png",
+   "rating": [
+    "4.2",
+    "939"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 17165,
+   "was": 33000,
+   "views": "2만"
+  },
+  {
+   "name": "밥클럽 아침밥, 210g, 36개",
+   "url": "https://toss.shopping/_m/Xuy4FXr5",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZTRjZGM2%2FQUpOdWdoNlVuSmxtZCthbDJrcTFqeWwva0RUTHEzVHl1YkJTU0tIZWFZdFc.png",
+   "rating": [
+    "4.6",
+    "5,585"
+   ],
+   "low": false,
+   "ends": "2026-12-11T23:59:59+09:00",
+   "price": 20900,
+   "was": 39900,
+   "views": "2만"
   }
  ],
  "date": "2026-12-11"
