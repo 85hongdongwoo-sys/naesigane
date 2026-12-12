@@ -462,6 +462,11 @@ def build_deals(H):
     kbody = '<div class="dl">' + kbox('아침 글', 'ktext', ktext) + kbox('저녁 글', 'etext', etext) + '</div>'
     if kp: write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
     # ------------------------------------------------ 카테고리 페이지 (생필품 · 먹거리 · 차량용품)
+    def gchips(cur):
+        return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
+            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
+            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {n}</a>'
+            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'), ('🚗', '차량용품'))) + '</nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -480,7 +485,7 @@ def build_deals(H):
         gfaq = [(f'{gname} 최저가는 어떻게 비교해요?', f'{short} 같은 {gname} {len(gcats)}가지를 품목마다 1L당·1롤당·1매당처럼 단위 가격으로 바꿔 비교해요. 용량이 달라도 어느 쪽이 진짜 싼지 한눈에 보여요.'),
                 (f'{gname} 가격은 언제 바뀌어요?', '매일 새벽 쿠팡 가격을 다시 확인해요. 품목 페이지마다 마지막으로 확인한 날짜와 시간을 적어 둬요. 구매 직전에는 판매 페이지 가격을 한 번 더 확인하세요.'),
                 (f'{gname} 특가를 놓치지 않으려면요?', '매일 낮 12시·저녁 8시·밤 10시에 카톡 핫딜방으로 오늘 가장 싼 상품을 보내 드려요. 토스 선착순 특가는 밤 12시에 새로 열려요.')]
-        gbody = (f'<div class="dl"><section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{E(longd)}를 매일 단위 가격으로 비교해 평소보다 싼 것만 골랐어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+        gbody = (f'<div class="dl">{gchips(gname)}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{E(longd)}를 매일 단위 가격으로 비교해 평소보다 싼 것만 골랐어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + (f'<section class="card"><h2>지금 평소보다 싼 {gname}</h2><p class="sub">지난 가격 기록보다 확실히 내려간 상품이에요. {E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
                  + room_btn('hub')
                  + f'<section class="card"><h2>{gname} 품목별 최저가 {len(gcats)}가지</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(tiles_g)}</div></section>'
@@ -500,7 +505,7 @@ def build_deals(H):
         cfaq = [('차량용품은 어디서 사는 게 싸요?', '와이퍼·엔진오일·방향제처럼 규격이 정해진 소모품은 온라인이 대체로 싸요. 내 차 연식과 규격(와이퍼 길이, 오일 점도)을 먼저 확인하고 같은 규격끼리 가격을 비교하세요.'),
                 ('와이퍼는 얼마나 자주 바꿔요?', '보통 6개월~1년이에요. 유리에 줄무늬가 남거나 소리가 나면 바꿀 때예요. 운전석과 조수석 길이가 다르니 차종별 규격표를 확인하세요.'),
                 ('겨울에 꼭 챙길 차량용품은요?', '배터리가 약해지는 계절이라 점프스타터, 성에 제거용 스크래퍼, 김서림 방지제가 있으면 든든해요.')]
-        cbody = (f'<div class="dl"><section class="card"><h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+        cbody = (f'<div class="dl">{gchips("차량용품")}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + cards + room_btn('hub') + H['faq_html'](cfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
         write(cp_, page('차량용품 최저가 - 와이퍼·엔진오일·블랙박스·방향제 고르는 법 | 내시간에',
                         '와이퍼, 엔진오일, 블랙박스, 차량용 방향제, 휴대폰 거치대, 점프스타터 등 차량용품 고르는 기준과 쿠팡 최저가를 한 곳에서 확인하세요.',
