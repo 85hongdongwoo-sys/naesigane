@@ -13,6 +13,9 @@ HOSTS = ['https://graph.facebook.com/v25.0', 'https://graph.instagram.com/v25.0'
 IG_ID_DEFAULT = '17841432355957721'           # @naesigane
 TOKEN = os.environ.get('IG_TOKEN', '').strip()
 KEY = '내시간에'
+KEYS = ('내시간에', '득템', '링크')
+import re as _re
+NUMQ = _re.compile(r'^[1-9]\s*번?$')
 SITE = 'https://naesigane.co.kr/'
 ROOM = 'https://open.kakao.com/o/grwpTR0i'
 DIS = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
@@ -94,7 +97,8 @@ def dm(a):
     for mid, info in recent:
         res = call('GET', f'{mid}/comments', fields='id,text,username,timestamp', limit='50')
         for c in res.get('data', []):
-            if c['id'] in done or KEY not in c.get('text', '').replace(' ', ''):
+            _t = c.get('text', '').replace(' ', '').strip()
+            if c['id'] in done or not (any(k in _t for k in KEYS) or NUMQ.match(_t)):
                 continue
             try:
                 call('POST', f'{uid}/messages', recipient=json.dumps({'comment_id': c['id']}),

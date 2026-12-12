@@ -42,12 +42,13 @@ for it in (D.get('gold') or {}).get('items', []):
 fresh = [c for c in cands if c['id'] not in used]
 if len(fresh) < 4:
     fresh = cands
-pick = (fresh[4:8] if a.slot == 'pm' and len(fresh) >= 8 else fresh[:4])
+pick = (fresh[3:6] if a.slot == 'pm' and len(fresh) >= 6 else fresh[6:9] if a.slot == 'nt' and len(fresh) >= 9 else fresh[:3])
 if MODE == 'toss':
     tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
     tl = [t for t in tl if t['id'] not in used] or tl   # 이미 올린 상품은 건너뜀
-    pick = tl[:4]
+    tl.sort(key=lambda t: -((1 - t['p'] / t['was']) if t['was'] > t['p'] > 0 else 0))   # 할인율 큰 순
+    pick = tl[:3] if a.slot in ('am', 'nt') else (tl[3:6] or tl[:3])
     if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
         g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
 if len(pick) < 3:
@@ -58,6 +59,8 @@ def img64(url, i):
     if a.noimg:
         return ''
     p = os.path.join(a.out, f'p{i}.jpg')
+    if os.path.exists(url):                                  # 시험용 로컬 그림
+        return 'data:image/jpeg;base64,' + base64.b64encode(open(url, 'rb').read()).decode()
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=20) as r, open(p, 'wb') as f:
@@ -83,58 +86,60 @@ def short(n, k=22):
 items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{it['was']:,}원" if it.get('was', 0) > it['p'] > 0 else ''),
           'off': (int((1 - it['p'] / it['was']) * 100) if it.get('was', 0) > it['p'] > 0 else 0), 'img': img64(it['i'], k), 'rocket': it.get('r'),
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
-HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요'), 'nt': ('마감 임박', '마지막 찬스')}
-if MODE == 'toss':
-    HOOKS = {'am': ('하루만 열리는', '선착순 특가'), 'pm': ('오늘 밤 12시', '특가 끝나요'),
-             'nt': ('마감 2시간 전', '마지막 기회'), 'g1': ('밤 12시면', '가격 원위치'), 'g2': ('지갑이', '웃는 시간')}
-    _off = max([it.get('off', 0) for it in items] + [0])
-    if _off: HOOKS['g0'] = (f'{_off}% 할인', '실화예요?')
-h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
+_offs = [it.get('off', 0) for it in items]
+_n = len(items)
+if _offs and min(_offs) >= 50:
+    h1, h2 = '나만 몰랐던', f'반값 생필품 {_n}가지'
+elif MODE == 'toss':
+    h1, h2 = '밤 12시면 끝나는', f'선착순 특가 {_n}가지'
+else:
+    h1, h2 = '쿠팡 오늘만', f'특가템 {_n}가지'
+
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
 _gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'grandpa_profile_480.jpg')
 if a.intro and os.path.exists(_gp):
     masc = _gp
 masc64 = ('data:image/jpeg;base64,' if masc.endswith('.jpg') else 'data:image/png;base64,') + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
 
-T_INTRO, T_ITEM, T_OUT = 2.4, 2.3, 3.0
+T_INTRO, T_ITEM, T_OUT = (0.0 if a.intro and os.path.exists(a.intro) else 1.8), 2.7, 3.0
+KW = '득템'
 DUR = T_INTRO + T_ITEM * len(items) + T_OUT
 
 html = r'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
- background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 45%,#7a5cff 100%);color:#fff;letter-spacing:-2px}
-.top{position:absolute;left:0;right:0;top:170px;text-align:center}
-.date{display:inline-block;background:#fff;color:#1d2a8f;font-weight:900;font-size:84px;padding:14px 44px;border-radius:999px}
-.dl{margin-top:30px;font-size:58px;font-weight:800;color:#ffe76a}
-.timer{margin-top:6px;font-size:150px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 8px 0 rgba(0,0,0,.25)}
-.sc{position:absolute;left:0;right:0;top:710px;bottom:260px;display:none}
-.hook{text-align:center;padding-top:120px}
-.hook .a{font-size:128px;font-weight:900;line-height:1.1}
-.hook .b{font-size:128px;font-weight:900;line-height:1.1;color:#ffe76a}
-.hook .c{margin-top:60px;display:inline-block;background:#f04452;font-size:60px;font-weight:900;padding:16px 40px;border-radius:24px;transform:rotate(-3deg)}
-.card{position:absolute;left:80px;right:80px;top:0;height:1070px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
-.card .im{height:560px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
-.card .no{position:absolute;left:40px;top:40px;background:#191f28;color:#fff;font-size:52px;font-weight:900;padding:8px 30px;border-radius:999px}
-.card .rk{position:absolute;right:40px;top:40px;background:#3b49df;color:#fff;font-size:44px;font-weight:800;padding:10px 26px;border-radius:999px}
-.card .nm{padding:0 50px;font-size:56px;font-weight:800;line-height:1.18;height:136px;overflow:hidden;word-break:keep-all}
-.card .pr .of{color:#f04452;margin-right:18px}.card .pr s{font-size:50px;color:#8b95a1;margin-left:18px;font-weight:700;letter-spacing:-1px}
-.card .tp{padding:6px 50px 0;font-size:62px;font-weight:900;color:#3182f6}
-.card .rt{padding:0 50px;font-size:40px;font-weight:700;color:#4e5968;letter-spacing:-1px}
-.card .lw{position:absolute;left:40px;top:120px;background:#f04452;color:#fff;font-size:44px;font-weight:900;padding:8px 26px;border-radius:999px}
-.card .pr{padding:0 50px;font-size:110px;line-height:1.1;font-weight:900;color:#f04452;letter-spacing:-4px}
-.out{text-align:center;padding-top:0}
-.out .m{width:300px;height:300px;border-radius:50%;margin:0 auto 40px;background:#fff center/cover}
-.out .q{font-size:86px;font-weight:900;line-height:1.25}
-.out .kw{display:inline-block;margin:36px 0 20px;background:#ffe76a;color:#191f28;font-size:150px;font-weight:900;padding:10px 60px;border-radius:40px}
-.out .s{font-size:64px;font-weight:800}
-.card .cm{position:absolute;left:0;right:0;bottom:0;height:96px;background:#ffe76a;color:#191f28;font-size:46px;font-weight:900;text-align:center;line-height:96px;letter-spacing:-1px}
-.bot{position:absolute;left:0;right:0;top:648px;text-align:center;font-size:30px;font-weight:700;opacity:.85;letter-spacing:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;background:#eef0ff;color:#191f28;letter-spacing:-2px}
+.st{-webkit-text-stroke:14px #000;paint-order:stroke fill;color:#fff}
+.chip{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;background:#191f28;color:#fff;font-size:44px;font-weight:800;padding:14px 34px;border-radius:999px;letter-spacing:-1px}
+.chip b{color:#ffe76a;font-variant-numeric:tabular-nums;margin-left:10px}
+.sc{position:absolute;left:0;right:0;top:0;bottom:0;display:none}
+.hook{background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 50%,#7a5cff 100%);text-align:center;padding-top:560px}
+.hook .a{font-size:120px;font-weight:900;line-height:1.15}
+.hook .b{font-size:150px;font-weight:900;line-height:1.15;color:#ffe76a}
+.it .ti{position:absolute;left:40px;right:40px;top:175px;text-align:center;font-size:86px;font-weight:900;line-height:1.15;word-break:keep-all}
+.it .no{display:inline-block;background:#ffe76a;color:#191f28;-webkit-text-stroke:0;border-radius:24px;padding:0 22px;margin-right:16px}
+.it .im{position:absolute;left:70px;right:70px;top:430px;height:940px;background:#fff center/contain no-repeat;border-radius:48px;box-shadow:0 24px 50px rgba(20,20,80,.18)}
+.it .of{position:absolute;right:40px;top:380px;width:250px;height:250px;border-radius:50%;background:#f04452;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-10deg);box-shadow:0 16px 30px rgba(120,0,20,.35)}
+.it .of b{font-size:92px;line-height:1}.it .of span{font-size:44px}
+.it .pr{position:absolute;left:0;right:0;top:1400px;text-align:center;font-size:170px;font-weight:900;line-height:1;letter-spacing:-6px}
+.it .was{position:absolute;left:0;right:0;top:1585px;text-align:center;font-size:58px;font-weight:800;color:#6b7684;letter-spacing:-1px}
+.it .was s{color:#8b95a1}
+.cm{position:absolute;left:60px;right:60px;bottom:90px;height:120px;border-radius:30px;background:#191f28;color:#fff;font-size:54px;font-weight:900;text-align:center;line-height:120px;letter-spacing:-1px}
+.cm em{font-style:normal;color:#ffe76a}
+.out{background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 50%,#7a5cff 100%);text-align:center;padding-top:330px;color:#fff}
+.out .m{width:280px;height:280px;border-radius:50%;margin:0 auto 14px;background:#fff center/cover;border:8px solid #fff}
+.out .q{margin-top:40px;font-size:92px;font-weight:900;line-height:1.2}
+.out .nums{margin-top:30px;font-size:80px;font-weight:900;color:#ffe76a}
+.out .kw{display:inline-block;margin:44px 0 26px;background:#ffe76a;color:#191f28;font-size:150px;font-weight:900;padding:6px 70px;border-radius:40px}
+.out .s{font-size:62px;font-weight:800}
+.out .k{margin-top:60px;font-size:46px;font-weight:700;opacity:.9}
+.bot{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:28px;font-weight:700;color:#8b95a1;letter-spacing:0}
 </style></head><body>
-<div class="top"><div class="date">__DATE__</div><div class="dl">오늘 밤 12시 마감까지</div><div class="timer" id="tm">--:--:--</div></div>
-<div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">__CHIP__</div></div>
+<div class="sc hook" id="s0"><div class="a st">__H1__</div><div class="b st">__H2__</div></div>
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>__MLABEL__
-<div class="q">이런 특가 하루 3번<br>카톡으로 받기</div><div class="kw">프로필 링크</div><div class="s">카톡 핫딜방 무료 입장</div></div>
+<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div><div class="nums st">__NUMS__</div>
+<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">매일 12·20·22시 반값템 · 카톡 핫딜방은 프로필 링크</div></div>
+<div class="chip" id="chip">⏰ 오늘 밤 12시 마감<b id="tm">--:--:--</b></div>
 <div class="bot">__BOT__</div>
 <script>
 const L0=__LEFT__, TI=__TI__, TT=__TT__, N=__N__;
@@ -145,30 +150,35 @@ window.render=function(t){
   let id='sx', lt=0;
   if(t<TI){id='s0';lt=t}else if(t<TI+TT*N){const k=Math.floor((t-TI)/TT);id='s'+(k+1);lt=t-TI-k*TT}else{lt=t-TI-TT*N}
   document.querySelectorAll('.sc').forEach(e=>{e.style.display=e.id===id?'block':'none'});
+  document.getElementById('chip').style.display=(id==='sx')?'none':'block';
   const e=document.getElementById(id);
-  const pop=Math.min(1,lt/0.22);                 // 들어올 때 톡 튀는 효과
-  const sc=0.86+0.14*(1-Math.pow(1-pop,3));
-  const zoom=1+0.03*lt;                           // 천천히 줌인
-  e.style.transform='scale('+(sc*zoom).toFixed(4)+')';
-  e.style.transformOrigin='50% 0%';
-  e.style.opacity=0.4+0.6*pop;
+  const pop=Math.min(1,lt/0.18);
+  const im=e.querySelector('.im'); if(im){im.style.transform='scale('+(1+0.05*lt/TT).toFixed(4)+')'}
+  const of=e.querySelector('.of'); if(of){const q=Math.min(1,Math.max(0,(lt-0.35)/0.2));of.style.transform='rotate(-10deg) scale('+(q<1?0.3+0.9*q:1)+')';of.style.opacity=q}
+  e.querySelectorAll('.ti,.pr,.q,.a,.b').forEach(x=>{x.style.transform='scale('+(0.9+0.1*(1-Math.pow(1-pop,3))).toFixed(4)+')'});
 };
-document.querySelectorAll('.nm').forEach(e=>{const sc=e.closest('.sc');sc.style.display='block';let f=58;while(e.scrollHeight>e.clientHeight+1&&f>30){f-=2;e.style.fontSize=f+'px'}sc.style.display='none'});
+document.querySelectorAll('.ti').forEach(e=>{const sc=e.closest('.sc');sc.style.display='block';let f=92;e.style.fontSize=f+'px';while(e.getBoundingClientRect().height>f*1.15*2+6&&f>56){f-=4;e.style.fontSize=f+'px'}sc.style.display='none'});
 render(0);
 </script></body></html>'''
+def _nick(n):
+    seg = [x.strip() for x in re.sub(r'\(.*?\)', '', n).split(',')]
+    w = seg[0].split()
+    head = (w[0] + ' ' + (w[-2] if w[-1] in ('맥스', '플러스', '세트', '프리미엄') or re.fullmatch(r'[A-Za-z0-9]+', w[-1]) else w[-1])) if len(w) > 2 else seg[0]
+    q = [x for x in seg[1:] if re.fullmatch(r'\d+(개|병|팩|봉|롤|입)', x) and not re.fullmatch(r'1(개|봉)', x)]
+    q = q or [x for x in seg[1:] if re.fullmatch(r'[\d.]+(kg|g|L|ml)', x)]
+    return (head + (' ' + q[0] if q else '')).strip()
 cards = []
 for k, it in enumerate(items):
-    cards.append(f'''<div class="sc" id="s{k+1}"><div class="card"><div class="no">{k+1}/{len(items)}</div>
-{'<div class="rk">로켓배송</div>' if it['rocket'] else ('<div class="rk">선착순 특가</div>' if MODE == 'toss' else '')}
-{'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
-<div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
-{f'<div class="pr">' + (f'<span class="of">{it["off"]}%</span>' if it['off'] else '') + f'{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 링크에서 공개</div>'}
-<div class="cm">프로필 링크 → <span style="color:#3b49df">카톡 핫딜방</span> 무료</div>
-{('<div class="rt">' + (f'<s>{it["was"]}</s> · ' if it['was'] else '') + (f'★ {it["rating"][0]} · 후기 {it["rating"][1]}개' if it.get('rating') else '') + '</div>') if (it['was'] or it.get('rating')) else ''}</div></div>''')
+    cards.append(f'''<div class="sc it" id="s{k+1}"><div class="ti st"><span class="no">{k+1}번</span>{_nick(it['n'])}</div>
+<div class="im" style="background-image:url('{it['img']}')"></div>
+{f'<div class="of"><b>{it["off"]}%</b><span>할인</span></div>' if it['off'] else ''}
+{f'<div class="pr st">{it["p"]}</div>' if it['p'] else '<div class="pr st" style="font-size:110px">가격은 링크에서</div>'}
+{('<div class="was">' + (f'평소 <s>{it["was"]}</s>' if it['was'] else '') + (' · ' if it['was'] and it.get('low') else '') + ('30일 최저가' if it.get('low') else '') + '</div>') if (it['was'] or it.get('low')) else ''}
+<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
-        .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
+        .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
-        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', '<div style="font-size:30px;opacity:.75;margin-top:-6px">진만수 할배 · 가상인물</div>' if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
+        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', '<div style="font-size:30px;opacity:.75">진만수 할배 · 가상인물</div>' if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
 open(hp, 'w', encoding='utf-8').write(html)
@@ -195,13 +205,13 @@ if INTRO:
     FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
     if not os.path.exists(FONT):
         FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
-    t1, t2 = '득템할배가 골라왔다', ('밤 12시 마감 특가' if MODE == 'toss' else '오늘의 특가')
+    t1, t2 = h1, h2
     dt = lambda txt, y, sz, col: (f"drawtext=fontfile={FONT}:text='{txt}':fontsize={sz}:fontcolor={col}:"
                                    f"borderw=10:bordercolor=black:x=(w-text_w)/2:y={y}")
-    vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 150, 84, 'white') + ',' + dt(t2, 260, 110, '0x22D3EE') +
+    vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 260, 110, 'white') + ',' + dt(t2, 400, 130, '0xFFE76A') +
           f",drawtext=fontfile={FONT}:text='진만수 할배 · 가상인물':fontsize=40:fontcolor=white@0.75:borderw=3:bordercolor=black@0.45:x=56:y=h-120")
     ib = os.path.join(a.out, 'intro.mp4')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.intro, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.intro, '-an', '-vf', vf, '-t', '3.2', '-c:v', 'libx264', '-preset', 'veryfast',
                     '-crf', '21', '-pix_fmt', 'yuv420p', ib], check=True)
     body = os.path.join(a.out, 'body.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(a.fps), '-i', os.path.join(fr, '%04d.jpg'),
@@ -228,21 +238,20 @@ lines = '\n'.join(f'{k+1}. {it["n"]}' + (f' — {it["p"]}' if it['p'] else '') f
 DIS = ('광고 · 이 게시물은 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss'
        else '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
 SRC = '하루만 열리는 선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
-caption = (('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO else '') + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
-           '🔔 이런 특가, 매일 하루 3번(12·20·22시) 카톡으로 받으세요 → 프로필 링크 눌러 카톡 핫딜방 무료 입장\n'
-           '👉 댓글에 "내시간에" 남기면 상품 링크도 DM으로 보내드려요\n\n'
+_ln = []
+for k, it in enumerate(items):
+    _ln.append(f'✔️ {k+1}번 {_nick(it["n"])}' + (f' — {it["p"]}' if it['p'] else '') + (f' (평소 {it["was"]}, {it["off"]}% 할인)' if it['was'] else ''))
+SRC = '선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
+caption = ((f'(광고) 👀 {h1} {h2}\n' + ('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO else '')) + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n'
+           '👇 댓글로 남겨 주세요 👇\n'
+           f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
+           f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'
+           + '\n'.join(_ln) + '\n\n'
+           '🔔 반값 넘게 쌀 때만 하루 3번(12·20·22시) 카톡으로 → 프로필 링크에서 카톡 핫딜방 무료 입장\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
-           + ('#선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #핫딜톡방 #내시간에' if MODE == 'toss'
-              else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
+           + ('#살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
+              else '#쿠팡추천템 #살림템 #생활꿀템 #꿀템추천 #쿠팡 #핫딜 #쿠팡골드박스 #득템'))
 
-# 스레드 글: 반말·위트·2줄
-def _nick(n):
-    seg = [x.strip() for x in re.sub(r'\(.*?\)', '', n).split(',')]
-    w = seg[0].split()
-    head = (w[0] + ' ' + (w[-2] if w[-1] in ('맥스', '플러스', '세트', '프리미엄') or re.fullmatch(r'[A-Za-z0-9]+', w[-1]) else w[-1])) if len(w) > 2 else seg[0]
-    q = [x for x in seg[1:] if re.fullmatch(r'\d+(개|병|팩|봉|롤|입)', x) and not re.fullmatch(r'1(개|봉)', x)]
-    q = q or [x for x in seg[1:] if re.fullmatch(r'[\d.]+(kg|g|L|ml)', x)]
-    return (head + (' ' + q[0] if q else '')).strip()
 _best = max(items, key=lambda x: x.get('off', 0))
 _nm = _nick(_best['n']); _pr = _best['p']; _off = _best.get('off', 0)
 import random as _r
