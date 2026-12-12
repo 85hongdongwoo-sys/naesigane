@@ -91,7 +91,10 @@ if MODE == 'toss':
     if _off: HOOKS['g0'] = (f'{_off}% 할인', '실화예요?')
 h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
-masc64 = 'data:image/png;base64,' + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
+_gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'grandpa_profile_480.jpg')
+if a.intro and os.path.exists(_gp):
+    masc = _gp
+masc64 = ('data:image/jpeg;base64,' if masc.endswith('.jpg') else 'data:image/png;base64,') + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
 
 T_INTRO, T_ITEM, T_OUT = 2.4, 2.3, 3.0
 DUR = T_INTRO + T_ITEM * len(items) + T_OUT
@@ -130,8 +133,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 <div class="top"><div class="date">__DATE__</div><div class="dl">오늘 밤 12시 마감까지</div><div class="timer" id="tm">--:--:--</div></div>
 <div class="sc hook" id="s0"><div class="a">__H1__</div><div class="b">__H2__</div><div class="c">__CHIP__</div></div>
 __CARDS__
-<div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>
-<div class="q">상품 링크 + 카톡 핫딜방<br>받고 싶으면 댓글에</div><div class="kw">내시간에</div><div class="s">남겨주세요 · DM으로 보내드려요</div></div>
+<div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>__MLABEL__
+<div class="q">이런 특가 하루 3번<br>카톡으로 받기</div><div class="kw">프로필 링크</div><div class="s">카톡 핫딜방 무료 입장</div></div>
 <div class="bot">__BOT__</div>
 <script>
 const L0=__LEFT__, TI=__TI__, TT=__TT__, N=__N__;
@@ -160,12 +163,12 @@ for k, it in enumerate(items):
 {'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
 <div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
 {f'<div class="pr">' + (f'<span class="of">{it["off"]}%</span>' if it['off'] else '') + f'{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 링크에서 공개</div>'}
-<div class="cm">댓글 <span style="color:#3b49df">내시간에</span> → 링크 DM + 카톡방</div>
+<div class="cm">프로필 링크 → <span style="color:#3b49df">카톡 핫딜방</span> 무료</div>
 {('<div class="rt">' + (f'<s>{it["was"]}</s> · ' if it['was'] else '') + (f'★ {it["rating"][0]} · 후기 {it["rating"][1]}개' if it.get('rating') else '') + '</div>') if (it['was'] or it.get('rating')) else ''}</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
-        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__LEFT__', str(left0))
+        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', '<div style="font-size:30px;opacity:.75;margin-top:-6px">진만수 할배 · 가상인물</div>' if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
 open(hp, 'w', encoding='utf-8').write(html)
@@ -226,8 +229,8 @@ DIS = ('광고 · 이 게시물은 제휴 마케팅 활동의 일환으로, 이�
        else '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
 SRC = '하루만 열리는 선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
 caption = (('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO else '') + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
-           '👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n'
-           '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
+           '🔔 이런 특가, 매일 하루 3번(12·20·22시) 카톡으로 받으세요 → 프로필 링크 눌러 카톡 핫딜방 무료 입장\n'
+           '👉 댓글에 "내시간에" 남기면 상품 링크도 DM으로 보내드려요\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #핫딜톡방 #내시간에' if MODE == 'toss'
               else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
