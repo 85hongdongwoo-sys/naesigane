@@ -442,6 +442,7 @@ def build_deals(H):
             + room_btn('hub')
             + (f'<section class="card"><h2>쿠팡 카테고리 베스트</h2><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
             + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
+            + '<section class="card"><h2>곧 열려요</h2><p>💄 올리브영 뷰티 특가 · 🇺🇸 아마존 직구(면세 범위 생활용품·차량용품) · ✈️ 여행 특가(항공·숙소)도 준비하고 있어요. 열리면 카톡 핫딜방에서 먼저 알려 드려요.</p></section>'
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
     write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
@@ -460,8 +461,67 @@ def build_deals(H):
                 f'<textarea id="{tid}" aria-label="{title}" style="min-height:380px">{E(txt)}</textarea></section>')
     kbody = '<div class="dl">' + kbox('아침 글', 'ktext', ktext) + kbox('저녁 글', 'etext', etext) + '</div>'
     if kp: write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
+    # ------------------------------------------------ 카테고리 페이지 (생필품 · 먹거리 · 차량용품)
+    GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
+              ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
+    for gname, gset, short, longd in GROUPS:
+        gp = url_path(gname)
+        gcats = [c for c in cat if c['group'] in gset]
+        hot_all, tiles_g = [], []
+        for c in gcats:
+            cc = (D.get('cats') or {}).get(c['slug']) or {}
+            hid = set(cc.get('hot', []))
+            for x in cc.get('items', []):
+                if x['id'] in hid:
+                    hot_all.append((c, x))
+            tiles_g.append(cat_tiles[cat.index(c)])
+        hot_all.sort(key=lambda t: -((t[1].get('usual') or t[1]['p']) - t[1]['p']) / max(t[1].get('usual') or t[1]['p'], 1))
+        hot_html = ''.join(tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), c['per_label'], x.get('hot', '') or c['name'], '', x.get('m', ''), x.get('i', '')) for c, x in hot_all[:12])
+        gfaq = [(f'{gname} 최저가는 어떻게 비교해요?', f'{short} 같은 {gname} {len(gcats)}가지를 품목마다 1L당·1롤당·1매당처럼 단위 가격으로 바꿔 비교해요. 용량이 달라도 어느 쪽이 진짜 싼지 한눈에 보여요.'),
+                (f'{gname} 가격은 언제 바뀌어요?', '매일 새벽 쿠팡 가격을 다시 확인해요. 품목 페이지마다 마지막으로 확인한 날짜와 시간을 적어 둬요. 구매 직전에는 판매 페이지 가격을 한 번 더 확인하세요.'),
+                (f'{gname} 특가를 놓치지 않으려면요?', '매일 낮 12시·저녁 8시·밤 10시에 카톡 핫딜방으로 오늘 가장 싼 상품을 보내 드려요. 토스 선착순 특가는 밤 12시에 새로 열려요.')]
+        gbody = (f'<div class="dl"><section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{E(longd)}를 매일 단위 가격으로 비교해 평소보다 싼 것만 골랐어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+                 + (f'<section class="card"><h2>지금 평소보다 싼 {gname}</h2><p class="sub">지난 가격 기록보다 확실히 내려간 상품이에요. {E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
+                 + room_btn('hub')
+                 + f'<section class="card"><h2>{gname} 품목별 최저가 {len(gcats)}가지</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(tiles_g)}</div></section>'
+                 + H['faq_html'](gfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
+        write(gp, page(f'{gname} 최저가 - {short} 오늘 단위 가격 비교 | 내시간에',
+                       f'{short} 등 {gname} {len(gcats)}가지를 매일 단위 가격으로 비교해 평소보다 싼 상품만 모았어요. 오늘 핫딜과 품목별 최저가 순위.',
+                       gp, gbody, crumbs=[('내시간에', '/'), (gname, gp)], jsonld=[H['faq_ld'](gfaq)], extra_head=OG + CSS, scripts=JS))
+        urls.append(gp)
+    # 차량용품: 쿠팡 검색(파트너스) 링크 + 고르는 법
+    cp_href = H.get('cp_href')
+    if cp_href:
+        cp_ = url_path('차량용품')
+        cards = ''.join(
+            f'<section class="card"><h2>{E(n)}</h2><p>{E(why)}</p><p class="sub">고를 때: {E(tip)}</p>'
+            f'<a class="kbtn" style="background:#3182F6" href="{E(cp_href(kw))}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 {E(n)} 가격 보기</a></section>'
+            for n, kw, why, tip in CAR_ITEMS)
+        cfaq = [('차량용품은 어디서 사는 게 싸요?', '와이퍼·엔진오일·방향제처럼 규격이 정해진 소모품은 온라인이 대체로 싸요. 내 차 연식과 규격(와이퍼 길이, 오일 점도)을 먼저 확인하고 같은 규격끼리 가격을 비교하세요.'),
+                ('와이퍼는 얼마나 자주 바꿔요?', '보통 6개월~1년이에요. 유리에 줄무늬가 남거나 소리가 나면 바꿀 때예요. 운전석과 조수석 길이가 다르니 차종별 규격표를 확인하세요.'),
+                ('겨울에 꼭 챙길 차량용품은요?', '배터리가 약해지는 계절이라 점프스타터, 성에 제거용 스크래퍼, 김서림 방지제가 있으면 든든해요.')]
+        cbody = (f'<div class="dl"><section class="card"><h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+                 + cards + room_btn('hub') + H['faq_html'](cfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
+        write(cp_, page('차량용품 최저가 - 와이퍼·엔진오일·블랙박스·방향제 고르는 법 | 내시간에',
+                        '와이퍼, 엔진오일, 블랙박스, 차량용 방향제, 휴대폰 거치대, 점프스타터 등 차량용품 고르는 기준과 쿠팡 최저가를 한 곳에서 확인하세요.',
+                        cp_, cbody, crumbs=[('내시간에', '/'), ('차량용품', cp_)], jsonld=[H['faq_ld'](cfaq)], extra_head=OG + CSS, scripts=JS))
+        urls.append(cp_)
     urls.insert(0, hub)
     return urls
+
+CAR_ITEMS = [
+    ('와이퍼', '자동차 와이퍼', '비 오는 날 시야가 흐리면 위험해요. 6개월~1년마다 바꾸는 소모품이에요.', '내 차 운전석·조수석 길이(예: 650mm·400mm)를 먼저 확인하세요.'),
+    ('엔진오일', '엔진오일 5W30', '직접 갈지 않더라도 정비소에 가져가면 공임만 내고 바꿀 수 있어요.', '차량 설명서의 점도(5W-30 등)와 규격(API·ACEA)을 맞추세요.'),
+    ('블랙박스', '블랙박스 2채널', '사고 났을 때 가장 확실한 증거예요. 앞뒤 2채널이 기본이에요.', '야간 화질, 주차 녹화, 메모리 카드 용량을 함께 보세요.'),
+    ('차량용 휴대폰 거치대', '차량용 휴대폰 거치대 무선충전', '내비를 보면서 운전하려면 시선이 덜 가는 위치에 고정하는 게 중요해요.', '송풍구형·대시보드형 중 내 차 구조에 맞는 걸 고르세요.'),
+    ('차량용 방향제', '차량용 방향제', '좁은 차 안 냄새를 잡아 줘요. 송풍구에 꽂는 형태가 가장 많이 팔려요.', '향이 너무 강하면 멀미가 날 수 있어 은은한 향을 추천해요.'),
+    ('점프스타터', '점프스타터', '겨울 아침 배터리가 방전됐을 때 혼자서 시동을 걸 수 있어요.', '내 차 배기량에 맞는 최대 전류(A)인지 확인하세요.'),
+    ('무선 타이어 공기주입기', '무선 타이어 공기주입기', '공기압 경고등이 떴을 때 주유소까지 가지 않아도 바로 채울 수 있어요.', '목표 압력을 설정하면 자동으로 멈추는 제품이 편해요.'),
+    ('차량용 무선 청소기', '차량용 무선 청소기', '시트 틈새 과자 부스러기와 모래를 빠르게 치워요.', '흡입력(Pa)과 틈새 노즐 포함 여부를 보세요.'),
+    ('세차 타월·세차용품', '세차 타월 극세사', '셀프 세차장에서 물기 제거만 잘해도 물때가 덜 생겨요.', '두툼한 극세사 타월이 흠집이 덜 나요.'),
+    ('김서림 방지제', '자동차 김서림 방지제', '겨울과 장마철 유리 안쪽 김서림을 줄여 줘요.', '유리 안쪽을 깨끗이 닦은 뒤 발라야 효과가 오래가요.'),
+]
+CAR_KWS = [kw for _, kw, _, _ in CAR_ITEMS]
 
 
 TOSS_DIS = '이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'

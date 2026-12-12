@@ -151,7 +151,7 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('핫딜', '/'), ('우리동네 업체', '/우리동네/'), ('혼자 고치기', '/고치기/'), ('생활 정보', '/정보/')]
+GNB = [('오늘 특가', '/'), ('생필품', '/생필품/'), ('먹거리', '/먹거리/'), ('차량용품', '/차량용품/'), ('우리동네 업체', '/우리동네/'), ('고치는 물건', '/고치기/')]
 GNB_ALSO = {'/': ['/핫딜/'], '/우리동네/': ['/자동차정비/', '/안내/', '/아파트/', '/음식점/', '/요청/']}
 
 def gnb(path):
@@ -2194,7 +2194,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -2309,7 +2309,7 @@ def main():
     p, h = compare_index(); write(p, h); urls.append(p)
     from deals_pages import build_deals
     urls += build_deals({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
-                         'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG})
+                         'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG, 'cp_href': cp_href})
     _hd = '/'
     write(url_path('핫딜'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>내시간에 생필품 핫딜</title><link rel="canonical" href="{E(BASE)}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/"></head><body><a href="/">생필품 핫딜로 가기</a></body></html>')
     write(url_path('쇼핑'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생필품 핫딜로 옮겼어요</title><link rel="canonical" href="{E(abs_url(_hd))}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={E(_hd)}"></head><body><a href="{E(_hd)}">생필품 핫딜로 가기</a></body></html>')
