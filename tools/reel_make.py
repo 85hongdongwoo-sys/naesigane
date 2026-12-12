@@ -5,7 +5,7 @@ deals.json(쿠팡 골드박스) → 상품 4개 → 날짜·마감 타이머가 
 사용: reel_make.py --deals deals.json --slot am|pm --out out/  [--used used.json]
 결과: out/reel.mp4, out/cover.jpg, out/reel.json(캡션·상품 링크)
 """
-import argparse, base64, datetime, json, os, shutil, subprocess, sys, urllib.request
+import argparse, base64, re, datetime, json, os, shutil, subprocess, sys, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--deals', required=True)
@@ -202,8 +202,29 @@ caption = (f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#선착순특가 #핫딜 #오늘의특가 #생필품 #살림템 #핫딜톡방 #내시간에' if MODE == 'toss'
               else '#쿠팡 #쿠팡골드박스 #핫딜 #오늘의특가 #생필품 #살림템 #쿠팡추천템 #내시간에'))
+
+# 스레드 글: 반말·위트·2줄
+def _nick(n):
+    seg = [x.strip() for x in re.sub(r'\(.*?\)', '', n).split(',')]
+    w = seg[0].split()
+    head = (w[0] + ' ' + (w[-2] if w[-1] in ('맥스', '플러스', '세트', '프리미엄') or re.fullmatch(r'[A-Za-z0-9]+', w[-1]) else w[-1])) if len(w) > 2 else seg[0]
+    q = [x for x in seg[1:] if re.fullmatch(r'\d+(개|병|팩|봉|롤|입)', x) and not re.fullmatch(r'1(개|봉)', x)]
+    q = q or [x for x in seg[1:] if re.fullmatch(r'[\d.]+(kg|g|L|ml)', x)]
+    return (head + (' ' + q[0] if q else '')).strip()
+_best = max(items, key=lambda x: x.get('off', 0))
+_nm = _nick(_best['n']); _pr = _best['p']; _off = _best.get('off', 0)
+import random as _r
+_r.seed(now.strftime('%Y%m%d') + a.slot)
+_pn = int(re.sub(r'\D', '', _pr) or 0)
+_l1 = _r.choice(([f'{_nm} {_pr}, 커피 한 잔 값도 안 되잖아'] if 0 < _pn < 4500 else []) + [
+    f'{_nm} {_pr}? 이건 사는 게 아니라 줍는 거지',
+    f'{_nm} {_off}% 할인… 통장이 먼저 박수 침',
+    f'{_nm} {_pr}, 이 가격 보고 안 사면 내가 서운함',
+    f'오늘 {_nm} {_pr}. 장바구니야 일하자',
+]) if _pr else f'오늘 특가 {len(items)}개, 밤 12시면 끝나'
+threads_text = f'{_l1}\n밤 12시 마감, 나머지는 naesigane.co.kr 👈 (광고·제휴링크)'
 meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE,
-        'dis': ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss' else DIS), 'made': now.isoformat(), 'caption': caption,
+        'dis': ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss' else DIS), 'made': now.isoformat(), 'caption': caption, 'threads': threads_text,
         'items': [{'id': it['id'], 'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'l': it['l']} for it in pick]}
 json.dump(meta, open(os.path.join(a.out, 'reel.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('완성', MODE, mp4, f'{DUR:.1f}초', len(items), '개')

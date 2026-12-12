@@ -72,3 +72,12 @@ jobs:
           sleep 20
           python3 tools/ig.py publish --video "$RAW/$N.mp4" --cover "$RAW/$N.jpg" --meta "rd/$N.json" --state rd/state.json
           cd rd && git add -A && (git commit -qm "posted $N" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
+      - name: 스레드에 올리기
+        if: ${{ github.event.inputs.publish != 'no' }}
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: |
+          N=${{ steps.mk.outputs.name }}
+          RAW="https://raw.githubusercontent.com/${{ github.repository }}/data-reels"
+          python3 tools/threads.py publish --video "$RAW/$N.mp4" --meta "rd/$N.json"
