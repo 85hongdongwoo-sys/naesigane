@@ -107,7 +107,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .hook .a{font-size:128px;font-weight:900;line-height:1.1}
 .hook .b{font-size:128px;font-weight:900;line-height:1.1;color:#ffe76a}
 .hook .c{margin-top:60px;display:inline-block;background:#f04452;font-size:60px;font-weight:900;padding:16px 40px;border-radius:24px;transform:rotate(-3deg)}
-.card{position:absolute;left:80px;right:80px;top:0;height:990px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
+.card{position:absolute;left:80px;right:80px;top:0;height:1070px;background:#fff;border-radius:56px;color:#191f28;overflow:hidden;box-shadow:0 30px 60px rgba(10,10,60,.35)}
 .card .im{height:560px;background:#f2f4f6 center/contain no-repeat;margin:30px;border-radius:36px}
 .card .no{position:absolute;left:40px;top:40px;background:#191f28;color:#fff;font-size:52px;font-weight:900;padding:8px 30px;border-radius:999px}
 .card .rk{position:absolute;right:40px;top:40px;background:#3b49df;color:#fff;font-size:44px;font-weight:800;padding:10px 26px;border-radius:999px}
@@ -122,6 +122,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .out .q{font-size:86px;font-weight:900;line-height:1.25}
 .out .kw{display:inline-block;margin:36px 0 20px;background:#ffe76a;color:#191f28;font-size:150px;font-weight:900;padding:10px 60px;border-radius:40px}
 .out .s{font-size:64px;font-weight:800}
+.card .cm{position:absolute;left:0;right:0;bottom:0;height:96px;background:#ffe76a;color:#191f28;font-size:46px;font-weight:900;text-align:center;line-height:96px;letter-spacing:-1px}
 .bot{position:absolute;left:0;right:0;top:648px;text-align:center;font-size:30px;font-weight:700;opacity:.85;letter-spacing:0}
 </style></head><body>
 <div class="top"><div class="date">__DATE__</div><div class="dl">오늘 밤 12시 마감까지</div><div class="timer" id="tm">--:--:--</div></div>
@@ -157,6 +158,7 @@ for k, it in enumerate(items):
 {'<div class="lw">30일 내 최저가</div>' if it.get('low') else ''}
 <div class="im" style="background-image:url('{it['img']}')"></div><div class="nm">{it['n']}</div>
 {f'<div class="pr">' + (f'<span class="of">{it["off"]}%</span>' if it['off'] else '') + f'{it["p"]}</div>' if it['p'] else '<div class="tp">가격은 링크에서 공개</div>'}
+<div class="cm">댓글 <span style="color:#3b49df">내시간에</span> → 링크 DM + 카톡방</div>
 {('<div class="rt">' + (f'<s>{it["was"]}</s> · ' if it['was'] else '') + (f'★ {it["rating"][0]} · 후기 {it["rating"][1]}개' if it.get('rating') else '') + '</div>') if (it['was'] or it.get('rating')) else ''}</div></div>''')
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__CHIP__', '오늘 00시 오픈 · 한정 수량' if MODE == 'toss' else f'쿠팡 골드박스 특가 {len(items)}개')
