@@ -97,6 +97,10 @@ CSS = """<style>
 .cat b{font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .cat span{font-size:12px;color:var(--mut);line-height:1.35}
 .cat .hn{color:var(--hot);font-weight:800}
+.cat:has(.cim){aspect-ratio:auto;justify-content:flex-start;gap:2px}
+.cat .cim{position:relative;flex:0 0 auto;height:clamp(56px,15vw,84px);margin:6px 0;display:flex;align-items:center;justify-content:center}
+.cat .cim .ce{font-size:clamp(28px,8vw,40px);line-height:1}
+.cat .cim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:10px}
 .chart{width:100%;height:auto;display:block}
 .chart text{font-size:17px;font-weight:600;fill:#8B95A1}
 .rtab{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -273,6 +277,12 @@ def build_deals(H):
             '삼겹살': '🥓', '닭가슴살': '🍗', '커피믹스': '☕', '캡슐커피': '☕', '물티슈': '🧻', '화장지': '🧻', '키친타월': '🧻', '각티슈': '🧻', '세탁세제': '🧺',
             '섬유유연제': '🧺', '주방세제': '🧽', '샴푸': '🧴', '치약': '🪥', '기저귀': '👶', '생리대': '🌸', '지퍼백': '🛍', '쓰레기봉투': '🗑', '건전지': '🔋'}
 
+    def cimg(slug):
+        cc = (D.get('cats') or {}).get(slug) or {}
+        src = next((x.get('i') for x in cc.get('items', []) if x.get('i')), '')
+        return (f'<span class="cim" aria-hidden="true"><span class="ce">{ICON.get(slug, "🛒")}</span>'
+                + (f'<img src="{E(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if src else '') + '</span>')
+
     def banner(hub_items, tt, cp_all):
         rows = []
         for x in hub_items[:5]:
@@ -305,7 +315,7 @@ def build_deals(H):
         hot_ids = set(cc.get('hot', []))
         hot = [x for x in items if x['id'] in hot_ids] or []
         n_hot = len(hot)
-        cat_tiles.append(f'<a class="cat" href="{E(p)}"><b>{E(c["name"])}</b><span>'
+        cat_tiles.append(f'<a class="cat" href="{E(p)}"><b>{E(c["name"])}</b>{cimg(slug)}<span>'
                          + (f'{E(c["per_label"])} 최저<br><b style="font-size:14px">{uwon(cc.get("min"))}</b>' if cc.get('min') else '가격 모으는 중')
                          + (f'<br><span class="hn">핫딜 {n_hot}개</span>' if n_hot else '') + '</span></a>')
         ups = [x for x in items if x.get('up')]
@@ -367,7 +377,7 @@ def build_deals(H):
         intro = (f'<section class="dl-hero"><p class="ey">생필품 핫딜 · {E(c["group"])}</p><h1>{E(c["name"])} 최저가<br>오늘 {E(c["per_label"])} 가격 비교</h1><p>{E(c["intro"])}</p></section>')
         body = (f'<div class="dl">{intro}<p class="dl-note" style="margin:10px 4px 0;color:#4E5968">※ {E(CP_DIS)}</p>{stats}{hot_html}{room_btn("cat")}{cp_html}{chart}{table}{gone_html}{tips}{H["faq_html"](faqs)}'
                 + (f'<section class="card"><h2>다른 생필품 최저가</h2><div class="cats">' + ''.join(
-                    f'<a class="cat" href="{E(url_path("핫딜", o["slug"]))}"><b>{E(o["name"])}</b><span>{E(o["per_label"])} 비교</span></a>' for o in cat if o['group'] == c['group'] and o['slug'] != slug) + '</div></section>')
+                    f'<a class="cat" href="{E(url_path("핫딜", o["slug"]))}"><b>{E(o["name"])}</b>{cimg(o["slug"])}<span>{E(o["per_label"])} 비교</span></a>' for o in cat if o['group'] == c['group'] and o['slug'] != slug) + '</div></section>')
                 + f'<p class="dl-note">{E(H["DISCLOSURE"])} 가격은 쿠팡 파트너스 API로 확인한 값이며, 실제 결제 금액(쿠폰·배송비)과 다를 수 있어요.</p></div>')
         title = f'{c["name"]} 최저가 비교 - 오늘 {c["per_label"]} 가격 순위' + (f' ({kdate(D["date"])})' if live else '')
         desc = f'{c["name"]} 상품 {cc.get("n", 0):,}개의 {c["per_label"]} 가격을 매일 비교해요.' + (f' 오늘 {c["per_label"]} 최저 {uwon(cc["min"])}.' if cc.get('min') else '') + ' 평소보다 싼 핫딜, 오른 상품, 품절 표시까지 한눈에.'
