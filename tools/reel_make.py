@@ -30,11 +30,19 @@ TOSS = []
 if a.toss and os.path.exists(a.toss):
     tj = json.load(open(a.toss, encoding='utf-8'))
     if tj.get('date') == now.strftime('%Y-%m-%d'):
-        TOSS = [t for t in tj.get('items', []) if t.get('url') and t.get('img') and not t.get('soldout')]
+        def _live(t):
+            try:
+                return not t.get('ends') or datetime.datetime.fromisoformat(t['ends']) > now
+            except ValueError:
+                return True
+        TOSS = [t for t in tj.get('items', []) if t.get('url') and t.get('img') and not t.get('soldout') and _live(t)]
 MODE = 'toss' if len(TOSS) >= 3 else 'coupang'
 SKIP = ('체크인', '입장권', '스튜디오', '스위트', '객실', '호텔', '리조트', '항공')
 cands = []
-for it in (D.get('gold') or {}).get('items', []):
+_gd = (D.get('gold') or {}).get('d', '')
+if _gd != now.strftime('%Y-%m-%d'):                # 오늘 골드박스가 아니면 쓰지 않음(어제 특가 금지)
+    print('골드박스 날짜가 오늘이 아니에요:', _gd)
+for it in ((D.get('gold') or {}).get('items', []) if _gd == now.strftime('%Y-%m-%d') else []):
     l = it.get('l', '')
     if 'AFFTDP' in l or any(s in it.get('n', '') for s in SKIP) or not it.get('i'):
         continue
@@ -52,7 +60,7 @@ if MODE == 'toss':
     if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
         g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
 if len(pick) < 3:
-    print('상품이 부족해요:', len(pick)); sys.exit(2)
+    print('오늘 파는 상품이 부족해요:', len(pick)); sys.exit(2)
 
 
 def img64(url, i):

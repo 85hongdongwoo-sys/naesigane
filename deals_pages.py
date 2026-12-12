@@ -416,7 +416,8 @@ def build_deals(H):
             if len(hub_items) >= 24:
                 break
     hub_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), x.get('pl', ''), x.get('hot', ''), '', f"{x.get('cn', '')} · {x.get('m', '')}", x.get('i', ''), rel='nofollow noopener') for x in hub_items]
-    gold = [x for x in (D.get('gold') or {}).get('items', []) if 'AFFTDP' not in x.get('l', '') and '체크인' not in x.get('n', '')]
+    _gtoday = (D.get('gold') or {}).get('d', '') == now.strftime('%Y-%m-%d')   # 오늘 골드박스만(지난 특가는 안 보여 줌)
+    gold = [x for x in (D.get('gold') or {}).get('items', []) if _gtoday and 'AFFTDP' not in x.get('l', '') and '체크인' not in x.get('n', '')]
     cp_all = gold
     _gd = (D.get('gold') or {}).get('d', '')
     gold_end = f'{_gd}T23:59:59+09:00' if _gd else ''
