@@ -86,7 +86,7 @@ CSS = """<style>
 .tl .dch{display:inline-block;background:#191F28;color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
 .tl .big{font-size:26px;font-weight:900;color:var(--hot);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .tl .big small{font-size:14px;font-weight:700;color:#4E5968;margin-left:4px}
-.dt .pr s{margin-left:6px;font-size:12px;font-weight:500;color:var(--mut)}
+.dt .pr s{display:inline-block;white-space:nowrap;margin-left:6px;font-size:12px;font-weight:500;color:var(--mut)}
 .dt .up{margin:1px 2px 0;font-size:12.5px;color:var(--vio);font-weight:700}
 .dt .ml{margin:1px 2px 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dt.off{opacity:.55}
@@ -158,6 +158,20 @@ CSS = """<style>
 .fb-dark span{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:999px;background:#fff;color:#191F28;font-size:12.5px;font-weight:800}
 @media(min-width:560px){.fb-main .txt h1{font-size:28px}}
 .fb-cap{margin:8px 4px 0;font-size:12.5px;color:#6B7684;font-weight:600}
+.th2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.th2 h2{margin:0 0 8px}
+.nx{font-size:13px;color:var(--mut);font-weight:700}
+.tfs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tf{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:36px}
+.tf.on{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.dt .bd.ok{background:#0F6E56}
+.dt[hidden]{display:none}
+.tempty{margin:6px 0 0;color:var(--mut);font-size:14px}
+.tnone,.tmiss{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:12px 14px;border-radius:14px}
+.tnone{background:#F4F3FF}.tnone span,.tmiss span{font-size:13px;color:var(--mut);line-height:1.5}
+.tmiss{border:1px dashed #B0B8C1}
+.tkk{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px 0 0;padding:12px;border-radius:14px;background:#FEE500;color:#191919;text-decoration:none;text-align:center}
+.tkk b{font-size:15px}.tkk span{font-size:13px;font-weight:700}
 </style>"""
 
 JS = """<script>
@@ -175,6 +189,16 @@ JS = """<script>
     });
   }
   tick();setInterval(tick,1000);
+  var nx=document.getElementById('nx');
+  if(nx){var k=new Date(Date.now()+9*3600000),h=k.getUTCHours(),nh=[12,20,22].filter(function(x){return x>h})[0];nx.textContent='다음 업데이트 '+(nh?nh+':00':'내일 12:00')}
+  var tg=document.getElementById('tgrid');
+  document.querySelectorAll('.tf').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tf').forEach(function(o){o.classList.toggle('on',o===b)});
+    var f=b.getAttribute('data-f'),n=0;
+    tg.querySelectorAll('.dt').forEach(function(t){var k=t.getAttribute('data-k'),o=+t.getAttribute('data-o'),p=+t.getAttribute('data-p');
+      var ok=f==='all'||(f==='half'&&o>=50)||(f===k)||(f==='cheap'&&p>0&&p<=10000);t.hidden=!ok;if(ok)n++});
+    document.getElementById('tempty').hidden=n>0;
+  })});
   document.querySelectorAll('.kc').forEach(function(b){var ta=document.getElementById(b.getAttribute('data-t')),lab=b.textContent;
   if(ta){b.addEventListener('click',function(){
     ta.select();var ok=false;
@@ -452,15 +476,60 @@ def build_deals(H):
                      + f'<span style="font-size:26px;line-height:1">{ic}</span><b style="font-size:14.5px;line-height:1.3">{E(n)}</b><span style="font-size:11.5px;color:#6B7684;line-height:1.3">{E(d)}</span>'
                      + ('</a>' if u else '</div>') for ic, n, u, d in _menu)
            + '</div></nav>')
+    # 오늘 특가: 선착순 + 골드박스를 한 칸에 (할인율 순, 필터, 할배 검사 도장, 놓친 특가)
+    def _pct(price, ref):
+        try:
+            return int((1 - float(price) / float(ref)) * 100) if price and ref and float(ref) > float(price) else 0
+        except (TypeError, ValueError):
+            return 0
+    tday, missed = [], []
+    for t in toss:
+        exp = False
+        try:
+            exp = bool(t.get('ends')) and datetime.datetime.fromisoformat(t['ends']) < now
+        except ValueError:
+            pass
+        o = _pct(t.get('price'), t.get('was'))
+        if exp:
+            if t.get('price'):
+                missed.append((o, t))
+            continue
+        if not t.get('price') or t.get('soldout'):
+            continue
+        ok = bool(t.get('low'))
+        ends = t.get('ends', '')
+        tday.append((o, 'toss', t.get('price'), tile(t.get('name', ''), t['url'], t.get('price'), t.get('was'), t.get('up'), t.get('per_label', ''),
+                     '할배 검사 통과' if ok else '선착순', 'ok' if ok else 'blue', '선착순 특가 · 수량 한정', t.get('img', ''),
+                     extra=(f'<span class="cd" data-end="{E(ends)}"></span>' if ends else ''))))
+    for x in gold[:16]:
+        o = _pct(x.get('p'), x.get('usual'))
+        ok = (x.get('drop') or 0) >= 5 and o > 0
+        tday.append((o, 'gold', x.get('p'), tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', '할배 검사 통과' if ok else '골드박스', 'ok' if ok else 'blue',
+                     '쿠팡 골드박스 · 오늘만', x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else ''))))
+    tday.sort(key=lambda z: -z[0])
+    grid = ''.join(h.replace('<a class="dt"', f'<a class="dt" data-k="{k}" data-o="{o}" data-p="{int(pr or 0)}"', 1) for o, k, pr, h in tday)
+    missed.sort(key=lambda z: -z[0])
+    _end = toss_end or gold_end
+    chips = ''.join(f'<button type="button" class="tf{" on" if i == 0 else ""}" data-f="{f}">{n}</button>' for i, (f, n) in enumerate(
+        (('all', '전체'), ('half', '반값 이상'), ('toss', '선착순'), ('gold', '골드박스'), ('cheap', '1만원 이하'))))
+    today_html = (f'<section class="card" id="toss"><div class="th2"><h2>🔥 오늘 특가</h2><span class="nx" id="nx">다음 업데이트 12:00</span></div>'
+                  + (timeline(_end, '선착순 특가 오늘 밤 12시 마감') if _end and tday else '')
+                  + (f'<div class="tfs" role="group" aria-label="오늘 특가 거르기">{chips}</div>'
+                     '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">할배 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 싼지 확인한 상품이에요.</p>'
+                     f'<div class="dl-grid" id="tgrid">{grid}</div><p class="tempty" id="tempty" hidden>이 조건에 맞는 특가가 지금은 없어요. 다른 버튼을 눌러 보세요.</p>'
+                     if tday else
+                     '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 반값 넘는 것만 카톡방에 먼저 올려 드려요.</span></div>')
+                  + (('<div class="tmiss"><b>어제 놓친 특가 ' + str(len(missed)) + '개</b><span>'
+                      + ' · '.join(f'{E(t.get("name", "").split(",")[0][:16])} {o}%' for o, t in missed[:4]) + ' (마감)</span></div>') if missed else '')
+                  + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>반값 넘을 때만 카톡으로 먼저 알려 드려요</b><span>카톡 핫딜방 무료 입장 →</span></a>' if room else '')
+                  + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
+                  + '</section>')
     body = (f'<div class="dl">{jm}{toc}{banner(hub_items, tt, cp_all)}'
-            + ((f'<section class="card" id="toss" style="border:2px solid #3182F6"><h2>🔥 매일 00시 선착순 특가 <span style="font-size:13px;color:#3182F6;font-weight:800">가장 쌀 때가 많아요</span></h2>{timeline(toss_end, '오늘 밤 12시 마감까지')}<p class="sub">매일 밤 12시에 새로 열리는 한정 수량 특가예요. 생수·쌀·간식처럼 자주 사는 물건이 30일 최저가로 자주 올라와요. 가격은 오늘 토스 앱 기준이에요. 선착순이라 품절되면 바뀔 수 있어요(휴대폰에서 누르면 앱이 바로 열려요).</p><p class="dl-note" style="margin:0 0 10px;color:#4E5968">※ {E(TOSS_DIS)}</p>'
-                + (f'<a class="kbtn" style="background:#3182F6" href="{E(toss_page)}" target="_blank" rel="nofollow sponsored noopener">토스 선착순 특가 보러 가기</a>' if toss_page else '')
-                + (('<div class="dl-grid" style="margin-top:12px">' + ''.join(tt) + '</div>') if tt else '') + '</section>') if (tt or toss_page) else '')
+            + today_html
             + f'<section class="card"><h2>평소보다 확실히 쌀 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 싼 것만 핫딜로 띄워요.</p></section>'
             + (f'<div class="dl-stats"><div><b>{total:,}개</b><span>오늘 비교한 상품</span></div><div><b>{len(D.get("hub", [])) + len((D.get("gold") or {}).get("items", []))}개</b><span>오늘 특가·핫딜</span></div>'
                f'<div><b>{len(cat)}가지</b><span>생필품 품목</span></div><div><b>{E(when)}</b><span>마지막 확인</span></div></div>' if live else
                '<section class="card"><h2>첫 가격을 모으는 중이에요</h2><p>매일 새벽 가격을 모아요. 며칠 기록이 쌓이면 ‘평소보다 싼 상품’이 표시되기 시작해요. 그 사이에도 아래 품목 페이지에서 오늘 가격 순위를 볼 수 있어요.</p></section>')
-            + ((f'<section class="card"><h2>쿠팡 골드박스 · 오늘만 특가</h2>{timeline(gold_end, '오늘 밤 12시 마감까지')}<p class="sub">쿠팡이 하루 동안만 싸게 파는 상품이에요. {E(kdate((D.get("gold") or {}).get("d", ""), (D.get("gold") or {}).get("t", "")))} 확인.</p><p class="dl-note" style="margin:0 0 10px;color:#4E5968">※ {E(CP_DIS)}</p><div class="dl-grid">' + ''.join(cp_tiles) + '</div></section>') if cp_tiles else '')
             + (('<section class="card"><h2>오늘 평소보다 싼 상품</h2><p class="sub">쿠팡 가격 기록 기준, 지난 2주 가격보다 15% 넘게 내렸거나 품목 평소 단위 가격보다 확실히 낮은 상품이에요.</p><div class="dl-grid">' + ''.join(hub_tiles) + '</div></section>') if hub_tiles else '')
             + room_btn('hub')
             + (f'<section class="card"><h2>쿠팡 카테고리 베스트</h2><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
