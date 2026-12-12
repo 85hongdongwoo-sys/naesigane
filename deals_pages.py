@@ -482,13 +482,11 @@ def build_deals(H):
             tiles_g.append(cat_tiles[cat.index(c)])
         hot_all.sort(key=lambda t: -((t[1].get('usual') or t[1]['p']) - t[1]['p']) / max(t[1].get('usual') or t[1]['p'], 1))
         hot_html = ''.join(tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), c['per_label'], x.get('hot', '') or c['name'], '', x.get('m', ''), x.get('i', '')) for c, x in hot_all[:12])
-        gfaq = [(f'{gname} 최저가는 어떻게 비교해요?', f'{short} 같은 {gname} {len(gcats)}가지를 품목마다 1L당·1롤당·1매당처럼 단위 가격으로 바꿔 비교해요. 용량이 달라도 어느 쪽이 진짜 싼지 한눈에 보여요.'),
-                (f'{gname} 가격은 언제 바뀌어요?', '매일 새벽 쿠팡 가격을 다시 확인해요. 품목 페이지마다 마지막으로 확인한 날짜와 시간을 적어 둬요. 구매 직전에는 판매 페이지 가격을 한 번 더 확인하세요.'),
-                (f'{gname} 특가를 놓치지 않으려면요?', '매일 낮 12시·저녁 8시·밤 10시에 카톡 핫딜방으로 오늘 가장 싼 상품을 보내 드려요. 토스 선착순 특가는 밤 12시에 새로 열려요.')]
-        gbody = (f'<div class="dl">{gchips(gname)}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{E(longd)}를 매일 단위 가격으로 비교해 평소보다 싼 것만 골랐어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
-                 + (f'<section class="card"><h2>지금 평소보다 싼 {gname}</h2><p class="sub">지난 가격 기록보다 확실히 내려간 상품이에요. {E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
+        gfaq = GFAQ[gname]
+        gbody = (f'<div class="dl">{gchips(gname)}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+                 + (f'<section class="card"><h2>{GHOT[gname]}</h2><p class="sub">{E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
                  + room_btn('hub')
-                 + f'<section class="card"><h2>{gname} 품목별 최저가 {len(gcats)}가지</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(tiles_g)}</div></section>'
+                 + f'<section class="card"><h2>{GLIST[gname]} {len(gcats)}가지</h2><div class="cats">{"".join(tiles_g)}</div></section>'
                  + H['faq_html'](gfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
         write(gp, page(f'{gname} 최저가 - {short} 오늘 단위 가격 비교 | 내시간에',
                        f'{short} 등 {gname} {len(gcats)}가지를 매일 단위 가격으로 비교해 평소보다 싼 상품만 모았어요. 오늘 핫딜과 품목별 최저가 순위.',
@@ -513,6 +511,19 @@ def build_deals(H):
         urls.append(cp_)
     urls.insert(0, hub)
     return urls
+
+GINTRO = {
+    '생필품': '휴지·물티슈·세제는 용량과 롤 수가 제각각이라 상품 가격만 보면 어느 쪽이 싼지 헷갈려요. 그래서 두루마리 화장지는 1롤당, 물티슈는 100매당, 세제·샴푸는 1L당 가격으로 바꿔 줄을 세웠어요. 떨어지기 전에 쟁여 두기 좋은 날을 알려 드려요.',
+    '먹거리': '생수는 1L당, 라면은 1봉당, 쌀은 1kg당, 고기는 100g당 가격으로 바꿔서 매일 아침 순위를 다시 매겨요. 묶음 개수와 중량이 달라도 장바구니에 무엇을 담아야 덜 쓰는지 바로 보여요.'}
+GHOT = {'생필품': '휴지·세제, 지금 평소보다 내린 상품', '먹거리': '장보기 전에 볼 오늘 내린 먹거리'}
+GLIST = {'생필품': '롤당·매당·L당으로 본 생활용품', '먹거리': 'L당·봉당·kg당으로 본 먹거리'}
+GFAQ = {
+    '생필품': [('두루마리 화장지는 몇 롤짜리가 제일 싸요?', '보통 30롤 묶음이 1롤당 가격이 가장 낮게 나오지만, 롤 길이(m)와 겹수가 상품마다 달라요. 같은 3겹·같은 길이끼리 비교하면 정확해요.'),
+              ('세탁세제는 가루와 액체 중 뭐가 싸요?', '1회 사용량 기준으로는 가루가 대체로 싸지만, 요즘은 액체 대용량 리필 제품이 1L당 가격이 많이 내려왔어요. 이 페이지는 액체 세제 1L당 가격으로 비교해요.'),
+              ('물티슈 평량은 뭐예요?', '평량(g/㎡)은 원단 두께예요. 숫자가 클수록 두껍고 잘 안 찢어져요. 같은 100매당 가격이라도 평량이 높으면 쓰는 양이 줄어요.')],
+    '먹거리': [('생수는 2L와 500ml 중 뭐가 싸요?', '1L당으로 보면 2L 묶음이 대부분 더 싸요. 다만 들고 다닐 일이 많으면 500ml가 버리는 양이 적어 실제로는 이득일 수 있어요.'),
+              ('쌀은 언제 사는 게 좋아요?', '햅쌀이 나오는 가을 이후 가격이 내려가는 경우가 많아요. 도정일이 최근일수록 밥맛이 좋으니 10kg 이하로 자주 사는 것도 방법이에요.'),
+              ('냉동 삼겹살과 냉장 삼겹살 가격 차이가 왜 커요?', '냉동은 수입산이 많고 보관 기간이 길어 100g당 가격이 낮아요. 원산지와 냉장·냉동 표시를 함께 보고 비교하세요.')]}
 
 CAR_ITEMS = [
     ('와이퍼', '자동차 와이퍼', '비 오는 날 시야가 흐리면 위험해요. 6개월~1년마다 바꾸는 소모품이에요.', '내 차 운전석·조수석 길이(예: 650mm·400mm)를 먼저 확인하세요.'),
