@@ -222,7 +222,7 @@ _l1 = _r.choice(([f'{_nm} {_pr}, 커피 한 잔 값도 안 되잖아'] if 0 < _p
     f'{_nm} {_pr}, 이 가격 보고 안 사면 내가 서운함',
     f'오늘 {_nm} {_pr}. 장바구니야 일하자',
 ]) if _pr else f'오늘 특가 {len(items)}개, 밤 12시면 끝나'
-threads_text = f'{_l1}\n밤 12시 마감, 나머지는 naesigane.co.kr 👈 (광고·제휴링크)'
+threads_text = f'{_l1}\n밤 12시면 끝나니까 링크는 댓글에 둘게 (광고)'
 meta = {'date': now.strftime('%Y-%m-%d'), 'slot': a.slot, 'mode': MODE,
         'dis': ('이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss' else DIS), 'made': now.isoformat(), 'caption': caption, 'threads': threads_text,
         'items': [{'id': it['id'], 'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'l': it['l']} for it in pick]}

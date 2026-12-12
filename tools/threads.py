@@ -58,7 +58,16 @@ def main():
         if st.get('status') in ('ERROR', 'EXPIRED'):
             print('스레드 영상 처리 실패:', st); sys.exit(1)
     p = call('POST', 'me/threads_publish', creation_id=cid)
-    print('스레드 올림:', p.get('id'))
+    pid = p.get('id')
+    print('스레드 올림:', pid)
+    # 링크는 본문이 아니라 첫 댓글(답글)에
+    reply = ('👉 하루 3번 특가 받는 카톡 핫딜방\nhttps://open.kakao.com/o/grwpTR0i\n'
+             '오늘 특가 전체 보기 👉 https://naesigane.co.kr/\n(광고·제휴링크)')
+    time.sleep(5)
+    r = call('POST', 'me/threads', media_type='TEXT', text=reply, reply_to_id=pid)
+    time.sleep(3)
+    r2 = call('POST', 'me/threads_publish', creation_id=r['id'])
+    print('링크 댓글:', r2.get('id'))
 
 
 if __name__ == '__main__':
