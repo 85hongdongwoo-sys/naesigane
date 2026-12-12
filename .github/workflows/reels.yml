@@ -4,7 +4,7 @@ on:
     inputs:
       slot:
         description: 'am(낮) · pm(저녁) · nt(밤 10시)'
-        default: 'am'
+        default: ''
       publish:
         description: '인스타에 올릴까요 (yes/no)'
         default: 'yes'
