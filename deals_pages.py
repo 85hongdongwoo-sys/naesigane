@@ -442,7 +442,17 @@ def build_deals(H):
           '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격이랑 비교해서 진짜 내린 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
           + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">카톡 핫딜방 입장</a>' if room else '')
           + '</div></section>')
-    body = (f'<div class="dl">{jm}{banner(hub_items, tt, cp_all)}'
+    _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
+             ('🚗', '차량용품', url_path('차량용품'), '와이퍼·오일'), ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
+             ('💄', '올리브영', '', '곧 열려요'), ('🇺🇸', '아마존 직구', '', '곧 열려요'), ('✈️', '여행 특가', '', '곧 열려요')]
+    toc = ('<nav class="card" aria-label="카테고리" style="padding:14px"><h2 style="margin:0 0 10px;font-size:18px">무엇을 찾으세요?</h2>'
+           '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
+           + ''.join((f'<a href="{E(u)}" style="' if u else '<div aria-disabled="true" style="opacity:.45;')
+                     + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;border-radius:16px;background:#F4F3FF;text-decoration:none;color:#191F28;text-align:center;padding:8px 4px">'
+                     + f'<span style="font-size:26px;line-height:1">{ic}</span><b style="font-size:14.5px;line-height:1.3">{E(n)}</b><span style="font-size:11.5px;color:#6B7684;line-height:1.3">{E(d)}</span>'
+                     + ('</a>' if u else '</div>') for ic, n, u, d in _menu)
+           + '</div></nav>')
+    body = (f'<div class="dl">{jm}{toc}{banner(hub_items, tt, cp_all)}'
             + ((f'<section class="card" id="toss" style="border:2px solid #3182F6"><h2>🔥 매일 00시 선착순 특가 <span style="font-size:13px;color:#3182F6;font-weight:800">가장 쌀 때가 많아요</span></h2>{timeline(toss_end, '오늘 밤 12시 마감까지')}<p class="sub">매일 밤 12시에 새로 열리는 한정 수량 특가예요. 생수·쌀·간식처럼 자주 사는 물건이 30일 최저가로 자주 올라와요. 가격은 오늘 토스 앱 기준이에요. 선착순이라 품절되면 바뀔 수 있어요(휴대폰에서 누르면 앱이 바로 열려요).</p><p class="dl-note" style="margin:0 0 10px;color:#4E5968">※ {E(TOSS_DIS)}</p>'
                 + (f'<a class="kbtn" style="background:#3182F6" href="{E(toss_page)}" target="_blank" rel="nofollow sponsored noopener">토스 선착순 특가 보러 가기</a>' if toss_page else '')
                 + (('<div class="dl-grid" style="margin-top:12px">' + ''.join(tt) + '</div>') if tt else '') + '</section>') if (tt or toss_page) else '')
