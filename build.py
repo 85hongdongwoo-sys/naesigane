@@ -1933,6 +1933,14 @@ FIX_TOPIC = {'결로-곰팡이': 'apt', '와이퍼-교체': 'car', '차-배터�
 def all_product_kws():
     return [kw for groups in PRODUCTS.values() for _, items in groups for _, kw in items]
 
+def deals_link_box(gu=''):
+    """동네 안내 페이지 → 생필품 최저가(제휴) 페이지로 가는 내부 링크"""
+    return ('<nav class="card" aria-label="생필품 최저가"><h2>생필품 최저가도 같이 보세요</h2>'
+            '<p class="muted">휴지·생수·세제처럼 매일 쓰는 물건을 1롤당·1L당 가격으로 비교해 평소보다 싼 날을 알려 드려요.</p>'
+            '<p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0">'
+            + ''.join(f'<a class="btn ghost sm" href="{E(u)}">{E(n)}</a>' for n, u in (('오늘 특가', '/'), ('생필품', url_path('생필품')), ('먹거리', url_path('먹거리')), ('차량용품', url_path('차량용품'))))
+            + '</p></nav>')
+
 def related_box(topic, seed, title, n=8):
     """관련 상품 묶음. seed(페이지 주소 등)에 따라 n개를 골라 페이지마다 조금씩 다르게 보여줘요. n=0 이면 전부."""
     groups = PRODUCTS.get(topic)
@@ -2227,6 +2235,7 @@ def main():
         for kind in gkinds:
             if kind in GUIDES:
                 p, h = guide_page(kind, reg, {**ctx, 'stores': sdata['kinds'].get(kind, {}).get(reg, [])})
+                h = inject_before_faq(h, deals_link_box(reg))
                 write(p, h)
                 if 'noindex' not in h: urls.append(p); guides.append((kind, p))
     apaths = apt_paths({r: L for r, L in apts.items() if r in gregs})
