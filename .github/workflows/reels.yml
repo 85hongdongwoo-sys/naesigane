@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: 'am(낮) 또는 pm(저녁)'
+        description: 'am(낮) · pm(저녁) · nt(밤 10시)'
         default: 'am'
       publish:
         description: '인스타에 올릴까요 (yes/no)'
@@ -11,6 +11,7 @@ on:
   schedule:
     - cron: '41 2 * * *'    # 한국 11시 41분 시작 → 12시 전후 업로드
     - cron: '41 10 * * *'   # 한국 19시 41분 시작 → 20시 전후 업로드
+    - cron: '41 12 * * *'   # 한국 21시 41분 시작 → 22시 전후 업로드 (마감 임박)
 permissions:
   contents: write
 concurrency:
@@ -38,7 +39,7 @@ jobs:
         id: mk
         run: |
           SLOT="${{ github.event.inputs.slot }}"
-          if [ -z "$SLOT" ]; then H=$(TZ=Asia/Seoul date +%H); if [ "$H" -lt 15 ]; then SLOT=am; else SLOT=pm; fi; fi
+          if [ -z "$SLOT" ]; then H=$(TZ=Asia/Seoul date +%H); if [ "$H" -lt 15 ]; then SLOT=am; elif [ "$H" -lt 21 ]; then SLOT=pm; else SLOT=nt; fi; fi
           python3 - <<'PY' > /tmp/used.json
           import json,os
           s=json.load(open('rd/state.json')) if os.path.exists('rd/state.json') else {}

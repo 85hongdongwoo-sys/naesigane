@@ -45,7 +45,8 @@ pick = (fresh[4:8] if a.slot == 'pm' and len(fresh) >= 8 else fresh[:4])
 if MODE == 'toss':
     tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
-    pick = tl[4:8] if a.slot == 'pm' and len(tl) >= 8 else tl[:4]
+    tl = [t for t in tl if t['id'] not in used] or tl   # 이미 올린 상품은 건너뜀
+    pick = tl[:4]
     if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
         g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
 if len(pick) < 3:
@@ -81,10 +82,10 @@ def short(n, k=22):
 items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{it['was']:,}원" if it.get('was', 0) > it['p'] > 0 else ''),
           'off': (int((1 - it['p'] / it['was']) * 100) if it.get('was', 0) > it['p'] > 0 else 0), 'img': img64(it['i'], k), 'rocket': it.get('r'),
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
-HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
+HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요'), 'nt': ('마감 임박', '마지막 찬스')}
 if MODE == 'toss':
     HOOKS = {'am': ('하루만 열리는', '선착순 특가'), 'pm': ('오늘 밤 12시', '특가 끝나요'),
-             'g1': ('밤 12시면', '가격 원위치'), 'g2': ('지갑이', '웃는 시간')}
+             'nt': ('마감 2시간 전', '마지막 기회'), 'g1': ('밤 12시면', '가격 원위치'), 'g2': ('지갑이', '웃는 시간')}
     _off = max([it.get('off', 0) for it in items] + [0])
     if _off: HOOKS['g0'] = (f'{_off}% 할인', '실화예요?')
 h1, h2 = HOOKS.get(a.slot, HOOKS['am'])
