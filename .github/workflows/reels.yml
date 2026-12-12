@@ -72,6 +72,16 @@ jobs:
           sleep 20
           python3 tools/ig.py publish --video "$RAW/$N.mp4" --cover "$RAW/$N.jpg" --meta "rd/$N.json" --state rd/state.json
           cd rd && git add -A && (git commit -qm "posted $N" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
+      - name: 유튜브 쇼츠에 올리기
+        if: ${{ github.event.inputs.publish != 'no' }}
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          N=${{ steps.mk.outputs.name }}
+          python3 tools/yt.py publish --video "rd/$N.mp4" --meta "rd/$N.json"
       - name: 스레드에 올리기
         if: ${{ github.event.inputs.publish != 'no' }}
         continue-on-error: true
