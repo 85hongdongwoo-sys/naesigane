@@ -54,7 +54,7 @@ def main():
     title = (meta.get('threads') or '').split('\n')[0] or '오늘 밤 12시 마감 선착순 특가'
     title = (title[:85] + ' #Shorts')[:100]
     desc = (meta.get('caption') or '').replace('👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n', '')
-    desc = ('👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n💬 카톡 핫딜방: https://open.kakao.com/o/grwpTR0i\n\n' + desc)[:4900]
+    desc = ('💬 하루 3번 특가 받는 카톡 핫딜방: https://open.kakao.com/o/grwpTR0i\n👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n\n' + desc)[:4900]
     body = {'snippet': {'title': title, 'description': desc, 'categoryId': '26',
                         'tags': ['핫딜', '특가', '생필품', '오늘의특가', '선착순특가', '내시간에', 'Shorts'],
                         'defaultLanguage': 'ko'},
