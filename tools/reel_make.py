@@ -192,11 +192,11 @@ if INTRO:
     FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
     if not os.path.exists(FONT):
         FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
-    t1, t2 = '할아버지가 골라왔다', ('밤 12시 마감 특가' if MODE == 'toss' else '오늘의 특가')
+    t1, t2 = '득템할배가 골라왔다', ('밤 12시 마감 특가' if MODE == 'toss' else '오늘의 특가')
     dt = lambda txt, y, sz, col: (f"drawtext=fontfile={FONT}:text='{txt}':fontsize={sz}:fontcolor={col}:"
                                    f"borderw=10:bordercolor=black:x=(w-text_w)/2:y={y}")
     vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 150, 84, 'white') + ',' + dt(t2, 260, 110, '0x22D3EE') +
-          f",drawbox=x=40:y=h-150:w=330:h=78:color=black@0.55:t=fill,drawtext=fontfile={FONT}:text='AI 가상인물':fontsize=46:fontcolor=white:x=62:y=h-138")
+          f",drawtext=fontfile={FONT}:text='득템할배 · 가상인물':fontsize=40:fontcolor=white@0.75:borderw=3:bordercolor=black@0.45:x=56:y=h-120")
     ib = os.path.join(a.out, 'intro.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.intro, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast',
                     '-crf', '21', '-pix_fmt', 'yuv420p', ib], check=True)
@@ -225,7 +225,7 @@ lines = '\n'.join(f'{k+1}. {it["n"]}' + (f' — {it["p"]}' if it['p'] else '') f
 DIS = ('광고 · 이 게시물은 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' if MODE == 'toss'
        else '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.')
 SRC = '하루만 열리는 선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
-caption = (('※ AI 가상인물이 포함된 게시물입니다\n' if INTRO else '') + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
+caption = (('※ 가상인물 득템할배가 등장하는 게시물입니다\n' if INTRO else '') + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n{lines}\n\n'
            '👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n'
            '매일 생필품 특가는 프로필 링크(내시간에)에서 한 번에 봐요\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
