@@ -189,6 +189,7 @@ def build_deals(H):
     """H: page, E, url_path, faq_html, faq_ld, abs_url, write, DISCLOSURE, CFG → 만든 페이지 경로 목록(검색 등록용) 돌려줘요"""
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
     cat = _load('data/deals/catalog.json', {'items': []})['items']
+    GUIDE = _load('data/deals/guides.json', {})
     D = _load('data/deals/live/deals.json', {})
     toss = [t for t in _load('data/deals/toss.json', {'items': []}).get('items', []) if t.get('url')]
     room = (H['CFG'].get('kakao_room_url') or '').strip()
@@ -335,7 +336,10 @@ def build_deals(H):
             best = ups[0] if ups else None
             faqs.insert(0, (f'오늘 {c["name"]} 가장 싼 건 얼마예요?',
                             f'{when} 기준으로 {c["per_label"]} 가장 싼 값은 {uwon(cc["min"])}이에요' + (f'({best["n"]}, {won(best["p"])})' if best else '') + '. 가격은 수시로 바뀌니 판매처에서 꼭 다시 확인하세요.'))
-        faqs.append(('이 페이지 가격은 언제 바뀌어요?', '매일 새벽 쿠팡 파트너스 API로 가격을 새로 모아요. 품목마다 돌아가며 확인하고, 확인한 날짜와 시각을 함께 적어 둬요.'))
+        G_ = GUIDE.get(slug, {})
+        faqs += [tuple(f) for f in G_.get('faq', [])]
+        faqs.append((f'{c["name"]} 가격은 언제 다시 확인해요?', f'{c["name"]}은(는) 매일 새벽 쿠팡 파트너스 API로 {c["per_label"]} 가격을 새로 계산해요. 확인한 날짜와 시각을 위쪽에 함께 적어 둬요.'))
+        tips += ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in G_.get('sec', []))
         intro = (f'<section class="dl-hero"><p class="ey">생필품 핫딜 · {E(c["group"])}</p><h1>{E(c["name"])} 최저가<br>오늘 {E(c["per_label"])} 가격 비교</h1><p>{E(c["intro"])}</p></section>')
         body = (f'<div class="dl">{intro}<p class="dl-note" style="margin:10px 4px 0;color:#4E5968">※ {E(CP_DIS)}</p>{stats}{hot_html}{room_btn("cat")}{cp_html}{chart}{table}{gone_html}{tips}{H["faq_html"](faqs)}'
                 + (f'<section class="card"><h2>다른 생필품 최저가</h2><div class="cats">' + ''.join(
