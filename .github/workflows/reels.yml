@@ -1,4 +1,4 @@
-name: 인스타 릴스 만들기·올리기 (낮 12시, 저녁 8시)
+name: 릴스 올리기 (인스타·유튜브·스레드, 12·20·22시)
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +12,7 @@ on:
     - cron: '41 2 * * *'    # 한국 11시 41분 시작 → 12시 전후 업로드
     - cron: '41 10 * * *'   # 한국 19시 41분 시작 → 20시 전후 업로드
     - cron: '41 12 * * *'   # 한국 21시 41분 시작 → 22시 전후 업로드 (마감 임박)
+    - cron: '7 3,11,13 * * *' # 예비: 앞 예약이 빠졌을 때만 올림(이미 올린 편은 건너뜀)
 permissions:
   contents: write
 concurrency:
@@ -39,7 +40,12 @@ jobs:
         id: mk
         run: |
           SLOT="${{ github.event.inputs.slot }}"
-          if [ -z "$SLOT" ]; then H=$(TZ=Asia/Seoul date +%H); if [ "$H" -lt 15 ]; then SLOT=am; elif [ "$H" -lt 21 ]; then SLOT=pm; else SLOT=nt; fi; fi
+          if [ -z "$SLOT" ]; then
+            H=$((10#$(TZ=Asia/Seoul date +%H)))
+            # 예약이 늦게 돌면 엉뚱한 시간에 올리지 않게: 11~14시 am, 19~20시 pm, 21~23시 nt 만
+            if [ $H -ge 11 ] && [ $H -le 14 ]; then SLOT=am; elif [ $H -ge 19 ] && [ $H -le 20 ]; then SLOT=pm; elif [ $H -ge 21 ]; then SLOT=nt; else echo "올릴 시간이 아니에요($H시) — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
+          fi
+          if [ -f "rd/$(TZ=Asia/Seoul date +%F)-$SLOT.mp4" ] && [ -z "${{ github.event.inputs.slot }}" ]; then echo "이미 올린 편 — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           python3 - <<'PY' > /tmp/used.json
           import json,os
           s=json.load(open('rd/state.json')) if os.path.exists('rd/state.json') else {}
@@ -58,11 +64,12 @@ jobs:
           # 오래된 영상은 지우고 최근 10개만 둠
           cd rd && ls -1 *.mp4 | sort | head -n -10 | while read f; do rm -f "$f" "${f%.mp4}.jpg" "${f%.mp4}.json"; done
       - name: 영상 저장 (data-reels 브랜치)
+        if: ${{ steps.mk.outputs.skip != '1' }}
         run: |
           cd rd && git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A && git commit -qm "reel ${{ steps.mk.outputs.name }}" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels
       - name: 인스타에 올리기
-        if: ${{ github.event.inputs.publish != 'no' }}
+        if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -73,7 +80,7 @@ jobs:
           python3 tools/ig.py publish --video "$RAW/$N.mp4" --cover "$RAW/$N.jpg" --meta "rd/$N.json" --state rd/state.json
           cd rd && git add -A && (git commit -qm "posted $N" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
       - name: 유튜브 쇼츠에 올리기
-        if: ${{ github.event.inputs.publish != 'no' }}
+        if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}
         continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -83,7 +90,7 @@ jobs:
           N=${{ steps.mk.outputs.name }}
           python3 tools/yt.py publish --video "rd/$N.mp4" --meta "rd/$N.json"
       - name: 스레드에 올리기
-        if: ${{ github.event.inputs.publish != 'no' }}
+        if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}
         continue-on-error: true
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
