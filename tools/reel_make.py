@@ -79,7 +79,7 @@ def short(n, k=22):
 
 
 items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{it['was']:,}원" if it.get('was', 0) > it['p'] > 0 else ''),
-          'off': (round((1 - it['p'] / it['was']) * 100) if it.get('was', 0) > it['p'] > 0 else 0), 'img': img64(it['i'], k), 'rocket': it.get('r'),
+          'off': (int((1 - it['p'] / it['was']) * 100) if it.get('was', 0) > it['p'] > 0 else 0), 'img': img64(it['i'], k), 'rocket': it.get('r'),
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 HOOKS = {'am': ('오늘 하루만', '이 가격이에요'), 'pm': ('밤 12시에', '가격 돌아가요')}
 if MODE == 'toss':
