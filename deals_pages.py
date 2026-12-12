@@ -429,7 +429,16 @@ def build_deals(H):
     ev += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ ' + CP_DIS, '※ ' + TOSS_DIS, '가격은 수시로 바뀌니 구매 전에 확인하세요.']
     etext = '\n'.join(ev) if m else ''
     total = D.get('total', 0)
-    body = (f'<div class="dl">{banner(hub_items, tt, cp_all)}'
+    jm = ('<section class="card" style="display:flex;gap:14px;align-items:center;padding:14px">'
+          '<div style="position:relative;flex:0 0 auto;width:124px;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#E8E6FF">'
+          '<video src="/v/jinmansu.mp4" poster="/v/jinmansu.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block" aria-label="진만수 할배와 웰시코기 콩떡이가 춤추는 영상"></video>'
+          '<span style="position:absolute;left:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px">가상인물</span></div>'
+          '<div style="flex:1 1 0;min-width:0"><p style="margin:0 0 4px;color:#4F46E5;font-weight:800;font-size:14px">득템할배 진만수 &amp; 콩떡이</p>'
+          '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.35">오늘도 할배가<br>진짜 싼 것만 골라 왔다</h2>'
+          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격이랑 비교해서 진짜 내린 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
+          + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">카톡 핫딜방 입장</a>' if room else '')
+          + '</div></section>')
+    body = (f'<div class="dl">{jm}{banner(hub_items, tt, cp_all)}'
             + ((f'<section class="card" id="toss" style="border:2px solid #3182F6"><h2>🔥 매일 00시 선착순 특가 <span style="font-size:13px;color:#3182F6;font-weight:800">가장 쌀 때가 많아요</span></h2>{timeline(toss_end, '오늘 밤 12시 마감까지')}<p class="sub">매일 밤 12시에 새로 열리는 한정 수량 특가예요. 생수·쌀·간식처럼 자주 사는 물건이 30일 최저가로 자주 올라와요. 가격은 오늘 토스 앱 기준이에요. 선착순이라 품절되면 바뀔 수 있어요(휴대폰에서 누르면 앱이 바로 열려요).</p><p class="dl-note" style="margin:0 0 10px;color:#4E5968">※ {E(TOSS_DIS)}</p>'
                 + (f'<a class="kbtn" style="background:#3182F6" href="{E(toss_page)}" target="_blank" rel="nofollow sponsored noopener">토스 선착순 특가 보러 가기</a>' if toss_page else '')
                 + (('<div class="dl-grid" style="margin-top:12px">' + ''.join(tt) + '</div>') if tt else '') + '</section>') if (tt or toss_page) else '')
