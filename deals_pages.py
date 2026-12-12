@@ -216,7 +216,7 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 <b>50% 넘게</b> 쌀 때만 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
                 '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
@@ -262,7 +262,7 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>50% 넘게</em> 쌀 때만<br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
@@ -391,47 +391,47 @@ def build_deals(H):
     for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
         best_html += (f'<h3 class="sub" style="margin:14px 0 8px;font-size:15px;color:#191F28;font-weight:800">{E(B["name"])} 많이 팔리는 TOP 6</h3><div class="dl-grid">'
                       + ''.join(tile(x['n'], x['l'], x['p'], None, None, '', f'{k}위', 'grey', x.get('m', '쿠팡'), x.get('i', ''), rank=None) for k, x in enumerate(B['items'][:6], 1)) + '</div>')
-    # 카톡방용 글
-    lines = [f'🔥 오늘의 생필품 핫딜 ({kdate(D.get("date", now.date().isoformat()))})', '']
-    n = 0
+    # 카톡방용 글 — 평소(정가)보다 50% 이상 싼 것만
+    def _off(price, ref):
+        try:
+            return int((1 - float(price) / float(ref)) * 100) if price and ref and float(ref) > float(price) else 0
+        except (TypeError, ValueError):
+            return 0
+    pool = []
     for t in toss:
         try:
             if t.get('ends') and datetime.datetime.fromisoformat(t['ends']) < now:
                 continue
         except ValueError:
             pass
-        n += 1
         if t.get('soldout'):
-            n -= 1; continue
-        lines += [f'{n}. [토스] {t.get("name", "")[:45]}' + (' (30일 내 최저가)' if t.get('low') else ''), (f'   {won(t.get("price"))}' if t.get('price') else '   오늘 밤 12시까지 선착순 특가'), f'   👉 {t["url"]}', '']
-        if n >= 5:
-            break
-    if toss_page:
-        n += 1
-        lines += [f'{n}. [토스] 오늘의 선착순 특가 모음 (매일 밤 12시 새로 열려요)', f'   👉 {toss_page}', '']
-    for x in hub_items[:4]:
-        n += 1
-        lines += [f'{n}. [쿠팡] {x["n"][:40]}', f'   {won(x["p"])} ({x.get("pl", "")} {uwon(x.get("up"))}) {x.get("hot", "")}', f'   👉 {x["l"]}', '']
-    for x in gold[:max(0, 8 - n)]:
-        n += 1
-        lines += [f'{n}. [쿠팡 골드박스] {x["n"][:40]}', f'   {won(x["p"])}' + (f' (평소 {won(x["usual"])})' if x.get('usual') and x['usual'] > x['p'] else ''), f'   👉 {x["l"]}', '']
-    lines += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ ' + CP_DIS, '※ ' + TOSS_DIS, '가격은 수시로 바뀌니 구매 전에 확인하세요.']
-    ktext = '\n'.join(lines) if n else ''
-    # 저녁 글: 아침과 겹치지 않게 골드박스 뒷부분 + 카테고리 베스트 1위들 + 토스 내일 예고
-    ev = [f'🌙 저녁 생필품 핫딜 ({kdate(D.get("date", now.date().isoformat()))})', '']
-    m = 0
-    used = {x.get('l') for x in gold[:8]}
-    for x in [g for g in gold if g.get('l') not in used][:5]:
-        m += 1
-        ev += [f'{m}. [쿠팡 골드박스] {x["n"][:40]}', f'   {won(x["p"])}' + (f' (평소 {won(x["usual"])})' if x.get('usual') and x['usual'] > x['p'] else ''), f'   👉 {x["l"]}', '']
-    for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
-        if B['items'] and m < 9:
-            x = B['items'][0]; m += 1
-            ev += [f'{m}. [쿠팡 {B["name"]} 1위] {x["n"][:40]}', f'   {won(x["p"])}', f'   👉 {x["l"]}', '']
-    if toss_page:
-        ev += ['⏰ 토스 선착순 특가는 오늘 밤 12시에 새로 열려요', f'   👉 {toss_page}', '']
-    ev += [f'📊 품목별 최저가 비교: {H["abs_url"](hub)}', '※ ' + CP_DIS, '※ ' + TOSS_DIS, '가격은 수시로 바뀌니 구매 전에 확인하세요.']
-    etext = '\n'.join(ev) if m else ''
+            continue
+        o = _off(t.get('price'), t.get('was'))
+        if o >= 50:
+            pool.append((o, 'toss', t))
+    for x in list(hub_items) + list(gold):
+        o = _off(x.get('p'), x.get('usual'))
+        if o >= 50:
+            pool.append((o, 'cp', x))
+    pool.sort(key=lambda z: -z[0])
+    seen = set(); picks = []
+    for o, kind, x in pool:
+        key = x.get('url') or x.get('l')
+        if key in seen:
+            continue
+        seen.add(key); picks.append((o, kind, x))
+    def _lines(sel, head):
+        L = [head, '']
+        for i, (o, kind, x) in enumerate(sel, 1):
+            if kind == 'toss':
+                L += [f'{i}. [{o}% ↓] {x.get("name", "")[:45]}', f'   {won(x.get("price"))} (정가 {won(x.get("was"))})', f'   👉 {x["url"]}', '']
+            else:
+                L += [f'{i}. [{o}% ↓] {x["n"][:40]}', f'   {won(x["p"])} (평소 {won(x["usual"])})', f'   👉 {x["l"]}', '']
+        L += ['반값 넘게 싼 것만 골랐어요 · 가격은 수시로 바뀌니 구매 전에 확인하세요.', '※ ' + CP_DIS, '※ ' + TOSS_DIS]
+        return '\n'.join(L)
+    _d = kdate(D.get("date", now.date().isoformat()))
+    ktext = _lines(picks[:6], f'🔥 오늘 50% 넘게 싼 생필품 ({_d})') if picks else ''
+    etext = _lines(picks[6:12] or picks[:6], f'🌙 저녁에 다시 보는 반값 특가 ({_d})') if picks else ''
     total = D.get('total', 0)
     jm = ('<section class="card" style="display:flex;gap:14px;align-items:center;padding:14px">'
           '<div style="position:relative;flex:0 0 auto;width:124px;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#E8E6FF">'
@@ -439,7 +439,7 @@ def build_deals(H):
           '<span style="position:absolute;left:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px">가상인물</span></div>'
           '<div style="flex:1 1 0;min-width:0"><p style="margin:0 0 4px;color:#4F46E5;font-weight:800;font-size:14px">득템할배 진만수 &amp; 콩떡이</p>'
           '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.35">오늘도 할배가<br>진짜 싼 것만 골라 왔다</h2>'
-          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격이랑 비교해서 진짜 내린 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
+          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격보다 반값 넘게(50%↑) 싼 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
           + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">카톡 핫딜방 입장</a>' if room else '')
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
