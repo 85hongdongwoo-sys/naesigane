@@ -193,8 +193,12 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>아침·저녁 하루 두 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
-                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a></section>'
+        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 확실히 쌀 때만 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a>'
+                '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
+                '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
+                '<a href="https://www.threads.com/@naesigane" target="_blank" rel="noopener">스레드</a> · '
+                '<a href="https://www.youtube.com/@naesigane" target="_blank" rel="noopener">유튜브</a></p></section>'
                 + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 매일 핫딜, 카톡으로 받기</b><span>무료 입장</span></a>' if where in ('hub', 'cat') else ''))
 
     def toss_tiles():
@@ -235,7 +239,7 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>아침·저녁 하루 2번 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>15% 넘게</em> 쌀 때만<br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'

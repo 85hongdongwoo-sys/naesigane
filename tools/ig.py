@@ -78,7 +78,7 @@ def dm_text(info):
     lines = [f"📅 {info['date']} 영상 속 상품 링크예요"]
     for k, it in enumerate(info['items']):
         lines.append(f"{k+1}. {it['n']} {it['p']}".rstrip() + f"\n{it['l']}")
-    lines.append(f'💬 매일 아침·저녁 특가 받는 카톡 핫딜방 👉 {ROOM}')
+    lines.append(f'💬 하루 3번 특가 받는 카톡 핫딜방 👉 {ROOM}')
     lines.append(f'오늘 특가 한눈에 보기 👉 {SITE}')
     lines.append(info.get('dis', DIS))
     return '\n\n'.join(lines)
