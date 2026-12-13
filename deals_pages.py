@@ -54,6 +54,52 @@ def timeline(end_iso, label):
 
 OG = '<meta property="og:image" content="https://naesigane.co.kr/img/og-hotdeal.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
 
+HUBCSS = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+body:has(.mhub){background:#F5F6FC}
+.mhub{--pa:#F5F6FC;--ik:#1B1F4B;--cb:#3B3FB6;--ln:#D6D9EE;--rd:#D9302C;--mt:#5D6283;font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ik)}
+.mhub h2{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:-.3px}
+.mhub .card{background:#fff;border:1px solid var(--ln);box-shadow:none}
+.mh{display:grid;gap:36px;padding:8px 6px 30px;overflow-x:clip}
+@media(min-width:640px){.mh{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:32px}}
+.slip{position:relative;background:#fff;border:1px solid var(--ln);padding:34px 20px 50px;transform:rotate(-1.2deg);box-shadow:0 18px 40px -24px rgba(27,31,75,.45)}
+.slip .no{position:absolute;right:18px;top:6px;font-family:'Nanum Pen Script',cursive;color:var(--cb);font-size:22px}
+.slip h1{margin:0;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(28px,4.6vw,38px);line-height:1.15;letter-spacing:-1px;color:var(--ik)}
+.slip .by{margin:6px 0 0;color:var(--mt);font-size:14.5px;line-height:1.5}
+.slip ul{list-style:none;margin:16px 0 10px;padding:0;border-top:2px solid var(--ik)}
+.slip li a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--ln);font-family:'Nanum Pen Script',cursive;color:var(--cb);font-size:clamp(22px,4.6vw,27px);line-height:1.15;text-decoration:none}
+.slip .sm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slip .sp{white-space:nowrap}.slip .sp s{color:#9A9DBA;font-size:.72em}
+.slip .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mt);font-size:14.5px}
+.slip .tot b{font-family:'Black Han Sans',sans-serif;font-weight:400;color:var(--rd);font-size:clamp(24px,4.5vw,30px);white-space:nowrap}
+.slip .seal{position:absolute;right:10px;bottom:-34px;width:78px;height:78px;border:4px solid var(--rd);border-radius:50%;color:var(--rd);font-family:'Black Han Sans',sans-serif;font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);opacity:.85;background:rgba(255,255,255,.55);pointer-events:none}
+.who{margin:0}
+.who video{display:block;width:100%;max-width:460px;margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#E6E8F6}
+.who figcaption{font-family:'Nanum Pen Script',cursive;font-size:23px;color:var(--cb);text-align:center;margin-top:6px}
+.who p{margin:2px auto 0;max-width:460px;color:var(--mt);font-size:15px;line-height:1.6;text-align:center}
+.mhub .dt .sq{border-radius:6px 6px 6px 22px;border-color:var(--ln)}
+.mhub .dt .pr{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:21px;color:var(--rd)}
+.mhub .dt .pr .pc{color:#fff;background:var(--ik);font-size:14px;padding:1px 7px;border-radius:0 6px 6px 0;vertical-align:3px}
+.mhub .dt .pr s{font-family:'Gowun Dodum',sans-serif}
+.dt .stp{position:absolute;right:8px;bottom:8px;z-index:2;width:52px;height:52px;border:2.5px solid #D9302C;border-radius:50%;color:#D9302C;font-family:'Black Han Sans',sans-serif;font-size:11.5px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.7)}
+.mb{margin:22px 0;background:#1B1F4B;color:#fff;border-radius:22px;padding:22px 18px}
+.mb h2{margin:0;color:#fff;font-size:26px}.mb>p{margin:2px 0 8px;color:#B9BCE0;font-size:14.5px}
+.mbg{display:grid;column-gap:42px}@media(min-width:760px){.mb{padding:28px 32px}.mbg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mbg a{display:flex;align-items:baseline;gap:8px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;min-width:0}
+.mbg b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;white-space:nowrap}
+.mbg i{flex:1 1 12px;min-width:12px;border-bottom:2px dotted rgba(255,255,255,.35);transform:translateY(-5px)}
+.mbg span{color:#C9CBEA;font-size:14px;text-align:right}
+.mbg a:hover b,.mbg a:focus-visible b{color:#FEE500}
+.dv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:22px 0;padding:18px;border:2px dashed #3B3FB6;border-radius:22px;background:#fff;color:#1B1F4B;text-decoration:none}
+.dv img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:60% 75%}
+.dv b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;line-height:1.3}
+.dv span span{display:block;color:#5D6283;font-size:14.5px;margin-top:3px}
+.dv em{display:block;font-style:normal;font-family:'Nanum Pen Script',cursive;font-size:22px;color:#3B3FB6}
+.dv strong{grid-column:1/-1;background:#FEE500;color:#191600;border-radius:12px;padding:13px;text-align:center;font-size:15.5px}
+@media(min-width:760px){.dv{grid-template-columns:auto minmax(0,1fr) auto}.dv strong{grid-column:auto;padding:13px 20px;white-space:nowrap}}
+</style>"""
+
 CSS = """<style>
 .dl{--ink:#191F28;--mut:#6B7684;--line:#E5E8EB;--soft:#F2F4F6;--blue:#3182F6;--vio:#6B5CFF;--hot:#F04452;--up:#F04452;--down:#3182F6}
 .dl-hero{margin-top:14px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#2B3A8C 0%,#5B4BD6 100%);color:#fff}
@@ -237,7 +283,7 @@ def build_deals(H):
         return (f'<a class="dt" href="{E(href)}" target="_blank" rel="{rel}"><span class="sq">{img(image, name)}'
                 + (f'<span class="bd {badge_cls}">{E(badge)}</span>' if badge else '')
                 + (f'<span class="rk">{rank}</span>' if rank else '')
-                + f'</span><span class="nm">{E(name)}</span><span class="pr">' + (f'<i class="pc">{int((1 - price / was) * 100)}%</i>' if was and was > price else '') + f'{won(price)}' + (f'<s>{won(was)}</s>' if was and was > price else '') + '</span>'
+                + f'</span><span class="nm">{E(name)}</span><span class="pr">' + (f'<i class="pc">-{int((1 - price / was) * 100)}%</i>' if was and was > price else '') + f'{won(price)}' + (f'<s>{won(was)}</s>' if was and was > price else '') + '</span>'
                 + (f'<span class="up">{E(per_label)} {uwon(up)}</span>' if up else '')
                 + (f'<span class="ml">{E(mall)}</span>' if mall else '') + extra + '</a>')
 
@@ -518,7 +564,41 @@ def build_deals(H):
         tday.append((o, 'gold', x.get('p'), tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', '할배 검사 통과' if ok else '골드박스', 'ok' if ok else 'blue',
                      '쿠팡 골드박스 · 오늘만', x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else ''))))
     tday.sort(key=lambda z: -z[0])
-    grid = ''.join(h.replace('<a class="dt"', f'<a class="dt" data-k="{k}" data-o="{o}" data-p="{int(pr or 0)}"', 1) for o, k, pr, h in tday)
+    grid = ''.join(h.replace('<a class="dt"', f'<a class="dt{" hv" if o >= 50 else ""}" data-k="{k}" data-o="{o}" data-p="{int(pr or 0)}"', 1).replace('<span class="sq">', '<span class="sq"><span class="stp" aria-label="진만수 검인">진만수<br>검인</span>' if o >= 50 else '<span class="sq">', 1) for o, k, pr, h in tday)
+    # 메인 맨 위: 만수반점 주문 전표 (오늘 가장 많이 내린 3개)
+    _slip = []
+    for t in toss:
+        try:
+            if t.get('ends') and datetime.datetime.fromisoformat(t['ends']) < now:
+                continue
+        except ValueError:
+            pass
+        if t.get('price') and t.get('was') and not t.get('soldout'):
+            _slip.append((_pct(t['price'], t['was']), t.get('name', ''), t['price'], t['was'], t['url']))
+    for x in gold:
+        if x.get('p') and x.get('usual'):
+            _slip.append((_pct(x['p'], x['usual']), x['n'], x['p'], x['usual'], x['l']))
+    _slip.sort(key=lambda z: -z[0]); _slip = [z for z in _slip if z[0] > 0][:3]
+    _saved = sum(int(z[3] - z[2]) for z in _slip)
+    _wd = '월화수목금토일'[now.weekday()]
+    slip_li = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">{i}</span><span class="sm">{E(n.split(",")[0].strip()[:16])}</span><span class="sp"><s>{p2:,}</s> {p1:,}</span></a></li>'
+                      for i, (o, n, p1, p2, u) in enumerate(((z[0], z[1], int(z[2]), int(z[3]), z[4]) for z in _slip), 1))
+    hero = ('<section class="mh"><div class="slip"><span class="no">No. ' + now.strftime('%m%d') + '</span>'
+            '<h1>오늘 진짜 싼 것만<br>할배가 주문받았어요</h1>'
+            f'<p class="by">만수반점 주방장 출신 득템할배 진만수 · {now.month}월 {now.day}일 {_wd}요일</p>'
+            + (f'<ul>{slip_li}</ul><div class="tot"><span>세 개만 사도 아끼는 돈</span><b>{_saved:,}원</b></div>' if _slip else
+               '<p class="by" style="margin-top:14px">다음 선착순 특가는 밤 12시에 열려요. 열리면 여기에 제일 싼 것부터 적어 둘게요.</p>')
+            + '<span class="seal" aria-hidden="true">뻥튀기<br>없음</span></div>'
+            '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
+            '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
+            '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
+    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('생필품', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
+              ('차량용품', url_path('차량용품'), '와이퍼·엔진오일'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법'),
+              ('아마존 직구', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 직구', url_path('알리'), '소품·케이블·정리함'), ('여행 특가', url_path('여행'), '항공권·숙소')]
+    board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
+             + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
+    deliver = (f'<a class="dv" href="{E(room)}" target="_blank" rel="noopener"><img src="/v/hero.jpg" alt="" loading="lazy"><span><b>반값 넘을 때만 카톡으로 배달해 드려요</b>'
+               '<span>하루 세 번, 낮 12시·저녁 8시·밤 10시. 철가방 대신 카톡방으로.</span><em>진만수</em></span><strong>카톡 핫딜방 무료 입장</strong></a>') if room else ''
     missed.sort(key=lambda z: -z[0])
     _end = toss_end or gold_end
     chips = ''.join(f'<button type="button" class="tf{" on" if i == 0 else ""}" data-f="{f}">{n}</button>' for i, (f, n) in enumerate(
@@ -535,8 +615,8 @@ def build_deals(H):
                   + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>반값 넘을 때만 카톡으로 먼저 알려 드려요</b><span>카톡 핫딜방 무료 입장 →</span></a>' if room else '')
                   + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
                   + '</section>')
-    body = (f'<div class="dl">{jm}{toc}{banner(hub_items, tt, cp_all)}'
-            + today_html
+    body = (f'<div class="dl mhub">{hero}'
+            + today_html + board + deliver
             + f'<section class="card"><h2>평소보다 확실히 쌀 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 싼 것만 핫딜로 띄워요.</p></section>'
             + (f'<div class="dl-stats"><div><b>{total:,}개</b><span>오늘 비교한 상품</span></div><div><b>{len(D.get("hub", [])) + len((D.get("gold") or {}).get("items", []))}개</b><span>오늘 특가·핫딜</span></div>'
                f'<div><b>{len(cat)}가지</b><span>생필품 품목</span></div><div><b>{E(when)}</b><span>마지막 확인</span></div></div>' if live else
@@ -550,7 +630,7 @@ def build_deals(H):
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
     write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
                     f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 싼 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
-                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS, scripts=JS))
+                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS + HUBCSS, scripts=JS))
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
     kp = url_path(_ap) if _ap else None
