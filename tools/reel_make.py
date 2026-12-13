@@ -190,12 +190,12 @@ if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내
                         '<div class="kw">진만수 카톡방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
     cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>할배 얼굴</em> 누르면 링크 👆</div>') for c in cards]
     # 쇼츠 화면 왼쪽 아래 프로필 사진(할배 얼굴)을 가리키는 움직이는 화살표 — 아래쪽 25%는 유튜브 글자에 가려서 그 바로 위에
-    html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
-                        '.ya .bb{display:inline-block;background:#F04452;color:#fff;font-size:46px;font-weight:900;padding:16px 26px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
+    html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px;background:#FEE500;color:#191600}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
+                        '.ya .bb{display:inline-block;background:#FEE500;color:#191600;font-size:46px;font-weight:900;padding:16px 26px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
                         '.ya svg{display:block;margin-top:6px}</style>', 1)
     html = html.replace('<div class="bot">', '<div class="ya" id="ya"><div class="bb">왼쪽 아래 프로필 사진 → 카톡방</div>'
-                        '<svg width="200" height="96" viewBox="0 0 200 96"><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#191f28" stroke-width="30" stroke-linecap="round"/><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#F04452" stroke-width="18" stroke-linecap="round"/>'
-                        '<path d="M14 84 L78 78 L48 38 Z" fill="#F04452" stroke="#191f28" stroke-width="6" stroke-linejoin="round"/></svg></div><div class="bot">', 1)
+                        '<svg width="200" height="96" viewBox="0 0 200 96"><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#191f28" stroke-width="30" stroke-linecap="round"/><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#FEE500" stroke-width="18" stroke-linecap="round"/>'
+                        '<path d="M14 84 L78 78 L48 38 Z" fill="#FEE500" stroke="#191f28" stroke-width="6" stroke-linejoin="round"/></svg></div><div class="bot">', 1)
     html = html.replace("window.render=function(t){", "window.render=function(t){const ya=document.getElementById('ya');if(ya){const b=Math.abs(Math.sin(t*4.2))*26;ya.style.transform='translate('+(-b*0.55).toFixed(1)+'px,'+b.toFixed(1)+'px)'}", 1)
 html = (html.replace('__DATE__', DATE).replace('__CDATE__', f'{now.month}월 {now.day}일({WD})').replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
