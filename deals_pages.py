@@ -588,8 +588,8 @@ def build_deals(H):
           + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">진만수 카톡핫딜방 입장</a>' if room else '')
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
-             ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
-             ('🗽', '아마존 직구(면세)', url_path('아마존'), '면세 200달러'), ('🛍', '알리 최저가', url_path('알리'), '소품·케이블'), ('✈️', '여행지 추천', url_path('여행'), '일본·동남아·제주')]
+             ('🗽', '아마존 직구(면세)', url_path('아마존'), '면세 200달러'), ('🛍', '알리 최저가', url_path('알리'), '소품·케이블'), ('✈️', '여행지 추천', url_path('여행'), '일본·동남아·제주'),
+             ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기')]
     toc = ('<nav class="card" aria-label="카테고리" style="padding:14px"><h2 style="margin:0 0 10px;font-size:18px">무엇을 찾으세요?</h2>'
            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
            + ''.join((f'<a href="{E(u)}" style="' if u else '<div aria-disabled="true" style="opacity:.45;')
