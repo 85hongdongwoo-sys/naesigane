@@ -30,41 +30,15 @@ stills = sorted(os.listdir(os.path.join(ROOT, 'assets', 'grandpa_stills')), key=
 pool = [s for s in stills if int(s.split('.')[0]) >= 6] if dog else stills      # 6~10번은 콩떡이와 함께
 random.seed(now.strftime('%Y%m%d') + str(i))
 ph = random.choice(pool)
-img64 = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(ROOT, 'assets', 'grandpa_stills', ph), 'rb').read()).decode()
-COL = {'할배의 살림 꿀팁': '#3B49DF', '가짜 할인 구별법': '#F04452', '콩떡이 일기': '#E8890C', '할배 한마디': '#7A5CFF'}.get(P['tag'], '#3B49DF')
-E = html.escape
-lines = ''.join(f'<li>{E(l)}</li>' for l in P['lines'])
-title = E(P['title']).replace('\n', '<br>')
-page = f'''<!doctype html><html><head><meta charset="utf-8"><style>
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1350px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;background:#F4F3FF;color:#191F28;letter-spacing:-1.5px}}
-.ph{{position:absolute;left:0;right:0;top:0;height:640px;background:url('{img64}') center {'82%' if dog else '22%'}/cover}}
-.ph:after{{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(244,243,255,0),#F4F3FF)}}
-.lb{{position:absolute;left:36px;top:590px;font-size:26px;color:#fff;background:rgba(0,0,0,.35);padding:6px 16px;border-radius:999px;letter-spacing:0;z-index:2}}
-.tg{{position:absolute;left:70px;top:660px;background:{COL};color:#fff;font-size:40px;font-weight:900;padding:10px 28px;border-radius:999px}}
-.ti{{position:absolute;left:70px;right:60px;top:750px;font-size:76px;font-weight:900;line-height:1.18;word-break:keep-all}}
-ul{{position:absolute;left:70px;right:60px;top:1000px;list-style:none}}
-li{{font-size:42px;font-weight:700;line-height:1.35;color:#333D4B;padding-left:46px;position:relative;margin-bottom:12px;word-break:keep-all}}
-li:before{{content:"";position:absolute;left:6px;top:20px;width:18px;height:18px;border-radius:50%;background:{COL}}}
-.ft{{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:30px;font-weight:800;color:#8B95A1;letter-spacing:0}}
-</style></head><body><div class="ph"></div><div class="lb">진만수 할배 · 가상인물</div>
-<div class="tg">{E(P['tag'])}</div><div class="ti" id="ti">{title}</div><ul id="ul">{lines}</ul>
-<div class="ft">득템할배 진만수 · @naesigane</div>
-<script>
-const t=document.getElementById('ti'),u=document.getElementById('ul');let f=76;
-while(t.getBoundingClientRect().bottom>990&&f>52){{f-=4;t.style.fontSize=f+'px'}}
-u.style.top=(t.getBoundingClientRect().bottom+30)+'px';let g=42;
-while(u.getBoundingClientRect().bottom>1290&&g>30){{g-=2;u.querySelectorAll('li').forEach(e=>e.style.fontSize=g+'px')}}
-</script></body></html>'''
-hp = os.path.abspath(os.path.join(a.out, 'card.html'))
-open(hp, 'w', encoding='utf-8').write(page)
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    pg = b.new_page(viewport={'width': 1080, 'height': 1350})
-    pg.goto('file://' + hp); pg.wait_for_timeout(400)
-    pg.screenshot(path=os.path.join(a.out, 'card.jpg'), type='jpeg', quality=90)
-    b.close()
+# 사진에는 글자 없이 사진만 — 글은 본문(멘트)으로, 가상인물 안내는 본문 첫 줄
+from PIL import Image, ImageDraw, ImageFont
+im = Image.open(os.path.join(ROOT, 'assets', 'grandpa_stills', ph)).convert('RGB')
+W, H = im.size                                    # 720x1280
+ch = int(W * 5 / 4)                               # 4:5 세로 사진
+y0 = int(H * 0.17) if dog else int(H * 0.03)     # 콩떡이가 나오면 아래쪽, 아니면 할배 얼굴 쪽
+y0 = max(0, min(y0, H - ch - int(H * 0.06)))      # 오른쪽 아래 생성 표시는 잘라냄
+im = im.crop((0, y0, W, y0 + ch)).resize((1080, 1350), Image.LANCZOS)
+im.save(os.path.join(a.out, 'card.jpg'), quality=90)
 
 one = P['title'].replace('\n', ' ')
 TAGS = {'할배의 살림 꿀팁': '#살림꿀팁 #생활꿀팁 #자취꿀팁 #살림템 #청소꿀팁 #득템할배',
