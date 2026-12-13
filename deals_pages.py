@@ -769,6 +769,51 @@ def build_deals(H):
         write(xp, page(X['title'], X['desc'], xp, xbody, crumbs=[('내시간에', '/'), (X['crumb'], xp)],
                        jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS, scripts=JS))
         urls.append(xp)
+    # 사이트 검색 (맨 위 돋보기) — 오늘 특가·품목별 최저가·직구·여행·동네 업체·고치기를 한 번에
+    sx = []
+    for t in toss:
+        try:
+            if t.get('ends') and datetime.datetime.fromisoformat(t['ends']) < now:
+                continue
+        except ValueError:
+            pass
+        if t.get('price'):
+            sx.append([t.get('name', ''), t['url'], int(t['price']), '선착순 특가', 1])
+    for x in gold:
+        sx.append([x['n'], x['l'], int(x.get('p') or 0), '골드박스', 1])
+    for c in cat:
+        sx.append([c['name'] + ' 최저가 순위', url_path('핫딜', c['slug']), 0, '품목별 최저가', 0])
+        for x in ((D.get('cats') or {}).get(c['slug']) or {}).get('items', [])[:8]:
+            sx.append([x['n'], x['l'], int(x.get('p') or 0), c['name'], 1])
+    for X in ABROAD:
+        sx.append([X['crumb'] + ' 추천템', url_path(X['slug']), 0, X['crumb'], 0])
+        for it in X.get('items', []):
+            sx.append([str(it[0]), url_path(X['slug']), 0, X['crumb'], 0])
+    for n, u, tg in (('우리동네 업체 찾기 (보일러·하수구·누수·열쇠·정비소)', url_path('우리동네') + '#q', '우리동네 업체'),
+                     ('혼자 고치는 법 (고장 났을 때 먼저 해볼 것)', url_path('고치기'), '고치는 물건'),
+                     ('생필품 최저가', url_path('생필품'), '생필품'), ('먹거리 최저가', url_path('먹거리'), '먹거리'), ('오늘 특가 전체', '/#toss', '오늘 특가')):
+        sx.append([n, u, 0, tg, 0])
+    sp = url_path('찾기')
+    sbody = ('<div class="dl"><section class="card"><h1 style="font-size:24px;margin:0 0 10px">무엇을 찾으세요?</h1>'
+             '<input id="sq" type="search" placeholder="예: 물티슈, 라면, 노트북, 보일러" autocomplete="off" enterkeyhint="search" '
+             'style="width:100%;box-sizing:border-box;font-size:18px;padding:14px 16px;border:2px solid #3B3FB6;border-radius:14px;outline:none">'
+             '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0">' + ''.join(
+                 f'<button type="button" class="sqk" style="padding:8px 14px;border-radius:999px;border:1px solid #D6D9EE;background:#fff;font-size:15px;cursor:pointer">{k}</button>'
+                 for k in ('물티슈', '라면', '휴지', '생수', '세제', '노트북', '여행', '보일러')) + '</div></section>'
+             '<section class="card"><p class="sub" id="sinfo" style="margin:0 0 8px">오늘 특가와 품목별 최저가에서 찾아 드려요.</p><div id="sres"></div></section></div>')
+    sjs = ('<script>(function(){var D=' + json.dumps(sx, ensure_ascii=False).replace('</', '<\\/') + ';'
+           'var q=document.getElementById("sq"),R=document.getElementById("sres"),I=document.getElementById("sinfo");'
+           'function n(s){return (s||"").toLowerCase().replace(/\\s+/g,"")}'
+           'function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+           'function run(){var v=q.value.trim(),t=v.split(/\\s+/).map(n).filter(Boolean);if(!t.length){R.innerHTML="";I.textContent="오늘 특가와 품목별 최저가에서 찾아 드려요.";return}'
+           'var h=D.filter(function(d){var x=n(d[0]+" "+d[3]);return t.every(function(w){return x.indexOf(w)>=0})}).slice(0,40);'
+           'I.textContent=h.length?("\\""+v+"\\" "+h.length+"개"):("\\""+v+"\\" 결과가 없어요. 동네 업체에서 찾아볼까요?");'
+           'R.innerHTML=h.map(function(d){var ext=d[4]===1;return \'<a href="\'+esc(d[1])+\'"\'+(ext?\' target="_blank" rel="nofollow sponsored noopener"\':"")+\' style="display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid #E5E8EB;text-decoration:none;color:#191F28"><span style="min-width:0"><b style="display:block;font-size:15.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">\'+esc(d[0])+\'</b><small style="color:#6B7684">\'+esc(d[3])+\'</small></span>\'+(d[2]?\'<b style="white-space:nowrap;color:#D9302C">\'+d[2].toLocaleString()+\'원</b>\':"")+"</a>"}).join("")'
+           '+(h.length?"":\'<a class="kbtn" style="display:block;text-align:center" href="/%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4/#q">우리동네 업체에서 찾기</a>\')}'
+           'q.addEventListener("input",run);document.querySelectorAll(".sqk").forEach(function(b){b.onclick=function(){q.value=b.textContent;run()}});'
+           'var u=new URLSearchParams(location.search).get("q");if(u){q.value=u;run()}q.focus()})();</script>')
+    write(sp, page('찾기 - 오늘 특가·생필품 최저가 검색 | 내시간에', '물티슈, 라면, 노트북처럼 찾는 물건을 입력하면 오늘 특가와 품목별 최저가, 직구 추천템, 동네 업체를 한 번에 찾아 드려요.',
+                   sp, sbody, crumbs=[('내시간에', '/'), ('찾기', sp)], extra_head=OG + CSS, noindex=True, scripts=sjs))
     urls.insert(0, hub)
     return urls
 
