@@ -60,7 +60,7 @@ if MODE == 'toss':
     pick = tl[:3] if a.slot in ('am', 'nt') else (tl[3:6] or tl[:3])
     if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
         g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
-if len(pick) < 3:
+if len(pick) < (2 if a.slot.startswith('g') else 3):   # 여러 편 나눌 때 마지막 편은 2개도 OK
     print('오늘 파는 상품이 부족해요:', len(pick)); sys.exit(2)
 
 
