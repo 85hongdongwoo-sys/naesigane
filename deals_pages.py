@@ -545,7 +545,7 @@ def build_deals(H):
           + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">진만수 카톡핫딜방 입장</a>' if room else '')
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
-             ('🚗', '차량용품', url_path('차량용품'), '와이퍼·오일'), ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
+             ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
              ('🗽', '아마존 직구', url_path('아마존'), '면세 200달러'), ('🛍', '알리 직구', url_path('알리'), '소품·케이블'), ('✈️', '여행 특가', url_path('여행'), '항공·숙소')]
     toc = ('<nav class="card" aria-label="카테고리" style="padding:14px"><h2 style="margin:0 0 10px;font-size:18px">무엇을 찾으세요?</h2>'
            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
@@ -614,7 +614,7 @@ def build_deals(H):
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
     _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('생필품', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
-              ('차량용품', url_path('차량용품'), '와이퍼·엔진오일'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법'),
+              ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법'),
               ('아마존 직구', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 직구', url_path('알리'), '소품·케이블·정리함'), ('여행 특가', url_path('여행'), '항공권·숙소')]
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
              + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
@@ -670,7 +670,7 @@ def build_deals(H):
         return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {n}</a>'
-            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'), ('🚗', '차량용품'))) + '</nav>')
+            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '</nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -698,7 +698,11 @@ def build_deals(H):
         urls.append(gp)
     # 차량용품: 쿠팡 검색(파트너스) 링크 + 고르는 법
     cp_href = H.get('cp_href')
-    if cp_href:
+    # 차량용품 칸은 뺐어요 (해외직구로 대신) — 예전 주소로 들어오면 알리 직구로 보내요
+    _cp_old = url_path('차량용품')
+    _to = url_path('알리')
+    H['write'](_cp_old, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{H["abs_url"](_to)}"><meta http-equiv="refresh" content="0;url={_to}"><title>알리 직구로 옮겼어요 | 내시간에</title></head><body><p><a href="{_to}">알리 직구로 이동</a></p></body></html>')
+    if False:
         cp_ = url_path('차량용품')
         cards = ''.join(
             f'<section class="card"><h2>{E(n)}</h2><p>{E(why)}</p><p class="sub">고를 때: {E(tip)}</p>'
