@@ -798,7 +798,7 @@ def build_deals(H):
         lis = ''.join(f'<li><a href="{E(u)}"><span>✓</span><span class="sm">{E(n)}</span><span class="sp">{E(pz)}</span></a></li>' for n, pz, u in picks)
         return (f'<div class="mh"><div class="slip"><span class="no">직구 메모</span><h1>{E(h1)}</h1><p class="by">{E(by)}</p>'
                 f'<ul>{lis}</ul><div class="tot"><span>미국발 면세 한도</span><b>200달러</b></div><div class="seal">진만수<br>검인</div></div>'
-                (f'<figure class="who">{scene("amazon")}<figcaption>순정은 부품 번호부터!</figcaption></figure>' if scene("amazon") else '') + '</div>')
+                + (f'<figure class="who">{scene("amazon")}<figcaption>순정은 부품 번호부터!</figcaption></figure>' if scene("amazon") else '') + '</div>')
     guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
     picks = [('포드 순정 오일필터', '약 1.2만원~', url_path(UX['slug'], '포드') + '#m0'),
              ('지프 랭글러 모파 순정', '약 2만원~', url_path(UX['slug'], '지프') + '#m0'),
