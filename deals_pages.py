@@ -791,9 +791,12 @@ def build_deals(H):
                 + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
                 f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
-    steps = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Black Han Sans\',sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in AMZ_STEPS)
-    howto = (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'
-             f'<ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{steps}</ol></section>')
+    def mkhow(st):
+        li = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Black Han Sans\',sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st)
+        return (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'
+                f'<ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>')
+    howto = mkhow(AMZ_STEPS)
+    howto_car = mkhow(AMZ_STEPS[:4] + [CAR_FIT_STEP] + AMZ_STEPS[4:])
     note = ('<p class="dl-note">가격은 미국 아마존에서 흔히 팔리는 가격대를 1달러 ' + f'{USD_KRW:,}' + '원으로 바꾼 대략값이에요. 실제 가격과 배송비는 아마존 화면에서 확인하세요.'
             + (f' {E(UX["dis"])}' if ux_on else '') + '</p>')
     def board(cur):
@@ -813,7 +816,7 @@ def build_deals(H):
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
     body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
             + board('') + f'<section class="card"><h2>브랜드별 고가 대표템</h2><p class="sub">비싼 것부터 보여 드려요. 빨간 도장은 200달러 면세 안에 드는 가격대예요.</p><div class="dl-grid">{top}</div></section>'
-            + guide + howto + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
+            + guide + howto_car + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
     write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
                         jsonld=[H['faq_ld'](UX['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
     urls.append(ux_root)
@@ -831,7 +834,7 @@ def build_deals(H):
                (f'{b} 부품 직구하면 관세가 있어요?', '미국에서 보내는 물건은 200달러까지 관세와 부가세가 없어요. 넘으면 부가세 10%가 붙고, 미국에서 만든 부품은 한미 FTA로 관세 0%가 될 수 있어요.')] + UX['faq'][4:6]
         bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품 직구', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
                                                  [(f'{m} {info["parts"][0][1]}', f'약 {uwk(info["parts"][0][4])}원~', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
-                 + chips + secs + board(b) + howto + room_btn('cat') + H['faq_html'](faq) + note + '</div>')
+                 + chips + secs + board(b) + howto_car + room_btn('cat') + H['faq_html'](faq) + note + '</div>')
         write(bp, page(f'{b} 순정부품 직구 - {mnames} 필터·와이퍼·매트 아마존 가격 | 내시간에',
                        f'{b} {mnames} 순정 부품({info["pb"]})을 아마존에서 사는 법. 차종별 오일필터·에어필터·와이퍼·브레이크패드·매트 가격대를 원화로, 200달러 면세 기준과 구매 순서까지.',
                        bp, bbody, crumbs=[('내시간에', '/'), (UX['crumb'], ux_root), (b, bp)], jsonld=[H['faq_ld'](faq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
@@ -1007,11 +1010,12 @@ ALI_STEPS = [
     ('배송 조회하고 받기', '[주문] → [배송 조회]에서 위치를 볼 수 있어요. 한국에 들어오면 관세청 UNI-PASS 화물진행정보로 통관 단계를 볼 수 있고, 국내 택배로 집까지 와요. 150달러를 넘으면 세금 납부 안내 문자가 와요.'),
     ('문제가 생기면 환불 요청하기', '물건이 안 오거나 설명과 다르면 [주문] → 주문 상세 → [환불/반품 요청]을 눌러 사진이나 영상을 올리세요. [구매 확정]을 누르기 전에 해야 해요.'),
 ]
+CAR_FIT_STEP = ('차량 부품은 내 차에 맞는지 확인하기', '차량 부품을 살 때만 하는 단계예요. 상품 페이지 위쪽 [Check fit]에 연식·모델·엔진을 넣어 "This fits your vehicle"이 뜨는지 보세요. 기존 부품에 적힌 번호와 상품 설명의 부품 번호가 같은지도 확인하세요.')
 AMZ_STEPS = [
     ('개인통관고유부호 받기 (사는 사람 본인, 5분)', '관세청 개인통관고유부호 사이트(unipass.customs.go.kr)에 들어가 [신규발급]을 누르고 휴대폰 본인인증을 하면 P로 시작하는 13자리 번호가 바로 나와요. 이 번호를 메모해 두세요. 2026년 이후 새로 받은 번호는 유효기간이 1년이라, 기간이 지나면 같은 사이트에서 갱신해야 해요.'),
     ('아마존 회원가입 (사는 사람 본인)', 'amazon.com 오른쪽 위 [Account & Lists] → [Start here]를 누르고 영문 이름, 이메일, 비밀번호를 넣어요. 이메일로 온 인증번호를 입력하면 가입이 끝나요. [Your Account] → [Your Payments] → [Add a payment method]에서 해외 결제가 되는 비자·마스터 카드를 등록하세요.'),
     ('배송지를 한국으로 바꾸기', '아마존 화면 왼쪽 위 [Deliver to]를 누르고 [Ship outside the US]에서 Korea를 고르세요. 그러면 상품마다 한국으로 바로 보내 주는지(직배송) 표시가 나와요. "cannot be shipped"가 뜨면 직배송이 안 되는 상품이에요.'),
-    ('내시간에에서 상품 누르고 확인하기', '이 페이지의 상품 버튼을 누르면 아마존 상품 페이지가 열려요. 차량 부품은 상품 위쪽 [Check fit]에 연식·모델·엔진을 넣어 "This fits your vehicle"이 뜨는지 확인하세요. 판매자가 "Ships from Amazon, Sold by Amazon"이면 한국 직배송이 되는 경우가 많아요.'),
+    ('내시간에에서 상품 누르고 확인하기', '이 페이지의 상품 버튼을 누르면 아마존 상품 페이지가 열려요. 색상·사이즈 같은 옵션을 고르고 별점과 리뷰 수를 확인하세요. 판매자가 "Ships from Amazon, Sold by Amazon"이면 한국 직배송이 되는 경우가 많아요.'),
     ('영문 주소와 통관부호 입력하기', '장바구니에서 [Proceed to checkout] → [Add a new address]를 눌러요. 나라는 Korea, 이름은 여권 영문 이름, 주소는 도로명주소 안내시스템(juso.go.kr)에서 찾은 영문 주소, 우편번호 5자리, 휴대폰 번호(+82)를 넣어요. 주문 화면에 통관부호 칸(Personal Customs Clearance Code)이 나오면 P로 시작하는 번호를 넣으세요. 이름·휴대폰 번호가 통관부호 정보와 다르면 통관이 멈춰요.'),
     ('결제 전에 총액 확인하고 결제하기', '주문 화면에 상품값, 배송비, 수입 관련 비용 예치금(Import Fees Deposit)이 따로 나와요. 예치금은 세금을 미리 걷는 돈이라, 실제 세금이 더 적으면 아마존이 나중에 차액을 돌려줘요. 결제 통화 선택(Currency)이 나오면 원화 대신 미국 달러(USD)를 고르세요. 아마존 환율보다 카드사 환율이 유리한 경우가 많아요.'),
     ('직배송이 안 되면 배송대행지 이용하기', '배송대행 업체(배대지)에 가입하면 미국 주소를 받아요. 그 주소를 아마존 배송지로 넣어 주문하고, 배대지 사이트에 주문한 물건 이름·가격·수량을 적은 배송 신청서를 내요. 미국 창고에 도착하면 무게만큼 배송비를 내고 한국으로 받아요.'),
