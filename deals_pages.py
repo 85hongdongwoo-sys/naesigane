@@ -266,6 +266,28 @@ SCN_CAP = {'daily': '휴지 쟁일 땐 1롤당 가격부터', 'food': '라면도
 SCN_CSS = """.scn{float:right;width:40%;max-width:230px;margin:0 0 10px 14px}.scn .scm{aspect-ratio:4/5;border-radius:16px 16px 16px 44px;overflow:hidden;background:#F3F3F3}.scn img,.scn video{display:block;width:100%;height:100%;object-fit:cover}.scn img.kb{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 40%}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}@media (prefers-reduced-motion:reduce){.scn img.kb{animation:none}}.scn figcaption{font-family:'Nanum Pen Script',cursive;font-size:20px;line-height:1.15;color:#3B3FB6;text-align:center;margin-top:5px;word-break:keep-all}.card.sh{display:flow-root}"""
 
 
+
+def slip_hero(no, h1, by, rows, tot_l, tot_v, seal, cap, quote, key='', alt='득템할배 진만수'):
+    """메인과 같은 구성: 왼쪽 주문 전표(번호 매긴 3줄 + 합계 + 도장), 오른쪽 진만수 사진·영상 + 한마디"""
+    import html as _h
+    E = lambda x: _h.escape(str(x))
+    b = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'v', 'scene', key) if key else ''
+    if key and os.path.exists(b + '.mp4'):
+        med = f'<video src="/v/scene/{key}.mp4" poster="/v/scene/{key}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video>'
+    elif key and os.path.exists(b + '.jpg'):
+        med = f'<img src="/v/scene/{key}.jpg" alt="{E(alt)}" width="720" height="894" decoding="async" style="display:block;width:100%;max-width:460px;margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px">'
+    else:
+        med = f'<video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video>'
+    li = ''.join(
+        f'<li><a href="{E(u)}"' + (' target="_blank" rel="nofollow sponsored noopener"' if ext else '') + f'><span class="sn">{i}</span><span class="sm">{E(n)}</span>'
+        f'<span class="sp">' + (f'<s>{E(w)}</s> ' if w else '') + f'{E(pz)}</span></a></li>'
+        for i, (n, w, pz, u, ext) in enumerate(rows[:3], 1))
+    return (f'<section class="mh"><div class="slip"><span class="no">{E(no)}</span><h1>{h1}</h1><p class="by">{E(by)}</p>'
+            + (f'<ul>{li}</ul>' if li else '')
+            + (f'<div class="tot"><span>{E(tot_l)}</span><b>{E(tot_v)}</b></div>' if tot_v else '')
+            + f'<span class="seal" aria-hidden="true">{seal}</span></div>'
+            f'<figure class="who">{med}<figcaption>{E(cap)}</figcaption><p>{E(quote)}</p></figure></section>')
+
 def scene(key):
     """카테고리 맨 위 진만수·콩떡이 장면 (영상이 있으면 영상, 없으면 사진을 천천히 움직여요)"""
     b = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'v', 'scene', key)
@@ -709,14 +731,27 @@ def build_deals(H):
         hot_all.sort(key=lambda t: -((t[1].get('usual') or t[1]['p']) - t[1]['p']) / max(t[1].get('usual') or t[1]['p'], 1))
         hot_html = ''.join(tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), c['per_label'], x.get('hot', '') or c['name'], '', x.get('m', ''), x.get('i', '')) for c, x in hot_all[:12])
         gfaq = GFAQ[gname]
-        gbody = (f'<div class="dl">{gchips(gname)}<section class="card sh">{scene({"생필품": "daily", "먹거리": "food"}[gname])}<h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+        if not hot_all:
+            for c in gcats:
+                for x in (((D.get('cats') or {}).get(c['slug']) or {}).get('items') or [])[:1]:
+                    if x.get('p'):
+                        hot_all.append((c, x))
+        _gr = [(x['n'].split(',')[0].strip()[:16], f"{int(x['usual']):,}" if x.get('usual') and x['usual'] > x['p'] else '', f"{int(x['p']):,}", x['l'], 1) for c, x in hot_all[:3]]
+        _gsum = sum(int(x['p']) for c, x in hot_all[:3])
+        gbody = (f'<div class="dl mhub">' + slip_hero(f'No. {now.strftime("%m%d")}', f'{gname} 오늘 최저가<br>할배가 단위 가격으로 골랐어요',
+                                                   f'{"1롤당·100매당·1L당" if gname == "생필품" else "1L당·1봉당·1kg당"} 가격으로 줄 세움 · {now.month}월 {now.day}일',
+                                                   _gr, '세 개 다 담아도', f'{_gsum:,}원' if _gr else '', '단위가격<br>검사',
+                                                   '휴지 쟁일 땐 1롤당 가격부터' if gname == '생필품' else '라면도 1봉당으로 따져 봐요',
+                                                   '묶음 개수가 달라도 1개당 값으로 바꿔 보면 진짜 저렴한 게 보여요. 할배는 속지 않습니다.',
+                                                   {"생필품": "daily", "먹거리": "food"}[gname])
+                 + f'{gchips(gname)}<section class="card"><p style="margin:0">{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + (f'<section class="card"><h2>{GHOT[gname]}</h2><p class="sub">{E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
                  + room_btn('hub')
                  + f'<section class="card"><h2>{GLIST[gname]} {len(gcats)}가지</h2><div class="cats">{"".join(tiles_g)}</div></section>'
                  + H['faq_html'](gfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
         write(gp, page(f'{gname} 최저가 - {short} 오늘 단위 가격 비교 | 내시간에',
                        f'{short} 등 {gname} {len(gcats)}가지를 매일 단위 가격으로 비교해 평소보다 저렴한 상품만 모았어요. 오늘 핫딜과 품목별 최저가 순위.',
-                       gp, gbody, crumbs=[('내시간에', '/'), (gname, gp)], jsonld=[H['faq_ld'](gfaq)], extra_head=OG + CSS, scripts=JS))
+                       gp, gbody, crumbs=[('내시간에', '/'), (gname, gp)], jsonld=[H['faq_ld'](gfaq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
         urls.append(gp)
     # 차량용품: 쿠팡 검색(파트너스) 링크 + 고르는 법
     cp_href = H.get('cp_href')
@@ -771,12 +806,17 @@ def build_deals(H):
             f'<a class="kbtn" style="background:{X["color"]}" href="{E(aff(X["kind"] if X["kind"] != "trv" else pk, url))}" target="_blank" rel="nofollow sponsored noopener">{E(btn)}</a></section>'
             for n, why, tip, btn, url, pk in X['items'])
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
-        xbody = (f'<div class="dl"><section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
+        _xa = {'ali': ('중국발 면세 한도', '150달러', '알리<br>검인', '급하지 않은 소품은 알리에서', '국내에서 몇 배 비싸게 파는 작은 물건은 할배가 알리에서 먼저 찾아봅니다. 대신 아이 물건은 국내 인증품으로!', '면세'),
+               'trv': ('예약 전에 꼭', '총액 비교', '무료취소<br>먼저', '콩떡이랑 떠나는 저렴한 여행', '같은 방도 어디서 예약하냐에 따라 값이 달라요. 세금 포함 총액으로 비교하는 게 할배 원칙이에요.', '보기')}[X['kind']]
+        _xr = [(n.split('(')[0].strip()[:16], '', _xa[5], aff(X['kind'] if X['kind'] != 'trv' else pk, url), 1) for n, why, tip, btn, url, pk in X['items'][:3]]
+        xbody = (f'<div class="dl mhub">' + slip_hero(X['crumb'], E(X['h1']), f'득템할배 진만수 추천 · {now.month}월 {now.day}일', _xr, _xa[0], _xa[1], _xa[2], _xa[3], _xa[4],
+                                                    {"ali": "ali", "trv": "travel"}[X["kind"]])
+                 + f'<section class="card"><p style="margin:0">{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
                  + X.get('top', '') + cards + guide + steps_html(X['kind']) + room_btn('cat' if X['kind'] == 'trv' else 'abroad') + H['faq_html'](X['faq'])
                  + '<p class="dl-note">가격·배송비·세금은 판매처와 환율에 따라 바뀌어요. 결제 전에 판매처 화면에서 최종 금액을 꼭 확인하세요.</p></div>')
         write(xp, page(X['title'], X['desc'], xp, xbody, crumbs=[('내시간에', '/'), (X['crumb'], xp)],
-                       jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS, scripts=JS))
+                       jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
         urls.append(xp)
     # 미국차 순정부품 — 브랜드별 세부 카테고리(브랜드 → 차종 → 부품) · 메인과 같은 디자인
     UX = next(X for X in ABROAD if X.get('custom'))
@@ -804,18 +844,15 @@ def build_deals(H):
         return ('<section class="mb"><h2>브랜드별로 찾기</h2><p>타는 차 브랜드를 누르면 차종별 순정 부품이 나와요.</p><div class="mbg">' + ''.join(
             f'<a href="{E(url_path(UX["slug"], b))}"><b>{E(b)}</b><i></i><span>{E(info["pb"])} · {len(info["models"])}개 차종</span></a>'
             for b, info in USCAR.items()) + '</div></section>')
-    def hero(h1, by, picks):
-        lis = ''.join(f'<li><a href="{E(u)}"><span>✓</span><span class="sm">{E(n)}</span><span class="sp">{E(pz)}</span></a></li>' for n, pz, u in picks)
-        return (f'<div class="mh"><div class="slip"><span class="no">직구 메모</span><h1>{E(h1)}</h1><p class="by">{E(by)}</p>'
-                f'<ul>{lis}</ul><div class="tot"><span>미국발 면세 한도</span><b>200달러</b></div><div class="seal">진만수<br>검인</div></div>'
-                + (f'<figure class="who">{scene("amazon")}<figcaption>순정은 부품 번호부터!</figcaption></figure>' if scene("amazon") else '') + '</div>')
+    def hero(h1, by, picks, cap='순정은 부품 번호부터!', quote='센터 부품값이 미국 두세 배면 할배는 못 참아요. 부품 번호 들고 직구하면 200달러까지 세금 0원이에요.', key='car'):
+        return slip_hero('직구 메모', h1, by, [(n, '', pz, u, 0) for n, pz, u in picks], '미국발 면세 한도', '200달러', '진만수<br>검인', cap, quote, key)
     guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
-    picks = [('익스플로러 진단 스캐너', '약 43만원~', url_path(UX['slug'], '포드') + '#m0'),
-             ('랭글러 루프랙', '약 43만원~', url_path(UX['slug'], '지프') + '#m0'),
-             ('모델Y 루프랙', '약 43만원~', url_path(UX['slug'], '테슬라') + '#m0')]
+    picks = [('익스플로러 순정 오일필터', f'약 {uwk(8)}원~', url_path(UX['slug'], '포드') + '#m0'),
+             ('랭글러 모파 에어필터', f'약 {uwk(15)}원~', url_path(UX['slug'], '지프') + '#m0'),
+             ('모델Y 올웨더 매트', f'약 {uwk(90)}원~', url_path(UX['slug'], '테슬라') + '#m0')]
     top = ''.join(tile(ic, info['pb'], f'{b} {info["models"][0][0]} {pn}', f'{qb} {qe} {info["mk"]} {info["models"][0][1]}', lo, hi)
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
-    body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
+    body = ('<div class="dl mhub">' + hero('미국차 순정부품<br>아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
             + board('') + f'<section class="card"><h2>브랜드별 한국 면세 대표템</h2><p class="sub">🇰🇷 한국 면세 = 200달러 안이라 관세·부가세 0원. 면세 상품부터 보여 드려요.</p><div class="dl-grid">{top}</div></section>'
             + guide + howto_car + room_btn('abroad') + H['faq_html'](UX['faq']) + note + '</div>')
     write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
@@ -833,7 +870,7 @@ def build_deals(H):
         mnames = '·'.join(m for m, _, _ in info['models'][:5])
         faq = [(f'{b} 순정 부품을 아마존에서 사도 되나요?', f'네. {info["pb"]}는 {b} 순정 부품 브랜드라 아마존에서도 팔아요. 기존 부품 번호로 검색하고 아마존 차량 호환 확인에 연식을 넣으면 정확해요.'),
                (f'{b} 부품 직구하면 관세가 있어요?', '미국에서 보내는 물건은 200달러까지 관세와 부가세가 없어요. 넘으면 부가세 10%가 붙고, 미국에서 만든 부품은 한미 FTA로 관세 0%가 될 수 있어요.')] + UX['faq'][4:6]
-        bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품 직구', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
+        bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품<br>직구로 반값', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
                                                  [(f'{m} {info["parts"][0][1]}', f'약 {uwk(info["parts"][0][4])}원~', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
                  + chips + secs + board(b) + howto_car + room_btn('abroad') + H['faq_html'](faq) + note + '</div>')
         write(bp, page(f'{b} 순정부품 직구 - {mnames} 필터·와이퍼·매트 아마존 가격 | 내시간에',
@@ -868,8 +905,9 @@ def build_deals(H):
     carsec = (f'<section class="card" id="car"><h2>미국차 순정부품</h2><p class="sub">포드·링컨·지프·쉐보레·캐딜락·GMC·테슬라. 브랜드를 누르면 차종별 부품이 나와요.</p><div class="dl-grid">{top}</div></section>'
               + board(''))
     zchips2 = zchips.replace(f'href="{E(ux_root)}"', 'href="#car"')
-    zbody = ('<div class="dl mhub">' + hero('아마존 직구, 한국 면세템', '200달러까지 관세·부가세 0원. 국내에서 만들지 않는 미국산과 관세 0% 전자기기, 미국차 순정부품을 나눠 모았어요.',
-                                          [('바이타믹스 블렌더', f'약 {uwk(350)}원~', '#z0'), ('레드윙 부츠', f'약 {uwk(330)}원~', '#z1'), ('미국차 순정부품', '브랜드별', '#car')])
+    zbody = ('<div class="dl mhub">' + hero('아마존 직구<br>한국 면세템만 골랐어요', '200달러까지 관세·부가세 0원 · 미국산·관세 0% 전자기기·미국차 순정부품',
+                                          [('롯지 무쇠 스킬렛', f'약 {uwk(25)}원~', '#z0'), ('올클래드 D3 프라이팬', f'약 {uwk(100)}원~', '#z0'), ('미국차 순정 오일필터', f'약 {uwk(8)}원~', '#car')],
+                                          '관세 0원이면 할배도 직구', '국내에서 안 만드는 미국산은 FTA로 관세 0%. 200달러 안이면 부가세도 없어요. 계산은 할배가 다 해 뒀어요.', 'main')
              + zchips2 + zsecs + carsec + zguide + howto + room_btn('abroad') + H['faq_html'](zfaq + AX['faq'][:3]) + note + '</div>')
     write(ap, page(AX['title'], AX['desc'], ap, zbody, crumbs=[('내시간에', '/'), (AX['crumb'], ap)],
                    jsonld=[H['faq_ld'](zfaq + AX['faq'][:3])], extra_head=OG + CSS + HUBCSS, scripts=JS))
