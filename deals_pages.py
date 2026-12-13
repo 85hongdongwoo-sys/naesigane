@@ -57,8 +57,8 @@ OG = '<meta property="og:image" content="https://naesigane.co.kr/img/og-hotdeal.
 HUBCSS = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
-body:has(.mhub){background:#F5F6FC}
-.mhub{--pa:#F5F6FC;--ik:#1B1F4B;--cb:#3B3FB6;--ln:#D6D9EE;--rd:#D9302C;--mt:#5D6283;font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ik)}
+body:has(.mhub){background:#FFFFFF}
+.mhub{--pa:#FFFFFF;--ik:#1B1F4B;--cb:#3B3FB6;--ln:#D6D9EE;--rd:#D9302C;--mt:#5D6283;font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ik)}
 .mhub h2{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:-.3px}
 .mhub .card{background:#fff;border:1px solid var(--ln);box-shadow:none}
 .mh{display:grid;gap:36px;padding:8px 6px 30px;overflow-x:clip}
@@ -75,7 +75,7 @@ body:has(.mhub){background:#F5F6FC}
 .slip .tot b{font-family:'Black Han Sans',sans-serif;font-weight:400;color:var(--rd);font-size:clamp(24px,4.5vw,30px);white-space:nowrap}
 .slip .seal{position:absolute;right:10px;bottom:-34px;width:78px;height:78px;border:4px solid var(--rd);border-radius:50%;color:var(--rd);font-family:'Black Han Sans',sans-serif;font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);opacity:.85;background:rgba(255,255,255,.55);pointer-events:none}
 .who{margin:0}
-.who video{display:block;width:100%;max-width:460px;margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#E6E8F6}
+.who video{display:block;width:100%;max-width:460px;margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#F3F3F3}
 .who figcaption{font-family:'Nanum Pen Script',cursive;font-size:23px;color:var(--cb);text-align:center;margin-top:6px}
 .who p{margin:2px auto 0;max-width:460px;color:var(--mt);font-size:15px;line-height:1.6;text-align:center}
 .mhub .dt .sq{border-radius:6px 6px 6px 22px;border-color:var(--ln)}
