@@ -101,7 +101,7 @@ body:has(.mhub){background:#FFFFFF}
 </style>"""
 
 CSS = """<style>
-.dl{--ink:#191F28;--mut:#6B7684;--line:#E5E8EB;--soft:#F2F4F6;--blue:#3182F6;--vio:#6B5CFF;--hot:#F04452;--up:#F04452;--down:#3182F6}
+.dl{--ink:#191F28;--mut:#6B7684;--line:#E5E8EB;--soft:#FFFFFF;--blue:#3182F6;--vio:#6B5CFF;--hot:#F04452;--up:#F04452;--down:#3182F6}
 .dl-hero{margin-top:14px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#2B3A8C 0%,#5B4BD6 100%);color:#fff}
 .dl-hero .ey{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#C9D4FF}
 .dl-hero h1{margin:0;font-size:clamp(24px,5.4vw,32px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
@@ -152,7 +152,7 @@ CSS = """<style>
 .rtab{width:100%;border-collapse:collapse;font-size:13.5px}
 .rtab th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
 .rtab td:first-child{white-space:nowrap;color:#8B95A1;font-weight:700;font-size:12.5px}
-.rtab td{padding:9px 4px;border-bottom:1px solid var(--soft);vertical-align:middle}
+.rtab td{padding:9px 4px;border-bottom:1px solid #EEF0FA;vertical-align:middle}
 .rtab td.n{width:100%}
 .rtab td.n a{color:var(--ink);text-decoration:none;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rtab td.n small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
@@ -713,8 +713,8 @@ def build_deals(H):
     def gchips(cur):
         return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
-            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {n}</a>'
-            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;background:#F2F4F6;color:#191F28">🔥 품목별 최저가</a></nav>')
+            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {n}</a>'
+            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;background:#fff;border:1px solid #D6D9EE;color:#191F28">🔥 품목별 최저가</a></nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -788,7 +788,7 @@ def build_deals(H):
     def xchips(cur):
         return ('<nav class="card" aria-label="해외직구·여행" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
-            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {lab}</a>'
+            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {lab}</a>'
             for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
     def steps_html(kind):
         st = {'ali': ('알리 상품 사는 순서', ALI_STEPS), 'amz': ('아마존 상품 사는 순서', AMZ_STEPS)}.get(kind)
@@ -861,7 +861,7 @@ def build_deals(H):
     for b, info in USCAR.items():
         bp = url_path(UX['slug'], b)
         chips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-            f'<a href="#m{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(m)}</a>'
+            f'<a href="#m{i}" style="padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #D6D9EE;color:#1B1F4B;text-decoration:none;font-weight:700">{E(m)}</a>'
             for i, (m, _, _) in enumerate(info['models'])) + '</nav>'
         secs = ''.join(
             f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · 한국 면세 상품 먼저 · {E(info["pb"])} 기준</p><div class="dl-grid">'
@@ -888,7 +888,7 @@ def build_deals(H):
     zsecs = ''.join(f'<section class="card" id="z{i}"><h2>{E(c)}</h2><p class="sub">{E(d)}</p><div class="dl-grid">'
                     + ''.join(ztile(*it) for it in sorted(items, key=lambda x: (x[4] > 200, -x[4]))) + '</div></section>' for i, (c, d, items) in enumerate(AMZ0))
     zchips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-        f'<a href="#z{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(c)}</a>' for i, (c, _, _) in enumerate(AMZ0)) + (
+        f'<a href="#z{i}" style="padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #D6D9EE;color:#1B1F4B;text-decoration:none;font-weight:700">{E(c)}</a>' for i, (c, _, _) in enumerate(AMZ0)) + (
         f'<a href="{E(ux_root)}" style="padding:8px 13px;border-radius:999px;background:#232F3E;color:#fff;text-decoration:none;font-weight:700">미국차 순정부품</a></nav>')
     zguide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in (
         ('관세 0%와 면세는 달라요', '200달러 이하는 관세와 부가세가 모두 없어요(면세). 200달러가 넘으면 관세 0% 상품이라도 부가세 10%는 내요. 그래도 원래 관세 8~13%가 붙는 물건이 0%가 되니 비쌀수록 아끼는 돈이 커요.'),

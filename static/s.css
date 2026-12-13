@@ -458,3 +458,17 @@ h3.sub{color:var(--sub);font-weight:600;font-size:13px;text-transform:none;margi
 .gnb a{padding:0 11px;font-size:14.5px;min-height:38px}
 .top-cta{min-height:34px;padding:0 13px;font-size:13px}
 }
+
+/* 메인 디자인 원칙 전 페이지 적용: 흰 바탕, 회색 면 없이 얇은 테두리, 블랙한산스 제목 + 고운돋움 본문, 남색 글자·코발트 강조 */
+:root{--bg:#FFFFFF;--fill:#FFFFFF;--accent:#3B3FB6;--accent-soft:#EEF0FA}
+body{background:#FFFFFF}
+main{font-family:'Gowun Dodum','Pretendard Variable',Pretendard,system-ui,sans-serif;color:#1B1F4B}
+main h1,main h2,main .card>h2,.hero h1{font-family:'Black Han Sans','Pretendard Variable',sans-serif;font-weight:400;letter-spacing:-.3px;color:#1B1F4B}
+main b,main strong{color:#1B1F4B}
+.card{background:#FFFFFF;border:1px solid #D6D9EE;box-shadow:none}
+.links a,.tile,.two>div,.rq-live,.seg,.top-owner{background:#FFFFFF;border:1px solid #D6D9EE}
+.tbl th{background:#EEF0FA}
+#fixpage,.fx-hero,#shop,.shop-hero{--bg2:#FFFFFF}
+#fixpage .infocard,#shop .catpanel,#shop .pnote{border-color:#D6D9EE}
+.warn{background:#FFF5F5;border:1px solid #F5C9C9;color:#7A1F1F}
+.hot{background:#FFFFFF;border:1px solid #D6D9EE;color:#1B1F4B}
