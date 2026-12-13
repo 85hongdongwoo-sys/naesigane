@@ -264,7 +264,7 @@ _ln = []
 for k, it in enumerate(items):
     _ln.append(f'✔️ {k+1}번 {_nick(it["n"])}' + (f' — {it["p"]}' if it['p'] else '') + (f' (평소 {it["was"]}, {it["off"]}% 할인)' if it['was'] else ''))
 SRC = '선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
-caption = ((f'(광고) 👀 {h1} {h2}\n' + ('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO and not a.yt else '')) + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n'
+caption = ((f'(광고) 👀 {h1} {h2}\n' + ('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO else '')) + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n'
            '👇 댓글로 남겨 주세요 👇\n'
            f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
            f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'

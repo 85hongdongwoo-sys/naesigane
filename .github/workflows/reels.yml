@@ -67,7 +67,7 @@ jobs:
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
           if [ "$KIND" = deal ]; then
-            python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" || { echo "오늘 파는 상품이 없어 일상 사진으로 대신"; KIND=photo; }
+            python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" || { echo "오늘 파는 상품이 없어 일상 사진으로 대신"; KIND=photo; }
           fi
           echo "kind=$KIND" >> $GITHUB_OUTPUT
           if [ "$KIND" = photo ]; then
@@ -75,9 +75,10 @@ jobs:
             cp out/card.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
           else
             cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
+            cp out/reel.mp4 "rd/$NAME-yt.mp4"; cp out/reel.json "rd/$NAME-yt.json"   # 릴스·쇼츠 같은 영상 하나
           fi
-          # 유튜브 쇼츠용은 늘 따로: DM 안내 대신 '링크는 설명란에' (인스타가 사진 차례여도 영상으로)
-          python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
+          # 인스타가 사진 차례일 때만 유튜브용 영상을 따로 만듦 (영상 차례면 위에서 만든 것 하나를 같이 씀)
+          [ "$KIND" = photo ] && python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
           # 오래된 영상은 지우고 최근 10개만 둠
           cd rd && ls -1 *.json | grep -v state.json | grep -v -- -yt.json | sort | head -n -12 | while read f; do rm -f "$f" "${f%.json}.jpg" "${f%.json}.mp4"; done
           ls -1 *-yt.json 2>/dev/null | sort | head -n -6 | while read f; do rm -f "$f" "${f%.json}.mp4"; done
