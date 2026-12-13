@@ -479,7 +479,7 @@ def build_deals(H):
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
              ('🚗', '차량용품', url_path('차량용품'), '와이퍼·오일'), ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
-             ('🇺🇸', '아마존 직구', url_path('아마존'), '면세 200달러'), ('🛍', '알리 직구', url_path('알리'), '소품·케이블'), ('✈️', '여행 특가', url_path('여행'), '항공·숙소')]
+             ('🗽', '아마존 직구', url_path('아마존'), '면세 200달러'), ('🛍', '알리 직구', url_path('알리'), '소품·케이블'), ('✈️', '여행 특가', url_path('여행'), '항공·숙소')]
     toc = ('<nav class="card" aria-label="카테고리" style="padding:14px"><h2 style="margin:0 0 10px;font-size:18px">무엇을 찾으세요?</h2>'
            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
            + ''.join((f'<a href="{E(u)}" style="' if u else '<div aria-disabled="true" style="opacity:.45;')
@@ -627,7 +627,7 @@ def build_deals(H):
         return ('<nav class="card" aria-label="해외직구·여행" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {lab}</a>'
-            for ic, n, lab in (('🇺🇸', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
+            for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
     for X in ABROAD:
         xp = url_path(X['slug'])
         on = (X['kind'] == 'amz' and (CFG.get('amazon_tag') or '').strip()) or (X['kind'] != 'amz' and CFG.get('ali_aff' if X['kind'] == 'ali' else 'travel_aff'))
