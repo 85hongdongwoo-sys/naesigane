@@ -1,31 +1,35 @@
-name: 인스타 댓글 '내시간에' → 링크 DM (10분마다)
+name: 인스타 댓글 → 링크 DM (계속 확인, 3분마다)
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 */4 * * *'   # GitHub 예약이 자주 밀려서, 한 번 켜지면 약 4시간 동안 3분마다 확인
 permissions:
   contents: write
 concurrency:
-  group: instagram
+  group: ig-dm
   cancel-in-progress: false
 jobs:
   dm:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 290
     steps:
       - uses: actions/checkout@v4
       - name: 기록 받기
-        run: git clone -q --depth 1 -b data-reels "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rd || echo "아직 릴스가 없어요"
+        run: git clone -q -b data-reels "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rd || echo "아직 릴스가 없어요"
       - name: 인스타 연결 확인
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/ig.py check || true
-      - name: 댓글 확인하고 DM 보내기
+      - name: 3분마다 댓글 확인하고 DM 보내기 (약 4시간)
         if: ${{ hashFiles('rd/state.json') != '' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
-          python3 tools/ig.py dm --state rd/state.json
           cd rd && git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A && (git commit -qm "dm $(date -u +%FT%H%M)" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
+          for i in $(seq 1 90); do
+            git pull -q --rebase origin data-reels || true
+            (cd .. && python3 tools/ig.py dm --state rd/state.json) || echo "이번 확인 실패 — 다음에 다시"
+            git add -A && (git commit -qm "dm $(date -u +%FT%H%M)" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
+            sleep 170
+          done
