@@ -832,8 +832,9 @@ def build_deals(H):
         urls.append(bp)
     # 관세 0% 아마존 고가템 — 한미 FTA 미국산 + IT 협정 전자기기
     zp = url_path('아마존-관세0')
-    def ztile(ic, nm, q, lo, hi, memo):
-        return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
+    def ztile(ic, nm, q, lo, hi, memo, asin=''):
+        zu = f'https://www.amazon.com/dp/{asin}?th=1' if asin else _amz(q)
+        return (f'<a class="dt" href="{E(aff("amz", zu))}" target="_blank" rel="nofollow sponsored noopener">'
                 f'<div class="sq"><span class="bd">관세 0%</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">세금<br>0원</span>' if hi <= 200 else '') + '</div>'
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div><span class="cd" style="color:#5D6283">{E(memo)}</span></a>')
@@ -1002,32 +1003,31 @@ AMZ_STEPS = [
 ]
 
 
-AMZ0 = [  # (세부 카테고리, 설명, [(아이콘, 상품, 검색어, 최저$, 최고$, 메모)])
+AMZ0 = [  # (세부 카테고리, 설명, [(아이콘, 상품, 검색어, 최저$, 최고$, 메모, ASIN)])
     ('미국산 주방 가전·조리도구', '미국 공장에서 만든 제품은 한미 FTA로 관세가 0%예요. 국내 판매가가 미국보다 크게 비싼 대표 품목이에요.', [
-        ('🥤', '바이타믹스 블렌더 (미국 오하이오산)', 'Vitamix blender A3500', 350, 650, '110V 전용, 변압기 필요'),
-        ('🥣', '키친에이드 스탠드 믹서 (미국 오하이오 조립)', 'KitchenAid stand mixer', 300, 550, '110V 전용, 변압기 필요'),
-        ('🍳', '올클래드 스테인리스 프라이팬 (미국 펜실베이니아산)', 'All-Clad D3 stainless fry pan set', 150, 700, 'D3·D5 본디드 라인이 미국산'),
-        ('🍲', '롯지 무쇠 스킬렛·더치오븐 (미국 테네시산)', 'Lodge cast iron skillet', 25, 120, '에나멜 제품은 중국산이라 FTA 안 됨'),
+        ('🥤', '바이타믹스 A3500 블렌더', 'Vitamix A3500', 350, 650, '110V 전용, 변압기 필요', 'B09TS1KKHV'),
+        ('🥣', '키친에이드 아티산 스탠드 믹서 5쿼트', 'KitchenAid KSM150PS', 300, 450, '110V 전용, 변압기 필요', 'B00005UP2L'),
+        ('🍳', '올클래드 D3 프라이팬 10인치 (뚜껑 포함)', 'All-Clad D3 fry pan', 100, 180, '미국산 D3 라인', 'B00FUF5OIS'),
+        ('🍲', '롯지 무쇠 스킬렛 12인치', 'Lodge cast iron skillet 12', 25, 45, '미국 테네시산', 'B00006JSUB'),
     ]),
     ('미국산 신발·가방·아웃도어', '옷·신발은 원래 관세가 13%로 높아요. 미국산이면 FTA로 관세 0%라 직구 이득이 가장 커요.', [
-        ('🥾', '레드윙 부츠 (미국 미네소타산)', 'Red Wing Iron Ranger boots', 330, 420, '사이즈가 크게 나와요'),
-        ('👟', '뉴발란스 메이드 인 USA 990', 'New Balance 990v6 Made in USA', 200, 260, '"Made in USA" 표시 모델만'),
-        ('🥾', '대너 부츠 (미국 오리건산)', 'Danner Mountain Light boots', 350, 480, '미국산 라인 확인'),
-        ('🎒', '필슨 가방 (미국 시애틀산)', 'Filson original briefcase', 250, 600, '상품 설명의 Made in USA 확인'),
-        ('🔪', '레더맨 멀티툴 (미국 오리건산)', 'Leatherman Surge', 80, 200, '칼날 길이 확인(국내 반입 기준)'),
-        ('🔪', '벤치메이드 나이프 (미국 오리건산)', 'Benchmade Bugout', 150, 350, '칼은 통관 보류될 수 있어 길이 확인'),
+        ('🥾', '레드윙 아이언 레인저 8111', 'Red Wing Iron Ranger 8111', 330, 420, '반 치수 작게 신는 경우 많음', 'B001IOLGIW'),
+        ('👟', '뉴발란스 990v6 메이드 인 USA', 'New Balance 990v6 Made in USA', 200, 260, '"Made in USA" 모델', 'B0CJB2NZZL'),
+        ('🥾', '대너 마운틴 라이트 II 고어텍스', 'Danner Mountain Light II', 400, 480, '미국 오리건산', 'B0002L4N0K'),
+        ('🎒', '필슨 오리지널 브리프케이스', 'Filson Original Briefcase', 350, 600, '미국산 표시 확인', 'B01AB2350S'),
+        ('🔪', '벤치메이드 버그아웃 535', 'Benchmade Bugout 535', 150, 200, '칼은 통관 보류될 수 있어 길이 확인', 'B0CVQZ8H1Y'),
+        ('🔧', '레더맨 서지 멀티툴', 'Leatherman Surge', 100, 150, '미국산, 칼날 길이 확인', 'B000BS03YY'),
     ]),
     ('관세 0% 전자기기 (IT 협정)', '노트북·태블릿·모니터·PC 부품·게임기는 어느 나라에서 만들었든 관세가 0%예요. 200달러를 넘으면 부가세 10%만 내요.', [
-        ('💻', '맥북 프로·에어', 'MacBook Pro', 1000, 2500, '영문 키보드, 미국 보증'),
-        ('🎮', '게이밍 노트북', 'gaming laptop RTX', 1000, 2500, '영문 키보드'),
-        ('🖥️', '그래픽카드', 'RTX graphics card', 400, 2000, '파워 용량 확인'),
-        ('🖥️', '고급 모니터 (OLED·4K)', 'OLED gaming monitor', 500, 1200, '크고 무거워 배송비 큼'),
-        ('📱', '아이패드 프로', 'iPad Pro', 900, 1600, '셀룰러 모델은 국내 개통 확인'),
-        ('🕹️', '휴대용 게임기 (스팀덱 등)', 'Steam Deck OLED', 450, 700, '국내 정식 출시 여부 확인'),
-        ('💾', '대용량 SSD', 'Samsung 990 Pro 4TB SSD', 250, 450, '국산 브랜드도 미국이 저렴할 때 있음'),
+        ('🎮', '에이수스 ROG 스트릭스 G18 (RTX 5070)', 'ASUS ROG Strix G18 RTX 5070', 1800, 2400, '영문 키보드', 'B0H7QWMD17'),
+        ('💻', '맥북 프로 14 (M5)', 'MacBook Pro 14 M5', 1500, 1900, '영문 키보드, 미국 보증', 'B0FWD623D1'),
+        ('📱', '아이패드 프로 11 (M5) 256GB', 'iPad Pro 11 M5', 1000, 1200, '와이파이 모델', 'B0FWD1K669'),
+        ('🖥️', '에이수스 TUF RTX 5070 Ti 그래픽카드', 'ASUS TUF RTX 5070 Ti', 800, 1100, '파워 용량 확인', 'B0DS6WTXGP'),
+        ('🖥️', 'LG 울트라기어 27 OLED 480Hz', 'LG 27GX790A-B', 650, 900, '크고 무거워 배송비 큼', 'B0DMPTN8DG'),
+        ('🕹️', '휴대용 게임기 (스팀덱 등)', 'Steam Deck OLED', 450, 700, '아마존 판매처·정품 여부 확인', ''),
+        ('💾', '삼성 990 PRO 4TB SSD', 'Samsung 990 PRO 4TB', 300, 450, '미국이 저렴할 때 많음', 'B0CHGT1KFJ'),
     ]),
 ]
-
 ABROAD = [
     {'slug': '아마존', 'kind': 'amz', 'crumb': '아마존 직구(면세)', 'color': '#232F3E',
      'title': '아마존 직구 추천템 - 관세 0% 노트북·게임기, 200달러 면세 생활·차량용품 | 내시간에',
