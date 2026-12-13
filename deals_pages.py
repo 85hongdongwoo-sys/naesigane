@@ -755,6 +755,8 @@ def build_deals(H):
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {lab}</a>'
             for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
     for X in ABROAD:
+        if X.get('custom'):
+            continue
         xp = url_path(X['slug'])
         on = (X['kind'] == 'amz' and (CFG.get('amazon_tag') or '').strip()) or (X['kind'] != 'amz' and CFG.get('ali_aff' if X['kind'] == 'ali' else 'travel_aff'))
         cards = ''.join(
@@ -769,6 +771,65 @@ def build_deals(H):
         write(xp, page(X['title'], X['desc'], xp, xbody, crumbs=[('내시간에', '/'), (X['crumb'], xp)],
                        jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS, scripts=JS))
         urls.append(xp)
+    # 미국차 순정부품 — 브랜드별 세부 카테고리(브랜드 → 차종 → 부품) · 메인과 같은 디자인
+    UX = next(X for X in ABROAD if X.get('custom'))
+    ux_root = url_path(UX['slug'])
+    ux_on = bool((CFG.get('amazon_tag') or '').strip())
+    def uwk(usd):
+        v = usd * USD_KRW
+        return (f'{v / 10000:.1f}'.rstrip('0').rstrip('.') + '만') if v >= 10000 else f'{int(round(v, -2)):,}'
+    def tile(ic, pb, nm, q, lo, hi):
+        free = hi <= 200
+        return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
+                f'<div class="sq"><span class="bd blue">{E(pb)}</span><span style="font-size:52px">{ic}</span>'
+                + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
+                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}~{uwk(hi)}원</div>'
+                f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
+    steps = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Black Han Sans\',sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in AMZ_STEPS)
+    howto = (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'
+             f'<ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{steps}</ol></section>')
+    note = ('<p class="dl-note">가격은 미국 아마존에서 흔히 팔리는 가격대를 1달러 ' + f'{USD_KRW:,}' + '원으로 바꾼 대략값이에요. 실제 가격과 배송비는 아마존 화면에서 확인하세요.'
+            + (f' {E(UX["dis"])}' if ux_on else '') + '</p>')
+    def board(cur):
+        return ('<section class="mb"><h2>브랜드별로 찾기</h2><p>타는 차 브랜드를 누르면 차종별 순정 부품이 나와요.</p><div class="mbg">' + ''.join(
+            f'<a href="{E(url_path(UX["slug"], b))}"><b>{E(b)}</b><i></i><span>{E(info["pb"])} · {len(info["models"])}개 차종</span></a>'
+            for b, info in USCAR.items()) + '</div></section>')
+    def hero(h1, by, picks):
+        lis = ''.join(f'<li><a href="{E(u)}"><span>✓</span><span class="sm">{E(n)}</span><span class="sp">{E(pz)}</span></a></li>' for n, pz, u in picks)
+        return (f'<div class="mh"><div class="slip"><span class="no">직구 메모</span><h1>{E(h1)}</h1><p class="by">{E(by)}</p>'
+                f'<ul>{lis}</ul><div class="tot"><span>미국발 면세 한도</span><b>200달러</b></div><div class="seal">진만수<br>검인</div></div>'
+                (f'<figure class="who">{scene("amazon")}<figcaption>순정은 부품 번호부터!</figcaption></figure>' if scene("amazon") else '') + '</div>')
+    guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
+    picks = [('포드 순정 오일필터', '약 1.2만원~', url_path(UX['slug'], '포드') + '#m0'),
+             ('지프 랭글러 모파 순정', '약 2만원~', url_path(UX['slug'], '지프') + '#m0'),
+             ('테슬라 모델Y 올웨더 매트', '약 13만원~', url_path(UX['slug'], '테슬라') + '#m0')]
+    top = ''.join(tile(ic, info['pb'], f'{b} {info["models"][0][0]} {pn}', f'{qb} {qe} {info["mk"]} {info["models"][0][1]}', lo, hi)
+                  for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
+    body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
+            + board('') + f'<section class="card"><h2>브랜드별 대표 순정템</h2><p class="sub">빨간 도장이 찍힌 건 면세 한도 안에 드는 가격대예요.</p><div class="dl-grid">{top}</div></section>'
+            + guide + howto + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
+    write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
+                        jsonld=[H['faq_ld'](UX['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
+    urls.append(ux_root)
+    for b, info in USCAR.items():
+        bp = url_path(UX['slug'], b)
+        chips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
+            f'<a href="#m{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(m)}</a>'
+            for i, (m, _, _) in enumerate(info['models'])) + '</nav>'
+        secs = ''.join(
+            f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · {E(info["pb"])} 기준으로 찾아요.</p><div class="dl-grid">'
+            + ''.join(tile(ic, info['pb'], f'{m} {pn}', f'{qb} {qe} {info["mk"]} {me}', lo, hi) for ic, pn, qb, qe, lo, hi in info['parts'])
+            + '</div></section>' for i, (m, me, yr) in enumerate(info['models']))
+        mnames = '·'.join(m for m, _, _ in info['models'][:5])
+        faq = [(f'{b} 순정 부품을 아마존에서 사도 되나요?', f'네. {info["pb"]}는 {b} 순정 부품 브랜드라 아마존에서도 팔아요. 기존 부품 번호로 검색하고 아마존 차량 호환 확인에 연식을 넣으면 정확해요.'),
+               (f'{b} 부품 직구하면 관세가 있어요?', '미국에서 보내는 물건은 200달러까지 관세와 부가세가 없어요. 넘으면 부가세 10%가 붙고, 미국에서 만든 부품은 한미 FTA로 관세 0%가 될 수 있어요.')] + UX['faq'][4:6]
+        bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품 직구', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
+                                                 [(f'{m} {info["parts"][0][1]}', f'약 {uwk(info["parts"][0][4])}원~', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
+                 + chips + secs + board(b) + howto + room_btn('cat') + H['faq_html'](faq) + note + '</div>')
+        write(bp, page(f'{b} 순정부품 직구 - {mnames} 필터·와이퍼·매트 아마존 가격 | 내시간에',
+                       f'{b} {mnames} 순정 부품({info["pb"]})을 아마존에서 사는 법. 차종별 오일필터·에어필터·와이퍼·브레이크패드·매트 가격대를 원화로, 200달러 면세 기준과 구매 순서까지.',
+                       bp, bbody, crumbs=[('내시간에', '/'), (UX['crumb'], ux_root), (b, bp)], jsonld=[H['faq_ld'](faq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
+        urls.append(bp)
     # 사이트 검색 (맨 위 돋보기) — 오늘 특가·품목별 최저가·직구·여행·동네 업체·고치기를 한 번에
     sx = []
     for t in toss:
@@ -867,6 +928,45 @@ def _ali(kw):
     return 'https://ko.aliexpress.com/w/wholesale-' + quote(kw.replace(' ', '-')) + '.html'
 
 
+
+USD_KRW = 1450
+_ICE = [  # (아이콘, 부품, 검색 접두, 검색어, 최저$, 최고$)
+    ('🛢️', '오일필터', '{pb}', 'oil filter', 8, 15), ('🌬️', '엔진 에어필터', '{pb}', 'engine air filter', 15, 35),
+    ('😷', '에어컨(캐빈) 필터', '{pb}', 'cabin air filter', 15, 35), ('🌧️', '와이퍼', '{pb}', 'wiper blade', 15, 40),
+    ('⚡', '점화 플러그', '{pb}', 'spark plug', 8, 20), ('🛑', '브레이크 패드', '{pb}', 'brake pads', 40, 110),
+    ('🧹', '올웨더 매트', 'WeatherTech', 'FloorLiner', 120, 260), ('📦', '트렁크 매트', 'WeatherTech', 'cargo liner', 100, 180),
+    ('🚿', '머드가드', '{pb}', 'splash guards mud flaps', 50, 140), ('🔑', '키 케이스', '', 'key fob cover', 8, 25)]
+_TES = [('🧹', '올웨더 매트', '3D MAXpider', 'all weather floor mats', 90, 230), ('📦', '트렁크·프렁크 매트', '', 'trunk frunk mat', 40, 120),
+        ('📱', '화면 보호필름', 'Spigen', 'screen protector', 15, 40), ('🗂️', '센터 콘솔 정리함', '', 'center console organizer', 15, 35),
+        ('😷', 'HEPA 에어필터', '', 'HEPA cabin air filter', 20, 45), ('🌧️', '와이퍼', '', 'wiper blades', 20, 45),
+        ('☂️', '루프 선쉐이드', '', 'glass roof sunshade', 30, 70), ('🚿', '머드가드', '', 'mud flaps', 25, 60),
+        ('💺', '시트 커버', '', 'seat covers', 100, 250), ('🔌', '충전 케이블 정리', '', 'charging cable organizer', 10, 30)]
+def _br(pb, mk, models, parts):
+    return {'pb': pb, 'mk': mk, 'models': models, 'parts': [(a, b, c.replace('{pb}', pb), d, e, f) for a, b, c, d, e, f in parts]}
+USCAR = {
+    '포드': _br('Motorcraft', 'Ford', [('익스플로러', 'Explorer', '2011년 이후'), ('브롱코', 'Bronco', '2021년 이후'), ('레인저', 'Ranger', '2019년 이후'),
+                                     ('머스탱', 'Mustang', '2015년 이후'), ('F-150', 'F-150', '2015년 이후'), ('익스페디션', 'Expedition', '2018년 이후'), ('쿠가(이스케이프)', 'Escape', '2013년 이후')], _ICE),
+    '링컨': _br('Motorcraft', 'Lincoln', [('에비에이터', 'Aviator', '2020년 이후'), ('노틸러스', 'Nautilus', '2019년 이후'), ('코세어', 'Corsair', '2020년 이후'),
+                                        ('내비게이터', 'Navigator', '2018년 이후'), ('MKZ', 'MKZ', '2013~2020년')], _ICE),
+    '지프': _br('Mopar', 'Jeep', [('랭글러', 'Wrangler JL', '2018년 이후'), ('그랜드체로키', 'Grand Cherokee', '2014년 이후'), ('글래디에이터', 'Gladiator', '2020년 이후'),
+                                ('컴패스', 'Compass', '2017년 이후'), ('레니게이드', 'Renegade', '2015년 이후')], _ICE),
+    '쉐보레': _br('ACDelco', 'Chevrolet', [('타호', 'Tahoe', '2015년 이후'), ('트래버스', 'Traverse', '2018년 이후'), ('콜로라도', 'Colorado', '2015년 이후'),
+                                        ('실버라도', 'Silverado', '2014년 이후'), ('카마로', 'Camaro', '2016년 이후')], _ICE),
+    '캐딜락': _br('ACDelco', 'Cadillac', [('에스컬레이드', 'Escalade', '2015년 이후'), ('XT4', 'XT4', '2019년 이후'), ('XT5', 'XT5', '2017년 이후'),
+                                       ('XT6', 'XT6', '2020년 이후'), ('CT5', 'CT5', '2020년 이후')], _ICE),
+    'GMC': _br('ACDelco', 'GMC', [('시에라', 'Sierra', '2014년 이후'), ('유콘', 'Yukon', '2015년 이후')], _ICE),
+    '테슬라': _br('테슬라 호환', 'Tesla', [('모델Y', 'Model Y', '주니퍼 포함'), ('모델3', 'Model 3', '하이랜드 포함'), ('모델S', 'Model S', '2021년 이후'), ('모델X', 'Model X', '2021년 이후')], _TES),
+}
+AMZ_STEPS = [
+    ('1. 개인통관고유부호 받기', '관세청 개인통관고유부호 사이트(UNI-PASS)에서 휴대폰 인증으로 바로 받아요. 이름·휴대폰 번호가 주문 정보와 같아야 해요.'),
+    ('2. 아마존 계정 만들기', '아마존(amazon.com)에 이메일로 가입해요. 해외 결제가 되는 카드(비자·마스터)를 등록하세요.'),
+    ('3. 부품 번호로 검색하고 호환 확인', '이 페이지 버튼을 누르면 검색 결과가 열려요. 상품 페이지 위쪽 차량 호환 확인에 연식·모델·엔진을 넣어 "Fits your vehicle"이 뜨는지 보세요.'),
+    ('4. 한국 배송 되는지 보기', '배송지를 한국으로 바꾸면 "Ships to Republic of Korea" 표시가 나와요. 직배송이 안 되면 미국 배송대행지 주소로 받아 한국으로 보내요.'),
+    ('5. 배송지 영문 주소와 통관부호 넣기', '받는 사람 이름은 여권 영문 이름, 주소는 영문 도로명 주소로 적고 통관부호를 입력해요.'),
+    ('6. 결제 전에 총액 확인', '직배송은 결제 화면에 수입 관련 비용(Import Fees Deposit)이 같이 나와요. 200달러 안이면 대부분 나중에 돌려받아요. 원화 결제 대신 달러 결제를 고르면 수수료가 덜 붙어요.'),
+    ('7. 배송 조회와 통관', '보통 1~2주 걸려요. 통관 단계는 관세청 UNI-PASS에서 운송장 번호로 조회할 수 있어요.'),
+]
+
 ABROAD = [
     {'slug': '아마존', 'kind': 'amz', 'crumb': '아마존 직구(면세)', 'color': '#232F3E',
      'title': '아마존 직구 추천템 - 관세 0% 노트북·게임기, 200달러 면세 생활·차량용품 | 내시간에',
@@ -905,6 +1005,7 @@ ABROAD = [
     {'slug': '미국차-순정부품', 'kind': 'amz', 'crumb': '미국차 순정부품 직구', 'color': '#232F3E',
      'title': '미국차 순정부품 직구 - 포드·링컨·지프·쉐보레 순정, 테슬라 모델Y 용품 아마존에서 | 내시간에',
      'desc': '익스플로러·브롱코·머스탱 포드 순정 모터크래프트 필터, 지프 모파 순정, 쉐보레·캐딜락 ACDelco, 테슬라 모델Y·모델3 용품과 웨더텍 매트를 아마존에서 사는 법. 미국발 200달러 면세, 한미 FTA, 부품 번호 찾는 법까지.',
+     'custom': 1,
      'h1': '미국차 순정부품, 아마존 직구로 사는 법',
      'intro': '포드·링컨·지프·쉐보레·캐딜락·테슬라처럼 미국 브랜드 차를 타면 국내 센터 부품값이 미국 현지 값의 두세 배인 경우가 많아요. 필터·와이퍼·매트 같은 소모품은 아마존에서 순정 부품 번호로 찾아 직구하면 200달러까지 관세와 부가세 없이 들어와요. 버튼을 누르면 아마존 검색 결과가 열려요.',
      'dis': '내시간에는 아마존 어소시에이트로서 적격 구매에서 수익을 얻습니다.',
