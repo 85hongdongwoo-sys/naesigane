@@ -331,9 +331,7 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        msg = ('아마존·알리 직구템은 <b>한국으로 배송되는 상품만</b> 골라서 카톡방에 올려 드려요. 생필품은 <b>-50% 이상일 때만</b>, <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 올려요. 들어오고 나가는 건 언제든 자유예요.'
-               if where == 'abroad' else
-               '생필품이 <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
+        msg = ('<b>한국 먹거리·생활용품만</b>, <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
         return (f'<section class="card kbox"><h2>진만수 카톡핫딜방</h2><p>{msg}</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">진만수 카톡핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
