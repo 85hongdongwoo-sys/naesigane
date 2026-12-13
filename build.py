@@ -151,8 +151,8 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('오늘 특가', '/'), ('생필품 최저가', '/생필품/'), ('우리동네 업체', '/우리동네/'), ('고치는 물건', '/고치기/')]
-GNB_ALSO = {'/': [], '/생필품/': ['/핫딜/', '/먹거리/'], '/우리동네/': ['/자동차정비/', '/안내/', '/아파트/', '/음식점/', '/요청/']}
+GNB = [('오늘 특가', '/'), ('생필품 최저가', '/생필품/'), ('아마존 직구(면세)', '/아마존/'), ('세계 최저가(알리)', '/알리/'), ('여행지 추천', '/여행/')]
+GNB_ALSO = {'/': [], '/생필품/': ['/핫딜/', '/먹거리/']}
 
 def gnb(path):
     def hit(u):
@@ -197,13 +197,14 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><div class="top-r"><a class="top-ic" href="/우리동네/#q" aria-label="업체·생활 문제 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>진만수 카톡핫딜방</a></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/우리동네/#q" aria-label="업체·생활 문제 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>진만수 카톡핫딜방</a></div></div></header>
 <main>
 {crumb_html}
 {body}
 </main>
 <footer class="foot">
 <p><b>내시간에</b> · 생활 문제를 혼자 해결하는 법과 딱 맞는 물건, 안 되면 동네 업체까지.</p>
+<p><a href="{E(url_path('우리동네'))}">우리동네 업체</a> · <a href="{E(url_path('고치기'))}">고치는 물건</a> · <a href="{E(url_path('먹거리'))}">먹거리 최저가</a></p>
 <p><a href="{E(url_path('소개'))}">소개</a> · <a href="{E(url_path('정보'))}">생활 정보</a> · <a href="{E(url_path('정보-수정-삭제-요청'))}">정보 수정·삭제 요청</a> · <a href="{E(url_path('개인정보처리방침'))}">개인정보처리방침</a></p>
 <p class="muted">업체 정보는 공공데이터를 바탕으로 하며 실제와 다를 수 있어요. 일부 링크는 쿠팡 파트너스 등 제휴 링크로, 이를 통해 구매하면 내시간에가 일정액의 수수료를 받을 수 있어요(구매 가격은 같아요).</p>
 </footer>

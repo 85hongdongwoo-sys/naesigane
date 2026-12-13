@@ -546,7 +546,7 @@ def build_deals(H):
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
              ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기'),
-             ('🗽', '아마존 직구', url_path('아마존'), '면세 200달러'), ('🛍', '알리 직구', url_path('알리'), '소품·케이블'), ('✈️', '여행 특가', url_path('여행'), '항공·숙소')]
+             ('🗽', '아마존 직구(면세)', url_path('아마존'), '면세 200달러'), ('🛍', '세계 최저가(알리)', url_path('알리'), '소품·케이블'), ('✈️', '여행지 추천', url_path('여행'), '일본·동남아·제주')]
     toc = ('<nav class="card" aria-label="카테고리" style="padding:14px"><h2 style="margin:0 0 10px;font-size:18px">무엇을 찾으세요?</h2>'
            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
            + ''.join((f'<a href="{E(u)}" style="' if u else '<div aria-disabled="true" style="opacity:.45;')
@@ -594,28 +594,29 @@ def build_deals(H):
                 continue
         except ValueError:
             pass
-        if t.get('price') and t.get('was') and not t.get('soldout'):
+        # 뻥튀기 없음: 30일 최저가가 확인된 것만, 판매처 정가 대비 80% 넘는 할인은 정가가 부풀려졌을 수 있어 빼요
+        if t.get('price') and t.get('was') and not t.get('soldout') and t.get('low'):
             _slip.append((_pct(t['price'], t['was']), t.get('name', ''), t['price'], t['was'], t['url']))
     for x in gold:
-        if x.get('p') and x.get('usual'):
+        if x.get('p') and x.get('usual') and (x.get('drop') or 0) >= 5:
             _slip.append((_pct(x['p'], x['usual']), x['n'], x['p'], x['usual'], x['l']))
-    _slip.sort(key=lambda z: -z[0]); _slip = [z for z in _slip if z[0] > 0][:3]
-    _saved = sum(int(z[3] - z[2]) for z in _slip)
+    _slip.sort(key=lambda z: -z[0]); _slip = [z for z in _slip if 0 < z[0] <= 80][:3]
+    _sum = sum(int(z[2]) for z in _slip)
     _wd = '월화수목금토일'[now.weekday()]
     slip_li = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">{i}</span><span class="sm">{E(n.split(",")[0].strip()[:16])}</span><span class="sp"><s>{p2:,}</s> {p1:,}</span></a></li>'
                       for i, (o, n, p1, p2, u) in enumerate(((z[0], z[1], int(z[2]), int(z[3]), z[4]) for z in _slip), 1))
     hero = ('<section class="mh"><div class="slip"><span class="no">No. ' + now.strftime('%m%d') + '</span>'
             '<h1>오늘 진짜 저렴한 것만<br>할배가 주문받았어요</h1>'
             f'<p class="by">만수반점 주방장 출신 득템할배 진만수 · {now.month}월 {now.day}일 {_wd}요일</p>'
-            + (f'<ul>{slip_li}</ul><div class="tot"><span>세 개만 사도 아끼는 돈</span><b>{_saved:,}원</b></div>' if _slip else
+            + (f'<ul>{slip_li}</ul><div class="tot"><span>세 개 다 담아도</span><b>{_sum:,}원</b></div>' if _slip else
                '<p class="by" style="margin-top:14px">다음 선착순 특가는 밤 12시에 열려요. 열리면 여기에 제일 저렴한 것부터 적어 둘게요.</p>')
             + '<span class="seal" aria-hidden="true">뻥튀기<br>없음</span></div>'
             '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
-    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('생필품', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
-              ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법'),
-              ('아마존 직구', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 직구', url_path('알리'), '소품·케이블·정리함'), ('여행 특가', url_path('여행'), '항공권·숙소')]
+    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
+              ('아마존 직구(면세)', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('세계 최저가(알리)', url_path('알리'), '소품·케이블·정리함'),
+              ('여행지 추천', url_path('여행'), '일본·동남아·제주'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법')]
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
              + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
     deliver = (f'<a class="dv" href="{E(room)}" target="_blank" rel="noopener"><img src="/v/hero.jpg" alt="" loading="lazy"><span><b>-50% 이상일 때만 카톡으로 배달해 드려요</b>'
@@ -670,7 +671,7 @@ def build_deals(H):
         return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {n}</a>'
-            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '</nav>')
+            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;background:#F2F4F6;color:#191F28">🔥 품목별 최저가</a></nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -741,7 +742,7 @@ def build_deals(H):
             f'<a class="kbtn" style="background:{X["color"]}" href="{E(aff(X["kind"] if X["kind"] != "trv" else pk, url))}" target="_blank" rel="nofollow sponsored noopener">{E(btn)}</a></section>'
             for n, why, tip, btn, url, pk in X['items'])
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
-        xbody = (f'<div class="dl">{xchips(X["slug"])}<section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
+        xbody = (f'<div class="dl"><section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
                  + cards + guide + room_btn('cat') + H['faq_html'](X['faq'])
                  + '<p class="dl-note">가격·배송비·세금은 판매처와 환율에 따라 바뀌어요. 결제 전에 판매처 화면에서 최종 금액을 꼭 확인하세요.</p></div>')
@@ -802,10 +803,10 @@ def _ali(kw):
 
 
 ABROAD = [
-    {'slug': '아마존', 'kind': 'amz', 'crumb': '아마존 직구', 'color': '#232F3E',
+    {'slug': '아마존', 'kind': 'amz', 'crumb': '아마존 직구(면세)', 'color': '#232F3E',
      'title': '아마존 직구 추천템 - 관세 0% 노트북·게임기, 200달러 면세 생활·차량용품 | 내시간에',
      'desc': '관세 0%라 부가세만 내는 노트북·태블릿·게임기, 아마존 직구로 사면 이득인 세차용품, OBD2 스캐너, 주방 수납, 공구, 영양제를 골랐어요. 미국발 200달러 면세 기준, 영양제 6병 제한, 배송대행지 쓰는 법까지.',
-     'h1': '아마존 직구 추천템',
+     'h1': '아마존 직구, 면세로 사는 추천템',
      'intro': '국내에서 비싸게 팔리거나 구하기 어려운 미국 브랜드 차량·생활용품을 골랐어요. 미국에서 보내는 물건은 목록통관 대상이면 물품 가격 200달러까지 관세와 부가세가 없어요. 버튼을 누르면 아마존 검색 결과가 열려요.',
      'dis': '내시간에는 아마존 어소시에이트로서 적격 구매에서 수익을 얻습니다.',
      'items': [
@@ -835,10 +836,10 @@ ABROAD = [
          ('블루투스 기기를 직구해도 되나요?', '전파 인증이 없는 무선 기기는 개인이 쓸 목적으로 1대만 들여올 수 있어요. 되팔면 안 돼요.'),
          ('아마존 상품을 눌러서 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
-    {'slug': '알리', 'kind': 'ali', 'crumb': '알리 직구', 'color': '#E43225',
-     'title': '알리익스프레스 추천템 - 차량 소품·정리함·충전 케이블 저렴하게 사는 법 | 내시간에',
+    {'slug': '알리', 'kind': 'ali', 'crumb': '세계 최저가(알리)', 'color': '#E43225',
+     'title': '세계 최저가 알리익스프레스 추천템 - 차량 소품·정리함·충전 케이블 저렴하게 사는 법 | 내시간에',
      'desc': '알리익스프레스에서 사면 이득인 차량 소품, 수납 정리함, 케이블, 휴대폰 케이스, 캠핑 소품을 골랐어요. 중국발 150달러 면세, 배송 기간, 어린이 제품 주의점까지.',
-     'h1': '알리 직구 추천템',
+     'h1': '세계 최저가, 알리에서 사는 추천템',
      'intro': '국내에서 몇 배 비싸게 파는 소품을 알리익스프레스에서 고르는 방법을 모았어요. 중국에서 보내는 물건은 물품 가격 150달러까지 면세예요. 급하지 않고 자주 쓰는 작은 물건일수록 이득이 커요.',
      'dis': '이 페이지의 알리익스프레스 링크는 어필리에이트 링크로, 구매 시 내시간에가 일정액의 수수료를 받을 수 있어요.',
      'items': [
@@ -864,10 +865,10 @@ ABROAD = [
          ('환불은 어떻게 받아요?', '물건이 안 오거나 설명과 다르면 주문 내역에서 분쟁(환불 요청)을 열 수 있어요. 받은 물건 사진을 꼭 남겨 두세요.'),
          ('여기 링크로 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
-    {'slug': '여행', 'kind': 'trv', 'crumb': '여행 특가', 'color': '#0E7C86',
-     'title': '여행 특가 - 항공권·숙소·일본 동남아 여행 저렴하게 예약하는 법 | 내시간에',
+    {'slug': '여행', 'kind': 'trv', 'crumb': '여행지 추천', 'color': '#0E7C86',
+     'title': '여행지 추천 - 일본·동남아·제주 여행 저렴하게 가는 법, 항공권·숙소 예약 팁 | 내시간에',
      'desc': '항공권, 호텔, 일본·동남아·제주 여행, 투어 입장권, eSIM을 저렴하게 예약하는 방법을 모았어요. 무료 취소, 수하물, 세금 포함 총액 비교까지 한 번에.',
-     'h1': '여행 특가 모음',
+     'h1': '여행지 추천과 저렴하게 예약하는 법',
      'intro': '항공권과 숙소는 같은 날짜라도 어디서 언제 예약하느냐에 따라 값이 크게 달라요. 예약 전에 확인할 것과 자주 가는 여행지별로 아끼는 방법을 정리했어요. 득템할배 진만수도 곧 여행 특가를 들고 찾아올 거예요.',
      'dis': '이 페이지의 여행 예약 링크는 제휴 링크로, 예약 시 내시간에가 일정액의 수수료를 받을 수 있어요.',
      'items': [
