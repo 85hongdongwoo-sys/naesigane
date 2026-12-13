@@ -8,6 +8,9 @@ on:
       publish:
         description: '인스타에 올릴까요 (yes/no)'
         default: 'yes'
+      kind:
+        description: '비우면 자동 교대 · deal(핫딜 릴스) · photo(광고 없는 일상 사진)'
+        default: ''
   schedule:
     - cron: '41 2 * * *'    # 한국 11시 41분 시작 → 12시 전후 업로드
     - cron: '41 10 * * *'   # 한국 19시 41분 시작 → 20시 전후 업로드
@@ -45,7 +48,7 @@ jobs:
             # 예약이 늦게 돌면 엉뚱한 시간에 올리지 않게: 11~14시 am, 19~20시 pm, 21~23시 nt 만
             if [ $H -ge 11 ] && [ $H -le 14 ]; then SLOT=am; elif [ $H -ge 19 ] && [ $H -le 20 ]; then SLOT=pm; elif [ $H -ge 21 ]; then SLOT=nt; else echo "올릴 시간이 아니에요($H시) — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           fi
-          if [ -f "rd/$(TZ=Asia/Seoul date +%F)-$SLOT.mp4" ] && [ -z "${{ github.event.inputs.slot }}" ]; then echo "이미 올린 편 — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ -f "rd/$(TZ=Asia/Seoul date +%F)-$SLOT.json" ] && [ -z "${{ github.event.inputs.slot }}" ]; then echo "이미 올린 편 — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           python3 - <<'PY' > /tmp/used.json
           import json,os
           s=json.load(open('rd/state.json')) if os.path.exists('rd/state.json') else {}
@@ -57,12 +60,24 @@ jobs:
           T="${MUS[$(( $(date +%j) % 3 ))]}"
           curl -sfL -o /tmp/bgm.mp3 "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(echo "$T" | sed 's/ /%20/g').mp3" || echo "음악 못 받음 — 무음으로"
           CREDIT="Music: \"$T\" Kevin MacLeod (incompetech.com) · CC BY 4.0"
-          python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" || { echo "오늘 파는 상품이 없어 이번 편은 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; }
+          # 광고(핫딜 릴스)와 광고 없는 일상·꿀팁 사진을 번갈아: 하루 3칸을 이어서 세면 짝·홀 교대
+          IDX=$([ "$SLOT" = am ] && echo 0 || ([ "$SLOT" = pm ] && echo 1 || echo 2))
+          KIND="${{ github.event.inputs.kind }}"
+          if [ -z "$KIND" ]; then if [ $(( ( 10#$(TZ=Asia/Seoul date +%j) * 3 + IDX ) % 2 )) -eq 1 ]; then KIND=photo; else KIND=deal; fi; fi
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
-          cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
+          if [ "$KIND" = deal ]; then
+            python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" || { echo "오늘 파는 상품이 없어 일상 사진으로 대신"; KIND=photo; }
+          fi
+          echo "kind=$KIND" >> $GITHUB_OUTPUT
+          if [ "$KIND" = photo ]; then
+            python3 tools/daily_post.py --out out --state rd/state.json --slot $SLOT
+            cp out/card.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
+          else
+            cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
+          fi
           # 오래된 영상은 지우고 최근 10개만 둠
-          cd rd && ls -1 *.mp4 | sort | head -n -10 | while read f; do rm -f "$f" "${f%.mp4}.jpg" "${f%.mp4}.json"; done
+          cd rd && ls -1 *.json | grep -v state.json | sort | head -n -12 | while read f; do rm -f "$f" "${f%.json}.jpg" "${f%.json}.mp4"; done
       - name: 영상 저장 (data-reels 브랜치)
         if: ${{ steps.mk.outputs.skip != '1' }}
         run: |
@@ -77,7 +92,8 @@ jobs:
           N=${{ steps.mk.outputs.name }}
           RAW="https://raw.githubusercontent.com/${{ github.repository }}/data-reels"
           sleep 20
-          python3 tools/ig.py publish --video "$RAW/$N.mp4" --cover "$RAW/$N.jpg" --meta "rd/$N.json" --state rd/state.json
+          if [ "${{ steps.mk.outputs.kind }}" = photo ]; then python3 tools/ig.py publish --image "$RAW/$N.jpg" --meta "rd/$N.json"
+          else python3 tools/ig.py publish --video "$RAW/$N.mp4" --cover "$RAW/$N.jpg" --meta "rd/$N.json" --state rd/state.json; fi
           cd rd && git add -A && (git commit -qm "posted $N" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data-reels || true)
       - name: 유튜브 쇼츠에 올리기
         if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}
@@ -88,7 +104,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           N=${{ steps.mk.outputs.name }}
-          python3 tools/yt.py publish --video "rd/$N.mp4" --meta "rd/$N.json"
+          if [ -f "rd/$N.mp4" ]; then python3 tools/yt.py publish --video "rd/$N.mp4" --meta "rd/$N.json"; else echo "사진 게시물 — 유튜브는 건너뜀"; fi
       - name: 스레드에 올리기
         if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}
         continue-on-error: true
@@ -97,4 +113,4 @@ jobs:
         run: |
           N=${{ steps.mk.outputs.name }}
           RAW="https://raw.githubusercontent.com/${{ github.repository }}/data-reels"
-          python3 tools/threads.py publish --video "$RAW/$N.mp4" --meta "rd/$N.json"
+          python3 tools/threads.py publish --video "$RAW/$N.mp4" --image "$RAW/$N.jpg" --meta "rd/$N.json"

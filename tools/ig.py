@@ -58,6 +58,18 @@ def me():
 def publish(a):
     meta = json.load(open(a.meta, encoding='utf-8'))
     uid = me()
+    if meta.get('kind') == 'photo':           # 광고 없는 일상·꿀팁 사진 (DM 대상 아님)
+        c = call('POST', f'{uid}/media', image_url=a.image, caption=meta['caption'])
+        for _ in range(30):
+            st = call('GET', c['id'], fields='status_code')
+            if st.get('status_code') in ('FINISHED', None):
+                break
+            if st.get('status_code') == 'ERROR':
+                raise SystemExit(f'사진 처리 실패: {st}')
+            time.sleep(5)
+        r = call('POST', f'{uid}/media_publish', creation_id=c['id'])
+        print('사진 올림:', r.get('id'))
+        return
     c = call('POST', f'{uid}/media', media_type='REELS', video_url=a.video, caption=meta['caption'],
              share_to_feed='true', **({'cover_url': a.cover} if a.cover else {}))
     cid = c['id']
@@ -122,7 +134,7 @@ def refresh(a):
 
 ap = argparse.ArgumentParser()
 sub = ap.add_subparsers(dest='cmd', required=True)
-p1 = sub.add_parser('publish'); p1.add_argument('--video', required=True); p1.add_argument('--meta', required=True)
+p1 = sub.add_parser('publish'); p1.add_argument('--video', default=''); p1.add_argument('--image', default=''); p1.add_argument('--meta', required=True)
 p1.add_argument('--cover', default=''); p1.add_argument('--state', default='')
 p2 = sub.add_parser('dm'); p2.add_argument('--state', required=True)
 p4 = sub.add_parser('check')

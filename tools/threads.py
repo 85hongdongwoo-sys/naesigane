@@ -34,6 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['check', 'publish', 'refresh'])
     ap.add_argument('--video')
+    ap.add_argument('--image')
     ap.add_argument('--meta')
     a = ap.parse_args()
     if not TOKEN:
@@ -48,7 +49,11 @@ def main():
         return
     meta = json.load(open(a.meta, encoding='utf-8'))
     text = meta.get('threads') or '오늘 특가 모음 👉 naesigane.co.kr (광고·제휴링크)'
-    c = call('POST', 'me/threads', media_type='VIDEO', video_url=a.video, text=text)
+    photo = meta.get('kind') == 'photo'
+    if photo:                                # 광고 없는 일상 글: 사진 + 글, 링크 댓글 없음
+        c = call('POST', 'me/threads', media_type='IMAGE', image_url=a.image, text=text) if a.image else call('POST', 'me/threads', media_type='TEXT', text=text)
+    else:
+        c = call('POST', 'me/threads', media_type='VIDEO', video_url=a.video, text=text)
     cid = c['id']
     for _ in range(40):                      # 영상 처리 기다리기 (최대 약 6~7분)
         time.sleep(10)
@@ -60,6 +65,8 @@ def main():
     p = call('POST', 'me/threads_publish', creation_id=cid)
     pid = p.get('id')
     print('스레드 올림:', pid)
+    if photo:
+        return
     # 링크는 본문이 아니라 첫 댓글(답글)에
     reply = '👉 하루 3번 특가 받는 카톡 핫딜방\nhttps://open.kakao.com/o/grwpTR0i\n(광고·제휴링크)'
     time.sleep(5)
