@@ -73,11 +73,11 @@ jobs:
           if [ "$KIND" = photo ]; then
             python3 tools/daily_post.py --out out --state rd/state.json --slot $SLOT
             cp out/card.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
-            # 유튜브 쇼츠는 사진을 못 올리니 같은 시간에 핫딜 영상을 따로 만들어 둠
-            python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
           else
             cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
           fi
+          # 유튜브 쇼츠용은 늘 따로: DM 안내 대신 '링크는 설명란에' (인스타가 사진 차례여도 영상으로)
+          python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
           # 오래된 영상은 지우고 최근 10개만 둠
           cd rd && ls -1 *.json | grep -v state.json | grep -v -- -yt.json | sort | head -n -12 | while read f; do rm -f "$f" "${f%.json}.jpg" "${f%.json}.mp4"; done
           ls -1 *-yt.json 2>/dev/null | sort | head -n -6 | while read f; do rm -f "$f" "${f%.json}.mp4"; done
@@ -108,8 +108,7 @@ jobs:
         run: |
           N=${{ steps.mk.outputs.name }}
           if [ -z "$YT_REFRESH_TOKEN" ]; then echo "::warning::유튜브 연결 키(YT_CLIENT_ID·YT_CLIENT_SECRET·YT_REFRESH_TOKEN)가 아직 없어서 쇼츠를 못 올렸어요"; exit 0; fi
-          if [ -f "rd/$N.mp4" ]; then python3 tools/yt.py publish --video "rd/$N.mp4" --meta "rd/$N.json"
-          elif [ -f "rd/$N-yt.mp4" ]; then python3 tools/yt.py publish --video "rd/$N-yt.mp4" --meta "rd/$N-yt.json"
+          if [ -f "rd/$N-yt.mp4" ]; then python3 tools/yt.py publish --video "rd/$N-yt.mp4" --meta "rd/$N-yt.json"
           else echo "올릴 영상 없음"; fi
       - name: 스레드에 올리기
         if: ${{ steps.mk.outputs.skip != '1' && github.event.inputs.publish != 'no' }}

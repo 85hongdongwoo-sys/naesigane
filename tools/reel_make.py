@@ -17,6 +17,7 @@ ap.add_argument('--toss', default='')        # data/deals/toss.json — 오늘 �
 ap.add_argument('--music', default='')       # 저작권 걱정 없는 기존 음원(mp3 경로)
 ap.add_argument('--credit', default='')      # 음원 출처 표기(CC BY)
 ap.add_argument('--intro', default='')       # AI 가상인물(할아버지) 춤 영상 — 앞에 붙임
+ap.add_argument('--yt', action='store_true')  # 유튜브 쇼츠용: DM 대신 '링크는 설명란에'
 ap.add_argument('--noimg', action='store_true')  # 이미지 못 받는 환경에서 시험용
 a = ap.parse_args()
 
@@ -183,6 +184,11 @@ for k, it in enumerate(items):
 {f'<div class="pr st">{it["p"]}</div>' if it['p'] else '<div class="pr st" style="font-size:110px">가격은 링크에서</div>'}
 {('<div class="was">' + (f'평소 <s>{it["was"]}</s>' if it['was'] else '') + (' · ' if it['was'] and it.get('low') else '') + ('30일 최저가' if it.get('low') else '') + '</div>') if (it['was'] or it.get('low')) else ''}
 <div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
+if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
+    html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">상품 링크는<br>설명란 맨 위에</div>')
+    html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div>',
+                        '<div class="kw">구독</div><div class="s">하면 매일 특가 알림 🔔</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방도 설명란에</div>')
+    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm">링크는 <em>설명란</em>에 👆</div>') for c in cards]
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
