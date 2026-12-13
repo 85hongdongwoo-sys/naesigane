@@ -185,10 +185,10 @@ for k, it in enumerate(items):
 {('<div class="was">' + (f'평소 <s>{it["was"]}</s>' if it['was'] else '') + (' · ' if it['was'] and it.get('low') else '') + ('30일 최저가' if it.get('low') else '') + '</div>') if (it['was'] or it.get('low')) else ''}
 <div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
 if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
-    html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">상품 링크는<br>프로필 링크로</div>')
+    html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">할배 얼굴 누르면<br>상품 링크 👆</div>')
     html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div>',
-                        '<div class="kw">구독</div><div class="s">하면 매일 특가 알림 🔔</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방도 프로필 링크에</div>')
-    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm">링크는 <em>프로필 링크</em>로 👆</div>') for c in cards]
+                        '<div class="kw">구독</div><div class="s">하면 매일 특가 알림 🔔</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방도 프로필에</div>')
+    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>할배 얼굴</em> 누르면 링크 👆</div>') for c in cards]
 html = (html.replace('__DATE__', DATE).replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
