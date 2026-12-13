@@ -52,7 +52,8 @@ def main():
     items = meta.get('items', [])
     first = items[0] if items else {}
     title = (meta.get('threads') or '').split('\n')[0] or '오늘 밤 12시 마감 선착순 특가'
-    title = (title[:85] + ' #Shorts')[:100]
+    _d = meta.get('date', '')[5:].replace('-', '/').lstrip('0')
+    title = ((f'[{_d}] ' if _d else '') + title[:80] + ' #Shorts')[:100]
     import re as _re
     desc = _re.sub(r'👇 댓글로 남겨 주세요 👇\n(👉[^\n]*\n)+\n?', '', (meta.get('caption') or '').replace('👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 진만수 카톡핫딜방 링크를 DM으로 보내드려요\n', ''))
     links = ''.join(f"{k}번 {(_re.sub(r'[,(].*', '', i.get('n', '')).strip())[:24]} 👉 {i.get('l') or i.get('url')}\n" for k, i in enumerate(items, 1) if (i.get('l') or i.get('url')))
