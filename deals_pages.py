@@ -787,7 +787,7 @@ def build_deals(H):
     def tile(ic, pb, nm, q, lo, hi):
         free = hi <= 200
         return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
-                f'<div class="sq"><span class="bd blue">{E(pb)}</span><span style="font-size:52px">{ic}</span>'
+                f'<div class="sq"><span class="bd{"" if free else " blue"}">{"🇰🇷 한국 면세" if free else "🇰🇷 FTA 관세 0%"}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
                 f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
@@ -815,7 +815,7 @@ def build_deals(H):
     top = ''.join(tile(ic, info['pb'], f'{b} {info["models"][0][0]} {pn}', f'{qb} {qe} {info["mk"]} {info["models"][0][1]}', lo, hi)
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
     body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
-            + board('') + f'<section class="card"><h2>브랜드별 고가 대표템</h2><p class="sub">비싼 것부터 보여 드려요. 빨간 도장은 200달러 면세 안에 드는 가격대예요.</p><div class="dl-grid">{top}</div></section>'
+            + board('') + f'<section class="card"><h2>브랜드별 한국 면세 대표템</h2><p class="sub">🇰🇷 한국 면세 = 200달러 안이라 관세·부가세 0원. 면세 상품부터 보여 드려요.</p><div class="dl-grid">{top}</div></section>'
             + guide + howto_car + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
     write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
                         jsonld=[H['faq_ld'](UX['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
@@ -826,7 +826,7 @@ def build_deals(H):
             f'<a href="#m{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(m)}</a>'
             for i, (m, _, _) in enumerate(info['models'])) + '</nav>'
         secs = ''.join(
-            f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · 비싼 것부터 · {E(info["pb"])} 기준</p><div class="dl-grid">'
+            f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · 한국 면세 상품 먼저 · {E(info["pb"])} 기준</p><div class="dl-grid">'
             + ''.join(tile(ic, info['pb'], f'{m} {pn}', f'{qb} {qe} {info["mk"]} {me}', lo, hi) for ic, pn, qb, qe, lo, hi in info['parts'])
             + '</div></section>' for i, (m, me, yr) in enumerate(info['models']))
         mnames = '·'.join(m for m, _, _ in info['models'][:5])
@@ -844,11 +844,11 @@ def build_deals(H):
     def ztile(ic, nm, q, lo, hi, memo, asin=''):
         zu = f'https://www.amazon.com/dp/{asin}?th=1' if asin else _amz(q)
         return (f'<a class="dt" href="{E(aff("amz", zu))}" target="_blank" rel="nofollow sponsored noopener">'
-                f'<div class="sq"><span class="bd">관세 0%</span><span style="font-size:52px">{ic}</span>'
+                f'<div class="sq"><span class="bd{"" if hi <= 200 else " blue"}">{"🇰🇷 한국 면세" if hi <= 200 else "🇰🇷 관세 0%"}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">세금<br>0원</span>' if hi <= 200 else '') + '</div>'
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div><span class="cd" style="color:#5D6283">{E(memo)}</span></a>')
     zsecs = ''.join(f'<section class="card" id="z{i}"><h2>{E(c)}</h2><p class="sub">{E(d)}</p><div class="dl-grid">'
-                    + ''.join(ztile(*it) for it in sorted(items, key=lambda x: -x[4])) + '</div></section>' for i, (c, d, items) in enumerate(AMZ0))
+                    + ''.join(ztile(*it) for it in sorted(items, key=lambda x: (x[4] > 200, -x[4]))) + '</div></section>' for i, (c, d, items) in enumerate(AMZ0))
     zchips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
         f'<a href="#z{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(c)}</a>' for i, (c, _, _) in enumerate(AMZ0)) + (
         f'<a href="{E(ux_root)}" style="padding:8px 13px;border-radius:999px;background:#232F3E;color:#fff;text-decoration:none;font-weight:700">미국차 순정부품</a></nav>')
@@ -986,7 +986,7 @@ _TES = [('🧹', '올웨더 매트', '3D MAXpider', 'all weather floor mats', 90
         ('🏕️', '루프랙', 'Thule', 'roof rack', 300, 650), ('🛏️', '차박 매트리스', '', 'camping air mattress', 150, 320),
         ('🛞', '휠 커버', '', 'wheel covers', 80, 250), ('🛡️', '맞춤 차량 커버', 'Covercraft', 'car cover', 200, 450)]
 def _br(pb, mk, models, parts):
-    return {'pb': pb, 'mk': mk, 'models': models, 'parts': sorted([(a, b, c.replace('{pb}', pb), d, e, f) for a, b, c, d, e, f in parts], key=lambda x: -x[5])}
+    return {'pb': pb, 'mk': mk, 'models': models, 'parts': sorted([(a, b, c.replace('{pb}', pb), d, e, f) for a, b, c, d, e, f in parts], key=lambda x: (x[5] > 200, -x[5]))}
 USCAR = {
     '포드': _br('Motorcraft', 'Ford', [('익스플로러', 'Explorer', '2011년 이후'), ('브롱코', 'Bronco', '2021년 이후'), ('레인저', 'Ranger', '2019년 이후'),
                                      ('머스탱', 'Mustang', '2015년 이후'), ('F-150', 'F-150', '2015년 이후'), ('익스페디션', 'Expedition', '2018년 이후'), ('쿠가(이스케이프)', 'Escape', '2013년 이후')], _ICE),
