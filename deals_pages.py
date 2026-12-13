@@ -256,6 +256,30 @@ JS = """<script>
     b.textContent='복사됐어요! 카톡방에 붙여넣기 하세요';setTimeout(function(){b.textContent=lab},2500);if(navigator.vibrate)navigator.vibrate(30);
   })}});
 })();
+
+(function(){
+  // 토스 특가는 토스 앱 전용: PC에서 누르면 QR 화면이 나오니 먼저 안내해요
+  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(mob) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="toss.im"],a[href*="toss.shopping"]');
+    if(!a) return;
+    e.preventDefault();
+    var o=document.getElementById('tossq');
+    if(!o){o=document.createElement('div');o.id='tossq';
+      o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+      o.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(27,31,75,.45);display:flex;align-items:center;justify-content:center;padding:20px';
+      o.innerHTML='<div style="background:#fff;border-radius:22px;max-width:420px;width:100%;padding:24px 22px;font-family:Gowun Dodum,sans-serif;color:#1B1F4B">'
+        +'<b style="display:block;font-family:Black Han Sans,sans-serif;font-weight:400;font-size:24px;margin-bottom:8px">토스 특가는 휴대폰에서 사요</b>'
+        +'<p style="margin:0 0 14px;line-height:1.6">토스 선착순 특가는 <b>토스 앱에서만 결제</b>돼요. 다음 화면에 나오는 <b>QR코드를 휴대폰 카메라로 찍으면</b> 토스 앱에서 바로 열려요. 휴대폰으로 이 사이트에 들어와 누르면 QR 없이 바로 열려요.</p>'
+        +'<a id="tossgo" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#3B3FB6;color:#fff;border-radius:14px;padding:14px;font-weight:700;text-decoration:none">QR 화면 열기</a>'
+        +'<button type="button" id="tossx" style="display:block;width:100%;margin-top:8px;background:#fff;border:1px solid #D6D9EE;border-radius:14px;padding:12px;font-size:15px;color:#1B1F4B;cursor:pointer">닫기</button></div>';
+      document.body.appendChild(o);
+      o.addEventListener('click',function(ev){if(ev.target===o||ev.target.id==='tossx'||ev.target.id==='tossgo'){o.style.display='none'}});
+    }
+    o.querySelector('#tossgo').href=a.href;o.style.display='flex';
+  },true);
+})();
 </script>"""
 
 
