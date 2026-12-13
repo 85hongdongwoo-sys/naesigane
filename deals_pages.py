@@ -524,7 +524,7 @@ def build_deals(H):
     chips = ''.join(f'<button type="button" class="tf{" on" if i == 0 else ""}" data-f="{f}">{n}</button>' for i, (f, n) in enumerate(
         (('all', '전체'), ('half', '반값 이상'), ('toss', '선착순'), ('gold', '골드박스'), ('cheap', '1만원 이하'))))
     today_html = (f'<section class="card" id="toss"><div class="th2"><h2>🔥 오늘 특가</h2><span class="nx" id="nx">다음 업데이트 12:00</span></div>'
-                  + (timeline(_end, '선착순 특가 오늘 밤 12시 마감') if _end and tday else '')
+                  + (timeline(_end, '선착순 특가 오늘 밤 12시 마감' if toss_end else '골드박스 오늘 밤 12시 마감') if _end and tday else '')
                   + (f'<div class="tfs" role="group" aria-label="오늘 특가 거르기">{chips}</div>'
                      '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">할배 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 싼지 확인한 상품이에요.</p>'
                      f'<div class="dl-grid" id="tgrid">{grid}</div><p class="tempty" id="tempty" hidden>이 조건에 맞는 특가가 지금은 없어요. 다른 버튼을 눌러 보세요.</p>'
