@@ -68,7 +68,7 @@ def main():
     if photo:
         return
     # 링크는 본문이 아니라 첫 댓글(답글)에
-    reply = '👉 하루 3번 특가 받는 카톡 핫딜방\nhttps://open.kakao.com/o/grwpTR0i\n(광고·제휴링크)'
+    reply = '👉 하루 3번 특가 받는 진만수 카톡핫딜방\nhttps://open.kakao.com/o/grwpTR0i\n(광고·제휴링크)'
     time.sleep(5)
     r = call('POST', 'me/threads', media_type='TEXT', text=reply, reply_to_id=pid)
     time.sleep(3)

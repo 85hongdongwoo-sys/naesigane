@@ -146,7 +146,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>__MLABEL__
 <div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div><div class="nums st">__NUMS__</div>
-<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">매일 12·20·22시 반값템 · 카톡 핫딜방은 프로필 링크</div></div>
+<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div></div>
 <div class="chip" id="chip">⏰ 오늘 밤 12시 마감<b id="tm">--:--:--</b></div>
 <div class="bot">__BOT__</div>
 <script>
@@ -255,7 +255,7 @@ caption = ((f'(광고) 👀 {h1} {h2}\n' + ('※ 가상인물 득템할배 진�
            f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
            f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'
            + '\n'.join(_ln) + '\n\n'
-           '🔔 반값 넘게 쌀 때만 하루 3번(12·20·22시) 카톡으로 → 프로필 링크에서 카톡 핫딜방 무료 입장\n\n'
+           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 진만수 카톡핫딜방 무료 입장\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
               else '#쿠팡추천템 #살림템 #생활꿀템 #꿀템추천 #쿠팡 #핫딜 #쿠팡골드박스 #득템'))
