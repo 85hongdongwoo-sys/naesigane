@@ -80,6 +80,7 @@ jobs:
           fi
           # 오래된 영상은 지우고 최근 10개만 둠
           cd rd && ls -1 *.json | grep -v state.json | grep -v -- -yt.json | sort | head -n -12 | while read f; do rm -f "$f" "${f%.json}.jpg" "${f%.json}.mp4"; done
+          ls -1 *-yt.json 2>/dev/null | sort | head -n -6 | while read f; do rm -f "$f" "${f%.json}.mp4"; done
       - name: 영상 저장 (data-reels 브랜치)
         if: ${{ steps.mk.outputs.skip != '1' }}
         run: |
