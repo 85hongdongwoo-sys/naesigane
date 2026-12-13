@@ -331,13 +331,16 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>진만수 카톡핫딜방</h2><p>생필품이 <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+        msg = ('아마존·알리 직구템은 <b>한국으로 배송되는 상품만</b> 골라서 카톡방에 올려 드려요. 생필품은 <b>-50% 이상일 때만</b>, <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 올려요. 들어오고 나가는 건 언제든 자유예요.'
+               if where == 'abroad' else
+               '생필품이 <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
+        return (f'<section class="card kbox"><h2>진만수 카톡핫딜방</h2><p>{msg}</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">진만수 카톡핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
                 '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
                 '<a href="https://www.threads.com/@naesigane" target="_blank" rel="noopener">스레드</a> · '
                 '<a href="https://www.youtube.com/@naesigane" target="_blank" rel="noopener">유튜브</a></p></section>'
-                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 진만수 카톡핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat') else ''))
+                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 진만수 카톡핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat', 'abroad') else ''))
 
     def toss_tiles():
         out = []
@@ -761,7 +764,7 @@ def build_deals(H):
         li = ''.join(f'<li style="margin:0 0 12px"><b>{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st[1])
         return f'<section class="card" id="how"><h2>{st[0]}</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p><ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>'
     for X in ABROAD:
-        if X.get('custom'):
+        if X.get('custom') or X['slug'] == '아마존':
             continue
         xp = url_path(X['slug'])
         on = (X['kind'] == 'amz' and (CFG.get('amazon_tag') or '').strip()) or (X['kind'] != 'amz' and CFG.get('ali_aff' if X['kind'] == 'ali' else 'travel_aff'))
@@ -772,7 +775,7 @@ def build_deals(H):
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
         xbody = (f'<div class="dl"><section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
-                 + X.get('top', '') + cards + guide + steps_html(X['kind']) + room_btn('cat') + H['faq_html'](X['faq'])
+                 + X.get('top', '') + cards + guide + steps_html(X['kind']) + room_btn('cat' if X['kind'] == 'trv' else 'abroad') + H['faq_html'](X['faq'])
                  + '<p class="dl-note">가격·배송비·세금은 판매처와 환율에 따라 바뀌어요. 결제 전에 판매처 화면에서 최종 금액을 꼭 확인하세요.</p></div>')
         write(xp, page(X['title'], X['desc'], xp, xbody, crumbs=[('내시간에', '/'), (X['crumb'], xp)],
                        jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS, scripts=JS))
@@ -816,7 +819,7 @@ def build_deals(H):
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
     body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
             + board('') + f'<section class="card"><h2>브랜드별 한국 면세 대표템</h2><p class="sub">🇰🇷 한국 면세 = 200달러 안이라 관세·부가세 0원. 면세 상품부터 보여 드려요.</p><div class="dl-grid">{top}</div></section>'
-            + guide + howto_car + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
+            + guide + howto_car + room_btn('abroad') + H['faq_html'](UX['faq']) + note + '</div>')
     write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
                         jsonld=[H['faq_ld'](UX['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
     urls.append(ux_root)
@@ -834,7 +837,7 @@ def build_deals(H):
                (f'{b} 부품 직구하면 관세가 있어요?', '미국에서 보내는 물건은 200달러까지 관세와 부가세가 없어요. 넘으면 부가세 10%가 붙고, 미국에서 만든 부품은 한미 FTA로 관세 0%가 될 수 있어요.')] + UX['faq'][4:6]
         bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품 직구', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
                                                  [(f'{m} {info["parts"][0][1]}', f'약 {uwk(info["parts"][0][4])}원~', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
-                 + chips + secs + board(b) + howto_car + room_btn('cat') + H['faq_html'](faq) + note + '</div>')
+                 + chips + secs + board(b) + howto_car + room_btn('abroad') + H['faq_html'](faq) + note + '</div>')
         write(bp, page(f'{b} 순정부품 직구 - {mnames} 필터·와이퍼·매트 아마존 가격 | 내시간에',
                        f'{b} {mnames} 순정 부품({info["pb"]})을 아마존에서 사는 법. 차종별 오일필터·에어필터·와이퍼·브레이크패드·매트 가격대를 원화로, 200달러 면세 기준과 구매 순서까지.',
                        bp, bbody, crumbs=[('내시간에', '/'), (UX['crumb'], ux_root), (b, bp)], jsonld=[H['faq_ld'](faq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
@@ -862,13 +865,18 @@ def build_deals(H):
             ('뉴발란스 990을 직구하면 관세가 0%예요?', 'Made in USA 표시 모델만 FTA로 관세 0%예요. 신발 기본 관세는 13%라 원산지를 꼭 확인하세요.'),
             ('맥북 직구하면 세금이 얼마예요?', '노트북은 관세 0%라 200달러가 넘으면 부가세 10%만 내요. 영문 키보드와 미국 보증인 점을 확인하세요.'),
             ('여기 링크로 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 아마존 제휴 수수료를 받을 수 있을 뿐이에요.')]
-    zbody = ('<div class="dl mhub">' + hero('관세 0% 아마존 고가템', '국내에서 만들지 않는 미국산 명품과 관세 0% 전자기기. 비쌀수록 직구 이득이 커요.',
-                                          [('바이타믹스 블렌더', f'약 {uwk(350)}원~', '#z0'), ('레드윙 부츠', f'약 {uwk(330)}원~', '#z1'), ('맥북 프로', f'약 {uwk(1000)}원~', '#z2')])
-             + zchips + zsecs + zguide + howto + room_btn('cat') + H['faq_html'](zfaq) + note + '</div>')
-    write(zp, page('관세 0% 아마존 직구 - 미국산 바이타믹스·키친에이드·레드윙, 맥북·그래픽카드 고가템 | 내시간에',
-                   '한미 FTA로 관세 0%인 미국산 바이타믹스·키친에이드·올클래드·레드윙·뉴발란스 990, IT 협정으로 관세 0%인 맥북·그래픽카드·모니터를 비싼 순으로 모았어요. 원화 가격대와 부가세, 아마존 구매 순서까지.',
-                   zp, zbody, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), ('관세 0% 고가템', zp)], jsonld=[H['faq_ld'](zfaq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
-    urls.append(zp)
+    AX = next(X for X in ABROAD if X['slug'] == '아마존')
+    ap = url_path('아마존')
+    carsec = (f'<section class="card" id="car"><h2>미국차 순정부품</h2><p class="sub">포드·링컨·지프·쉐보레·캐딜락·GMC·테슬라. 브랜드를 누르면 차종별 부품이 나와요.</p><div class="dl-grid">{top}</div></section>'
+              + board(''))
+    zchips2 = zchips.replace(f'href="{E(ux_root)}"', 'href="#car"')
+    zbody = ('<div class="dl mhub">' + hero('아마존 직구, 한국 면세템', '200달러까지 관세·부가세 0원. 국내에서 만들지 않는 미국산과 관세 0% 전자기기, 미국차 순정부품을 나눠 모았어요.',
+                                          [('바이타믹스 블렌더', f'약 {uwk(350)}원~', '#z0'), ('레드윙 부츠', f'약 {uwk(330)}원~', '#z1'), ('미국차 순정부품', '브랜드별', '#car')])
+             + zchips2 + zsecs + carsec + zguide + howto + room_btn('abroad') + H['faq_html'](zfaq + AX['faq'][:3]) + note + '</div>')
+    write(ap, page(AX['title'], AX['desc'], ap, zbody, crumbs=[('내시간에', '/'), (AX['crumb'], ap)],
+                   jsonld=[H['faq_ld'](zfaq + AX['faq'][:3])], extra_head=OG + CSS + HUBCSS, scripts=JS))
+    urls.append(ap)
+    H['write'](zp, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{H["abs_url"](ap)}"><meta http-equiv="refresh" content="0;url={ap}"><title>아마존 직구로 옮겼어요 | 내시간에</title></head><body><p><a href="{ap}">아마존 직구로 이동</a></p></body></html>')
     # 사이트 검색 (맨 위 돋보기) — 오늘 특가·품목별 최저가·직구·여행·동네 업체·고치기를 한 번에
     sx = []
     for t in toss:
