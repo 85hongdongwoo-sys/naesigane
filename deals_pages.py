@@ -259,6 +259,27 @@ JS = """<script>
 </script>"""
 
 
+SCN_CAP = {'daily': '휴지 쟁일 땐 1롤당 가격부터', 'food': '라면도 1봉당으로 따져 봐요', 'car': '와이퍼는 규격부터 확인', 'amazon': '관세 0%면 할배도 직구',
+           'ali': '택배 뜯는 재미가 쏠쏠', 'travel': '콩떡이 첫 비행기, 할배가 더 떨었음', 'local': '급할 땐 전화 한 통이면 돼요', 'fix': '버리기 전에 한 번 고쳐 봐요'}
+
+
+SCN_CSS = """.scn{float:right;width:40%;max-width:230px;margin:0 0 10px 14px}.scn .scm{aspect-ratio:4/5;border-radius:16px 16px 16px 44px;overflow:hidden;background:#F3F3F3}.scn img,.scn video{display:block;width:100%;height:100%;object-fit:cover}.scn img.kb{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 40%}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}@media (prefers-reduced-motion:reduce){.scn img.kb{animation:none}}.scn figcaption{font-family:'Nanum Pen Script',cursive;font-size:20px;line-height:1.15;color:#3B3FB6;text-align:center;margin-top:5px;word-break:keep-all}.card.sh{display:flow-root}"""
+
+
+def scene(key):
+    """카테고리 맨 위 진만수·콩떡이 장면 (영상이 있으면 영상, 없으면 사진을 천천히 움직여요)"""
+    b = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'v', 'scene', key)
+    if os.path.exists(b + '.mp4'):
+        m = (f'<video src="/v/scene/{key}.mp4" poster="/v/scene/{key}.jpg" autoplay muted loop playsinline preload="metadata" '
+             f'aria-label="득템할배 진만수와 웰시코기 콩떡이"></video>')
+    elif os.path.exists(b + '.jpg'):
+        m = f'<img class="kb" src="/v/scene/{key}.jpg" alt="득템할배 진만수와 웰시코기 콩떡이" width="720" height="894" decoding="async">'
+    else:
+        return ''
+    return ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap"><style>' + SCN_CSS + '</style>'
+            f'<figure class="scn"><div class="scm">{m}</div><figcaption>{SCN_CAP.get(key, "")}</figcaption></figure>')
+
+
 def build_deals(H):
     """H: page, E, url_path, faq_html, faq_ld, abs_url, write, DISCLOSURE, CFG → 만든 페이지 경로 목록(검색 등록용) 돌려줘요"""
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
@@ -666,7 +687,7 @@ def build_deals(H):
         hot_all.sort(key=lambda t: -((t[1].get('usual') or t[1]['p']) - t[1]['p']) / max(t[1].get('usual') or t[1]['p'], 1))
         hot_html = ''.join(tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), c['per_label'], x.get('hot', '') or c['name'], '', x.get('m', ''), x.get('i', '')) for c, x in hot_all[:12])
         gfaq = GFAQ[gname]
-        gbody = (f'<div class="dl">{gchips(gname)}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+        gbody = (f'<div class="dl">{gchips(gname)}<section class="card sh">{scene({"생필품": "daily", "먹거리": "food"}[gname])}<h1 style="font-size:24px;margin:0 0 8px">{gname} 오늘 최저가</h1><p>{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + (f'<section class="card"><h2>{GHOT[gname]}</h2><p class="sub">{E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
                  + room_btn('hub')
                  + f'<section class="card"><h2>{GLIST[gname]} {len(gcats)}가지</h2><div class="cats">{"".join(tiles_g)}</div></section>'
@@ -686,7 +707,7 @@ def build_deals(H):
         cfaq = [('차량용품은 어디서 사는 게 저렴해요?', '와이퍼·엔진오일·방향제처럼 규격이 정해진 소모품은 온라인이 대체로 저렴해요. 내 차 연식과 규격(와이퍼 길이, 오일 점도)을 먼저 확인하고 같은 규격끼리 가격을 비교하세요.'),
                 ('와이퍼는 얼마나 자주 바꿔요?', '보통 6개월~1년이에요. 유리에 줄무늬가 남거나 소리가 나면 바꿀 때예요. 운전석과 조수석 길이가 다르니 차종별 규격표를 확인하세요.'),
                 ('겨울에 꼭 챙길 차량용품은요?', '배터리가 약해지는 계절이라 점프스타터, 성에 제거용 스크래퍼, 김서림 방지제가 있으면 든든해요.')]
-        cbody = (f'<div class="dl">{gchips("차량용품")}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
+        cbody = (f'<div class="dl">{gchips("차량용품")}<section class="card sh">{scene("car")}<h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + cards + room_btn('hub') + H['faq_html'](cfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
         write(cp_, page('차량용품 최저가 - 와이퍼·엔진오일·블랙박스·방향제 고르는 법 | 내시간에',
                         '와이퍼, 엔진오일, 블랙박스, 차량용 방향제, 휴대폰 거치대, 점프스타터 등 차량용품 고르는 기준과 쿠팡 최저가를 한 곳에서 확인하세요.',
@@ -716,7 +737,7 @@ def build_deals(H):
             f'<a class="kbtn" style="background:{X["color"]}" href="{E(aff(X["kind"] if X["kind"] != "trv" else pk, url))}" target="_blank" rel="nofollow sponsored noopener">{E(btn)}</a></section>'
             for n, why, tip, btn, url, pk in X['items'])
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
-        xbody = (f'<div class="dl">{xchips(X["slug"])}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
+        xbody = (f'<div class="dl">{xchips(X["slug"])}<section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
                  + cards + guide + room_btn('cat') + H['faq_html'](X['faq'])
                  + '<p class="dl-note">가격·배송비·세금은 판매처와 환율에 따라 바뀌어요. 결제 전에 판매처 화면에서 최종 금액을 꼭 확인하세요.</p></div>')

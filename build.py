@@ -1329,7 +1329,7 @@ def home(regions_count, region_centers, guides):
                          f'<b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>')
     fx_w = ''.join(fx_tile(F) for F in FIX if F.get('season') == '겨울')
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
-    body = f'''<section class="hero home"><h1>우리동네 업체,<br><span class="hl">전화 한 번에</span> 찾으세요</h1><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
+    body = f'''<section class="hero home" style="display:flow-root">{__import__('deals_pages').scene('local')}<h1>우리동네 업체,<br><span class="hl">전화 한 번에</span> 찾으세요</h1><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
 <section class="card find"><h2>업종·동네로 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
 <button type="button" id="near" class="btn ghost wide">내 위치에서 가까운 곳</button>
@@ -1823,7 +1823,7 @@ def fix_index():
     if leftover:
         gparts.append(f'<div class="fxgroup"><div class="fxgt">그 밖의 생활 문제</div><div class="fxs">{"".join(tile(F) for F in leftover)}</div></div>')
     body = ('<div class="topdate" id="fixdate"></div>'
-            '<section class="fx-hero"><p class="eyebrow">업체 부르기 전에 · 혼자 고치기</p>'
+            '<section class="fx-hero" style="display:flow-root">' + __import__('deals_pages').scene('fix') + '<p class="eyebrow">업체 부르기 전에 · 혼자 고치기</p>'
             '<h1>고장 났을 때,<br>먼저 5분만 해보세요.</h1>'
             '<p>집과 차에서 자주 생기는 문제를 증상 확인 → 혼자 고치는 순서 → 꼭 필요한 물건까지 정리했어요. 물건마다 고르는 법·주의점을 적어 두었으니 사기 전에 한 번 읽어 보세요.</p></section>'
             '<div id="fixpage">'
