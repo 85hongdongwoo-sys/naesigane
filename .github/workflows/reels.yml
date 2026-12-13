@@ -119,4 +119,4 @@ jobs:
         run: |
           N=${{ steps.mk.outputs.name }}
           RAW="https://raw.githubusercontent.com/${{ github.repository }}/data-reels"
-          python3 tools/threads.py publish --video "$RAW/$N.mp4" --image "$RAW/$N.jpg" --meta "rd/$N.json"
+          python3 tools/threads.py publish --text-only --meta "rd/$N.json"   # 당분간 글만. 사진·영상 되돌리려면: --text-only 대신 --video "$RAW/$N.mp4" --image "$RAW/$N.jpg"

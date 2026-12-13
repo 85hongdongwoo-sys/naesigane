@@ -36,6 +36,7 @@ def main():
     ap.add_argument('--video')
     ap.add_argument('--image')
     ap.add_argument('--meta')
+    ap.add_argument('--text-only', action='store_true', help='사진·영상 없이 글만 올리기')
     a = ap.parse_args()
     if not TOKEN:
         print('THREADS_TOKEN이 아직 없어요 — 스레드는 건너뛰어요')
@@ -50,7 +51,9 @@ def main():
     meta = json.load(open(a.meta, encoding='utf-8'))
     text = meta.get('threads') or '오늘 특가 모음 👉 naesigane.co.kr (광고·제휴링크)'
     photo = meta.get('kind') == 'photo'
-    if photo:                                # 광고 없는 일상 글: 사진 + 글, 링크 댓글 없음
+    if a.text_only:                          # 당분간 글만 (사진·영상 없이)
+        c = call('POST', 'me/threads', media_type='TEXT', text=text)
+    elif photo:                              # 광고 없는 일상 글: 사진 + 글, 링크 댓글 없음
         c = call('POST', 'me/threads', media_type='IMAGE', image_url=a.image, text=text) if a.image else call('POST', 'me/threads', media_type='TEXT', text=text)
     else:
         c = call('POST', 'me/threads', media_type='VIDEO', video_url=a.video, text=text)
