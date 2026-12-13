@@ -118,27 +118,27 @@ html = r'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;background:#eef0ff;color:#191f28;letter-spacing:-2px}
 .st{-webkit-text-stroke:14px #000;paint-order:stroke fill;color:#fff}
-.chip{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;background:#191f28;color:#fff;font-size:44px;font-weight:800;padding:14px 34px;border-radius:999px;letter-spacing:-1px}
-.chip b{color:#ffe76a;font-variant-numeric:tabular-nums;margin-left:10px}
+.chip{position:absolute;left:50%;top:205px;transform:translateX(-50%);white-space:nowrap;background:#191f28;color:#fff;font-size:44px;font-weight:800;padding:14px 34px;border-radius:999px;letter-spacing:-1px}
+.chip b{color:#2EE6C8;font-variant-numeric:tabular-nums;margin-left:10px}
 .sc{position:absolute;left:0;right:0;top:0;bottom:0;display:none}
 .hook{background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 50%,#7a5cff 100%);text-align:center;padding-top:560px}
 .hook .a{font-size:120px;font-weight:900;line-height:1.15}
-.hook .b{font-size:150px;font-weight:900;line-height:1.15;color:#ffe76a}
-.it .ti{position:absolute;left:40px;right:40px;top:175px;text-align:center;font-size:86px;font-weight:900;line-height:1.15;word-break:keep-all}
-.it .no{display:inline-block;background:#ffe76a;color:#191f28;-webkit-text-stroke:0;border-radius:24px;padding:0 22px;margin-right:16px}
-.it .im{position:absolute;left:70px;right:70px;top:430px;height:940px;background:#fff center/contain no-repeat;border-radius:48px;box-shadow:0 24px 50px rgba(20,20,80,.18)}
-.it .of{position:absolute;right:40px;top:380px;width:250px;height:250px;border-radius:50%;background:#f04452;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-10deg);box-shadow:0 16px 30px rgba(120,0,20,.35)}
+.hook .b{font-size:150px;font-weight:900;line-height:1.15;color:#2EE6C8}
+.it .ti{position:absolute;left:40px;right:40px;top:310px;text-align:center;font-size:86px;font-weight:900;line-height:1.15;word-break:keep-all}
+.it .no{display:inline-block;background:#2EE6C8;color:#191f28;-webkit-text-stroke:0;border-radius:24px;padding:0 22px;margin-right:16px}
+.it .im{position:absolute;left:70px;right:70px;top:560px;height:810px;background:#fff center/contain no-repeat;border-radius:48px;box-shadow:0 24px 50px rgba(20,20,80,.18)}
+.it .of{position:absolute;right:40px;top:510px;width:250px;height:250px;border-radius:50%;background:#f04452;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-10deg);box-shadow:0 16px 30px rgba(120,0,20,.35)}
 .it .of b{font-size:92px;line-height:1}.it .of span{font-size:44px}
 .it .pr{position:absolute;left:0;right:0;top:1400px;text-align:center;font-size:170px;font-weight:900;line-height:1;letter-spacing:-6px}
 .it .was{position:absolute;left:0;right:0;top:1585px;text-align:center;font-size:58px;font-weight:800;color:#6b7684;letter-spacing:-1px}
 .it .was s{color:#8b95a1}
 .cm{position:absolute;left:60px;right:60px;bottom:90px;height:120px;border-radius:30px;background:#191f28;color:#fff;font-size:54px;font-weight:900;text-align:center;line-height:120px;letter-spacing:-1px}
-.cm em{font-style:normal;color:#ffe76a}
+.cm em{font-style:normal;color:#2EE6C8}
 .out{background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 50%,#7a5cff 100%);text-align:center;padding-top:330px;color:#fff}
 .out .m{width:280px;height:280px;border-radius:50%;margin:0 auto 14px;background:#fff center/cover;border:8px solid #fff}
 .out .q{margin-top:40px;font-size:92px;font-weight:900;line-height:1.2}
-.out .nums{margin-top:30px;font-size:80px;font-weight:900;color:#ffe76a}
-.out .kw{display:inline-block;margin:44px 0 26px;background:#ffe76a;color:#191f28;font-size:150px;font-weight:900;padding:6px 70px;border-radius:40px}
+.out .nums{margin-top:30px;font-size:80px;font-weight:900;color:#B8F25A}
+.out .kw{display:inline-block;margin:44px 0 26px;background:#F04452;color:#fff;font-size:150px;font-weight:900;padding:6px 70px;border-radius:40px}
 .out .s{font-size:62px;font-weight:800}
 .out .k{margin-top:60px;font-size:46px;font-weight:700;opacity:.9}
 .bot{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:28px;font-weight:700;color:#8b95a1;letter-spacing:0}
@@ -185,22 +185,22 @@ for k, it in enumerate(items):
 {('<div class="was">' + (f'평소 <s>{it["was"]}</s>' if it['was'] else '') + (' · ' if it['was'] and it.get('low') else '') + ('30일 최저가' if it.get('low') else '') + '</div>') if (it['was'] or it.get('low')) else ''}
 <div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
 if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
-    html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">할배 얼굴 누르면<br>상품 링크 👆</div>')
+    html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">왼쪽 아래<br>프로필 사진 누르면</div>')
     html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div>',
-                        '<div class="kw">구독</div><div class="s">하면 매일 특가 알림 🔔</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방도 프로필에</div>')
+                        '<div class="kw">진만수 카톡방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
     cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>할배 얼굴</em> 누르면 링크 👆</div>') for c in cards]
     # 쇼츠 화면 왼쪽 아래 프로필 사진(할배 얼굴)을 가리키는 움직이는 화살표 — 아래쪽 25%는 유튜브 글자에 가려서 그 바로 위에
-    html = html.replace('</style>', '.cm{display:none}.it .im{top:400px;height:800px}.it .of{top:350px}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:190px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
-                        '.ya .bb{display:inline-block;background:#ffe76a;color:#191f28;font-size:58px;font-weight:900;padding:16px 32px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
+    html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
+                        '.ya .bb{display:inline-block;background:#F04452;color:#fff;font-size:46px;font-weight:900;padding:16px 26px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
                         '.ya svg{display:block;margin-top:6px}</style>', 1)
-    html = html.replace('<div class="bot">', '<div class="ya" id="ya"><div class="bb">할배 얼굴 누르면 상품 링크</div>'
-                        '<svg width="200" height="96" viewBox="0 0 200 96"><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#191f28" stroke-width="30" stroke-linecap="round"/><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#ffe76a" stroke-width="18" stroke-linecap="round"/>'
-                        '<path d="M14 84 L78 78 L48 38 Z" fill="#ffe76a" stroke="#191f28" stroke-width="6" stroke-linejoin="round"/></svg></div><div class="bot">', 1)
+    html = html.replace('<div class="bot">', '<div class="ya" id="ya"><div class="bb">왼쪽 아래 프로필 사진 → 카톡방</div>'
+                        '<svg width="200" height="96" viewBox="0 0 200 96"><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#191f28" stroke-width="30" stroke-linecap="round"/><path d="M120 6 C112 40 80 60 50 70" fill="none" stroke="#F04452" stroke-width="18" stroke-linecap="round"/>'
+                        '<path d="M14 84 L78 78 L48 38 Z" fill="#F04452" stroke="#191f28" stroke-width="6" stroke-linejoin="round"/></svg></div><div class="bot">', 1)
     html = html.replace("window.render=function(t){", "window.render=function(t){const ya=document.getElementById('ya');if(ya){const b=Math.abs(Math.sin(t*4.2))*26;ya.style.transform='translate('+(-b*0.55).toFixed(1)+'px,'+b.toFixed(1)+'px)'}", 1)
 html = (html.replace('__DATE__', DATE).replace('__CDATE__', f'{now.month}월 {now.day}일({WD})').replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
-        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', ('<div style="font-size:34px;opacity:.85">득템할배 진만수</div>' if a.yt else '<div style="font-size:30px;opacity:.75">진만수 할배 · 가상인물</div>') if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
+        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', ('' if a.yt else '<div style="font-size:30px;opacity:.75">진만수 할배 · 가상인물</div>') if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
 open(hp, 'w', encoding='utf-8').write(html)
@@ -230,7 +230,7 @@ if INTRO:
     t1, t2 = h1, h2
     dt = lambda txt, y, sz, col: (f"drawtext=fontfile={FONT}:text='{txt}':fontsize={sz}:fontcolor={col}:"
                                    f"borderw=10:bordercolor=black:x=(w-text_w)/2:y={y}")
-    vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 260, 110, 'white') + ',' + dt(t2, 400, 130, '0xFFE76A') + ',' + dt(f'{now.month}월 {now.day}일({WD}) 밤 12시 마감', 150, 64, 'white') +
+    vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 395, 110, 'white') + ',' + dt(t2, 535, 130, '0x2EE6C8') + ',' + dt(f'{now.month}월 {now.day}일({WD}) 밤 12시 마감', 285, 64, 'white') +
           ('' if a.yt else f",drawtext=fontfile={FONT}:text='진만수 할배 · 가상인물':fontsize=40:fontcolor=white@0.75:borderw=3:bordercolor=black@0.45:x=56:y=h-120"))
     ib = os.path.join(a.out, 'intro.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.intro, '-an', '-vf', vf, '-t', '3.2', '-c:v', 'libx264', '-preset', 'veryfast',
