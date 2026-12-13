@@ -290,7 +290,7 @@ def build_deals(H):
     def room_btn(where):
         if not room:
             return ''
-        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 <b>50% 넘게</b> 쌀 때만 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
+        return (f'<section class="card kbox"><h2>매일 핫딜, 카톡으로 받기</h2><p>생필품이 평소보다 <b>50% 넘게</b> 저렴할 때만 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
                 '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
@@ -342,13 +342,13 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>50% 넘게</em> 쌀 때만<br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b>평소보다 <em>50% 넘게</em> 저렴할 때만<br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
                 f'<img class="icon" src="/favicon.svg" alt="" width="58" height="58">'
                 f'<div class="fb-phone" aria-hidden="true"><div class="fb-scr"><div class="fb-notch"></div><div class="fb-hd"><img src="/favicon.svg" alt="">내시간에 핫딜</div>{phone}</div></div>'
-                f'<div class="fb-stamp" aria-hidden="true">평소보다<br>싸요</div></section>'
+                f'<div class="fb-stamp" aria-hidden="true">평소보다<br>저렴해요</div></section>'
                 f'<p class="fb-cap">생활 · 생필품 최저가 · {E(when) + " 확인" if when else "매일 새벽 확인"}</p></div><div class="fb-side">{side}</div></div>')
 
     # ------------------------------------------------ 품목 페이지
@@ -385,11 +385,11 @@ def build_deals(H):
                 if i in (0, len(ser) - 1) or (len(ser) > 8 and i == len(ser) // 2):
                     bars += f'<text x="{x + bw * .35:.1f}" y="{h - 4}" text-anchor="middle">{kdate(d)}</text>'
             bars += f'<text x="{w - pad}" y="20" text-anchor="end">{E(c["per_label"])} 최저 {uwon(ser[-1][1])}</text>'
-            chart = (f'<section class="card"><h2>{E(c["name"])} {E(c["per_label"])} 최저가 흐름</h2><p class="sub">날마다 확인한 {E(c["per_label"])} 가장 싼 값이에요. 진한 막대가 오늘이에요.</p>'
+            chart = (f'<section class="card"><h2>{E(c["name"])} {E(c["per_label"])} 최저가 흐름</h2><p class="sub">날마다 확인한 {E(c["per_label"])} 가장 저렴한 값이에요. 진한 막대가 오늘이에요.</p>'
                      f'<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{E(c["name"])} 날짜별 {E(c["per_label"])} 최저가">{bars}</svg></section>')
         hot_html = ''
         if hot:
-            hot_html = ('<section class="card"><h2>오늘 평소보다 싼 상품</h2><p class="sub">같은 상품의 지난 2주 가격 또는 이 품목의 평소 '
+            hot_html = ('<section class="card"><h2>오늘 평소보다 저렴한 상품</h2><p class="sub">같은 상품의 지난 2주 가격 또는 이 품목의 평소 '
                         + E(c['per_label']) + ' 값보다 확실히 낮은 것만 골랐어요.</p><div class="dl-grid">'
                         + ''.join(tile(x['n'], x['l'], x['p'], x.get('usual'), x.get('up'), c['per_label'], x.get('hot', ''), '', x.get('m', ''), x.get('i', ''), rel='nofollow sponsored noopener') for x in hot[:9])
                         + '</div></section>')
@@ -410,12 +410,12 @@ def build_deals(H):
         if gone:
             gone_html = ('<section class="card"><h2>어제 핫딜, 오늘은 목록에서 사라졌어요</h2><p class="sub">품절됐거나 판매가 끝났을 수 있어요.</p><ul class="plain">'
                          + ''.join(f'<li>{E(g["n"])}' + (f' <span class="muted">(마지막 {won(g["p"])})</span>' if g.get('p') else '') + '</li>' for g in gone) + '</ul></section>')
-        tips = '<section class="card"><h2>' + E(c['name']) + ' 싸게 사는 법</h2><ul class="plain tips">' + ''.join(f'<li>{E(t)}</li>' for t in c['tips']) + '</ul></section>'
+        tips = '<section class="card"><h2>' + E(c['name']) + ' 저렴하게 사는 법</h2><ul class="plain tips">' + ''.join(f'<li>{E(t)}</li>' for t in c['tips']) + '</ul></section>'
         faqs = [tuple(f) for f in c['faq']]
         if live and cc.get('min'):
             best = ups[0] if ups else None
-            faqs.insert(0, (f'오늘 {c["name"]} 가장 싼 건 얼마예요?',
-                            f'{when} 기준으로 {c["per_label"]} 가장 싼 값은 {uwon(cc["min"])}이에요' + (f'({best["n"]}, {won(best["p"])})' if best else '') + '. 가격은 수시로 바뀌니 판매처에서 꼭 다시 확인하세요.'))
+            faqs.insert(0, (f'오늘 {c["name"]} 가장 저렴한 건 얼마예요?',
+                            f'{when} 기준으로 {c["per_label"]} 가장 저렴한 값은 {uwon(cc["min"])}이에요' + (f'({best["n"]}, {won(best["p"])})' if best else '') + '. 가격은 수시로 바뀌니 판매처에서 꼭 다시 확인하세요.'))
         G_ = GUIDE.get(slug, {})
         faqs += [tuple(f) for f in G_.get('faq', [])]
         faqs.append((f'{c["name"]} 가격은 언제 다시 확인해요?', f'{c["name"]}은(는) 매일 새벽 쿠팡 파트너스 API로 {c["per_label"]} 가격을 새로 계산해요. 확인한 날짜와 시각을 위쪽에 함께 적어 둬요.'))
@@ -426,7 +426,7 @@ def build_deals(H):
                     f'<a class="cat" href="{E(url_path("핫딜", o["slug"]))}"><b>{E(o["name"])}</b>{cimg(o["slug"])}<span>{E(o["per_label"])} 비교</span></a>' for o in cat if o['group'] == c['group'] and o['slug'] != slug) + '</div></section>')
                 + f'<p class="dl-note">{E(H["DISCLOSURE"])} 가격은 쿠팡 파트너스 API로 확인한 값이며, 실제 결제 금액(쿠폰·배송비)과 다를 수 있어요.</p></div>')
         title = f'{c["name"]} 최저가 비교 - 오늘 {c["per_label"]} 가격 순위' + (f' ({kdate(D["date"])})' if live else '')
-        desc = f'{c["name"]} 상품 {cc.get("n", 0):,}개의 {c["per_label"]} 가격을 매일 비교해요.' + (f' 오늘 {c["per_label"]} 최저 {uwon(cc["min"])}.' if cc.get('min') else '') + ' 평소보다 싼 핫딜, 오른 상품, 품절 표시까지 한눈에.'
+        desc = f'{c["name"]} 상품 {cc.get("n", 0):,}개의 {c["per_label"]} 가격을 매일 비교해요.' + (f' 오늘 {c["per_label"]} 최저 {uwon(cc["min"])}.' if cc.get('min') else '') + ' 평소보다 저렴한 핫딜, 오른 상품, 품절 표시까지 한눈에.'
         ld = [H['faq_ld'](faqs)]
         if ups:
             ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'{c["name"]} {c["per_label"]} 최저가 순위', 'itemListElement': [
@@ -467,12 +467,12 @@ def build_deals(H):
     cp_all = gold
     _gd = (D.get('gold') or {}).get('d', '')
     gold_end = f'{_gd}T23:59:59+09:00' if _gd else ''
-    cp_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', ('평소보다 ' + str(x['drop']) + '% 싸요') if (x.get('drop') or 0) >= 5 else '골드박스', '' if (x.get('drop') or 0) >= 5 else 'blue', x.get('m', '쿠팡'), x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else '')) for x in gold[:12]]
+    cp_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', ('평소보다 ' + str(x['drop']) + '% 저렴해요') if (x.get('drop') or 0) >= 5 else '골드박스', '' if (x.get('drop') or 0) >= 5 else 'blue', x.get('m', '쿠팡'), x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else '')) for x in gold[:12]]
     best_html = ''
     for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
         best_html += (f'<h3 class="sub" style="margin:14px 0 8px;font-size:15px;color:#191F28;font-weight:800">{E(B["name"])} 많이 팔리는 TOP 6</h3><div class="dl-grid">'
                       + ''.join(tile(x['n'], x['l'], x['p'], None, None, '', f'{k}위', 'grey', x.get('m', '쿠팡'), x.get('i', ''), rank=None) for k, x in enumerate(B['items'][:6], 1)) + '</div>')
-    # 카톡방용 글 — 평소(정가)보다 50% 이상 싼 것만
+    # 카톡방용 글 — 평소(정가)보다 50% 이상 저렴한 것만
     def _off(price, ref):
         try:
             return int((1 - float(price) / float(ref)) * 100) if price and ref and float(ref) > float(price) else 0
@@ -508,10 +508,10 @@ def build_deals(H):
                 L += [f'{i}. [{o}% ↓] {x.get("name", "")[:45]}', f'   {won(x.get("price"))} (정가 {won(x.get("was"))})', f'   👉 {x["url"]}', '']
             else:
                 L += [f'{i}. [{o}% ↓] {x["n"][:40]}', f'   {won(x["p"])} (평소 {won(x["usual"])})', f'   👉 {x["l"]}', '']
-        L += ['반값 넘게 싼 것만 골랐어요 · 가격은 수시로 바뀌니 구매 전에 확인하세요.', '※ ' + CP_DIS, '※ ' + TOSS_DIS]
+        L += ['반값 넘게 저렴한 것만 골랐어요 · 가격은 수시로 바뀌니 구매 전에 확인하세요.', '※ ' + CP_DIS, '※ ' + TOSS_DIS]
         return '\n'.join(L)
     _d = kdate(D.get("date", now.date().isoformat()))
-    ktext = _lines(picks[:6], f'🔥 오늘 50% 넘게 싼 생필품 ({_d})') if picks else ''
+    ktext = _lines(picks[:6], f'🔥 오늘 50% 넘게 저렴한 생필품 ({_d})') if picks else ''
     etext = _lines(picks[6:12] or picks[:6], f'🌙 저녁에 다시 보는 반값 특가 ({_d})') if picks else ''
     total = D.get('total', 0)
     jm = ('<section class="card" style="display:flex;gap:14px;align-items:center;padding:14px">'
@@ -519,8 +519,8 @@ def build_deals(H):
           '<video src="/v/jinmansu.mp4" poster="/v/jinmansu.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block" aria-label="진만수 할배와 웰시코기 콩떡이가 춤추는 영상"></video>'
           '<span style="position:absolute;left:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px">가상인물</span></div>'
           '<div style="flex:1 1 0;min-width:0"><p style="margin:0 0 4px;color:#4F46E5;font-weight:800;font-size:14px">득템할배 진만수 &amp; 콩떡이</p>'
-          '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.35">오늘도 할배가<br>진짜 싼 것만 골라 왔다</h2>'
-          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격보다 반값 넘게(50%↑) 싼 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
+          '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.35">오늘도 할배가<br>진짜 저렴한 것만 골라 왔다</h2>'
+          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. 평소 가격보다 반값 넘게(50%↑) 저렴한 것만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
           + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">카톡 핫딜방 입장</a>' if room else '')
           + '</div></section>')
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
@@ -584,10 +584,10 @@ def build_deals(H):
     slip_li = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">{i}</span><span class="sm">{E(n.split(",")[0].strip()[:16])}</span><span class="sp"><s>{p2:,}</s> {p1:,}</span></a></li>'
                       for i, (o, n, p1, p2, u) in enumerate(((z[0], z[1], int(z[2]), int(z[3]), z[4]) for z in _slip), 1))
     hero = ('<section class="mh"><div class="slip"><span class="no">No. ' + now.strftime('%m%d') + '</span>'
-            '<h1>오늘 진짜 싼 것만<br>할배가 주문받았어요</h1>'
+            '<h1>오늘 진짜 저렴한 것만<br>할배가 주문받았어요</h1>'
             f'<p class="by">만수반점 주방장 출신 득템할배 진만수 · {now.month}월 {now.day}일 {_wd}요일</p>'
             + (f'<ul>{slip_li}</ul><div class="tot"><span>세 개만 사도 아끼는 돈</span><b>{_saved:,}원</b></div>' if _slip else
-               '<p class="by" style="margin-top:14px">다음 선착순 특가는 밤 12시에 열려요. 열리면 여기에 제일 싼 것부터 적어 둘게요.</p>')
+               '<p class="by" style="margin-top:14px">다음 선착순 특가는 밤 12시에 열려요. 열리면 여기에 제일 저렴한 것부터 적어 둘게요.</p>')
             + '<span class="seal" aria-hidden="true">뻥튀기<br>없음</span></div>'
             '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
@@ -606,7 +606,7 @@ def build_deals(H):
     today_html = (f'<section class="card" id="toss"><div class="th2"><h2>🔥 오늘 특가</h2><span class="nx" id="nx">다음 업데이트 12:00</span></div>'
                   + (timeline(_end, '선착순 특가 오늘 밤 12시 마감' if toss_end else '골드박스 오늘 밤 12시 마감') if _end and tday else '')
                   + (f'<div class="tfs" role="group" aria-label="오늘 특가 거르기">{chips}</div>'
-                     '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">할배 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 싼지 확인한 상품이에요.</p>'
+                     '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">할배 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 저렴한지 확인한 상품이에요.</p>'
                      f'<div class="dl-grid" id="tgrid">{grid}</div><p class="tempty" id="tempty" hidden>이 조건에 맞는 특가가 지금은 없어요. 다른 버튼을 눌러 보세요.</p>'
                      if tday else
                      '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 반값 넘는 것만 카톡방에 먼저 올려 드려요.</span></div>')
@@ -617,11 +617,11 @@ def build_deals(H):
                   + '</section>')
     body = (f'<div class="dl mhub">{hero}'
             + today_html + board + deliver
-            + f'<section class="card"><h2>평소보다 확실히 쌀 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 싼 것만 핫딜로 띄워요.</p></section>'
+            + f'<section class="card"><h2>평소보다 확실히 저렴할 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 저렴한 것만 핫딜로 띄워요.</p></section>'
             + (f'<div class="dl-stats"><div><b>{total:,}개</b><span>오늘 비교한 상품</span></div><div><b>{len(D.get("hub", [])) + len((D.get("gold") or {}).get("items", []))}개</b><span>오늘 특가·핫딜</span></div>'
                f'<div><b>{len(cat)}가지</b><span>생필품 품목</span></div><div><b>{E(when)}</b><span>마지막 확인</span></div></div>' if live else
-               '<section class="card"><h2>첫 가격을 모으는 중이에요</h2><p>매일 새벽 가격을 모아요. 며칠 기록이 쌓이면 ‘평소보다 싼 상품’이 표시되기 시작해요. 그 사이에도 아래 품목 페이지에서 오늘 가격 순위를 볼 수 있어요.</p></section>')
-            + (('<section class="card"><h2>오늘 평소보다 싼 상품</h2><p class="sub">쿠팡 가격 기록 기준, 지난 2주 가격보다 15% 넘게 내렸거나 품목 평소 단위 가격보다 확실히 낮은 상품이에요.</p><div class="dl-grid">' + ''.join(hub_tiles) + '</div></section>') if hub_tiles else '')
+               '<section class="card"><h2>첫 가격을 모으는 중이에요</h2><p>매일 새벽 가격을 모아요. 며칠 기록이 쌓이면 ‘평소보다 저렴한 상품’이 표시되기 시작해요. 그 사이에도 아래 품목 페이지에서 오늘 가격 순위를 볼 수 있어요.</p></section>')
+            + (('<section class="card"><h2>오늘 평소보다 저렴한 상품</h2><p class="sub">쿠팡 가격 기록 기준, 지난 2주 가격보다 15% 넘게 내렸거나 품목 평소 단위 가격보다 확실히 낮은 상품이에요.</p><div class="dl-grid">' + ''.join(hub_tiles) + '</div></section>') if hub_tiles else '')
             + room_btn('hub')
             + (f'<section class="card"><h2>쿠팡 카테고리 베스트</h2><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
             + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
@@ -629,7 +629,7 @@ def build_deals(H):
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
     write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
-                    f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 싼 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
+                    f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 저렴한 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
                     hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS + HUBCSS, scripts=JS))
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
@@ -672,7 +672,7 @@ def build_deals(H):
                  + f'<section class="card"><h2>{GLIST[gname]} {len(gcats)}가지</h2><div class="cats">{"".join(tiles_g)}</div></section>'
                  + H['faq_html'](gfaq) + f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
         write(gp, page(f'{gname} 최저가 - {short} 오늘 단위 가격 비교 | 내시간에',
-                       f'{short} 등 {gname} {len(gcats)}가지를 매일 단위 가격으로 비교해 평소보다 싼 상품만 모았어요. 오늘 핫딜과 품목별 최저가 순위.',
+                       f'{short} 등 {gname} {len(gcats)}가지를 매일 단위 가격으로 비교해 평소보다 저렴한 상품만 모았어요. 오늘 핫딜과 품목별 최저가 순위.',
                        gp, gbody, crumbs=[('내시간에', '/'), (gname, gp)], jsonld=[H['faq_ld'](gfaq)], extra_head=OG + CSS, scripts=JS))
         urls.append(gp)
     # 차량용품: 쿠팡 검색(파트너스) 링크 + 고르는 법
@@ -683,7 +683,7 @@ def build_deals(H):
             f'<section class="card"><h2>{E(n)}</h2><p>{E(why)}</p><p class="sub">고를 때: {E(tip)}</p>'
             f'<a class="kbtn" style="background:#3182F6" href="{E(cp_href(kw))}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 {E(n)} 가격 보기</a></section>'
             for n, kw, why, tip in CAR_ITEMS)
-        cfaq = [('차량용품은 어디서 사는 게 싸요?', '와이퍼·엔진오일·방향제처럼 규격이 정해진 소모품은 온라인이 대체로 싸요. 내 차 연식과 규격(와이퍼 길이, 오일 점도)을 먼저 확인하고 같은 규격끼리 가격을 비교하세요.'),
+        cfaq = [('차량용품은 어디서 사는 게 저렴해요?', '와이퍼·엔진오일·방향제처럼 규격이 정해진 소모품은 온라인이 대체로 저렴해요. 내 차 연식과 규격(와이퍼 길이, 오일 점도)을 먼저 확인하고 같은 규격끼리 가격을 비교하세요.'),
                 ('와이퍼는 얼마나 자주 바꿔요?', '보통 6개월~1년이에요. 유리에 줄무늬가 남거나 소리가 나면 바꿀 때예요. 운전석과 조수석 길이가 다르니 차종별 규격표를 확인하세요.'),
                 ('겨울에 꼭 챙길 차량용품은요?', '배터리가 약해지는 계절이라 점프스타터, 성에 제거용 스크래퍼, 김서림 방지제가 있으면 든든해요.')]
         cbody = (f'<div class="dl">{gchips("차량용품")}<section class="card"><h1 style="font-size:24px;margin:0 0 8px">차량용품 고르는 법과 최저가</h1><p>와이퍼·엔진오일·블랙박스·방향제처럼 자주 사는 차량용품을 고르는 기준과 함께 모았어요. 버튼을 누르면 쿠팡 최신 가격을 바로 볼 수 있어요.</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
@@ -727,15 +727,15 @@ def build_deals(H):
     return urls
 
 GINTRO = {
-    '생필품': '휴지·물티슈·세제는 용량과 롤 수가 제각각이라 상품 가격만 보면 어느 쪽이 싼지 헷갈려요. 그래서 두루마리 화장지는 1롤당, 물티슈는 100매당, 세제·샴푸는 1L당 가격으로 바꿔 줄을 세웠어요. 떨어지기 전에 쟁여 두기 좋은 날을 알려 드려요.',
+    '생필품': '휴지·물티슈·세제는 용량과 롤 수가 제각각이라 상품 가격만 보면 어느 쪽이 저렴한지 헷갈려요. 그래서 두루마리 화장지는 1롤당, 물티슈는 100매당, 세제·샴푸는 1L당 가격으로 바꿔 줄을 세웠어요. 떨어지기 전에 쟁여 두기 좋은 날을 알려 드려요.',
     '먹거리': '생수는 1L당, 라면은 1봉당, 쌀은 1kg당, 고기는 100g당 가격으로 바꿔서 매일 아침 순위를 다시 매겨요. 묶음 개수와 중량이 달라도 장바구니에 무엇을 담아야 덜 쓰는지 바로 보여요.'}
 GHOT = {'생필품': '휴지·세제, 지금 평소보다 내린 상품', '먹거리': '장보기 전에 볼 오늘 내린 먹거리'}
 GLIST = {'생필품': '롤당·매당·L당으로 본 생활용품', '먹거리': 'L당·봉당·kg당으로 본 먹거리'}
 GFAQ = {
-    '생필품': [('두루마리 화장지는 몇 롤짜리가 제일 싸요?', '보통 30롤 묶음이 1롤당 가격이 가장 낮게 나오지만, 롤 길이(m)와 겹수가 상품마다 달라요. 같은 3겹·같은 길이끼리 비교하면 정확해요.'),
-              ('세탁세제는 가루와 액체 중 뭐가 싸요?', '1회 사용량 기준으로는 가루가 대체로 싸지만, 요즘은 액체 대용량 리필 제품이 1L당 가격이 많이 내려왔어요. 이 페이지는 액체 세제 1L당 가격으로 비교해요.'),
+    '생필품': [('두루마리 화장지는 몇 롤짜리가 제일 저렴해요?', '보통 30롤 묶음이 1롤당 가격이 가장 낮게 나오지만, 롤 길이(m)와 겹수가 상품마다 달라요. 같은 3겹·같은 길이끼리 비교하면 정확해요.'),
+              ('세탁세제는 가루와 액체 중 뭐가 저렴해요?', '1회 사용량 기준으로는 가루가 대체로 저렴하지만, 요즘은 액체 대용량 리필 제품이 1L당 가격이 많이 내려왔어요. 이 페이지는 액체 세제 1L당 가격으로 비교해요.'),
               ('물티슈 평량은 뭐예요?', '평량(g/㎡)은 원단 두께예요. 숫자가 클수록 두껍고 잘 안 찢어져요. 같은 100매당 가격이라도 평량이 높으면 쓰는 양이 줄어요.')],
-    '먹거리': [('생수는 2L와 500ml 중 뭐가 싸요?', '1L당으로 보면 2L 묶음이 대부분 더 싸요. 다만 들고 다닐 일이 많으면 500ml가 버리는 양이 적어 실제로는 이득일 수 있어요.'),
+    '먹거리': [('생수는 2L와 500ml 중 뭐가 저렴해요?', '1L당으로 보면 2L 묶음이 대부분 더 저렴해요. 다만 들고 다닐 일이 많으면 500ml가 버리는 양이 적어 실제로는 이득일 수 있어요.'),
               ('쌀은 언제 사는 게 좋아요?', '햅쌀이 나오는 가을 이후 가격이 내려가는 경우가 많아요. 도정일이 최근일수록 밥맛이 좋으니 10kg 이하로 자주 사는 것도 방법이에요.'),
               ('냉동 삼겹살과 냉장 삼겹살 가격 차이가 왜 커요?', '냉동은 수입산이 많고 보관 기간이 길어 100g당 가격이 낮아요. 원산지와 냉장·냉동 표시를 함께 보고 비교하세요.')]}
 
@@ -758,7 +758,7 @@ TOSS_DIS = '이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, �
 CP_DIS = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 
 HUB_FAQ = [
-    ('핫딜은 어떻게 골라요?', '같은 상품의 지난 2주 가격보다 15% 넘게 내렸거나, 그 품목의 평소 단위 가격(1L당·1봉당 등)보다 10% 넘게 싼 상품만 핫딜로 표시해요. 그냥 할인 표시가 붙은 상품이 아니라 실제 기록과 비교한 값이에요.'),
+    ('핫딜은 어떻게 골라요?', '같은 상품의 지난 2주 가격보다 15% 넘게 내렸거나, 그 품목의 평소 단위 가격(1L당·1봉당 등)보다 10% 넘게 저렴한 상품만 핫딜로 표시해요. 그냥 할인 표시가 붙은 상품이 아니라 실제 기록과 비교한 값이에요.'),
     ('가격은 언제 확인해요?', '매일 새벽 쿠팡 골드박스·카테고리 베스트·품목별 가격을 모아요. 토스 특가는 남은 시간이 화면에서 실시간으로 줄어들어요. 모든 가격 옆에 확인한 날짜를 적어 둬요.'),
     ('단위 가격은 어떻게 계산해요?', '상품 이름에 적힌 용량과 개수(예: 2L 12병, 120g 40봉)를 읽어서 총량으로 나눠요. 이름만으로 양을 알 수 없는 상품은 단위 가격 없이 따로 보여 줘요.'),
     ('‘올랐어요’, ‘목록에서 사라졌어요’는 무슨 뜻이에요?', '어제보다 5% 넘게 비싸지면 ‘올랐어요’, 어제 핫딜이었던 상품이 오늘 검색 결과에 없으면 ‘목록에서 사라졌어요’로 알려 드려요. 품절이나 판매 종료일 수 있어요.'),
@@ -784,7 +784,7 @@ ABROAD = [
      'intro': '국내에서 비싸게 팔리거나 구하기 어려운 미국 브랜드 차량·생활용품을 골랐어요. 미국에서 보내는 물건은 목록통관 대상이면 물품 가격 200달러까지 관세와 부가세가 없어요. 버튼을 누르면 아마존 검색 결과가 열려요.',
      'dis': '내시간에는 아마존 어소시에이트로서 적격 구매에서 수익을 얻습니다.',
      'items': [
-         ('노트북·태블릿 (관세 0%)', '노트북과 태블릿은 관세가 0%라 200달러를 넘어도 부가세 10%만 내요. 미국 할인 시즌에는 국내가보다 훨씬 싼 경우가 많아요.', '키보드 자판이 영문 전용이에요. 국내 무상 수리가 되는지(글로벌 보증) 먼저 확인하세요.', '아마존에서 노트북 보기', _amz('laptop'), ''),
+         ('노트북·태블릿 (관세 0%)', '노트북과 태블릿은 관세가 0%라 200달러를 넘어도 부가세 10%만 내요. 미국 할인 시즌에는 국내가보다 훨씬 저렴한 경우가 많아요.', '키보드 자판이 영문 전용이에요. 국내 무상 수리가 되는지(글로벌 보증) 먼저 확인하세요.', '아마존에서 노트북 보기', _amz('laptop'), ''),
          ('게임기·모니터·PC 부품 (관세 0%)', '게임기, 모니터, 그래픽카드·SSD 같은 PC 부품도 관세가 0%예요. 비싼 물건일수록 아끼는 금액이 커요.', '모니터는 크고 무거워 배송비가 커요. 게임기는 지역 제한이 있는지 보세요.', '아마존에서 SSD·모니터 보기', _amz('ssd'), ''),
          ('세차 왁스·디테일러', '미국 세차용품 브랜드 제품은 국내 판매가가 현지보다 두 배 가까이 비싼 경우가 많아요.', '물왁스(스프레이)는 초보도 쉽고, 고체 왁스는 오래가요. 액체는 배송 중 샐 수 있어 리뷰를 보세요.', '아마존에서 세차 왁스 보기', _amz('car wax spray'), ''),
          ('차량 가죽 시트 클리너', '가죽 시트용 클리너와 컨디셔너가 한 번에 들어 있는 세트가 많아요.', '천연 가죽용인지 인조 가죽용인지 먼저 확인하세요.', '아마존에서 가죽 클리너 보기', _amz('leather cleaner conditioner car'), ''),
@@ -811,7 +811,7 @@ ABROAD = [
          ('아마존 상품을 눌러서 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
     {'slug': '알리', 'kind': 'ali', 'crumb': '알리 직구', 'color': '#E43225',
-     'title': '알리익스프레스 추천템 - 차량 소품·정리함·충전 케이블 싸게 사는 법 | 내시간에',
+     'title': '알리익스프레스 추천템 - 차량 소품·정리함·충전 케이블 저렴하게 사는 법 | 내시간에',
      'desc': '알리익스프레스에서 사면 이득인 차량 소품, 수납 정리함, 케이블, 휴대폰 케이스, 캠핑 소품을 골랐어요. 중국발 150달러 면세, 배송 기간, 어린이 제품 주의점까지.',
      'h1': '알리 직구 추천템',
      'intro': '국내에서 몇 배 비싸게 파는 소품을 알리익스프레스에서 고르는 방법을 모았어요. 중국에서 보내는 물건은 물품 가격 150달러까지 면세예요. 급하지 않고 자주 쓰는 작은 물건일수록 이득이 커요.',
@@ -821,9 +821,9 @@ ABROAD = [
          ('충전 케이블·고속 충전기', 'C타입 케이블처럼 자주 잃어버리는 물건을 여러 개 사 두기 좋아요.', '충전기는 정격 출력(W) 표시와 리뷰의 실제 측정값을 함께 보세요.', '알리에서 케이블 보기', _ali('usb c cable fast charging'), ''),
          ('휴대폰 케이스·보호필름', '같은 디자인이 국내 오픈마켓의 몇 분의 1 값에 올라와요.', '기종 이름(예: 갤럭시 S25 울트라)을 정확히 넣어 검색하세요.', '알리에서 휴대폰 케이스 보기', _ali('phone case'), ''),
          ('수납·정리함', '서랍 칸막이, 케이블 정리함, 냉장고 정리 용기를 한 번에 맞출 수 있어요.', '음식에 닿는 용기는 재질(PP·실리콘) 표시가 있는 상품을 고르세요.', '알리에서 정리함 보기', _ali('drawer organizer'), ''),
-         ('공구 비트·소형 공구', '정밀 드라이버 세트, 육각 비트처럼 쓸 일은 가끔인데 국내가는 비싼 공구가 싸요.', '강도가 중요한 공구는 재질(S2·CR-V) 표시를 확인하세요.', '알리에서 정밀 드라이버 보기', _ali('precision screwdriver set'), ''),
+         ('공구 비트·소형 공구', '정밀 드라이버 세트, 육각 비트처럼 쓸 일은 가끔인데 국내가는 비싼 공구가 저렴해요.', '강도가 중요한 공구는 재질(S2·CR-V) 표시를 확인하세요.', '알리에서 정밀 드라이버 보기', _ali('precision screwdriver set'), ''),
          ('캠핑 소품', '랜턴, 감성 조명, 접이식 컵처럼 가벼운 캠핑 소품이 다양해요.', '배터리가 들어 있는 제품은 배송이 더 오래 걸릴 수 있어요.', '알리에서 캠핑 소품 보기', _ali('camping lantern'), ''),
-         ('자전거 용품', '라이트, 휴대폰 거치대, 안장 커버를 싸게 바꿀 수 있어요.', '자전거 라이트는 밝기(루멘)와 충전 방식(C타입)을 보세요.', '알리에서 자전거 용품 보기', _ali('bike light'), ''),
+         ('자전거 용품', '라이트, 휴대폰 거치대, 안장 커버를 저렴하게 바꿀 수 있어요.', '자전거 라이트는 밝기(루멘)와 충전 방식(C타입)을 보세요.', '알리에서 자전거 용품 보기', _ali('bike light'), ''),
          ('반려동물 장난감', '고양이 낚싯대, 공 장난감처럼 금방 망가지는 장난감을 여러 개 사기 좋아요.', '작은 부품이 떨어질 수 있는지 리뷰 사진을 확인하세요.', '알리에서 반려동물 장난감 보기', _ali('cat toy'), ''),
      ],
      'sec': [
@@ -840,29 +840,29 @@ ABROAD = [
          ('여기 링크로 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
     {'slug': '여행', 'kind': 'trv', 'crumb': '여행 특가', 'color': '#0E7C86',
-     'title': '여행 특가 - 항공권·숙소·일본 동남아 여행 싸게 예약하는 법 | 내시간에',
-     'desc': '항공권, 호텔, 일본·동남아·제주 여행, 투어 입장권, eSIM을 싸게 예약하는 방법을 모았어요. 무료 취소, 수하물, 세금 포함 총액 비교까지 한 번에.',
+     'title': '여행 특가 - 항공권·숙소·일본 동남아 여행 저렴하게 예약하는 법 | 내시간에',
+     'desc': '항공권, 호텔, 일본·동남아·제주 여행, 투어 입장권, eSIM을 저렴하게 예약하는 방법을 모았어요. 무료 취소, 수하물, 세금 포함 총액 비교까지 한 번에.',
      'h1': '여행 특가 모음',
      'intro': '항공권과 숙소는 같은 날짜라도 어디서 언제 예약하느냐에 따라 값이 크게 달라요. 예약 전에 확인할 것과 자주 가는 여행지별로 아끼는 방법을 정리했어요. 득템할배 진만수도 곧 여행 특가를 들고 찾아올 거예요.',
      'dis': '이 페이지의 여행 예약 링크는 제휴 링크로, 예약 시 내시간에가 일정액의 수수료를 받을 수 있어요.',
      'items': [
-         ('항공권', '출발일을 앞뒤 며칠 바꿔 보거나, 가는 편과 오는 편을 다른 항공사로 묶으면 더 싸지는 경우가 많아요.', '저비용 항공은 위탁 수하물이 빠진 가격이 많아요. 짐 값까지 더한 총액으로 비교하세요.', '항공권 가격 보기', 'https://flight.myrealtrip.com/', 'myrealtrip'),
+         ('항공권', '출발일을 앞뒤 며칠 바꿔 보거나, 가는 편과 오는 편을 다른 항공사로 묶으면 더 저렴해지는 경우가 많아요.', '저비용 항공은 위탁 수하물이 빠진 가격이 많아요. 짐 값까지 더한 총액으로 비교하세요.', '항공권 가격 보기', 'https://flight.myrealtrip.com/', 'myrealtrip'),
          ('호텔·숙소', '같은 방도 예약 사이트마다 값이 달라요. 세금과 봉사료가 포함된 최종 금액으로 비교해야 해요.', '일정이 바뀔 수 있으면 무료 취소 가능한 요금을 고르세요.', '숙소 가격 보기', 'https://www.agoda.com/ko-kr/', 'agoda'),
-         ('일본 여행 (오사카·후쿠오카·도쿄)', '가까워서 주말 여행으로 많이 가요. 교통 패스와 입장권을 미리 사면 현장보다 싼 경우가 많아요.', '교통 패스는 동선에 따라 오히려 손해일 수 있어요. 하루 이동 횟수를 먼저 세어 보세요.', '일본 여행 상품 보기', 'https://www.myrealtrip.com/', 'myrealtrip'),
-         ('동남아 여행 (다낭·나트랑·방콕)', '숙소 값이 싸서 가족 여행지로 인기예요. 공항 픽업과 투어를 묶은 상품이 편해요.', '우기와 건기를 확인하고, 리조트는 조식 포함 여부를 보세요.', '동남아 여행 상품 보기', 'https://www.myrealtrip.com/', 'myrealtrip'),
+         ('일본 여행 (오사카·후쿠오카·도쿄)', '가까워서 주말 여행으로 많이 가요. 교통 패스와 입장권을 미리 사면 현장보다 저렴한 경우가 많아요.', '교통 패스는 동선에 따라 오히려 손해일 수 있어요. 하루 이동 횟수를 먼저 세어 보세요.', '일본 여행 상품 보기', 'https://www.myrealtrip.com/', 'myrealtrip'),
+         ('동남아 여행 (다낭·나트랑·방콕)', '숙소 값이 저렴해서 가족 여행지로 인기예요. 공항 픽업과 투어를 묶은 상품이 편해요.', '우기와 건기를 확인하고, 리조트는 조식 포함 여부를 보세요.', '동남아 여행 상품 보기', 'https://www.myrealtrip.com/', 'myrealtrip'),
          ('제주 여행', '항공권과 렌터카를 같이 예약하면 할인되는 상품이 많아요.', '렌터카는 보험(완전 자차) 포함 가격으로 비교하세요.', '제주 여행 상품 보기', 'https://www.myrealtrip.com/', 'myrealtrip'),
          ('테마파크·투어 입장권', '유니버설 스튜디오, 디즈니처럼 인기 입장권은 미리 사 두면 줄을 덜 서요.', '날짜 지정권인지, 날짜 변경이 되는지 확인하세요.', '입장권 가격 보기', 'https://www.klook.com/ko/', 'klook'),
-         ('eSIM·유심', '로밍보다 훨씬 싸게 데이터를 쓸 수 있어요. eSIM은 공항에서 줄 설 필요도 없어요.', '내 휴대폰이 eSIM을 지원하는지 먼저 확인하세요.', 'eSIM 가격 보기', 'https://www.klook.com/ko/', 'klook'),
+         ('eSIM·유심', '로밍보다 훨씬 저렴하게 데이터를 쓸 수 있어요. eSIM은 공항에서 줄 설 필요도 없어요.', '내 휴대폰이 eSIM을 지원하는지 먼저 확인하세요.', 'eSIM 가격 보기', 'https://www.klook.com/ko/', 'klook'),
      ],
      'sec': [
-         ('예약 전에 꼭 볼 세 가지', '첫째, 세금·수수료가 포함된 최종 금액인지 봐요. 둘째, 무료 취소가 언제까지인지 봐요. 셋째, 항공권은 수하물, 숙소는 조식이 포함됐는지 봐요. 이 세 가지만 맞춰 비교해도 싸 보이던 상품의 함정을 피할 수 있어요.'),
-         ('언제 예약해야 싸요?', '연휴와 방학처럼 사람이 몰리는 기간은 일찍 예약할수록 유리해요. 평일 출발은 막판 특가가 나오기도 해요. 원하는 날짜의 가격을 며칠 지켜보면 평소 가격대가 보여요.'),
+         ('예약 전에 꼭 볼 세 가지', '첫째, 세금·수수료가 포함된 최종 금액인지 봐요. 둘째, 무료 취소가 언제까지인지 봐요. 셋째, 항공권은 수하물, 숙소는 조식이 포함됐는지 봐요. 이 세 가지만 맞춰 비교해도 저렴해 보이던 상품의 함정을 피할 수 있어요.'),
+         ('언제 예약해야 저렴해요?', '연휴와 방학처럼 사람이 몰리는 기간은 일찍 예약할수록 유리해요. 평일 출발은 막판 특가가 나오기도 해요. 원하는 날짜의 가격을 며칠 지켜보면 평소 가격대가 보여요.'),
          ('가족 여행은 방 크기와 인원 기준을 확인하세요', '숙소 가격은 보통 2인 기준이라 아이가 있으면 추가 요금이 붙을 수 있어요. 엑스트라 베드와 아이 나이 기준을 예약 전에 확인하세요.'),
      ],
      'faq': [
-         ('항공권은 언제 사는 게 제일 싸요?', '정해진 요일은 없어요. 성수기는 일찍, 비수기 평일 출발은 막판 특가를 노리는 게 일반적이에요. 날짜를 앞뒤로 바꿔 가격을 비교해 보세요.'),
+         ('항공권은 언제 사는 게 제일 저렴해요?', '정해진 요일은 없어요. 성수기는 일찍, 비수기 평일 출발은 막판 특가를 노리는 게 일반적이에요. 날짜를 앞뒤로 바꿔 가격을 비교해 보세요.'),
          ('숙소 예약 사이트마다 가격이 왜 달라요?', '사이트별 할인 쿠폰, 회원 가격, 세금 표시 방식이 달라서예요. 세금 포함 최종 금액으로 비교하세요.'),
-         ('무료 취소 요금이 더 비싼데 괜찮을까요?', '일정이 확실하지 않으면 조금 비싸도 무료 취소 요금이 안전해요. 일정이 확실하면 환불 불가 요금이 싸요.'),
+         ('무료 취소 요금이 더 비싼데 괜찮을까요?', '일정이 확실하지 않으면 조금 비싸도 무료 취소 요금이 안전해요. 일정이 확실하면 환불 불가 요금이 저렴해요.'),
          ('eSIM과 유심 중 뭐가 나아요?', 'eSIM은 칩을 갈 필요가 없어 편하고, 유심은 eSIM을 지원하지 않는 휴대폰에서 써요. 데이터 용량과 기간이 같다면 값을 비교해 고르세요.'),
          ('여기 링크로 예약하면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
