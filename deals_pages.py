@@ -783,7 +783,7 @@ def build_deals(H):
         return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
                 f'<div class="sq"><span class="bd blue">{E(pb)}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
-                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}~{uwk(hi)}원</div>'
+                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
                 f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
     steps = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Black Han Sans\',sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in AMZ_STEPS)
     howto = (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'
@@ -800,13 +800,13 @@ def build_deals(H):
                 f'<ul>{lis}</ul><div class="tot"><span>미국발 면세 한도</span><b>200달러</b></div><div class="seal">진만수<br>검인</div></div>'
                 + (f'<figure class="who">{scene("amazon")}<figcaption>순정은 부품 번호부터!</figcaption></figure>' if scene("amazon") else '') + '</div>')
     guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
-    picks = [('포드 순정 오일필터', '약 1.2만원~', url_path(UX['slug'], '포드') + '#m0'),
-             ('지프 랭글러 모파 순정', '약 2만원~', url_path(UX['slug'], '지프') + '#m0'),
-             ('테슬라 모델Y 올웨더 매트', '약 13만원~', url_path(UX['slug'], '테슬라') + '#m0')]
+    picks = [('익스플로러 진단 스캐너', '약 43만원~', url_path(UX['slug'], '포드') + '#m0'),
+             ('랭글러 루프랙', '약 43만원~', url_path(UX['slug'], '지프') + '#m0'),
+             ('모델Y 루프랙', '약 43만원~', url_path(UX['slug'], '테슬라') + '#m0')]
     top = ''.join(tile(ic, info['pb'], f'{b} {info["models"][0][0]} {pn}', f'{qb} {qe} {info["mk"]} {info["models"][0][1]}', lo, hi)
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
     body = ('<div class="dl mhub">' + hero('미국차 순정부품 아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
-            + board('') + f'<section class="card"><h2>브랜드별 대표 순정템</h2><p class="sub">빨간 도장이 찍힌 건 면세 한도 안에 드는 가격대예요.</p><div class="dl-grid">{top}</div></section>'
+            + board('') + f'<section class="card"><h2>브랜드별 고가 대표템</h2><p class="sub">비싼 것부터 보여 드려요. 빨간 도장은 200달러 면세 안에 드는 가격대예요.</p><div class="dl-grid">{top}</div></section>'
             + guide + howto + room_btn('cat') + H['faq_html'](UX['faq']) + note + '</div>')
     write(ux_root, page(UX['title'], UX['desc'], ux_root, body, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), (UX['crumb'], ux_root)],
                         jsonld=[H['faq_ld'](UX['faq'])], extra_head=OG + CSS + HUBCSS, scripts=JS))
@@ -817,7 +817,7 @@ def build_deals(H):
             f'<a href="#m{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(m)}</a>'
             for i, (m, _, _) in enumerate(info['models'])) + '</nav>'
         secs = ''.join(
-            f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · {E(info["pb"])} 기준으로 찾아요.</p><div class="dl-grid">'
+            f'<section class="card" id="m{i}"><h2>{E(b)} {E(m)} 순정 부품</h2><p class="sub">{E(yr)} · 비싼 것부터 · {E(info["pb"])} 기준</p><div class="dl-grid">'
             + ''.join(tile(ic, info['pb'], f'{m} {pn}', f'{qb} {qe} {info["mk"]} {me}', lo, hi) for ic, pn, qb, qe, lo, hi in info['parts'])
             + '</div></section>' for i, (m, me, yr) in enumerate(info['models']))
         mnames = '·'.join(m for m, _, _ in info['models'][:5])
@@ -830,6 +830,35 @@ def build_deals(H):
                        f'{b} {mnames} 순정 부품({info["pb"]})을 아마존에서 사는 법. 차종별 오일필터·에어필터·와이퍼·브레이크패드·매트 가격대를 원화로, 200달러 면세 기준과 구매 순서까지.',
                        bp, bbody, crumbs=[('내시간에', '/'), (UX['crumb'], ux_root), (b, bp)], jsonld=[H['faq_ld'](faq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
         urls.append(bp)
+    # 관세 0% 아마존 고가템 — 한미 FTA 미국산 + IT 협정 전자기기
+    zp = url_path('아마존-관세0')
+    def ztile(ic, nm, q, lo, hi, memo):
+        return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
+                f'<div class="sq"><span class="bd">관세 0%</span><span style="font-size:52px">{ic}</span>'
+                + ('<span class="stp">세금<br>0원</span>' if hi <= 200 else '') + '</div>'
+                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div><span class="cd" style="color:#5D6283">{E(memo)}</span></a>')
+    zsecs = ''.join(f'<section class="card" id="z{i}"><h2>{E(c)}</h2><p class="sub">{E(d)}</p><div class="dl-grid">'
+                    + ''.join(ztile(*it) for it in sorted(items, key=lambda x: -x[4])) + '</div></section>' for i, (c, d, items) in enumerate(AMZ0))
+    zchips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
+        f'<a href="#z{i}" style="padding:8px 13px;border-radius:999px;background:#F2F4F6;color:#1B1F4B;text-decoration:none;font-weight:700">{E(c)}</a>' for i, (c, _, _) in enumerate(AMZ0)) + (
+        f'<a href="{E(ux_root)}" style="padding:8px 13px;border-radius:999px;background:#232F3E;color:#fff;text-decoration:none;font-weight:700">미국차 순정부품</a></nav>')
+    zguide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in (
+        ('관세 0%와 면세는 달라요', '200달러 이하는 관세와 부가세가 모두 없어요(면세). 200달러가 넘으면 관세 0% 상품이라도 부가세 10%는 내요. 그래도 원래 관세 8~13%가 붙는 물건이 0%가 되니 비쌀수록 아끼는 돈이 커요.'),
+        ('미국산(FTA)은 원산지 확인이 필요해요', '한미 FTA 관세 0%는 미국에서 만든 물건에만 적용돼요. 같은 브랜드라도 중국·베트남산 모델은 안 돼요. 상품 설명이나 상자의 Made in USA를 확인하고, 통관 때 세관이 원산지 자료를 요청할 수 있으니 주문 내역을 보관하세요. 자세한 건 관세청 고객지원센터(125)에 물어보면 정확해요.'),
+        ('IT 협정 품목은 원산지 상관없이 0%', '노트북, 태블릿, 모니터, PC 부품, 게임기는 세계무역기구 정보기술협정(ITA)에 따라 어느 나라에서 만들었든 관세가 0%예요. 이어폰·헤드폰은 해당하지 않아 관세 8%예요.'),
+        ('110V 가전은 변압기가 필요해요', '미국 가전은 110V라 한국 220V 콘센트에 바로 꽂으면 고장 나요. 정격 용량보다 넉넉한 변압기를 함께 준비하세요. 미국 보증은 국내에서 안 될 수 있어요.')))
+    zfaq = [('아마존에서 관세가 안 붙는 상품은 뭐예요?', '미국에서 만든 제품(한미 FTA)과 노트북·태블릿·모니터·PC 부품·게임기(IT 협정)는 관세가 0%예요. 200달러를 넘으면 부가세 10%만 내요.'),
+            ('바이타믹스·키친에이드를 직구하면 관세가 있어요?', '미국에서 만든 모델이면 FTA로 관세 0%, 부가세 10%만 내요. 110V 전용이라 변압기가 필요해요.'),
+            ('뉴발란스 990을 직구하면 관세가 0%예요?', 'Made in USA 표시 모델만 FTA로 관세 0%예요. 신발 기본 관세는 13%라 원산지를 꼭 확인하세요.'),
+            ('맥북 직구하면 세금이 얼마예요?', '노트북은 관세 0%라 200달러가 넘으면 부가세 10%만 내요. 영문 키보드와 미국 보증인 점을 확인하세요.'),
+            ('여기 링크로 사면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 아마존 제휴 수수료를 받을 수 있을 뿐이에요.')]
+    zbody = ('<div class="dl mhub">' + hero('관세 0% 아마존 고가템', '국내에서 만들지 않는 미국산 명품과 관세 0% 전자기기. 비쌀수록 직구 이득이 커요.',
+                                          [('바이타믹스 블렌더', f'약 {uwk(350)}원~', '#z0'), ('레드윙 부츠', f'약 {uwk(330)}원~', '#z1'), ('맥북 프로', f'약 {uwk(1000)}원~', '#z2')])
+             + zchips + zsecs + zguide + howto + room_btn('cat') + H['faq_html'](zfaq) + note + '</div>')
+    write(zp, page('관세 0% 아마존 직구 - 미국산 바이타믹스·키친에이드·레드윙, 맥북·그래픽카드 고가템 | 내시간에',
+                   '한미 FTA로 관세 0%인 미국산 바이타믹스·키친에이드·올클래드·레드윙·뉴발란스 990, IT 협정으로 관세 0%인 맥북·그래픽카드·모니터를 비싼 순으로 모았어요. 원화 가격대와 부가세, 아마존 구매 순서까지.',
+                   zp, zbody, crumbs=[('내시간에', '/'), ('아마존 직구', url_path('아마존')), ('관세 0% 고가템', zp)], jsonld=[H['faq_ld'](zfaq)], extra_head=OG + CSS + HUBCSS, scripts=JS))
+    urls.append(zp)
     # 사이트 검색 (맨 위 돋보기) — 오늘 특가·품목별 최저가·직구·여행·동네 업체·고치기를 한 번에
     sx = []
     for t in toss:
@@ -935,14 +964,19 @@ _ICE = [  # (아이콘, 부품, 검색 접두, 검색어, 최저$, 최고$)
     ('😷', '에어컨(캐빈) 필터', '{pb}', 'cabin air filter', 15, 35), ('🌧️', '와이퍼', '{pb}', 'wiper blade', 15, 40),
     ('⚡', '점화 플러그', '{pb}', 'spark plug', 8, 20), ('🛑', '브레이크 패드', '{pb}', 'brake pads', 40, 110),
     ('🧹', '올웨더 매트', 'WeatherTech', 'FloorLiner', 120, 260), ('📦', '트렁크 매트', 'WeatherTech', 'cargo liner', 100, 180),
-    ('🚿', '머드가드', '{pb}', 'splash guards mud flaps', 50, 140), ('🔑', '키 케이스', '', 'key fob cover', 8, 25)]
+    ('🚿', '머드가드', '{pb}', 'splash guards mud flaps', 50, 140), ('🔑', '키 케이스', '', 'key fob cover', 8, 25),
+    ('🧰', '전문가용 진단 스캐너', 'Autel', 'MaxiSys diagnostic scanner', 300, 1500), ('🔋', '순정 알터네이터', '{pb}', 'alternator', 200, 450),
+    ('🧭', '쇼크 업소버·스트럿', '{pb}', 'shock absorber strut', 100, 300), ('🏕️', '루프랙 크로스바', 'Thule', 'roof rack crossbars', 300, 650),
+    ('🛡️', '맞춤 차량 커버', 'Covercraft', 'custom car cover', 180, 420)]
 _TES = [('🧹', '올웨더 매트', '3D MAXpider', 'all weather floor mats', 90, 230), ('📦', '트렁크·프렁크 매트', '', 'trunk frunk mat', 40, 120),
         ('📱', '화면 보호필름', 'Spigen', 'screen protector', 15, 40), ('🗂️', '센터 콘솔 정리함', '', 'center console organizer', 15, 35),
         ('😷', 'HEPA 에어필터', '', 'HEPA cabin air filter', 20, 45), ('🌧️', '와이퍼', '', 'wiper blades', 20, 45),
         ('☂️', '루프 선쉐이드', '', 'glass roof sunshade', 30, 70), ('🚿', '머드가드', '', 'mud flaps', 25, 60),
-        ('💺', '시트 커버', '', 'seat covers', 100, 250), ('🔌', '충전 케이블 정리', '', 'charging cable organizer', 10, 30)]
+        ('💺', '시트 커버', '', 'seat covers', 100, 250), ('🔌', '충전 케이블 정리', '', 'charging cable organizer', 10, 30),
+        ('🏕️', '루프랙', 'Thule', 'roof rack', 300, 650), ('🛏️', '차박 매트리스', '', 'camping air mattress', 150, 320),
+        ('🛞', '휠 커버', '', 'wheel covers', 80, 250), ('🛡️', '맞춤 차량 커버', 'Covercraft', 'car cover', 200, 450)]
 def _br(pb, mk, models, parts):
-    return {'pb': pb, 'mk': mk, 'models': models, 'parts': [(a, b, c.replace('{pb}', pb), d, e, f) for a, b, c, d, e, f in parts]}
+    return {'pb': pb, 'mk': mk, 'models': models, 'parts': sorted([(a, b, c.replace('{pb}', pb), d, e, f) for a, b, c, d, e, f in parts], key=lambda x: -x[5])}
 USCAR = {
     '포드': _br('Motorcraft', 'Ford', [('익스플로러', 'Explorer', '2011년 이후'), ('브롱코', 'Bronco', '2021년 이후'), ('레인저', 'Ranger', '2019년 이후'),
                                      ('머스탱', 'Mustang', '2015년 이후'), ('F-150', 'F-150', '2015년 이후'), ('익스페디션', 'Expedition', '2018년 이후'), ('쿠가(이스케이프)', 'Escape', '2013년 이후')], _ICE),
@@ -967,6 +1001,33 @@ AMZ_STEPS = [
     ('7. 배송 조회와 통관', '보통 1~2주 걸려요. 통관 단계는 관세청 UNI-PASS에서 운송장 번호로 조회할 수 있어요.'),
 ]
 
+
+AMZ0 = [  # (세부 카테고리, 설명, [(아이콘, 상품, 검색어, 최저$, 최고$, 메모)])
+    ('미국산 주방 가전·조리도구', '미국 공장에서 만든 제품은 한미 FTA로 관세가 0%예요. 국내 판매가가 미국보다 크게 비싼 대표 품목이에요.', [
+        ('🥤', '바이타믹스 블렌더 (미국 오하이오산)', 'Vitamix blender A3500', 350, 650, '110V 전용, 변압기 필요'),
+        ('🥣', '키친에이드 스탠드 믹서 (미국 오하이오 조립)', 'KitchenAid stand mixer', 300, 550, '110V 전용, 변압기 필요'),
+        ('🍳', '올클래드 스테인리스 프라이팬 (미국 펜실베이니아산)', 'All-Clad D3 stainless fry pan set', 150, 700, 'D3·D5 본디드 라인이 미국산'),
+        ('🍲', '롯지 무쇠 스킬렛·더치오븐 (미국 테네시산)', 'Lodge cast iron skillet', 25, 120, '에나멜 제품은 중국산이라 FTA 안 됨'),
+    ]),
+    ('미국산 신발·가방·아웃도어', '옷·신발은 원래 관세가 13%로 높아요. 미국산이면 FTA로 관세 0%라 직구 이득이 가장 커요.', [
+        ('🥾', '레드윙 부츠 (미국 미네소타산)', 'Red Wing Iron Ranger boots', 330, 420, '사이즈가 크게 나와요'),
+        ('👟', '뉴발란스 메이드 인 USA 990', 'New Balance 990v6 Made in USA', 200, 260, '"Made in USA" 표시 모델만'),
+        ('🥾', '대너 부츠 (미국 오리건산)', 'Danner Mountain Light boots', 350, 480, '미국산 라인 확인'),
+        ('🎒', '필슨 가방 (미국 시애틀산)', 'Filson original briefcase', 250, 600, '상품 설명의 Made in USA 확인'),
+        ('🔪', '레더맨 멀티툴 (미국 오리건산)', 'Leatherman Surge', 80, 200, '칼날 길이 확인(국내 반입 기준)'),
+        ('🔪', '벤치메이드 나이프 (미국 오리건산)', 'Benchmade Bugout', 150, 350, '칼은 통관 보류될 수 있어 길이 확인'),
+    ]),
+    ('관세 0% 전자기기 (IT 협정)', '노트북·태블릿·모니터·PC 부품·게임기는 어느 나라에서 만들었든 관세가 0%예요. 200달러를 넘으면 부가세 10%만 내요.', [
+        ('💻', '맥북 프로·에어', 'MacBook Pro', 1000, 2500, '영문 키보드, 미국 보증'),
+        ('🎮', '게이밍 노트북', 'gaming laptop RTX', 1000, 2500, '영문 키보드'),
+        ('🖥️', '그래픽카드', 'RTX graphics card', 400, 2000, '파워 용량 확인'),
+        ('🖥️', '고급 모니터 (OLED·4K)', 'OLED gaming monitor', 500, 1200, '크고 무거워 배송비 큼'),
+        ('📱', '아이패드 프로', 'iPad Pro', 900, 1600, '셀룰러 모델은 국내 개통 확인'),
+        ('🕹️', '휴대용 게임기 (스팀덱 등)', 'Steam Deck OLED', 450, 700, '국내 정식 출시 여부 확인'),
+        ('💾', '대용량 SSD', 'Samsung 990 Pro 4TB SSD', 250, 450, '국산 브랜드도 미국이 저렴할 때 있음'),
+    ]),
+]
+
 ABROAD = [
     {'slug': '아마존', 'kind': 'amz', 'crumb': '아마존 직구(면세)', 'color': '#232F3E',
      'title': '아마존 직구 추천템 - 관세 0% 노트북·게임기, 200달러 면세 생활·차량용품 | 내시간에',
@@ -974,7 +1035,7 @@ ABROAD = [
      'h1': '아마존 직구, 면세로 사는 추천템',
      'intro': '국내에서 비싸게 팔리거나 구하기 어려운 미국 브랜드 차량·생활용품을 골랐어요. 미국에서 보내는 물건은 목록통관 대상이면 물품 가격 200달러까지 관세와 부가세가 없어요. 버튼을 누르면 아마존 검색 결과가 열려요.',
      'dis': '내시간에는 아마존 어소시에이트로서 적격 구매에서 수익을 얻습니다.',
-     'top': '<section class="card" style="border:2px solid #232F3E"><h2>🚙 미국차 오너라면: 순정부품 직구</h2><p>포드·링컨 모터크래프트, 지프 모파, 쉐보레·캐딜락 ACDelco 순정 필터·와이퍼와 테슬라 모델Y 매트·용품을 200달러 면세로 사는 법을 따로 모았어요.</p><a class="kbtn" style="background:#232F3E" href="/%EB%AF%B8%EA%B5%AD%EC%B0%A8-%EC%88%9C%EC%A0%95%EB%B6%80%ED%92%88/">미국차 순정부품 보기</a></section>',
+     'top': '<section class="card" style="border:2px solid #232F3E"><h2>🚙 미국차 오너라면: 순정부품 직구</h2><p>포드·링컨 모터크래프트, 지프 모파, 쉐보레·캐딜락 ACDelco 순정 필터·와이퍼와 테슬라 모델Y 매트·용품을 200달러 면세로 사는 법을 따로 모았어요.</p><a class="kbtn" style="background:#232F3E" href="/%EB%AF%B8%EA%B5%AD%EC%B0%A8-%EC%88%9C%EC%A0%95%EB%B6%80%ED%92%88/">미국차 순정부품 보기</a></section><section class="card" style="border:2px solid #D9302C"><h2>💸 관세 0% 고가템</h2><p>미국산이라 한미 FTA로 관세가 0%인 바이타믹스·키친에이드·레드윙, 관세 0% 전자기기 맥북·그래픽카드를 비싼 순으로 모았어요.</p><a class="kbtn" style="background:#D9302C" href="/%EC%95%84%EB%A7%88%EC%A1%B4-%EA%B4%80%EC%84%B80/">관세 0% 고가템 보기</a></section>',
      'items': [
          ('노트북·태블릿 (관세 0%)', '노트북과 태블릿은 관세가 0%라 200달러를 넘어도 부가세 10%만 내요. 미국 할인 시즌에는 국내가보다 훨씬 저렴한 경우가 많아요.', '키보드 자판이 영문 전용이에요. 국내 무상 수리가 되는지(글로벌 보증) 먼저 확인하세요.', '아마존에서 노트북 보기', _amz('laptop'), ''),
          ('게임기·모니터·PC 부품 (관세 0%)', '게임기, 모니터, 그래픽카드·SSD 같은 PC 부품도 관세가 0%예요. 비싼 물건일수록 아끼는 금액이 커요.', '모니터는 크고 무거워 배송비가 커요. 게임기는 지역 제한이 있는지 보세요.', '아마존에서 SSD·모니터 보기', _amz('ssd'), ''),
