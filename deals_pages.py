@@ -754,6 +754,12 @@ def build_deals(H):
             f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#F2F4F6;color:#191F28') + f'">{ic} {lab}</a>'
             for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
+    def steps_html(kind):
+        st = {'ali': ('알리 상품 사는 순서', ALI_STEPS), 'amz': ('아마존 상품 사는 순서', AMZ_STEPS)}.get(kind)
+        if not st:
+            return ''
+        li = ''.join(f'<li style="margin:0 0 12px"><b>{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st[1])
+        return f'<section class="card" id="how"><h2>{st[0]}</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p><ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>'
     for X in ABROAD:
         if X.get('custom'):
             continue
@@ -766,7 +772,7 @@ def build_deals(H):
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
         xbody = (f'<div class="dl"><section class="card sh">{scene({"amz": "amazon", "ali": "ali", "trv": "travel"}[X["kind"]])}<h1 style="font-size:24px;margin:0 0 8px">{E(X["h1"])}</h1><p>{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
-                 + X.get('top', '') + cards + guide + room_btn('cat') + H['faq_html'](X['faq'])
+                 + X.get('top', '') + cards + guide + steps_html(X['kind']) + room_btn('cat') + H['faq_html'](X['faq'])
                  + '<p class="dl-note">가격·배송비·세금은 판매처와 환율에 따라 바뀌어요. 결제 전에 판매처 화면에서 최종 금액을 꼭 확인하세요.</p></div>')
         write(xp, page(X['title'], X['desc'], xp, xbody, crumbs=[('내시간에', '/'), (X['crumb'], xp)],
                        jsonld=[H['faq_ld'](X['faq'])], extra_head=OG + CSS, scripts=JS))
@@ -992,14 +998,24 @@ USCAR = {
     'GMC': _br('ACDelco', 'GMC', [('시에라', 'Sierra', '2014년 이후'), ('유콘', 'Yukon', '2015년 이후')], _ICE),
     '테슬라': _br('테슬라 호환', 'Tesla', [('모델Y', 'Model Y', '주니퍼 포함'), ('모델3', 'Model 3', '하이랜드 포함'), ('모델S', 'Model S', '2021년 이후'), ('모델X', 'Model X', '2021년 이후')], _TES),
 }
+ALI_STEPS = [
+    ('개인통관고유부호 받기 (사는 사람 본인, 5분)', '관세청 개인통관고유부호 사이트(unipass.customs.go.kr)에서 [신규발급] → 휴대폰 본인인증을 하면 P로 시작하는 13자리 번호가 바로 나와요. 알리 주문에도 꼭 필요해요.'),
+    ('알리익스프레스 가입하기', '알리익스프레스 앱이나 ko.aliexpress.com에서 [로그인/회원가입]을 누르고 이메일, 구글, 카카오 계정 중 하나로 가입해요. 한국어 화면이라 어렵지 않아요.'),
+    ('배송지와 통관부호 등록하기', '[계정] → [배송지 주소]에서 이름, 휴대폰 번호, 주소를 한국어로 넣고 통관부호 칸에 P로 시작하는 번호를 넣어요. 이름·휴대폰 번호가 통관부호 정보와 같아야 통관이 빨라요.'),
+    ('내시간에에서 상품 누르고 고르기', '이 페이지 버튼을 누르면 알리 상품 화면이 열려요. 색상·사이즈 같은 옵션을 고르고, 구매자가 직접 올린 사진 리뷰와 판매자 평점, 예상 도착일을 확인하세요.'),
+    ('쿠폰 적용하고 결제하기', '장바구니에서 [구매하기]를 누르면 쓸 수 있는 쿠폰이 자동으로 나와요. 원화로 표시되고, 국내 카드나 간편결제로 결제할 수 있어요. 결제 전에 상품값과 배송비를 더한 총액을 확인하세요.'),
+    ('배송 조회하고 받기', '[주문] → [배송 조회]에서 위치를 볼 수 있어요. 한국에 들어오면 관세청 UNI-PASS 화물진행정보로 통관 단계를 볼 수 있고, 국내 택배로 집까지 와요. 150달러를 넘으면 세금 납부 안내 문자가 와요.'),
+    ('문제가 생기면 환불 요청하기', '물건이 안 오거나 설명과 다르면 [주문] → 주문 상세 → [환불/반품 요청]을 눌러 사진이나 영상을 올리세요. [구매 확정]을 누르기 전에 해야 해요.'),
+]
 AMZ_STEPS = [
-    ('1. 개인통관고유부호 받기', '관세청 개인통관고유부호 사이트(UNI-PASS)에서 휴대폰 인증으로 바로 받아요. 이름·휴대폰 번호가 주문 정보와 같아야 해요.'),
-    ('2. 아마존 계정 만들기', '아마존(amazon.com)에 이메일로 가입해요. 해외 결제가 되는 카드(비자·마스터)를 등록하세요.'),
-    ('3. 부품 번호로 검색하고 호환 확인', '이 페이지 버튼을 누르면 검색 결과가 열려요. 상품 페이지 위쪽 차량 호환 확인에 연식·모델·엔진을 넣어 "Fits your vehicle"이 뜨는지 보세요.'),
-    ('4. 한국 배송 되는지 보기', '배송지를 한국으로 바꾸면 "Ships to Republic of Korea" 표시가 나와요. 직배송이 안 되면 미국 배송대행지 주소로 받아 한국으로 보내요.'),
-    ('5. 배송지 영문 주소와 통관부호 넣기', '받는 사람 이름은 여권 영문 이름, 주소는 영문 도로명 주소로 적고 통관부호를 입력해요.'),
-    ('6. 결제 전에 총액 확인', '직배송은 결제 화면에 수입 관련 비용(Import Fees Deposit)이 같이 나와요. 200달러 안이면 대부분 나중에 돌려받아요. 원화 결제 대신 달러 결제를 고르면 수수료가 덜 붙어요.'),
-    ('7. 배송 조회와 통관', '보통 1~2주 걸려요. 통관 단계는 관세청 UNI-PASS에서 운송장 번호로 조회할 수 있어요.'),
+    ('개인통관고유부호 받기 (사는 사람 본인, 5분)', '관세청 개인통관고유부호 사이트(unipass.customs.go.kr)에 들어가 [신규발급]을 누르고 휴대폰 본인인증을 하면 P로 시작하는 13자리 번호가 바로 나와요. 이 번호를 메모해 두세요. 2026년 이후 새로 받은 번호는 유효기간이 1년이라, 기간이 지나면 같은 사이트에서 갱신해야 해요.'),
+    ('아마존 회원가입 (사는 사람 본인)', 'amazon.com 오른쪽 위 [Account & Lists] → [Start here]를 누르고 영문 이름, 이메일, 비밀번호를 넣어요. 이메일로 온 인증번호를 입력하면 가입이 끝나요. [Your Account] → [Your Payments] → [Add a payment method]에서 해외 결제가 되는 비자·마스터 카드를 등록하세요.'),
+    ('배송지를 한국으로 바꾸기', '아마존 화면 왼쪽 위 [Deliver to]를 누르고 [Ship outside the US]에서 Korea를 고르세요. 그러면 상품마다 한국으로 바로 보내 주는지(직배송) 표시가 나와요. "cannot be shipped"가 뜨면 직배송이 안 되는 상품이에요.'),
+    ('내시간에에서 상품 누르고 확인하기', '이 페이지의 상품 버튼을 누르면 아마존 상품 페이지가 열려요. 차량 부품은 상품 위쪽 [Check fit]에 연식·모델·엔진을 넣어 "This fits your vehicle"이 뜨는지 확인하세요. 판매자가 "Ships from Amazon, Sold by Amazon"이면 한국 직배송이 되는 경우가 많아요.'),
+    ('영문 주소와 통관부호 입력하기', '장바구니에서 [Proceed to checkout] → [Add a new address]를 눌러요. 나라는 Korea, 이름은 여권 영문 이름, 주소는 도로명주소 안내시스템(juso.go.kr)에서 찾은 영문 주소, 우편번호 5자리, 휴대폰 번호(+82)를 넣어요. 주문 화면에 통관부호 칸(Personal Customs Clearance Code)이 나오면 P로 시작하는 번호를 넣으세요. 이름·휴대폰 번호가 통관부호 정보와 다르면 통관이 멈춰요.'),
+    ('결제 전에 총액 확인하고 결제하기', '주문 화면에 상품값, 배송비, 수입 관련 비용 예치금(Import Fees Deposit)이 따로 나와요. 예치금은 세금을 미리 걷는 돈이라, 실제 세금이 더 적으면 아마존이 나중에 차액을 돌려줘요. 결제 통화 선택(Currency)이 나오면 원화 대신 미국 달러(USD)를 고르세요. 아마존 환율보다 카드사 환율이 유리한 경우가 많아요.'),
+    ('직배송이 안 되면 배송대행지 이용하기', '배송대행 업체(배대지)에 가입하면 미국 주소를 받아요. 그 주소를 아마존 배송지로 넣어 주문하고, 배대지 사이트에 주문한 물건 이름·가격·수량을 적은 배송 신청서를 내요. 미국 창고에 도착하면 무게만큼 배송비를 내고 한국으로 받아요.'),
+    ('배송 조회하고 세금 내기', '아마존 [Your Orders] → [Track package]에서 운송장 번호를 확인하세요. 한국에 도착하면 관세청 UNI-PASS의 화물진행정보에서 통관 단계를 볼 수 있어요. 200달러를 넘어 세금이 나오면 문자나 카카오톡으로 납부 안내가 와요. 세금을 내면 국내 택배로 집까지 와요. 보통 주문부터 1~2주 걸려요.'),
 ]
 
 
