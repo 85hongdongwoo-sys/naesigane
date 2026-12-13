@@ -722,7 +722,7 @@ def build_deals(H):
     # 차량용품 칸은 뺐어요 (해외직구로 대신) — 예전 주소로 들어오면 알리 직구로 보내요
     _cp_old = url_path('차량용품')
     _to = url_path('알리')
-    H['write'](_cp_old, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{H["abs_url"](_to)}"><meta http-equiv="refresh" content="0;url={_to}"><title>알리 직구로 옮겼어요 | 내시간에</title></head><body><p><a href="{_to}">알리 직구로 이동</a></p></body></html>')
+    H['write'](_cp_old, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{H["abs_url"](_to)}"><meta http-equiv="refresh" content="0;url={_to}"><title>알리 최저가로 옮겼어요 | 내시간에</title></head><body><p><a href="{_to}">알리 최저가로 이동</a></p></body></html>')
     if False:
         cp_ = url_path('차량용품')
         cards = ''.join(
