@@ -1330,7 +1330,9 @@ def home(regions_count, region_centers, guides):
                          f'<b>{E(F["name"])}</b><span>{E(F["steps"][0][0])}</span></a>')
     fx_w = ''.join(fx_tile(F) for F in FIX if F.get('season') == '겨울')
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
-    body = f'''<section class="hero home" style="display:flow-root">{__import__('deals_pages').scene('local')}<h1>우리동네 업체,<br><span class="hl">전화 한 번에</span> 찾으세요</h1><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
+    _dp = __import__('deals_pages')
+    _rows = [(t, '', '바로 전화', live[t], 0) for t in hot[:3]]
+    body = '<div class="mhub">' + _dp.slip_hero('우리동네', '우리동네 업체<br>할배가 대신 전화번호 찾았어요', '급할 때 부르는 동네 업체 · 전국 공공데이터 기준', _rows, '전화번호 모은 업체', '3만 곳 넘게', '전화<br>한 번에', '급할 땐 할배가 먼저 전화해요', '보일러 터지고 하수구 막히면 손주보다 할배가 빨라요. 업종이랑 동네만 고르면 바로 전화할 수 있게 모아 뒀어요.', 'local') + '</div>' + f'''<section class="card" style="display:flow-root"><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
 <section class="card find"><h2>업종·동네로 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
 <button type="button" id="near" class="btn ghost wide">내 위치에서 가까운 곳</button>
@@ -1355,7 +1357,7 @@ def home(regions_count, region_centers, guides):
     open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': BASE + '/'}]
     _hp = url_path('우리동네')
-    return _hp, page('우리동네 업체 - 보일러·하수구·누수·열쇠·정비소 전화 한 번에 | 내시간에', '보일러·하수구·누수·열쇠·전기·자동차 정비소 등 급할 때 부르는 전국 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 내 위치에서 가까운 곳, 음식점 단체 예약·포장까지.', _hp, body, [('내시간에', '/'), ('우리동네 업체', _hp)], ld)
+    return _hp, page('우리동네 업체 - 보일러·하수구·누수·열쇠·정비소 전화 한 번에 | 내시간에', '보일러·하수구·누수·열쇠·전기·자동차 정비소 등 급할 때 부르는 전국 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 내 위치에서 가까운 곳, 음식점 단체 예약·포장까지.', _hp, body, [('내시간에', '/'), ('우리동네 업체', _hp)], ld, extra_head=_dp.HUBCSS)
 
 # ---------------------------------------------------------------- write
 
