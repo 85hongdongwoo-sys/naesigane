@@ -56,7 +56,7 @@ def main():
     import re as _re
     desc = _re.sub(r'👇 댓글로 남겨 주세요 👇\n(👉[^\n]*\n)+\n?', '', (meta.get('caption') or '').replace('👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 진만수 카톡핫딜방 링크를 DM으로 보내드려요\n', ''))
     links = ''.join(f"{k}번 {(_re.sub(r'[,(].*', '', i.get('n', '')).strip())[:24]} 👉 {i.get('l') or i.get('url')}\n" for k, i in enumerate(items, 1) if (i.get('l') or i.get('url')))
-    desc = ('🛒 영상 속 상품 링크 (광고)\n' + links + '\n💬 -50% 이상일 때만 알려 주는 진만수 카톡핫딜방: https://open.kakao.com/o/grwpTR0i\n👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n\n' + desc)[:4900]
+    desc = ('🛒 상품 링크는 채널 프로필 링크(오늘 특가 상품 링크)로 들어오세요 (광고)\n' + links + '\n💬 -50% 이상일 때만 알려 주는 진만수 카톡핫딜방: https://open.kakao.com/o/grwpTR0i\n👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n\n' + desc)[:4900]
     body = {'snippet': {'title': title, 'description': desc, 'categoryId': '26',
                         'tags': ['핫딜', '특가', '생필품', '오늘의특가', '선착순특가', '내시간에', 'Shorts'],
                         'defaultLanguage': 'ko'},
