@@ -1,9 +1,9 @@
-name: 릴스 올리기 (인스타·유튜브·스레드, 12·20·22시)
+name: 릴스 올리기 (인스타·유튜브·스레드, 9·15·21시)
 on:
   workflow_dispatch:
     inputs:
       slot:
-        description: 'am(낮) · pm(저녁) · nt(밤 10시)'
+        description: 'am(아침 9시) · pm(오후 3시) · nt(밤 9시)'
         default: ''
       publish:
         description: '인스타에 올릴까요 (yes/no)'
@@ -12,10 +12,10 @@ on:
         description: '비우면 자동 교대 · deal(핫딜 릴스) · photo(광고 없는 일상 사진)'
         default: ''
   schedule:
-    - cron: '41 2 * * *'    # 한국 11시 41분 시작 → 12시 전후 업로드
-    - cron: '41 10 * * *'   # 한국 19시 41분 시작 → 20시 전후 업로드
-    - cron: '41 12 * * *'   # 한국 21시 41분 시작 → 22시 전후 업로드 (마감 임박)
-    - cron: '7 3,11,13 * * *' # 예비: 앞 예약이 빠졌을 때만 올림(이미 올린 편은 건너뜀)
+    - cron: '41 23 * * *'   # 한국 8시 41분 시작 → 9시 전후 업로드
+    - cron: '41 5 * * *'    # 한국 14시 41분 시작 → 15시 전후 업로드
+    - cron: '41 11 * * *'   # 한국 20시 41분 시작 → 21시 전후 업로드 (마감 3시간 전)
+    - cron: '7 0,6,12 * * *' # 예비: 앞 예약이 빠졌을 때만 올림(이미 올린 편은 건너뜀)
 permissions:
   contents: write
 concurrency:
@@ -45,8 +45,8 @@ jobs:
           SLOT="${{ github.event.inputs.slot }}"
           if [ -z "$SLOT" ]; then
             H=$((10#$(TZ=Asia/Seoul date +%H)))
-            # 예약이 늦게 돌면 엉뚱한 시간에 올리지 않게: 11~14시 am, 19~20시 pm, 21~23시 nt 만
-            if [ $H -ge 11 ] && [ $H -le 14 ]; then SLOT=am; elif [ $H -ge 19 ] && [ $H -le 20 ]; then SLOT=pm; elif [ $H -ge 21 ]; then SLOT=nt; else echo "올릴 시간이 아니에요($H시) — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
+            # 예약이 늦게 돌면 엉뚱한 시간에 올리지 않게: 8~11시 am, 14~17시 pm, 20~23시 nt 만
+            if [ $H -ge 8 ] && [ $H -le 11 ]; then SLOT=am; elif [ $H -ge 14 ] && [ $H -le 17 ]; then SLOT=pm; elif [ $H -ge 20 ]; then SLOT=nt; else echo "올릴 시간이 아니에요($H시) — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           fi
           if [ -f "rd/$(TZ=Asia/Seoul date +%F)-$SLOT.json" ] && [ -z "${{ github.event.inputs.slot }}" ]; then echo "이미 올린 편 — 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           python3 - <<'PY' > /tmp/used.json
