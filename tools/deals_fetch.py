@@ -227,17 +227,26 @@ if hist['gold'].get('d') != TODAY:
         hist['gold'] = {'d': TODAY, 't': NOWT, 'items': g}
         print('골드박스', len(g), '개')
 
-# ---------------------------------------------------------------- 2) 카테고리 베스트 (하루 한 번)
-BEST = {'1012': '식품', '1014': '생활용품', '1013': '주방용품', '1011': '출산·유아'}
-if hist['best'].get('d') != TODAY:
-    got = {}
-    for cid, cname in BEST.items():
+# ---------------------------------------------------------------- 2) 카테고리 베스트 (카테고리마다 하루 한 번, 호출 수를 나눠 여러 실행에 걸쳐)
+# 앞 4개는 예전부터 쓰던 것(첫 화면·카톡방용). 나머지는 '카테고리별 상품' 페이지용으로 넓혀요.
+BEST = {'1012': '식품', '1014': '생활용품', '1013': '주방용품', '1011': '출산·유아',
+        '1024': '건강식품', '1010': '뷰티', '1016': '가전·디지털', '1015': '홈인테리어',
+        '1029': '반려동물', '1017': '스포츠·레저', '1018': '자동차용품', '1020': '완구·취미',
+        '1021': '문구·오피스', '1002': '남성패션', '1001': '여성패션', '1030': '유아동패션', '1019': '도서·음반'}
+hist['best'].setdefault('cats', {})
+for cid, cname in BEST.items():
+    if CP_CALLS >= CP_MAX - 3:
+        break
+    old_b = hist['best']['cats'].get(cid) or {}
+    if old_b.get('d') == TODAY:
+        continue
+    lst = cp_list(cp_get(f'/products/bestcategories/{cid}', {'limit': 100}))
+    if not lst:
         lst = cp_list(cp_get(f'/products/bestcategories/{cid}', {'limit': 50}))
-        if lst:
-            got[cid] = {'name': cname, 'items': [remember(cp_row(it), '_best') for it in lst]}
-    if got:
-        hist['best'] = {'d': TODAY, 't': NOWT, 'cats': got}
-        print('카테고리 베스트', {k: len(v['items']) for k, v in got.items()})
+    if lst:
+        hist['best']['cats'][cid] = {'name': cname, 'd': TODAY, 't': NOWT, 'items': [remember(cp_row(it), '_best') for it in lst]}
+        print('카테고리 베스트', cname, len(lst), '개')
+hist['best']['d'] = TODAY; hist['best']['t'] = NOWT
 
 # ---------------------------------------------------------------- 3) 품목 검색 (남은 호출 수만큼 돌아가며)
 n = len(CAT); ptr = hist.get('ptr', 0) % n; done = 0
@@ -308,7 +317,7 @@ out['hub'].sort(key=lambda x: -x['s'])
 
 # 카톡·첫 화면에 쓰는 상품은 짧은 쿠팡 링크로 (link.coupang.com/a/…)
 SH = hist.setdefault('short', {})
-want = [x for x in out['hub']] + hist['gold'].get('items', [])[:14] + [x for B in hist['best'].get('cats', {}).values() for x in B['items'][:6]]
+want = [x for x in out['hub']] + hist['gold'].get('items', [])[:14] + [x for k_, B in hist['best'].get('cats', {}).items() if k_ in ('1012', '1014', '1013', '1011') for x in B['items'][:6]]
 need = []
 for x in want:
     if x.get('id') and x['id'] not in SH and x['id'] not in [y['id'] for y in need]:

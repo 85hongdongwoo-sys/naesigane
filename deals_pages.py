@@ -558,6 +558,8 @@ def build_deals(H):
     cp_tiles = [tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', ('평소보다 ' + str(x['drop']) + '% 저렴해요') if (x.get('drop') or 0) >= 5 else '골드박스', '' if (x.get('drop') or 0) >= 5 else 'blue', x.get('m', '쿠팡'), x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else '')) for x in gold[:12]]
     best_html = ''
     for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
+        if cid not in ('1012', '1014', '1013', '1011'):
+            continue
         best_html += (f'<h3 class="sub" style="margin:14px 0 8px;font-size:15px;color:#191F28;font-weight:800">{E(B["name"])} 많이 팔리는 TOP 6</h3><div class="dl-grid">'
                       + ''.join(tile(x['n'], x['l'], x['p'], None, None, '', f'{k}위', 'grey', x.get('m', '쿠팡'), x.get('i', ''), rank=None) for k, x in enumerate(B['items'][:6], 1)) + '</div>')
     # 카톡방용 글 — 평소(정가)보다 50% 이상 저렴한 것만
@@ -681,7 +683,7 @@ def build_deals(H):
             '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
-    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
+    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('카테고리별 상품', url_path('카테고리'), '식품·생활·가전 많이 팔리는 순위'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
               ('아마존 직구(면세)', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 최저가', url_path('알리'), '소품·케이블·정리함'),
               ('여행지 추천', url_path('여행'), '일본·동남아·제주'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법')]
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
@@ -982,6 +984,96 @@ def build_deals(H):
            'var u=new URLSearchParams(location.search).get("q");if(u){q.value=u;run()}q.focus()})();</script>')
     write(sp, page('찾기 - 오늘 특가·생필품 최저가 검색 | 내시간에', '물티슈, 라면, 노트북처럼 찾는 물건을 입력하면 오늘 특가와 품목별 최저가, 직구 추천템, 동네 업체를 한 번에 찾아 드려요.',
                    sp, sbody, crumbs=[('내시간에', '/'), ('찾기', sp)], extra_head=OG + CSS, noindex=True, scripts=sjs))
+
+    # ---------------------------------------------------------------- 카테고리별 상품 (쿠팡 카테고리 베스트, 왼쪽 목차)
+    CL_ORDER = ['1012', '1014', '1013', '1024', '1011', '1010', '1016', '1015', '1029', '1017', '1018', '1020', '1021', '1002', '1001', '1030', '1019']
+    CL_IC = {'1012': '🍚', '1014': '🧻', '1013': '🍳', '1024': '💊', '1011': '🍼', '1010': '💄', '1016': '📺', '1015': '🛋', '1029': '🐶',
+             '1017': '⛺', '1018': '🚗', '1020': '🧸', '1021': '✏️', '1002': '👔', '1001': '👗', '1030': '🧒', '1019': '📚'}
+    CL_DESC = {'1012': '쌀·라면·생수·과일·고기', '1014': '휴지·세제·물티슈·샴푸', '1013': '냄비·프라이팬·밀폐용기', '1024': '영양제·유산균·단백질',
+               '1011': '기저귀·분유·물티슈', '1010': '스킨케어·클렌징·선크림', '1016': '이어폰·청소기·충전기', '1015': '이불·수납·조명',
+               '1029': '사료·간식·배변패드', '1017': '캠핑·등산·운동용품', '1018': '세차·방향제·블랙박스', '1020': '장난감·보드게임·레고',
+               '1021': '필기구·노트·사무용품', '1002': '티셔츠·바지·속옷', '1001': '원피스·니트·속옷', '1030': '아동복·신발', '1019': '베스트셀러 도서'}
+    BC = (D.get('best') or {}).get('cats') or {}
+    CL = [(cid, BC[cid]) for cid in CL_ORDER if (BC.get(cid) or {}).get('items')]
+    if CL:
+        cl_root = url_path('카테고리')
+        def cl_url(B):
+            return url_path('카테고리', B['name'].replace('·', '-'))
+        CLCSS = ('<style>main:has(.cl){max-width:1120px}'
+                 '.cl{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}'
+                 '.cl-side{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid #D6D9EE;border-radius:16px;padding:8px}'
+                 '.cl-side b.h{display:block;padding:8px 10px 6px;font-size:13px;color:#5B5F86}'
+                 '.cl-side a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#1B1F4B;font-weight:700;font-size:15px;line-height:1.3}'
+                 '.cl-side a i{font-style:normal;font-size:18px;width:22px;text-align:center;flex:none}'
+                 '.cl-side a small{margin-left:auto;color:#8B8FB0;font-weight:400;font-size:12px}'
+                 '.cl-side a:hover{background:#EEF0FA}.cl-side a.on{background:#3B3FB6;color:#fff}.cl-side a.on small{color:#D6D9EE}'
+                 '.cl-main{min-width:0}.cl-sec{background:#fff;border:1px solid #D6D9EE;border-radius:16px;padding:16px;margin:0 0 16px;scroll-margin-top:84px}'
+                 '.cl-sec h2{margin:0 0 4px;font-size:20px}.cl-sec .sub{margin:0 0 12px;color:#5B5F86;font-size:14px}'
+                 '.cp{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}'
+                 '.cp a{position:relative;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:#1B1F4B;min-width:0}'
+                 '.cp .im{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#F5F6FC;border:1px solid #EEF0FA}'
+                 '.cp .im img{width:100%;height:100%;object-fit:cover;display:block}'
+                 '.cp .rk{position:absolute;left:6px;top:6px;background:#3B3FB6;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:2px 7px}'
+                 '.cp .nm{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}'
+                 '.cp .pr{font-size:16px;font-weight:800;color:#D9302C}.cp .rc{font-size:12px;color:#3182F6;font-weight:700}'
+                 '.cl-more{display:block;margin:14px 0 0;text-align:center;padding:12px;border-radius:12px;background:#EEF0FA;color:#3B3FB6;font-weight:800;text-decoration:none}'
+                 '@media (max-width:720px){.cl{grid-template-columns:78px minmax(0,1fr);gap:10px}'
+                 '.cl-side{padding:4px;border-radius:12px;top:100px;max-height:calc(100vh - 180px)}.cl-side b.h{display:none}'
+                 '.cl-side a{flex-direction:column;gap:2px;padding:8px 2px;font-size:11.5px;text-align:center;word-break:keep-all}'
+                 '.cl-side a i{font-size:22px;width:auto}.cl-side a small{display:none}'
+                 '.cl-sec{padding:12px;border-radius:12px}.cl-sec h2{font-size:17px}'
+                 '.cp{grid-template-columns:1fr;gap:0}.cp a{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;row-gap:2px;padding:10px 0;border-bottom:1px solid #EEF0FA}'
+                 '.cp .im{grid-row:1/4;width:76px}.cp .rk{font-size:11px;padding:1px 5px;left:4px;top:4px}.cp .nm{font-size:13.5px}.cp .pr{font-size:15px}}'
+                 '</style>')
+        def cl_side(cur):
+            return ('<nav class="cl-side" aria-label="카테고리 목차"><b class="h">카테고리</b>'
+                    + f'<a href="{E(cl_root)}"' + (' class="on" aria-current="page"' if cur == '' else '') + '><i>🛒</i>전체</a>'
+                    + ''.join(f'<a href="{E(cl_url(B))}"' + (' class="on" aria-current="page"' if cid == cur else '') + f'><i>{CL_IC.get(cid, "🛒")}</i>{E(B["name"])}<small>{len(B["items"])}</small></a>' for cid, B in CL)
+                    + '</nav>')
+        def cl_cards(items, start=1):
+            return '<div class="cp">' + ''.join(
+                f'<a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener"><span class="im">'
+                + (f'<img src="{E(x["i"])}" alt="{E(x["n"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
+                + f'<span class="rk">{k}위</span></span><span class="nm">{E(x["n"])}</span><span class="pr">{won(x["p"])}</span>'
+                + ('<span class="rc">로켓배송</span>' if x.get('r') else '') + '</a>'
+                for k, x in enumerate(items, start) if x.get('l') and x.get('p')) + '</div>'
+        n_all = sum(len(B['items']) for _, B in CL)
+        cl_when = when or ''
+        cl_dis = f'<p class="dl-note" style="color:#4E5968">※ {E(CP_DIS)} 가격과 순위는 {E(cl_when)} 기준이며 수시로 바뀌어요. 구매 전에 판매처에서 꼭 확인하세요.</p>'
+        # 전체(허브)
+        secs = ''.join(
+            f'<section class="cl-sec" id="c{cid}"><h2>{CL_IC.get(cid, "")} {E(B["name"])} 많이 팔리는 순위</h2><p class="sub">{E(CL_DESC.get(cid, ""))} · {len(B["items"])}개 중 1~8위</p>'
+            + cl_cards(B['items'][:8]) + f'<a class="cl-more" href="{E(cl_url(B))}">{E(B["name"])} {len(B["items"])}개 전부 보기 ›</a></section>'
+            for cid, B in CL)
+        cfaq = [('이 순위는 어떻게 정해져요?', '쿠팡에서 카테고리별로 지금 가장 많이 팔리는 상품 순서를 그대로 가져와요. 하루에 한 번 다시 받아서 순위와 가격을 새로 고쳐요.'),
+                ('가격이 쿠팡에서 본 것과 달라요.', '쿠팡 가격은 하루에도 여러 번 바뀌어요. 이 페이지 가격은 마지막으로 확인한 때의 값이라, 결제 전에 쿠팡 화면의 가격을 꼭 확인하세요.'),
+                ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 이 사이트는 쿠팡 파트너스 활동으로 판매 수수료 일부를 받지만, 사는 사람이 내는 값은 같아요.'),
+                ('로켓배송 표시는 뭐예요?', '쿠팡이 직접 보관·배송하는 상품이에요. 보통 다음 날 도착하고, 와우 회원이면 무료배송·무료반품을 받을 수 있어요.')]
+        hbody = ('<div class="dl"><section class="card"><h1 style="margin:0 0 6px">카테고리별 많이 팔리는 상품</h1>'
+                 f'<p style="margin:0">식품·생활용품부터 가전·반려동물까지 {len(CL)}개 카테고리, 쿠팡에서 지금 가장 많이 팔리는 상품 {n_all:,}개를 순위대로 모았어요. 왼쪽 목차에서 카테고리를 고르세요.</p></section>'
+                 f'<div class="cl">{cl_side("")}<div class="cl-main">{secs}{room_btn("cat")}{H["faq_html"](cfaq)}{cl_dis}</div></div></div>')
+        write(cl_root, page(f'카테고리별 쿠팡 베스트 - 식품·생활용품·가전 많이 팔리는 순위 {n_all:,}개 | 내시간에',
+                            f'식품, 생활용품, 주방용품, 건강식품, 가전, 뷰티, 반려동물 등 {len(CL)}개 카테고리에서 쿠팡이 지금 가장 많이 파는 상품 {n_all:,}개를 순위와 가격으로 한눈에 봐요.',
+                            cl_root, hbody, crumbs=[('내시간에', '/'), ('카테고리별 상품', cl_root)], jsonld=[H['faq_ld'](cfaq)], extra_head=OG + CSS + CLCSS, scripts=JS))
+        urls.append(cl_root)
+        for cid, B in CL:
+            cp_ = cl_url(B)
+            its = [x for x in B['items'] if x.get('l') and x.get('p')]
+            top3 = ', '.join(x['n'].split(',')[0].strip()[:24] for x in its[:3])
+            lo = min((x['p'] for x in its), default=0)
+            bfaq = [(f'{B["name"]} 1위 상품은 뭐예요?', f'{cl_when} 기준 쿠팡 {B["name"]} 판매 1위는 "{its[0]["n"]}"이고 가격은 {won(its[0]["p"])}이에요.' if its else '아직 순위를 받지 못했어요.'),
+                    (f'{B["name"]} 순위는 언제 바뀌어요?', '쿠팡 판매량에 따라 매일 바뀌어요. 이 페이지는 하루 한 번 새 순위로 고쳐요.'),
+                    (f'{B["name"]} 가장 저렴한 상품은 얼마예요?', f'이 목록에서 가장 낮은 가격은 {won(lo)}이에요. 묶음 개수와 용량이 달라서, 비교할 땐 1개당 값도 같이 보세요.' if lo else '가격 정보를 받는 중이에요.')] + cfaq[1:3]
+            ld_list = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'쿠팡 {B["name"]} 많이 팔리는 순위', 'numberOfItems': len(its),
+                       'itemListElement': [{'@type': 'ListItem', 'position': k, 'name': x['n']} for k, x in enumerate(its[:30], 1)]}
+            body = ('<div class="dl"><section class="card"><h1 style="margin:0 0 6px">' + f'{CL_IC.get(cid, "")} {E(B["name"])} 많이 팔리는 순위 {len(its)}개</h1>'
+                    f'<p style="margin:0">{E(CL_DESC.get(cid, ""))} 같은 {E(B["name"])} 상품을 쿠팡 판매 순위대로 보여 드려요. 지금 1~3위는 {E(top3)}이에요.</p></section>'
+                    f'<div class="cl">{cl_side(cid)}<div class="cl-main"><section class="cl-sec"><h2>{E(B["name"])} 1~{len(its)}위</h2><p class="sub">{E(cl_when)} 확인 · 눌러서 쿠팡에서 바로 보기</p>{cl_cards(its)}</section>'
+                    f'{room_btn("cat")}{H["faq_html"](bfaq)}{cl_dis}</div></div></div>')
+            write(cp_, page(f'{B["name"]} 쿠팡 베스트 순위 {len(its)}개 - {CL_DESC.get(cid, "")} 오늘 가격 | 내시간에',
+                            f'쿠팡 {B["name"]} 카테고리에서 지금 가장 많이 팔리는 상품 {len(its)}개를 1위부터 순서대로, 오늘 가격과 로켓배송 여부까지 보여 드려요. 1위: {its[0]["n"][:40] if its else ""}',
+                            cp_, body, crumbs=[('내시간에', '/'), ('카테고리별 상품', cl_root), (B['name'], cp_)], jsonld=[H['faq_ld'](bfaq), ld_list], extra_head=OG + CSS + CLCSS, scripts=JS))
+            urls.append(cp_)
     urls.insert(0, hub)
     return urls
 
