@@ -281,7 +281,7 @@ _r.seed(now.strftime('%Y%m%d') + a.slot)
 _pn = int(re.sub(r'\D', '', _pr) or 0)
 _l1 = _r.choice(([f'{_nm} {_pr}, 커피 한 잔 값도 안 되잖아'] if 0 < _pn < 4500 else []) + [
     f'{_nm} {_pr}? 이건 사는 게 아니라 줍는 거지',
-    f'{_nm} {_off}% 할인… 통장이 먼저 박수 침',
+] + ([f'{_nm} {_off}% 할인… 통장이 먼저 박수 침'] if _off and _off > 0 else []) + [
     f'{_nm} {_pr}, 이 가격 보고 안 사면 내가 서운함',
     f'오늘 {_nm} {_pr}. 장바구니야 일하자',
 ]) if _pr else f'오늘 특가 {len(items)}개, 밤 12시면 끝나'
