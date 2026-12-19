@@ -2365,7 +2365,7 @@ def main():
         f'<url><loc>{E(abs_url(u))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
     ai = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Bingbot', 'Yeti']
-    open(os.path.join(OUT, 'robots.txt'), 'w').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ai) + f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ai) + f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-posts.xml\n')
     open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt())
     host = re.sub(r'^https?://', '', BASE)
     if not host.endswith('github.io'):

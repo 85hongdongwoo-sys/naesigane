@@ -5,6 +5,9 @@
   if (!root || !N.api) return;
   var KIND = root.getAttribute('data-kind');           // deal | market | free
   var Q = new URLSearchParams(location.search);
+  var BASE = KIND === 'deal' ? '/핫딜/' : KIND === 'market' ? '/장터/' : location.pathname;
+  var PID = root.getAttribute('data-id') || (decodeURIComponent(location.pathname).match(/\/글\/(\d+)\//) || [])[1] || Q.get('id');
+  function purl(id) { return BASE + '글/' + id + '/'; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function won(v) { return (+v || 0).toLocaleString('ko-KR') + '원'; }
   function when(s) {
@@ -20,7 +23,7 @@
     });
   }
   function rpc(fn, args) { return N.auth.call(fn, args || {}); }
-  function link(q) { var u = new URLSearchParams(q); return location.pathname + (u.toString() ? '?' + u : ''); }
+  function link(q) { var u = new URLSearchParams(q); if (u.get('id')) return purl(u.get('id')); return BASE + (u.toString() ? '?' + u : ''); }
   function toast(t) { var d = document.createElement('div'); d.className = 'bd-toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function need(why) { return N.auth.need(why); }
 
@@ -86,7 +89,7 @@
     rpc('view_deal', { p_id: +id }).catch(function () {});
     get('deals_public?id=eq.' + (+id)).then(function (r) {
       var d = r && r[0];
-      if (!d) { root.innerHTML = '<p class="bd-empty">없는 글이에요. <a href="' + location.pathname + '">목록으로</a></p>'; return; }
+      if (!d) { root.innerHTML = '<p class="bd-empty">없는 글이에요. <a href="' + BASE + '">목록으로</a></p>'; return; }
       document.title = '[' + d.mall + '] ' + d.title + ' - 핫딜 | 내시간에';
       var go = d.link ? '<a class="bd-go" href="' + esc(d.link) + '" target="_blank" rel="nofollow sponsored noopener">상품 페이지로 가기 ›</a>' : '<span class="bd-mut">쿠팡 제휴 링크로 바꾸는 중이에요 (1시간 안에 열려요)</span>';
       root.innerHTML = '<div class="bd-wrap"><article class="bd-card bd-view">' +
@@ -98,7 +101,7 @@
         '<div class="bd-body">' + esc(d.body).replace(/\n/g, '<br>') + '</div>' +
         '<div class="bd-votes"><button type="button" data-k="up" class="up">👍 <b>' + d.up + '</b><span>추천하기</span></button><button type="button" data-k="down"><b>' + d.down + '</b><span>다른의견</span></button><button type="button" data-k="bought">🛒 <b>' + d.bought + '</b><span>질렀어요</span></button><button type="button" data-k="end" class="end">⛔<span>종료 신고</span></button></div>' +
         comments('deal', d.id) +
-        '<p class="bd-nav"><a href="' + location.pathname + '">목록 보기</a></p></article>' + side() + '</div>';
+        '<p class="bd-nav"><a href="' + BASE + '">목록 보기</a></p></article>' + side() + '</div>';
       root.querySelectorAll('.bd-votes button').forEach(function (b) {
         b.onclick = function () {
           need('추천·신고는 로그인 후 1인 1회예요').then(function (u) {
@@ -188,7 +191,7 @@
     rpc('view_listing', { p_id: +id }).catch(function () {});
     get('market_public?id=eq.' + (+id)).then(function (r) {
       var m = r && r[0];
-      if (!m) { root.innerHTML = '<p class="bd-empty">없거나 숨겨진 글이에요. <a href="' + location.pathname + '">목록으로</a></p>'; return; }
+      if (!m) { root.innerHTML = '<p class="bd-empty">없거나 숨겨진 글이에요. <a href="' + BASE + '">목록으로</a></p>'; return; }
       document.title = m.title + ' - 장터 | 내시간에';
       root.innerHTML = '<div class="bd-wrap"><article class="bd-card bd-view"><div class="bd-vh"><span class="bd-st ' + (m.status === '거래완료' ? 'end' : '') + '">' + esc(m.status) + '</span><h1>' + esc(m.title) + '</h1></div>' +
         '<p class="bd-meta">' + lvl(m.level) + ' <b>' + esc(m.nickname) + '</b> · ' + esc(m.region || '지역 미정') + ' · ' + new Date(m.created_at).toLocaleString('ko-KR') + ' · 조회 ' + (m.views + 1) + '</p>' +
@@ -197,7 +200,7 @@
         '<div class="bd-body">' + esc(m.body).replace(/\n/g, '<br>') + '</div>' +
         '<p class="bd-warn">⚠ 선입금 요구·외부 메신저 유도는 사기일 수 있어요. 거래 전 <a href="https://search.naver.com/search.naver?query=%EC%9D%B8%ED%84%B0%EB%84%B7+%EC%82%AC%EA%B8%B0+%EC%9D%98%EC%8B%AC+%EC%A0%84%ED%99%94%C2%B7%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8+%EC%A1%B0%ED%9A%8C" target="_blank" rel="noopener">경찰청 \'인터넷 사기 의심 전화·계좌번호 조회\'</a>를 꼭 해 주세요. 내시간에는 통신판매중개자로 거래 당사자가 아니에요.</p>' +
         (m.mine ? '<div class="bd-row"><b>내 글:</b>' + ['판매중', '예약중', '거래완료'].map(function (s) { return '<button type="button" class="bd-btn" data-s="' + s + '">' + s + '</button>'; }).join('') + '</div>' : '<div class="bd-row"><button type="button" class="bd-btn" id="bd-rep">🚩 신고</button></div>') +
-        comments('market', m.id) + '<p class="bd-nav"><a href="' + location.pathname + '">목록 보기</a></p></article>' + side() + '</div>';
+        comments('market', m.id) + '<p class="bd-nav"><a href="' + BASE + '">목록 보기</a></p></article>' + side() + '</div>';
       root.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { rpc('set_listing_status', { p_id: m.id, p_status: b.getAttribute('data-s') }).then(function () { marketView(id); }).catch(function (e) { toast(e.message); }); }; });
       var rp = document.getElementById('bd-rep');
       if (rp) rp.onclick = function () { need('신고는 로그인 후 할 수 있어요').then(function (u) { if (u && confirm('이 글을 신고할까요? 3번 쌓이면 숨겨져요.')) rpc('report_listing', { p_id: m.id }).then(function () { toast('신고했어요'); }); }); };
@@ -261,8 +264,8 @@
   // ── 시작 ─────────────────────────────────────────────
   function go() {
     if (!N.auth) return setTimeout(go, 50);
-    if (KIND === 'deal') { Q.get('id') ? dealView(Q.get('id')) : Q.get('w') ? N.me.then(function (u) { u ? dealWrite() : (dealList(), need('특가를 제보하려면 로그인해 주세요')); }) : dealList(); }
-    else if (KIND === 'market') { Q.get('id') ? marketView(Q.get('id')) : Q.get('w') ? N.me.then(function (u) { u ? marketWrite() : (marketList(), need('장터에 팔려면 로그인해 주세요')); }) : marketList(); }
+    if (KIND === 'deal') { PID ? dealView(PID) : Q.get('w') ? N.me.then(function (u) { u ? dealWrite() : (dealList(), need('특가를 제보하려면 로그인해 주세요')); }) : dealList(); }
+    else if (KIND === 'market') { PID ? marketView(PID) : Q.get('w') ? N.me.then(function (u) { u ? marketWrite() : (marketList(), need('장터에 팔려면 로그인해 주세요')); }) : marketList(); }
     else if (KIND === 'free') freeList();
   }
   go();
