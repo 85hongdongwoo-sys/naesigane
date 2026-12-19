@@ -722,22 +722,61 @@ def build_deals(H):
                   + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>진만수 카톡핫딜방 무료 입장 →</span></a>' if room else '')
                   + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
                   + '</section>')
-    body = (f'<div class="dl mhub">{hero}'
-            + today_html + board + deliver
-            + f'<section class="card"><h2>평소보다 확실히 저렴할 때만 골라 드려요</h2><p>생수·라면·물티슈·휴지처럼 매일 쓰는 물건 {len(cat)}가지를 1L당·1봉당 가격으로 바꿔 비교해요. 같은 상품의 지난 가격과 견줘서 평소보다 저렴한 것만 핫딜로 띄워요.</p></section>'
-            + (f'<div class="dl-stats"><div><b>{total:,}개</b><span>오늘 비교한 상품</span></div><div><b>{len(D.get("hub", [])) + len((D.get("gold") or {}).get("items", []))}개</b><span>오늘 특가·핫딜</span></div>'
-               f'<div><b>{len(cat)}가지</b><span>생필품 품목</span></div><div><b>{E(when)}</b><span>마지막 확인</span></div></div>' if live else
-               '<section class="card"><h2>첫 가격을 모으는 중이에요</h2><p>매일 새벽 가격을 모아요. 며칠 기록이 쌓이면 ‘평소보다 저렴한 상품’이 표시되기 시작해요. 그 사이에도 아래 품목 페이지에서 오늘 가격 순위를 볼 수 있어요.</p></section>')
-            + (('<section class="card"><h2>오늘 평소보다 저렴한 상품</h2><p class="sub">쿠팡 가격 기록 기준, 지난 2주 가격보다 15% 넘게 내렸거나 품목 평소 단위 가격보다 확실히 낮은 상품이에요.</p><div class="dl-grid">' + ''.join(hub_tiles) + '</div></section>') if hub_tiles else '')
-            + room_btn('hub')
-            + (f'<section class="card"><h2>쿠팡 카테고리 베스트</h2><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
+    # ---------- 새 메인 (2026-12 시안: 다나와·트립닷컴·폴센트 구성) ----------
+    _pu = lambda pid: url_path('상품', str(pid))
+    _unit = {'생수': '1L', '탄산수': '1L', '라면': '1개', '컵라면': '1개'}
+    per1 = []
+    for slug, C in (D.get('cats') or {}).items():
+        if slug in _unit:
+            its = sorted([x for x in C.get('items', []) if x.get('up') and x.get('id')], key=lambda x: x['up'])
+            if its:
+                per1.append((slug, its[0]))
+    def nh_card(x, badge, note):
+        return (f'<a class="nhc" href="{E(_pu(x["id"]))}"><span class="im">' + (f'<img src="{E(x["i"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
+                + f'<em>{E(badge)}</em></span><span class="nt">{E(note)}</span><span class="nm">{E(x["n"])}</span><b>{won(x["p"])}</b></a>')
+    per_html = ''.join(nh_card(x, f'{sl} 1위', f'{_unit[sl]}당 {uwon(x["up"])}') for sl, x in per1)
+    _qk = [('계란 한 판', url_path('카테고리', '식품')), ('설 차례상 비용', url_path('설-차례상-비용')), ('생수 1L당', url_path('생필품')), ('기저귀', url_path('카테고리', '출산-유아')),
+           ('라면', url_path('카테고리', '식품')), ('아마존 면세', url_path('아마존')), ('보일러 고장', url_path('우리동네'))]
+    nh_search = ('<section class="nhs"><form class="nhq" role="search" onsubmit="return false"><label class="sr" for="nhq">무엇을 사려고요?</label>'
+                 '<input id="nhq" type="search" placeholder="무엇을 사려고요? 생수, 라면, 기저귀, 물티슈…" autocomplete="off">'
+                 '<button type="submit">확인</button></form><div class="nhr" id="nhr" hidden></div>'
+                 '<div class="nhk"><b>많이 찾는</b>' + ''.join(f'<a href="{E(u)}">{E(k)}</a>' for k, u in _qk) + f'<span>{E(when)} 기준</span></div></section>')
+    nh_hero = ('<section class="nhh"><div class="nht"><span class="nhb">설 시즌</span><h1>사기 전에 10초,<br>지금 사도 되는지 확인하세요</h1>'
+               '<p>쿠팡·토스 가격을 매일 기록해서 1개당 진짜 가격과 평소보다 싼지 알려 드려요. 올해 설 차례상은 얼마 들까요?</p>'
+               f'<a class="nhgo" href="{E(url_path("설-차례상-비용"))}">설 차례상 비용 보기</a></div>'
+               '<figure class="nhv"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 콩떡이"></video>'
+               '<figcaption>득템할배 진만수가 매일 가격을 봐요</figcaption></figure></section>')
+    nh_promo = ('<section class="nhp">'
+                f'<a href="#toss" class="r"><span>⏰ 토스 선착순 · 골드박스</span><b>오늘 밤 12시 마감 특가</b><i>아래 오늘 특가에서 보기</i></a>'
+                f'<a href="{E(url_path("카테고리"))}"><span>🏆 카테고리별 상품</span><b>많이 팔리는 순위 {sum(len(B.get("items", [])) for B in ((D.get("best") or {}).get("cats") or {}).values()):,}개</b><i>식품·생활·가전·반려동물</i></a>'
+                + (f'<a href="{E(room)}" target="_blank" rel="noopener" class="k"><span>💬 진만수 카톡핫딜방</span><b>-50% 이상만 하루 3번</b><i>무료 입장</i></a>' if room else '')
+                + '</section>')
+    nh_town = ('<section class="card"><div class="nhh2"><h2>📞 우리동네 업체 바로 전화</h2><a href="' + E(url_path('우리동네')) + '">전체 보기 ›</a></div>'
+               '<p class="sub">전화번호 모은 업체 3만 곳 넘게 · 공공데이터 기준</p><div class="nhtw">'
+               + ''.join(f'<a href="{E(url_path("우리동네"))}"><i>{ic}</i>{nm}</a>' for ic, nm in [('♨', '보일러'), ('❄', '수도 동파'), ('⤓', '하수구'), ('🔑', '열쇠'), ('🚗', '자동차 정비'), ('💊', '약국'), ('🩺', '병원'), ('🍗', '음식점')])
+               + '</div></section>')
+    nh_trust = ('<section class="nhtr">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in [
+                ('⚖ 근거를 보여 줘요', '매일 모은 가격 기록과 1개당 가격으로 판단하고, 확인한 시각을 적어요'),
+                ('🧾 광고가 아닌 가격순', '순서는 가격과 판매 순위로 정해요. 수수료는 받지만 순서를 바꾸지 않아요'),
+                ('🔗 같은 가격', '쿠팡·토스 같은 상품 페이지로 연결돼요. 여기서 사도 내는 값은 같아요')]) + '</section>')
+    body = (f'<div class="dl mhub nhub">{nh_hero}{nh_search}{nh_promo}'
+            + today_html
+            + (f'<section class="card"><div class="nhh2"><h2>1개당 얼마? 오늘 단가 1위</h2><a href="{E(url_path("생필품"))}">품목 전체 ›</a></div><p class="sub">용량·개수로 나눈 진짜 가격이에요. 누르면 가격 기록과 비슷한 상품을 볼 수 있어요.</p><div class="nhg">{per_html}</div></section>' if per_html else '')
+            + (f'<section class="card"><div class="nhh2"><h2>쿠팡 카테고리 베스트</h2><a href="{E(url_path("카테고리"))}">카테고리 전체 ›</a></div><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
             + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
-            + '<section class="card"><h2>곧 열려요</h2><p>💄 올리브영 뷰티 특가도 준비하고 있어요. 열리면 진만수 카톡핫딜방에서 먼저 알려 드려요.</p></section>'
+            + nh_town + nh_trust + room_btn('hub')
             + H['faq_html'](HUB_FAQ)
             + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
+    # 메인 검색용 목록 (상품 페이지 + 주요 페이지)
+    _idx = [[x['n'], _pu(x['id']), int(x['p'])] for x in {**{y['id']: y for C in (D.get('cats') or {}).values() for y in C.get('items', []) if y.get('id')},
+                                                          **{y['id']: y for B in ((D.get('best') or {}).get('cats') or {}).values() for y in B.get('items', []) if y.get('id')},
+                                                          **{y['id']: y for y in (D.get('gold') or {}).get('items', []) if y.get('id')}}.values() if x.get('p')]
+    _idx += [[n, u, 0] for n, u in [('설 차례상 비용', url_path('설-차례상-비용')), ('카테고리별 상품', url_path('카테고리')), ('생필품 최저가 1개당 가격', url_path('생필품')),
+                                    ('아마존 직구 면세', url_path('아마존')), ('알리 최저가', url_path('알리')), ('여행지 추천', url_path('여행')), ('우리동네 업체 전화', url_path('우리동네'))]]
+    write(url_path('nh-index'), json.dumps(_idx, ensure_ascii=False, separators=(',', ':')))
     write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
                     f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 저렴한 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
-                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS + HUBCSS, scripts=JS))
+                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS + HUBCSS + NHCSS, scripts=JS + NHJS))
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
     kp = url_path(_ap) if _ap else None
@@ -1409,6 +1448,45 @@ ABROAD = [
      ]},
 ]
 
+
+NHCSS = ('<style>main:has(.nhub){max-width:1080px}'
+         '.nhub .nhh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center;border-radius:22px;padding:26px 28px 60px;color:#fff;'
+         'background:linear-gradient(120deg,#2A2F6B 0%,#4A4FC0 58%,#7A6AD8 100%);margin:0 0 0}'
+         '.nhub .nhb{display:inline-block;font-size:13px;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:999px}'
+         '.nhub .nhh h1{font-size:34px;line-height:1.25;margin:10px 0 8px;color:#fff;word-break:keep-all}.nhub .nhh p{margin:0 0 14px;color:#E6E8FF;line-height:1.6}'
+         '.nhub .nhgo{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:9px;background:rgba(255,255,255,.92);color:#1B1F4B;font-weight:700;font-size:14px;text-decoration:none}'
+         '.nhub .nhv{margin:0;text-align:center}.nhub .nhv video{width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;margin:0 auto}'
+         '.nhub .nhv figcaption{font-size:12px;color:#DDE0FF;margin-top:6px}'
+         '.nhub .nhs{position:relative;margin:-40px 18px 16px;background:#fff;border:1px solid #D6D9EE;border-radius:16px;padding:12px 14px;box-shadow:0 10px 28px rgba(27,31,75,.12)}'
+         '.nhub .nhq{display:flex;border:2px solid #C9CCF2;border-radius:12px;overflow:hidden}.nhub .nhq input{flex:1;min-width:0;border:0;height:46px;padding:0 14px;font:inherit;font-size:16px;outline:none}'
+         '.nhub .nhq button{border:0;border-left:1px solid #D6D9EE;background:#EEF0FA;color:#3B3FB6;font:inherit;font-weight:700;padding:0 18px}'
+         '.nhub .nhr{margin-top:6px;border:1px solid #EEF0FA;border-radius:10px;max-height:320px;overflow:auto}.nhub .nhr a{display:flex;gap:10px;justify-content:space-between;padding:9px 12px;border-top:1px solid #F5F6FC;color:#1B1F4B;text-decoration:none;font-size:14px}'
+         '.nhub .nhr a:hover{background:#F5F6FC}.nhub .nhr a b{white-space:nowrap}.nhub .nhr .no{padding:10px 12px;color:#5B5F86;font-size:13px}'
+         '.nhub .nhk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px}.nhub .nhk b{color:#B3261E}.nhub .nhk a{padding:4px 10px;border-radius:999px;background:#EEF0FA;color:#1B1F4B;text-decoration:none}'
+         '.nhub .nhk span{margin-left:auto;color:#5B5F86}'
+         '.nhub .nhp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.nhub .nhp a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;border:1px solid #D6D9EE;background:#fff;color:#1B1F4B;text-decoration:none}'
+         '.nhub .nhp a span{font-size:12px;color:#5B5F86}.nhub .nhp a b{font-size:17px}.nhub .nhp a i{font-style:normal;font-size:13px;color:#3B3FB6}'
+         '.nhub .nhp a.r{border-color:#F3C5C5;background:#FFF7F7}.nhub .nhp a.r b{color:#B3261E}.nhub .nhp a.k{border-color:#F2E27A;background:#FFFBE0}'
+         '.nhub .nhh2{display:flex;align-items:baseline;gap:10px}.nhub .nhh2 h2{margin:0}.nhub .nhh2 a{margin-left:auto;font-size:14px;color:#3B3FB6;text-decoration:none}'
+         '.nhub .nhg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.nhub .nhc{display:flex;flex-direction:column;gap:3px;color:#1B1F4B;text-decoration:none;min-width:0}'
+         '.nhub .nhc .im{position:relative;aspect-ratio:1;border:1px solid #EEF0FA;border-radius:12px;overflow:hidden;background:#fff}.nhub .nhc img{width:100%;height:100%;object-fit:contain}'
+         '.nhub .nhc em{position:absolute;left:6px;top:6px;font-style:normal;background:#E3F4EA;color:#13693F;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}'
+         '.nhub .nhc .nt{font-size:12px;color:#13693F;font-weight:700}.nhub .nhc .nm{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}'
+         '.nhub .nhtw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.nhub .nhtw a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:12px;background:#F5F6FC;color:#1B1F4B;text-decoration:none;font-size:13px}'
+         '.nhub .nhtw i{font-style:normal;font-size:20px}'
+         '.nhub .nhtr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.nhub .nhtr div{background:#fff;border:1px solid #D6D9EE;border-radius:14px;padding:12px 14px}'
+         '.nhub .nhtr b{display:block}.nhub .nhtr span{font-size:13px;color:#5B5F86}'
+         '.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+         '@media (max-width:720px){.nhub .nhh{grid-template-columns:1fr;padding:20px 18px 54px;border-radius:0 0 18px 18px}.nhub .nhh h1{font-size:25px}'
+         '.nhub .nhv{display:none}.nhub .nhs{margin:-36px 8px 14px;padding:10px}.nhub .nhk span{display:none}'
+         '.nhub .nhp{grid-template-columns:1fr;gap:8px}.nhub .nhg{grid-template-columns:repeat(2,minmax(0,1fr))}'
+         '.nhub .nhtw{grid-template-columns:repeat(4,minmax(0,1fr))}.nhub .nhtr{grid-template-columns:1fr}}'
+         '</style>')
+NHJS = """<script>(function(){var q=document.getElementById('nhq'),r=document.getElementById('nhr');if(!q)return;var D=null,t;
+function load(cb){if(D)return cb();fetch('/nh-index/').then(function(x){return x.json()}).then(function(j){D=j;cb()}).catch(function(){D=[];cb()})}
+function show(){var v=q.value.trim().toLowerCase();if(!v){r.hidden=true;return}load(function(){var w=v.split(/\\s+/),out=[];for(var i=0;i<D.length&&out.length<12;i++){var n=D[i][0].toLowerCase();if(w.every(function(k){return n.indexOf(k)>-1}))out.push(D[i])}
+r.innerHTML=out.length?out.map(function(d){return '<a href="'+d[1]+'"><span>'+d[0].replace(/[<>&]/g,'')+'</span>'+(d[2]?'<b>'+d[2].toLocaleString()+'원</b>':'')+'</a>'}).join(''):'<div class="no">아직 이 상품은 없어요. 카테고리별 상품에서 찾아보세요.</div>';r.hidden=false})}
+q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(show,150)});q.form.addEventListener('submit',function(){show();var a=r.querySelector('a');if(a)location.href=a.getAttribute('href')});})();</script>"""
 
 # ==================================================================== 상품 상세 페이지
 PD_UNIT = {'생수': ('1L', 'L'), '탄산수': ('1L', 'L'), '라면': ('1개', '개'), '컵라면': ('1개', '개'), '참치캔': ('100g', 'g'),
