@@ -472,3 +472,25 @@ main b,main strong{color:#1B1F4B}
 #fixpage .infocard,#shop .catpanel,#shop .pnote{border-color:#D6D9EE}
 .warn{background:#FFF5F5;border:1px solid #F5C9C9;color:#7A1F1F}
 .hot{background:#FFFFFF;border:1px solid #D6D9EE;color:#1B1F4B}
+/* 회원 로그인 */
+.me{position:relative;display:flex;align-items:center}
+.me-in{min-height:34px;padding:0 13px;border:1px solid #D5D8EE;border-radius:999px;background:#F4F5FC;color:#3A3F73;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.me-in:hover{background:#ECEEFA}
+.me-on{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px 0 4px;border:1px solid #E1E3F2;border-radius:999px;background:#fff;color:#2B2F55;font:inherit;font-size:13px;font-weight:600;cursor:pointer;max-width:150px}
+.me-on img,.me-av{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.me-av{display:grid;place-items:center;background:#E6E8F8;color:#4B4F8A;font-size:12px}
+.me-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:150px;padding:12px;border:1px solid #E1E3F2;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(40,44,90,.12);display:grid;gap:8px;font-size:13px}
+.me-menu b{font-weight:600;color:#2B2F55}
+.me-out{padding:8px;border:1px solid #E1E3F2;border-radius:8px;background:#F7F8FC;color:#4B4F6E;font:inherit;font-size:13px;cursor:pointer}
+#login-sheet{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+#login-sheet[hidden]{display:none}
+.ls-bg{position:absolute;inset:0;background:rgba(20,22,45,.45)}
+.ls-box{position:relative;width:min(360px,calc(100% - 32px));padding:26px 22px 20px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(20,22,45,.25)}
+.ls-box h2{margin:0 0 6px;font-size:20px;font-weight:700;color:#1E2150}
+.ls-why{margin:0 0 10px;color:#4B4F6E;font-size:14px}
+.ls-list{margin:0 0 18px;padding-left:18px;color:#3A3F5E;font-size:14px;line-height:1.75}
+.ls-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:#FEE500;color:#191919;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ls-note{margin:10px 0 0;color:#6B6F8A;font-size:12px;text-align:center}
+.ls-x{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;background:none;color:#6B6F8A;font-size:24px;cursor:pointer}
+@media(max-width:600px){.me-nm{display:none}.me-on{padding:0 4px}.me-in{padding:0 11px}}

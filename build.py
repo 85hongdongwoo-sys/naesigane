@@ -198,7 +198,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a><div id="me" class="me"></div></div></div></header>
 <main>
 {crumb_html}
 {body}
@@ -211,6 +211,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 </footer>
 <script>window.NSG={{kakao:{json.dumps(CFG.get('kakao_js_key') or '')},api:{json.dumps(CFG.get('supabase_url') or '')},key:{json.dumps(CFG.get('supabase_anon_key') or '')},regions:{json.dumps(sorted(RELEASED) if path.startswith(url_path('요청')) else [], ensure_ascii=False)},sms:{'true' if CFG.get('sms_enabled') else 'false'},reqLive:{'true' if CFG.get('requests_live') else 'false'}}};
 window.NSG.call=function(fn,args){{return fetch(NSG.api+'/rest/v1/rpc/'+fn,{{method:'POST',headers:Object.assign({{'apikey':NSG.key,'Content-Type':'application/json'}},/^eyJ/.test(NSG.key)?{{'Authorization':'Bearer '+NSG.key}}:{{}}),body:JSON.stringify(args)}}).then(function(r){{return r.json().then(function(j){{if(!r.ok)throw new Error((j&&j.message)||'잠시 뒤 다시 해 주세요');return j}})}})}};</script>
+<script src="/auth.js?v={V('auth.js')}" defer></script>
 <script src="/app.js?v={V('app.js')}" defer></script>
 <script src="/tools.js?v={V('tools.js')}" defer></script>
 {scripts}
