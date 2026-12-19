@@ -147,7 +147,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>__MLABEL__
 <div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div><div class="nums st">__NUMS__</div>
-<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 카톡 핫딜방은 프로필 링크</div></div>
+<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 내시간에 핫딜방은 프로필 링크</div></div>
 <div class="chip" id="chip">⏰ __CDATE__ 밤 12시 마감<b id="tm" style="display:none">--:--:--</b></div>
 <div class="bot">__BOT__</div>
 <script>
@@ -186,8 +186,8 @@ for k, it in enumerate(items):
 <div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
 if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
     html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">왼쪽 아래<br>프로필 사진 누르면</div>')
-    html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 카톡 핫딜방은 프로필 링크</div>',
-                        '<div class="kw">카톡 핫딜방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
+    html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 내시간에 핫딜방은 프로필 링크</div>',
+                        '<div class="kw">내시간에 핫딜방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
     cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>프로필 사진</em> 누르면 링크 👆</div>') for c in cards]
     # 쇼츠 화면 왼쪽 아래 프로필 사진(할배 얼굴)을 가리키는 움직이는 화살표 — 아래쪽 25%는 유튜브 글자에 가려서 그 바로 위에
     html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px;background:#FEE500;color:#191600}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
@@ -269,7 +269,7 @@ caption = ((f'(광고) 👀 {h1} {h2}\n' + '') + f'📅 {DATE} {SRC} · 오늘 �
            f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
            f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'
            + '\n'.join(_ln) + '\n\n'
-           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 카톡 핫딜방 무료 입장\n\n'
+           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 내시간에 핫딜방 무료 입장\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
               else '#쿠팡추천템 #살림템 #생활꿀템 #꿀템추천 #쿠팡 #핫딜 #쿠팡골드박스 #득템'))

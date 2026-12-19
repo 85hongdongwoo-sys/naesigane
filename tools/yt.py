@@ -55,10 +55,10 @@ def main():
     _d = meta.get('date', '')[5:].replace('-', '/').lstrip('0')
     title = ((f'[{_d}] ' if _d else '') + title[:80] + ' #Shorts')[:100]
     import re as _re
-    desc = _re.sub(r'👇 댓글로 남겨 주세요 👇\n(👉[^\n]*\n)+\n?', '', (meta.get('caption') or '').replace('👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 카톡 핫딜방 링크를 DM으로 보내드려요\n', ''))
+    desc = _re.sub(r'👇 댓글로 남겨 주세요 👇\n(👉[^\n]*\n)+\n?', '', (meta.get('caption') or '').replace('👉 댓글에 "내시간에" 남겨주시면 상품 링크랑 내시간에 핫딜방 링크를 DM으로 보내드려요\n', ''))
     desc = desc   # 유튜브는 'AI 사용' 체크로 대신
     links = ''.join(f"{k}번 {(_re.sub(r'[,(].*', '', i.get('n', '')).strip())[:24]} 👉 {i.get('l') or i.get('url')}\n" for k, i in enumerate(items, 1) if (i.get('l') or i.get('url')))
-    desc = ('🛒 왼쪽 아래 프로필 사진을 누르면 카톡 핫딜방과 오늘 특가 링크가 있어요 (광고)\n' + links + '\n💬 -50% 이상일 때만 알려 주는 카톡 핫딜방: https://open.kakao.com/o/grwpTR0i\n👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n\n' + desc)[:4900]
+    desc = ('🛒 왼쪽 아래 프로필 사진을 누르면 내시간에 핫딜방과 오늘 특가 링크가 있어요 (광고)\n' + links + '\n💬 -50% 이상일 때만 알려 주는 내시간에 핫딜방: https://open.kakao.com/o/grwpTR0i\n👉 오늘 특가 전체 보기: https://naesigane.co.kr/\n\n' + desc)[:4900]
     body = {'snippet': {'title': title, 'description': desc, 'categoryId': '26',
                         'tags': ['핫딜', '특가', '생필품', '오늘의특가', '선착순특가', '내시간에', 'Shorts'],
                         'defaultLanguage': 'ko'},

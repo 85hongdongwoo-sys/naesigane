@@ -48,52 +48,52 @@ def timeline(end_iso, label):
         chip = f'{d.month}.{d.day} {"월화수목금토일"[d.weekday()]}'
     except Exception:
         chip = ''
-    return (f'<div class="tl"><span class="dch">{E(chip)}</span><span style="font-weight:800;color:#4E5968">{E(label)}</span>'
+    return (f'<div class="tl"><span class="dch">{E(chip)}</span><span style="font-weight:700;color:#4E5968">{E(label)}</span>'
             f'<span class="big" data-end="{E(end_iso)}"></span></div>')
 
 
 OG = '<meta property="og:image" content="https://naesigane.co.kr/img/og-hotdeal.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
 
 HUBCSS = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 body:has(.mhub){background:#FFFFFF}
 .mhub{--pa:#FFFFFF;--ik:#1B1F4B;--cb:#3B3FB6;--ln:#D6D9EE;--rd:#D9302C;--mt:#5D6283;font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ik)}
-.mhub h2{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:-.3px}
+.mhub h2{font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;letter-spacing:-.3px}
 .mhub .card{background:#fff;border:1px solid var(--ln);box-shadow:none}
 .mh{display:grid;gap:36px;padding:8px 6px 30px;overflow-x:clip}
 @media(min-width:640px){.mh{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:32px}}
 .slip{position:relative;background:#fff;border:1px solid var(--ln);padding:34px 20px 50px;transform:rotate(-1.2deg);box-shadow:0 18px 40px -24px rgba(27,31,75,.45)}
 .slip .no{position:absolute;right:18px;top:6px;font-family:'Nanum Pen Script',cursive;color:var(--cb);font-size:22px}
-.slip h1{margin:0;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(28px,4.6vw,38px);line-height:1.15;letter-spacing:-1px;color:var(--ik)}
+.slip h1{margin:0;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4.6vw,38px);line-height:1.15;letter-spacing:-1px;color:var(--ik)}
 .slip .by{margin:6px 0 0;color:var(--mt);font-size:14.5px;line-height:1.5}
 .slip ul{list-style:none;margin:16px 0 10px;padding:0;border-top:2px solid var(--ik)}
 .slip li a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--ln);font-family:'Nanum Pen Script',cursive;color:var(--cb);font-size:clamp(22px,4.6vw,27px);line-height:1.15;text-decoration:none}
 .slip .sm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .slip .sp{white-space:nowrap}.slip .sp s{color:#9A9DBA;font-size:.72em}
 .slip .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mt);font-size:14.5px}
-.slip .tot b{font-family:'Black Han Sans',sans-serif;font-weight:400;color:var(--rd);font-size:clamp(24px,4.5vw,30px);white-space:nowrap}
-.slip .seal{position:absolute;right:10px;bottom:-34px;width:78px;height:78px;border:4px solid var(--rd);border-radius:50%;color:var(--rd);font-family:'Black Han Sans',sans-serif;font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);opacity:.85;background:rgba(255,255,255,.55);pointer-events:none}
+.slip .tot b{font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;color:var(--rd);font-size:clamp(24px,4.5vw,30px);white-space:nowrap}
+.slip .seal{position:absolute;right:10px;bottom:-34px;width:78px;height:78px;border:4px solid var(--rd);border-radius:50%;color:var(--rd);font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);opacity:.85;background:rgba(255,255,255,.55);pointer-events:none}
 .who{margin:0}
 .who video{display:block;width:100%;max-width:460px;margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#F3F3F3}
 .who figcaption{font-family:'Nanum Pen Script',cursive;font-size:23px;color:var(--cb);text-align:center;margin-top:6px}
 .who p{margin:2px auto 0;max-width:460px;color:var(--mt);font-size:15px;line-height:1.6;text-align:center}
 .mhub .dt .sq{border-radius:6px 6px 6px 22px;border-color:var(--ln)}
-.mhub .dt .pr{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:21px;color:var(--rd)}
+.mhub .dt .pr{font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;font-size:21px;color:var(--rd)}
 .mhub .dt .pr .pc{color:#fff;background:var(--ik);font-size:14px;padding:1px 7px;border-radius:0 6px 6px 0;vertical-align:3px}
 .mhub .dt .pr s{font-family:'Gowun Dodum',sans-serif}
-.dt .stp{position:absolute;right:8px;bottom:8px;z-index:2;width:52px;height:52px;border:2.5px solid #D9302C;border-radius:50%;color:#D9302C;font-family:'Black Han Sans',sans-serif;font-size:11.5px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.7)}
+.dt .stp{position:absolute;right:8px;bottom:8px;z-index:2;width:52px;height:52px;border:2.5px solid #D9302C;border-radius:50%;color:#D9302C;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-size:11.5px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.7)}
 .mb{margin:22px 0;background:#1B1F4B;color:#fff;border-radius:22px;padding:22px 18px}
 .mb h2{margin:0;color:#fff;font-size:26px}.mb>p{margin:2px 0 8px;color:#B9BCE0;font-size:14.5px}
 .mbg{display:grid;column-gap:42px}@media(min-width:760px){.mb{padding:28px 32px}.mbg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mbg a{display:flex;align-items:baseline;gap:8px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;min-width:0}
-.mbg b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;white-space:nowrap}
+.mbg b{font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
 .mbg i{flex:1 1 12px;min-width:12px;border-bottom:2px dotted rgba(255,255,255,.35);transform:translateY(-5px)}
 .mbg span{color:#C9CBEA;font-size:14px;text-align:right}
 .mbg a:hover b,.mbg a:focus-visible b{color:#FEE500}
 .dv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:22px 0;padding:18px;border:2px dashed #3B3FB6;border-radius:22px;background:#fff;color:#1B1F4B;text-decoration:none}
 .dv img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:60% 75%}
-.dv b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;line-height:1.3}
+.dv b{display:block;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.3}
 .dv span span{display:block;color:#5D6283;font-size:14.5px;margin-top:3px}
 .dv em{display:block;font-style:normal;font-family:'Nanum Pen Script',cursive;font-size:22px;color:#3B3FB6}
 .dv strong{grid-column:1/-1;background:#FEE500;color:#191600;border-radius:12px;padding:13px;text-align:center;font-size:15.5px}
@@ -103,15 +103,15 @@ body:has(.mhub){background:#FFFFFF}
 CSS = """<style>
 .dl{--ink:#191F28;--mut:#6B7684;--line:#E5E8EB;--soft:#FFFFFF;--blue:#3182F6;--vio:#6B5CFF;--hot:#F04452;--up:#F04452;--down:#3182F6}
 .dl-hero{margin-top:14px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#2B3A8C 0%,#5B4BD6 100%);color:#fff}
-.dl-hero .ey{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#C9D4FF}
-.dl-hero h1{margin:0;font-size:clamp(24px,5.4vw,32px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.dl-hero .ey{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#C9D4FF}
+.dl-hero h1{margin:0;font-size:clamp(24px,5.4vw,32px);line-height:1.3;font-weight:700;letter-spacing:-.02em}
 .dl-hero p{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#E4E8FF}
 .dl-stats{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:560px){.dl-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dl-stats div{padding:14px 10px;background:#fff;border-radius:16px;text-align:center;min-width:0}
-.dl-stats b{display:block;font-size:19px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.dl-stats b{display:block;font-size:19px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .dl-stats span{display:block;margin-top:2px;font-size:12.5px;color:var(--mut)}
-.dl h2{margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.4}
+.dl h2{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.4}
 .dl .sub{margin:0 0 12px;font-size:13.5px;color:var(--mut)}
 .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:560px){.dl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -120,17 +120,17 @@ CSS = """<style>
 .dt:hover .sq{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(25,31,40,.45)}
 .dt .sq img{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain;background:#fff}
 .dt .sq .dph{font-size:34px;color:#B0B8C1}
-.dt .bd{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:4px 9px;border-radius:999px;background:var(--hot);color:#fff;font-size:11.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt .bd{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:4px 9px;border-radius:999px;background:var(--hot);color:#fff;font-size:11.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dt .bd.blue{background:var(--vio)}
 .dt .bd.grey{background:#8B95A1}
-.dt .rk{position:absolute;right:8px;top:8px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgba(25,31,40,.85);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dt .rk{position:absolute;right:8px;top:8px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgba(25,31,40,.85);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .dt .nm{margin:9px 2px 0;font-size:13.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
-.dt .pr{margin:4px 2px 0;font-size:17px;font-weight:800}
+.dt .pr{margin:4px 2px 0;font-size:17px;font-weight:700}
 .dt .pr .pc{font-style:normal;color:var(--hot);margin-right:5px}
 .dt .cd{display:block;margin:3px 2px 0;font-size:13px}
 .tl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:2px 0 10px}
-.tl .dch{display:inline-block;background:#191F28;color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
-.tl .big{font-size:26px;font-weight:900;color:var(--hot);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.tl .dch{display:inline-block;background:#191F28;color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
+.tl .big{font-size:26px;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .tl .big small{font-size:14px;font-weight:700;color:#4E5968;margin-left:4px}
 .dt .pr s{display:inline-block;white-space:nowrap;margin-left:6px;font-size:12px;font-weight:500;color:var(--mut)}
 .dt .up{margin:1px 2px 0;font-size:12.5px;color:var(--vio);font-weight:700}
@@ -140,9 +140,9 @@ CSS = """<style>
 @media(min-width:560px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cat{aspect-ratio:1/1;border-radius:20px;background:#fff;border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);min-width:0;transition:transform .2s ease}
 .cat:hover{transform:translateY(-3px)}
-.cat b{font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.cat b{font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .cat span{font-size:12px;color:var(--mut);line-height:1.35}
-.cat .hn{color:var(--hot);font-weight:800}
+.cat .hn{color:var(--hot);font-weight:700}
 .cat:has(.cim){aspect-ratio:auto;justify-content:flex-start;gap:2px}
 .cat .cim{position:relative;flex:0 0 auto;height:clamp(56px,15vw,84px);margin:6px 0;display:flex;align-items:center;justify-content:center}
 .cat .cim .ce{font-size:clamp(28px,8vw,40px);line-height:1}
@@ -156,30 +156,30 @@ CSS = """<style>
 .rtab td.n{width:100%}
 .rtab td.n a{color:var(--ink);text-decoration:none;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rtab td.n small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
-.rtab td.p{text-align:right;white-space:nowrap;font-weight:800}
+.rtab td.p{text-align:right;white-space:nowrap;font-weight:700}
 .rtab td.p small{display:block;font-weight:700;color:var(--vio);font-size:12px}
 .rtab .th{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:contain;display:block}
-.chg{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:800}
+.chg{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700}
 .chg.up{background:#FFEDEF;color:var(--up)}.chg.down{background:#E8F3FF;color:var(--down)}
 .kbox{padding:16px;border-radius:18px;background:#FEE500;color:#191919}
 .kbox h2{color:#191919}
 .kbox textarea{width:100%;min-height:150px;margin-top:8px;padding:12px;border:0;border-radius:12px;font:inherit;font-size:13px;line-height:1.55;resize:vertical;background:#fff;color:#191F28}
-.kbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#191919;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
+.kbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#191919;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
 .kbtn.ghost{background:#fff;color:#191919}
-.cd{font-variant-numeric:tabular-nums;color:var(--hot);font-weight:800}
+.cd{font-variant-numeric:tabular-nums;color:var(--hot);font-weight:700}
 .kbar{position:fixed;left:50%;bottom:14px;z-index:30;transform:translateX(-50%);width:min(92vw,520px);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:999px;background:#FEE500;color:#191919;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);text-decoration:none}
-.kbar b{flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kbar span{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font-size:13px;font-weight:800}
+.kbar b{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar span{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font-size:13px;font-weight:700}
 .dl{padding-bottom:70px}
 .dl-note{margin-top:14px;font-size:12.5px;color:var(--mut);line-height:1.65}
 .tips li{margin:6px 0}
 .fb{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
 @media(min-width:760px){.fb{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
 .fb-main{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#3B49DF 0%,#5B4BD6 55%,#7A5CFF 100%);color:#fff;min-height:300px;padding:26px 22px 22px;display:flex;flex-direction:column;justify-content:space-between}
-.fb-main .chip{align-self:flex-start;color:#fff;padding:5px 11px;border-radius:999px;background:rgba(15,20,60,.55);font-size:12px;font-weight:800}
+.fb-main .chip{align-self:flex-start;color:#fff;padding:5px 11px;border-radius:999px;background:rgba(15,20,60,.55);font-size:12px;font-weight:700}
 .fb-main .txt{position:relative;z-index:2;max-width:54%}
 .fb-main .txt p{margin:0 0 6px;font-size:clamp(15px,3.6vw,21px);font-weight:600;opacity:.92}
-.fb-main .txt h1{margin:0;color:#fff;font-size:clamp(24px,6vw,34px);line-height:1.22;font-weight:900;letter-spacing:-.03em}
+.fb-main .txt h1{margin:0;color:#fff;font-size:clamp(24px,6vw,34px);line-height:1.22;font-weight:700;letter-spacing:-.03em}
 .fb-main .txt small{display:block;margin-top:10px;font-size:clamp(12px,2.8vw,14.5px);opacity:.88;line-height:1.5}
 .fb-main .icon{position:relative;z-index:2;width:58px;height:58px;border-radius:16px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);border:3px solid #fff;background:#fff}
 .fb-phone{position:absolute;right:-6%;top:78px;width:46%;max-width:290px;aspect-ratio:9/17;border-radius:36px;background:#111;padding:9px;box-shadow:0 24px 50px -18px rgba(10,10,40,.7)}
@@ -187,25 +187,25 @@ CSS = """<style>
 @media(min-width:760px){.fb-phone{right:5%;width:40%}}
 .fb-scr{width:100%;height:100%;border-radius:28px;background:#F4F5FA;overflow:hidden;color:#191F28;display:flex;flex-direction:column}
 .fb-notch{width:36%;height:16px;margin:6px auto 4px;border-radius:999px;background:#111}
-.fb-hd{display:flex;align-items:center;gap:6px;padding:4px 12px 8px;font-size:12px;font-weight:900;color:#3B49DF}
+.fb-hd{display:flex;align-items:center;gap:6px;padding:4px 12px 8px;font-size:12px;font-weight:700;color:#3B49DF}
 .fb-hd img{width:16px;height:16px;border-radius:4px}
 .fb-row{margin:0 8px 7px;padding:8px 9px;border-radius:12px;background:#fff;display:flex;gap:7px;align-items:center;min-width:0}
 .fb-row i{flex:0 0 26px;height:26px;border-radius:8px;background:#EEF0FF;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
 .fb-row span{min-width:0;display:flex;flex-direction:column}
 .fb-row b{font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fb-row em{font-style:normal;font-size:10px;font-weight:800;color:#F04452}
-.fb-stamp{position:absolute;right:14px;top:12px;z-index:3;width:80px;height:80px;border-radius:50%;border:3px solid #fff;color:#fff;background:#F04452;box-shadow:0 10px 24px -6px rgba(120,0,20,.55);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:900;line-height:1.15;letter-spacing:-.03em;transform:rotate(-12deg)}
+.fb-row em{font-style:normal;font-size:10px;font-weight:700;color:#F04452}
+.fb-stamp{position:absolute;right:14px;top:12px;z-index:3;width:80px;height:80px;border-radius:50%;border:3px solid #fff;color:#fff;background:#F04452;box-shadow:0 10px 24px -6px rgba(120,0,20,.55);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;line-height:1.15;letter-spacing:-.03em;transform:rotate(-12deg)}
 @media(min-width:560px){.fb-stamp{right:3%;top:12px;width:88px;height:88px;font-size:17px}}
 .fb-side{display:flex;flex-direction:column;gap:10px}
 .fb-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid #E5E8EB;text-decoration:none;color:#191F28;min-width:0}
 .fb-card .ic{flex:0 0 52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px}
-.fb-card b{display:block;font-size:15px;font-weight:800;color:#191F28}
+.fb-card b{display:block;font-size:15px;font-weight:700;color:#191F28}
 .fb-card span{display:block;font-size:12.5px;color:#6B7684;line-height:1.4}
 .fb-dark{padding:16px;border-radius:18px;background:linear-gradient(135deg,#141A3A,#2E2A6B);color:#fff;text-decoration:none;display:block}
-.fb-dark small{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:800}
-.fb-dark b{display:block;color:#fff;margin-top:8px;font-size:17px;line-height:1.35;font-weight:900}
+.fb-dark small{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:700}
+.fb-dark b{display:block;color:#fff;margin-top:8px;font-size:17px;line-height:1.35;font-weight:700}
 .fb-dark b em{font-style:normal;color:#FEE500}
-.fb-dark span{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:999px;background:#fff;color:#191F28;font-size:12.5px;font-weight:800}
+.fb-dark span{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:999px;background:#fff;color:#191F28;font-size:12.5px;font-weight:700}
 @media(min-width:560px){.fb-main .txt h1{font-size:28px}}
 .fb-cap{margin:8px 4px 0;font-size:12.5px;color:#6B7684;font-weight:600}
 .th2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -270,7 +270,7 @@ JS = """<script>
       o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
       o.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(27,31,75,.45);display:flex;align-items:center;justify-content:center;padding:20px';
       o.innerHTML='<div style="background:#fff;border-radius:22px;max-width:420px;width:100%;padding:24px 22px;font-family:Gowun Dodum,sans-serif;color:#1B1F4B">'
-        +'<b style="display:block;font-family:Black Han Sans,sans-serif;font-weight:400;font-size:24px;margin-bottom:8px">토스 특가는 휴대폰에서 사요</b>'
+        +'<b style="display:block;font-family:Pretendard Variable,Pretendard,Noto Sans KR,system-ui,sans-serif;font-weight:400;font-size:24px;margin-bottom:8px">토스 특가는 휴대폰에서 사요</b>'
         +'<p style="margin:0 0 14px;line-height:1.6">토스 선착순 특가는 <b>토스 앱에서만 결제</b>돼요. 다음 화면에 나오는 <b>QR코드를 휴대폰 카메라로 찍으면</b> 토스 앱에서 바로 열려요. 휴대폰으로 이 사이트에 들어와 누르면 QR 없이 바로 열려요.</p>'
         +'<a id="tossgo" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#3B3FB6;color:#fff;border-radius:14px;padding:14px;font-weight:700;text-decoration:none">QR 화면 열기</a>'
         +'<button type="button" id="tossx" style="display:block;width:100%;margin-top:8px;background:#fff;border:1px solid #D6D9EE;border-radius:14px;padding:12px;font-size:15px;color:#1B1F4B;cursor:pointer">닫기</button></div>';
@@ -394,13 +394,13 @@ def build_deals(H):
         if not room:
             return ''
         msg = ('<b>한국 먹거리·생활용품만</b>, <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
-        return (f'<section class="card kbox"><h2>카톡 핫딜방</h2><p>{msg}</p>'
-                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a>'
+        return (f'<section class="card kbox"><h2>내시간에 핫딜방</h2><p>{msg}</p>'
+                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">내시간에 핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
                 '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
                 '<a href="https://www.threads.com/@naesigane" target="_blank" rel="noopener">스레드</a> · '
                 '<a href="https://www.youtube.com/@naesigane" target="_blank" rel="noopener">유튜브</a></p></section>'
-                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 카톡 핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat', 'abroad') else ''))
+                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 내시간에 핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat', 'abroad') else ''))
 
     def toss_tiles():
         out = []
@@ -446,7 +446,7 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b><em>-50% 이상일 때만</em><br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>내시간에 핫딜방</small><b><em>-50% 이상일 때만</em><br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
@@ -576,7 +576,7 @@ def build_deals(H):
     for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
         if cid not in ('1012', '1014', '1013', '1011'):
             continue
-        best_html += (f'<h3 class="sub" style="margin:14px 0 8px;font-size:15px;color:#191F28;font-weight:800">{E(B["name"])} 많이 팔리는 TOP 6</h3><div class="dl-grid">'
+        best_html += (f'<h3 class="sub" style="margin:14px 0 8px;font-size:15px;color:#191F28;font-weight:700">{E(B["name"])} 많이 팔리는 TOP 6</h3><div class="dl-grid">'
                       + ''.join(tile(x['n'], x['l'], x['p'], None, None, '', f'{k}위', 'grey', x.get('m', '쿠팡'), x.get('i', ''), rank=None) for k, x in enumerate(B['items'][:6], 1)) + '</div>')
     # 카톡방용 글 — 평소(정가)보다 50% 이상 저렴한 것만
     def _off(price, ref):
@@ -697,7 +697,7 @@ def build_deals(H):
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
              + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
     deliver = (f'<a class="dv" href="{E(room)}" target="_blank" rel="noopener"><img src="/v/hero.jpg" alt="" loading="lazy"><span><b>-50% 이상일 때만 카톡으로 배달해 드려요</b>'
-               '<span>하루 세 번, 낮 12시·저녁 8시·밤 10시. 철가방 대신 카톡방으로.</span></span><strong>카톡 핫딜방 무료 입장</strong></a>') if room else ''
+               '<span>하루 세 번, 낮 12시·저녁 8시·밤 10시. 철가방 대신 카톡방으로.</span></span><strong>내시간에 핫딜방 무료 입장</strong></a>') if room else ''
     missed.sort(key=lambda z: -z[0])
     _end = toss_end or gold_end
     chips = ''.join(f'<button type="button" class="tf{" on" if i == 0 else ""}" data-f="{f}">{n}</button>' for i, (f, n) in enumerate(
@@ -711,7 +711,7 @@ def build_deals(H):
                      '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 -50% 이상인 것만 카톡방에 먼저 올려 드려요.</span></div>')
                   + (('<div class="tmiss"><b>어제 놓친 특가 ' + str(len(missed)) + '개</b><span>'
                       + ' · '.join(f'{E(t.get("name", "").split(",")[0][:16])} {o}%' for o, t in missed[:4]) + ' (마감)</span></div>') if missed else '')
-                  + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>카톡 핫딜방 무료 입장 →</span></a>' if room else '')
+                  + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>내시간에 핫딜방 무료 입장 →</span></a>' if room else '')
                   + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
                   + '</section>')
     # ---------- 새 메인 (2026-12 시안: 다나와·트립닷컴·폴센트 구성) ----------
@@ -740,7 +740,7 @@ def build_deals(H):
     nh_promo = ('<section class="nhp">'
                 f'<a href="#toss" class="r"><span>⏰ 토스 선착순 · 골드박스</span><b>오늘 밤 12시 마감 특가</b><i>아래 오늘 특가에서 보기</i></a>'
                 f'<a href="{E(url_path("카테고리"))}"><span>🏆 카테고리별 상품</span><b>많이 팔리는 순위 {sum(len(B.get("items", [])) for B in ((D.get("best") or {}).get("cats") or {}).values()):,}개</b><i>식품·생활·가전·반려동물</i></a>'
-                + (f'<a href="{E(room)}" target="_blank" rel="noopener" class="k"><span>💬 카톡 핫딜방</span><b>-50% 이상만 하루 3번</b><i>무료 입장</i></a>' if room else '')
+                + (f'<a href="{E(room)}" target="_blank" rel="noopener" class="k"><span>💬 내시간에 핫딜방</span><b>-50% 이상만 하루 3번</b><i>무료 입장</i></a>' if room else '')
                 + '</section>')
     nh_town = ('<section class="card"><div class="nhh2"><h2>📞 우리동네 업체 바로 전화</h2><a href="' + E(url_path('우리동네')) + '">전체 보기 ›</a></div>'
                '<p class="sub">전화번호 모은 업체 3만 곳 넘게 · 공공데이터 기준</p><div class="nhtw">'
@@ -784,9 +784,9 @@ def build_deals(H):
     # ------------------------------------------------ 카테고리 페이지 (생필품 · 먹거리 · 차량용품)
     def gchips(cur):
         return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
+            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {n}</a>'
-            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;background:#fff;border:1px solid #D6D9EE;color:#191F28">🔥 품목별 최저가</a></nav>')
+            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;background:#fff;border:1px solid #D6D9EE;color:#191F28">🔥 품목별 최저가</a></nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -859,7 +859,7 @@ def build_deals(H):
         return w.replace('{u}', quote(u, safe='')) if w and '{u}' in w else u
     def xchips(cur):
         return ('<nav class="card" aria-label="해외직구·여행" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;'
+            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;'
             + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {lab}</a>'
             for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
     def steps_html(kind):
@@ -905,7 +905,7 @@ def build_deals(H):
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
                 f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
     def mkhow(st):
-        li = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Black Han Sans\',sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st)
+        li = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Pretendard Variable\',\'Pretendard\',\'Noto Sans KR\',system-ui,sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st)
         return (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'
                 f'<ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>')
     howto = mkhow(AMZ_STEPS)
@@ -1059,10 +1059,10 @@ def build_deals(H):
                  '.cp a{position:relative;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:#1B1F4B;min-width:0}'
                  '.cp .im{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#F5F6FC;border:1px solid #EEF0FA}'
                  '.cp .im img{width:100%;height:100%;object-fit:cover;display:block}'
-                 '.cp .rk{position:absolute;left:6px;top:6px;background:#3B3FB6;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:2px 7px}'
+                 '.cp .rk{position:absolute;left:6px;top:6px;background:#3B3FB6;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px}'
                  '.cp .nm{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}'
-                 '.cp .pr{font-size:16px;font-weight:800;color:#D9302C}.cp .rc{font-size:12px;color:#3182F6;font-weight:700}'
-                 '.cl-more{display:block;margin:14px 0 0;text-align:center;padding:12px;border-radius:12px;background:#EEF0FA;color:#3B3FB6;font-weight:800;text-decoration:none}'
+                 '.cp .pr{font-size:16px;font-weight:700;color:#D9302C}.cp .rc{font-size:12px;color:#3182F6;font-weight:700}'
+                 '.cl-more{display:block;margin:14px 0 0;text-align:center;padding:12px;border-radius:12px;background:#EEF0FA;color:#3B3FB6;font-weight:700;text-decoration:none}'
                  '@media (max-width:720px){.cl{grid-template-columns:78px minmax(0,1fr);gap:10px}'
                  '.cl-side{padding:4px;border-radius:12px;top:100px;max-height:calc(100vh - 180px)}.cl-side b.h{display:none}'
                  '.cl-side a{flex-direction:column;gap:2px;padding:8px 2px;font-size:11.5px;text-align:center;word-break:keep-all}'
@@ -1150,7 +1150,7 @@ def build_deals(H):
              '.cy-n button{height:48px;border:1px solid #D6D9EE;border-radius:12px;background:#fff;color:#1B1F4B;font:inherit;font-size:16px;cursor:pointer}'
              '.cy-n button[aria-pressed=true]{border:2px solid #3B3FB6;background:#EEF0FA;color:#3B3FB6;font-weight:700}'
              '.cy-r{background:#1B1F4B;color:#fff;border-radius:18px;padding:18px}.cy-r p{margin:0;color:#C9CCF2;font-size:15px}'
-             '.cy-r .big{font-family:"Black Han Sans",sans-serif;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}'
+             '.cy-r .big{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:700;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}'
              '.cy-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cy-g div{background:#2A2F66;border-radius:12px;padding:10px 12px}'
              '.cy-g b{display:block;font-size:20px;color:#fff}.cy-l{list-style:none;margin:0 0 8px;padding:0}'
              '.cy-l li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0FA}'

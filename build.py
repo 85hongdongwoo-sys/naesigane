@@ -194,11 +194,11 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>카톡 핫딜방</a></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a></div></div></header>
 <main>
 {crumb_html}
 {body}
@@ -1096,12 +1096,12 @@ ECON_CSS = ('<style>'
     '.ec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#6366F1,#3B82F6)}'
     '.ec-cat{display:inline-block;background:#4F46E5;color:#fff;font-size:12px;font-weight:700;'
     'padding:3px 11px;border-radius:999px;margin-bottom:9px;letter-spacing:-.01em}'
-    '.ec h2{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.42;color:#1E1B4B}'
+    '.ec h2{margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.42;color:#1E1B4B}'
     '.ec p{margin:0 0 11px;font-size:15px;line-height:1.66;color:#374151}'
     '.ec-src{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;'
     'color:#4F46E5;text-decoration:none;background:rgba(79,70,229,.09);padding:6px 12px;border-radius:10px}'
     '.ec-src:hover{background:rgba(79,70,229,.16)}'
-    '.ec-n{position:absolute;right:15px;top:14px;font-size:22px;font-weight:800;color:rgba(99,102,241,.28);line-height:1}'
+    '.ec-n{position:absolute;right:15px;top:14px;font-size:22px;font-weight:700;color:rgba(99,102,241,.28);line-height:1}'
     '.ec-date{display:block;font-size:14px;font-weight:600;color:#6366F1;margin-top:6px;letter-spacing:.02em}'
     '.ec-more{margin-top:18px}.ec-more a{color:#4F46E5}'
     '</style>')
@@ -1784,13 +1784,13 @@ FIX_CSS = """<style>
 #fixpage,.fx-hero{--ink:#1b1b1e;--mut:#86868b;--line:#e8e8e6;--bg2:#f6f6f5;--acc:#ef5a0c;--accw:#fff1e8;--disp:'Pretendard','Noto Sans KR',system-ui,sans-serif}
 .topdate{font-size:12.5px;color:#86868b;font-weight:600;margin:0 2px 12px;text-align:right}
 .fx-hero{position:relative;background:radial-gradient(130% 150% at 85% 0%,#2c2c31,#141416);color:#f3f2f0;border-radius:18px;padding:46px 36px;margin-bottom:24px;overflow:hidden}
-.fx-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#ff8a3d}
-.fx-hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
+.fx-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:700;color:#ff8a3d}
+.fx-hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
 .fx-hero p{margin:16px 0 0;color:#c7c6c4;font-size:14px;line-height:1.65;max-width:48ch}
 .fx-hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,138,61,.28)}
 #fixpage{color:var(--ink)}
 #fixpage .fxgroup{margin-bottom:26px}
-#fixpage .fxgt{font-family:var(--disp);font-size:18px;font-weight:800;color:var(--ink);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+#fixpage .fxgt{font-family:var(--disp);font-size:18px;font-weight:700;color:var(--ink);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
 #fixpage .fxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 #fixpage a.fx{display:flex;flex-direction:column;gap:7px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);transition:.18s}
 #fixpage a.fx:hover{border-color:#dad9d6;box-shadow:0 12px 32px -16px rgba(20,20,22,.3);transform:translateY(-2px)}
@@ -1803,7 +1803,7 @@ FIX_CSS = """<style>
 #fixpage .calc-cta b{font-family:var(--disp);font-size:16px;font-weight:700;display:block;margin-bottom:3px}
 #fixpage .calc-cta .d{font-size:13px;color:var(--mut)}
 #fixpage .infocard{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:20px 22px;margin-top:22px}
-#fixpage .infocard h2{font-family:var(--disp);font-size:17px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+#fixpage .infocard h2{font-family:var(--disp);font-size:17px;font-weight:700;margin:0 0 12px;color:var(--ink)}
 #fixpage .infocard ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.7}
 #fixpage .affnote{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.6}
 @media(max-width:520px){.fx-hero{padding:34px 24px}}
@@ -2008,8 +2008,8 @@ def release_list(by_region, centers):
 SHOP_CSS = """<style>
 #shop,.shop-hero{--ink:#1b1b1e;--mut:#86868b;--line:#e8e8e6;--bg2:#f6f6f5;--acc:#ef5a0c;--accw:#fff1e8;--cp:#ff5a3c;--nv:#1aa24a;--hot:#e23b1e;--serif:'Pretendard','Noto Sans KR',system-ui,sans-serif}
 .shop-hero{position:relative;background:radial-gradient(130% 150% at 85% 0%,#2c2c31,#141416);color:#f3f2f0;border-radius:18px;padding:46px 36px;margin-bottom:24px;overflow:hidden}
-.shop-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#ff8a3d}
-.shop-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
+.shop-hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;font-weight:700;color:#ff8a3d}
+.shop-hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.6vw,40px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em}
 .shop-hero p{margin:16px 0 0;color:#c7c6c4;font-size:14px;line-height:1.65;max-width:46ch}
 .shop-hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,138,61,.28)}
 #shop *{box-sizing:border-box}
@@ -2060,7 +2060,7 @@ SHOP_CSS = """<style>
 #shop .ctag{font-size:11px;font-weight:600;color:var(--acc);letter-spacing:.04em}
 #shop .cname{font-size:14.5px;font-weight:600;line-height:1.4;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
 #shop .pr{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-#shop .pr .now{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+#shop .pr .now{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 #shop .pr .was{font-size:12px;color:var(--mut);text-decoration:line-through;font-variant-numeric:tabular-nums}
 #shop .pr .disc{font-size:12px;font-weight:700;color:var(--hot)}
 #shop .malls{display:flex;flex-direction:column;gap:7px;margin-top:auto}
@@ -2069,7 +2069,7 @@ SHOP_CSS = """<style>
 #shop .mall.cp .dot{background:var(--cp)}
 #shop .mall.nv .dot{background:var(--nv)}
 #shop .mall .mn{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
-#shop .mall .mp{margin-left:auto;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#shop .mall .mp{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #shop .mall .tag{font-size:10px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 7px}
 #shop .mall.best{border-color:var(--acc);background:var(--accw)}
 #shop .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0;font-weight:600}
@@ -2087,7 +2087,7 @@ SHOP_CSS = """<style>
 #lbx .lbinfo .ctag{font-size:11px;font-weight:600;color:var(--acc)}
 #lbx .lbinfo h3{font-family:var(--serif);font-size:17px;margin:5px 0 10px;color:var(--ink);line-height:1.4}
 #lbx .lbinfo .pr{display:flex;align-items:baseline;gap:8px}
-#lbx .lbinfo .now{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+#lbx .lbinfo .now{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 #lbx .lbinfo .was{font-size:13px;color:var(--mut);text-decoration:line-through}
 #lbx .lbopen{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:0;cursor:pointer}
 #lbx .lbopen.off{background:#ececeb;color:var(--mut);cursor:default}
