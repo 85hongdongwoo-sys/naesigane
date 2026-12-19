@@ -273,6 +273,59 @@ while CP_CALLS < CP_MAX - 2 and done < n:
     print(f"{c['slug']}: {len(rows)}개")
 hist['ptr'] = (ptr + done) % n
 
+# ---------------------------------------------------------------- 3-1) 사이트 쿠팡 검색 링크를 파트너스 링크로 (build.py가 API를 부르지 않게 여기서 미리)
+CPL = hist.setdefault('cpl', {})
+try:
+    WANT_URLS = json.load(open(os.path.join(ROOT, 'data', 'deals', 'cp_wanted.json'), encoding='utf-8'))
+except Exception:
+    WANT_URLS = []
+miss = [u for u in WANT_URLS if u not in CPL]
+for i in range(0, len(miss), 20):
+    if CP_CALLS >= CP_MAX - 3:
+        break
+    res = cp_post('/deeplink', {'coupangUrls': miss[i:i + 20]})
+    if not res:
+        break
+    for d in res.get('data') or []:
+        if d.get('originalUrl') and d.get('shortenUrl'):
+            CPL[d['originalUrl']] = d['shortenUrl']
+if miss:
+    print(f'검색 링크 변환: {len(miss)}개 중 {sum(1 for u in miss if u in CPL)}개')
+
+# ---------------------------------------------------------------- 3-2) 새 상품 찾기 (남은 호출로 검색어를 돌아가며) → hist['pool']
+try:
+    DISC = json.load(open(os.path.join(ROOT, 'data', 'deals', 'discover.json'), encoding='utf-8'))['kw']
+except Exception:
+    DISC = []
+pool = hist.setdefault('pool', {})
+if DISC:
+    dptr = hist.get('dptr', 0) % len(DISC); k = 0; got = 0; new = 0
+    while CP_CALLS < CP_MAX - 2 and k < len(DISC):
+        kw = DISC[(dptr + k) % len(DISC)]; k += 1
+        res = cp_get('/products/search', {'keyword': kw, 'limit': 10})
+        if res is None:
+            break
+        for it in cp_list(res):
+            r = cp_row(it)
+            if not (r['id'] and r['p'] >= 500 and r['l'] and r['n']):
+                continue
+            if r['id'] not in pool:
+                new += 1
+            e = pool.get(r['id']) or {'f': TODAY, 'k': kw}
+            e.update(n=r['n'], p=r['p'], l=r['l'], i=r['i'], r=r['r'], s=TODAY)
+            pool[r['id']] = e
+            remember(r, '_kw')
+            got += 1
+    hist['dptr'] = (dptr + k) % len(DISC)
+    print(f'새 상품 찾기: 검색어 {k}개, 상품 {got}개 (새로 {new}개), 모아둔 상품 {len(pool)}개')
+# 카테고리 베스트 상품도 모아두기
+for cid_, B_ in hist['best'].get('cats', {}).items():
+    for r in B_.get('items', []):
+        if r.get('id') and r.get('l') and r.get('n'):
+            e = pool.get(r['id']) or {'f': TODAY, 'k': B_.get('name', '')}
+            e.update(n=r['n'], p=r['p'], l=r['l'], i=r.get('i', ''), r=r.get('r', False), s=max(e.get('s', ''), B_.get('d', TODAY)))
+            pool[r['id']] = e
+
 # ---------------------------------------------------------------- 결과 정리
 out = {'date': TODAY, 'time': NOWT, 'cats': {}, 'hub': [], 'total': 0, 'gold': hist['gold'], 'best': hist['best']}
 yday = past(hist.get('hot', {}))
@@ -355,6 +408,11 @@ for s_ in hist['cat']:
     hist['cat'][s_] = {k: v for k, v in hist['cat'][s_].items() if k >= cut}
 hist['hot'] = {k: v for k, v in hist['hot'].items() if k >= cut}
 
+# 모아둔 상품: 120일 동안 안 보이면 빼고, 사이트에는 최근 본 순서로 넘겨요
+pcut = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=120)).isoformat()
+for pid in [p for p, e in pool.items() if e.get('s', '') < pcut]:
+    del pool[pid]
+out['pool'] = [dict(id=pid, **{k: e.get(k) for k in ('n', 'p', 'l', 'i', 'r', 'k', 'f', 's')}) for pid, e in sorted(pool.items(), key=lambda kv: kv[1].get('s', ''), reverse=True)]
 os.makedirs(OUT, exist_ok=True)
 json.dump(out, open(os.path.join(OUT, 'deals.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(hist, open(os.path.join(OUT, 'hist.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

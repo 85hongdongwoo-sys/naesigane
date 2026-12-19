@@ -1684,12 +1684,24 @@ def coupang_deeplinks(urls):
     """쿠팡 파트너스 API로 검색 주소를 파트너스 링크로 바꿔요.
     환경변수 COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 가 있을 때만 돌아요 (GitHub 저장소 Secrets 에 넣으면 돼요).
     실패하면 조용히 넘어가고 일반 쿠팡 검색 링크를 그대로 써요."""
+    urls = list(dict.fromkeys(urls))
+    # 수집기(deals_fetch)가 미리 바꿔 둔 링크를 먼저 써요 — 빌드 때 쿠팡 API를 부르지 않게 (시간당 호출 제한)
+    try:
+        _cpl = json.load(open(os.path.join(ROOT, 'data', 'deals', 'live', 'hist.json'), encoding='utf-8')).get('cpl') or {}
+    except Exception:
+        _cpl = {}
+    CP_LINKS.update({u: _cpl[u] for u in urls if u in _cpl})
+    if not os.environ.get('GITHUB_ACTIONS'):
+        json.dump(sorted(urls), open(os.path.join(ROOT, 'data', 'deals', 'cp_wanted.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    urls = [u for u in urls if u not in CP_LINKS]
     ak, sk = os.environ.get('COUPANG_ACCESS_KEY'), os.environ.get('COUPANG_SECRET_KEY')
     if not (ak and sk and urls):
+        print(f'쿠팡 파트너스 링크: 미리 바꾼 것 {len(CP_LINKS)}개, 남은 것 {len(urls)}개')
         return
     import hmac, urllib.request
     path = '/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink'
-    urls = list(dict.fromkeys(urls))
+    if _cpl:
+        urls = urls[:40]  # 미리 바꾼 링크가 있으면 빌드 한 번에 2번까지만 불러요 (처음엔 전부 바꿔서 일반 쿠팡 링크가 안 나가게)
     for i in range(0, len(urls), 20):
         chunk = urls[i:i + 20]
         dt = datetime.datetime.now(datetime.timezone.utc).strftime('%y%m%dT%H%M%SZ')

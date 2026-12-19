@@ -1541,6 +1541,15 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
     for slug, C in (D.get('cats') or {}).items():
         for x in C.get('items', []):
             add(x, slug, 'c' + slug, slug)
+    # 새로 찾은 상품 (검색어별). GitHub Pages 용량 때문에 Cloudflare로 옮기기 전까지는 최근 본 것부터 POOL_PAGES개만
+    _cap = int(os.environ.get('POOL_PAGES') or 1500); _n = 0
+    for x in (D.get('pool') or []):
+        if _n >= _cap:
+            break
+        if x.get('id') in live or not ('link.coupang.com' in (x.get('l') or '')):
+            continue
+        add(dict(x, m='쿠팡' + (' 로켓배송' if x.get('r') else '')), x.get('k') or '추천 상품', 'k' + (x.get('k') or ''))
+        _n += 1
     if not live:
         return []
     root = url_path('상품')
