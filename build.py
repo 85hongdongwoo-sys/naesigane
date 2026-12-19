@@ -937,6 +937,44 @@ def mail_link(subject):
     em = CFG.get('contact_email') or 'contact@example.com'
     return f'mailto:{em}?subject={quote(subject)}'
 
+def free_extra():
+    """0원·공짜 페이지 위쪽: 토스 선착순 1천원 안팎(쉐어링크) + 당근 무료나눔 바로가기(검색 링크만, 목록은 가져오지 않음)."""
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    try:
+        items = json.load(open('data/deals/toss.json', encoding='utf-8')).get('items', [])
+    except Exception:
+        items = []
+    live = []
+    for t in items:
+        try:
+            if t.get('soldout') or (t.get('ends') and datetime.datetime.fromisoformat(t['ends']) < now):
+                continue
+        except ValueError:
+            continue
+        live.append(t)
+    cheap = sorted([t for t in live if t.get('price') and t['price'] <= 3000], key=lambda t: t['price'])
+    pick = (cheap or live)[:8]
+    toss_all = (CFG.get('toss_sale_url') or '').strip()
+    out = ''
+    if pick or toss_all:
+        cells = ''.join(
+            f'<a class="fx" href="{E(t["url"])}" target="_blank" rel="nofollow sponsored noopener">'
+            f'<span class="fi"><img src="{E(t.get("img", ""))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>'
+            f'<span class="fn">{E(t.get("name", ""))}</span>'
+            + (f'<b class="fp">{t["price"]:,}원</b>' if t.get('price') else '<b class="fp q">토스에서 가격 확인</b>') + '</a>'
+            for t in pick)
+        out += ('<section class="card fxs"><h2>오늘 1,000원 안팎 선착순</h2>'
+                '<p class="sub">토스 선착순 특가 중 가장 싼 것부터 보여 줘요. 밤 12시에 바뀌고, 수량이 끝나면 정가로 돌아가요.</p>'
+                + (f'<div class="fxg">{cells}</div>' if cells else '')
+                + (f'<a class="fxall" href="{E(toss_all)}" target="_blank" rel="nofollow sponsored noopener">토스 선착순 특가 전체 보기</a>' if toss_all else '')
+                + f'<p class="dl-note">※ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>')
+    dq = [('무료나눔', '무료나눔'), ('가구 나눔', '가구 나눔'), ('유아용품 나눔', '유아용품 나눔'), ('책 나눔', '책 나눔'), ('가전 나눔', '가전 나눔')]
+    out += ('<section class="card fxs"><h2>우리 동네 무료나눔</h2>'
+            '<p class="sub">당근에서 내 동네 기준으로 지금 올라온 나눔 글을 바로 열어 봐요. 직접 받으러 가는 물건이라 약속 시간을 꼭 지켜 주세요.</p><div class="fxq">'
+            + ''.join(f'<a href="https://www.daangn.com/kr/search/buy-sell/?q={quote(q)}" target="_blank" rel="noopener">{E(n)}</a>' for n, q in dq)
+            + '</div></section>')
+    return out
+
 def static_pages():
     em = E(CFG.get('contact_email') or '[이메일 주소 설정 필요]')
     pages = {}
@@ -997,6 +1035,7 @@ def static_pages():
     pages[p] = page('0원·공짜로 받기 - 무료 샘플, 0원 딜, 나라에서 주는 공짜 모음 | 내시간에',
                     '0원·1,000원 딜, 무료 샘플, 나라에서 주는 지원, 생일 쿠폰을 한곳에 모았어요. 목록은 누구나 보고, 받기 링크는 회원만 열려요.', p,
                     '<div class="bd-top"><h1>🎁 0원·공짜로 받기</h1><p class="lead">매일 아침 새로 확인해요. 목록은 누구나 보고, <b>받기 링크는 회원만</b> 열려요 (카카오로 1초 가입).</p></div>'
+                    + free_extra() +
                     '<div id="bd" data-kind="free" aria-live="polite"><noscript>자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
     p = url_path('소개')
     pages[p] = page('내시간에 소개 | 원하는 시간에 맞춰 답하는 동네 업체', '손님이 원하는 시간을 먼저 정하면 동네 업체가 맞춰 답하는 서비스, 내시간에를 소개해요.', p, f'''<section class="hero"><h1>돈 내는 손님이<br>시간을 먼저 정해요</h1><p class="lead">내시간에는 동네 업체를 찾고, 원하는 시간에 맞춰 예약할 수 있게 돕는 서비스예요.</p></section>
@@ -2379,3 +2418,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+
