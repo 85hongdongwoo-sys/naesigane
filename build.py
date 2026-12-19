@@ -937,6 +937,15 @@ def mail_link(subject):
     em = CFG.get('contact_email') or 'contact@example.com'
     return f'mailto:{em}?subject={quote(subject)}'
 
+# 0원·공짜 페이지 당근 나눔 카드 그림 (직접 그린 SVG)
+FREE_SVGS = {
+    '무료나눔': '<defs><linearGradient id="g1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A066"/><stop offset="1" stop-color="#B97F45"/></linearGradient></defs><ellipse cx="60" cy="104" rx="42" ry="5" fill="#000" opacity=".08"/><rect x="44" y="26" width="16" height="34" rx="3" fill="#4C9BD6" transform="rotate(-12 52 43)"/><rect x="46" y="30" width="12" height="6" fill="#fff" opacity=".6" transform="rotate(-12 52 43)"/><path d="M66 34h20l-2 30H68z" fill="#F2C14E"/><rect x="64" y="30" width="24" height="6" rx="3" fill="#E8A21B"/><circle cx="40" cy="50" r="10" fill="#FF8A8A"/><path d="M33 47q7-5 14 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M22 56h76l-6 46H28z" fill="url(#g1a)"/><path d="M22 56h76l-4 10H26z" fill="#8E5E2E" opacity=".35"/><path d="M22 56l-8-10h30l6 10zM98 56l8-10H76l-6 10z" fill="#E3B27C"/><rect x="44" y="74" width="32" height="14" rx="3" fill="#fff" opacity=".85"/><text x="60" y="84.5" font-size="9" font-weight="700" text-anchor="middle" fill="#B97F45" font-family="sans-serif">나눔</text>',
+    '가구': '<defs><linearGradient id="g2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98B5A"/><stop offset="1" stop-color="#A86B3D"/></linearGradient></defs><ellipse cx="60" cy="102" rx="46" ry="5" fill="#000" opacity=".08"/><rect x="14" y="46" width="62" height="8" rx="2" fill="url(#g2a)"/><rect x="14" y="52" width="62" height="3" fill="#8A5530"/><rect x="18" y="55" width="5" height="45" fill="#8A5530"/><rect x="67" y="55" width="5" height="45" fill="#8A5530"/><rect x="48" y="55" width="19" height="20" rx="2" fill="#B9794A"/><rect x="55" y="63" width="6" height="2.5" rx="1" fill="#6E4122"/><rect x="26" y="30" width="16" height="16" rx="2" fill="#5BAA6B"/><rect x="31" y="22" width="2" height="9" fill="#555"/><path d="M24 22h18l-3-8H27z" fill="#F2C14E"/><rect x="80" y="40" width="24" height="30" rx="5" fill="#4A9A5A"/><rect x="78" y="66" width="28" height="7" rx="3" fill="#3A7E48"/><rect x="81" y="73" width="4" height="27" fill="#3A3A3A"/><rect x="99" y="73" width="4" height="27" fill="#3A3A3A"/>',
+    '유아용품': '<defs><linearGradient id="g3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E95F0"/><stop offset="1" stop-color="#5A61C9"/></linearGradient></defs><ellipse cx="58" cy="104" rx="40" ry="4.5" fill="#000" opacity=".08"/><path d="M22 58h60a4 4 0 0 1 4 4c0 12-12 20-34 20S22 72 22 62z" fill="url(#g3a)"/><path d="M24 58a32 32 0 0 1 34-32v32z" fill="#A9AEF5"/><path d="M30 58a26 26 0 0 1 28-26M38 58a20 20 0 0 1 20-20" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/><path d="M84 62l12-30" stroke="#3A3F8F" stroke-width="5" stroke-linecap="round"/><rect x="90" y="26" width="16" height="7" rx="3.5" fill="#2B2F6B"/><path d="M40 82l-6 12M70 82l8 12" stroke="#3A3F8F" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="96" r="8" fill="#2B2F6B"/><circle cx="34" cy="96" r="3" fill="#C9CCF5"/><circle cx="78" cy="96" r="8" fill="#2B2F6B"/><circle cx="78" cy="96" r="3" fill="#C9CCF5"/>',
+    '책': '<ellipse cx="60" cy="102" rx="40" ry="4.5" fill="#000" opacity=".08"/><rect x="22" y="80" width="76" height="18" rx="3" fill="#D9534F"/><rect x="92" y="82" width="4" height="14" fill="#F4F0E6"/><rect x="30" y="86" width="28" height="3" fill="#fff" opacity=".7"/><rect x="28" y="64" width="66" height="16" rx="3" fill="#2F7DC4"/><rect x="88" y="66" width="4" height="12" fill="#F4F0E6"/><rect x="36" y="70" width="22" height="3" fill="#fff" opacity=".7"/><rect x="24" y="48" width="64" height="16" rx="3" fill="#E8A21B" transform="rotate(-4 56 56)"/><rect x="32" y="53" width="24" height="3" fill="#fff" opacity=".7" transform="rotate(-4 56 56)"/><path d="M36 46V22a4 4 0 0 1 4-4h34l8 8v20z" fill="#FFFDF6" stroke="#CFC7B0" stroke-width="1.5"/><path d="M74 18v8h8" fill="#EDE6D2"/><path d="M44 28h24M44 34h30M44 40h18" stroke="#B9B09A" stroke-width="2" stroke-linecap="round"/>',
+    '가전': '<defs><linearGradient id="g5a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EEF3"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CCD5DE"/></linearGradient></defs><ellipse cx="60" cy="103" rx="40" ry="5" fill="#000" opacity=".09"/><path d="M22 52q0-8 8-8h60q8 0 8 8v38q0 10-10 10H32q-10 0-10-10z" fill="url(#g5a)" stroke="#B5C0CB" stroke-width="1.5"/><path d="M24 46q2-22 36-22t36 22z" fill="#3A4A5C"/><path d="M34 40q4-10 26-10" stroke="#fff" stroke-width="2.5" fill="none" opacity=".35" stroke-linecap="round"/><rect x="52" y="18" width="16" height="7" rx="3.5" fill="#26313D"/><rect x="40" y="60" width="40" height="22" rx="5" fill="#26313D"/><rect x="45" y="65" width="18" height="8" rx="2" fill="#5BD1A0"/><circle cx="70" cy="69" r="3.5" fill="#FF8A3D"/><rect x="45" y="76" width="30" height="2.5" rx="1" fill="#55667A"/>',
+}
+
 def free_extra():
     """0원·공짜 페이지 위쪽: 토스 선착순 1천원 안팎(쉐어링크) + 당근 무료나눔 바로가기(검색 링크만, 목록은 가져오지 않음)."""
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
@@ -971,31 +980,17 @@ def free_extra():
                 + f'<p class="dl-note">※ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>')
     # 그림은 직접 그린 SVG예요(당근 글 사진은 올린 사람 것이라 가져오지 않아요).
     dq = [
-        ('무료나눔', '무료나눔', '지금 올라온 나눔 전체', '#FFF1E6',
-         '<rect x="26" y="52" width="68" height="46" rx="6" fill="#FF8A3D"/><rect x="20" y="40" width="80" height="16" rx="5" fill="#FFA766"/>'
-         '<rect x="55" y="40" width="10" height="58" fill="#FFD9A8"/><path d="M60 40c-8-14-26-14-24-2 1 6 14 4 24 2zM60 40c8-14 26-14 24-2-1 6-14 4-24 2z" fill="#FF6A1A"/>'),
-        ('가구', '가구 나눔', '의자·책상·수납장', '#EAF4EC',
-         '<rect x="30" y="30" width="44" height="40" rx="8" fill="#5BAA6B"/><rect x="24" y="64" width="72" height="16" rx="6" fill="#4A9A5A"/>'
-         '<rect x="84" y="50" width="12" height="30" rx="5" fill="#6FBF7E"/><rect x="24" y="50" width="12" height="30" rx="5" fill="#6FBF7E"/>'
-         '<rect x="30" y="80" width="6" height="14" rx="2" fill="#3A6E44"/><rect x="84" y="80" width="6" height="14" rx="2" fill="#3A6E44"/>'),
-        ('유아용품', '유아용품 나눔', '유모차·옷·장난감', '#EEF0FF',
-         '<path d="M30 40a32 32 0 0 1 32-6v34H30z" fill="#7C83E8"/><path d="M62 34a32 32 0 0 1 28 34H62z" fill="#A9AEF5"/>'
-         '<path d="M26 68h68" stroke="#4B51B8" stroke-width="6" stroke-linecap="round"/><path d="M90 68l8-28" stroke="#4B51B8" stroke-width="5" stroke-linecap="round"/>'
-         '<circle cx="38" cy="88" r="9" fill="#4B51B8"/><circle cx="82" cy="88" r="9" fill="#4B51B8"/><circle cx="38" cy="88" r="3" fill="#fff"/><circle cx="82" cy="88" r="3" fill="#fff"/>'),
-        ('책', '책 나눔', '그림책·소설·문제집', '#FFF6DA',
-         '<rect x="24" y="34" width="18" height="60" rx="3" fill="#E8A21B"/><rect x="44" y="28" width="16" height="66" rx="3" fill="#F2C14E"/>'
-         '<rect x="62" y="40" width="14" height="54" rx="3" fill="#D9822B"/><rect x="74" y="36" width="16" height="60" rx="3" fill="#F5D782" transform="rotate(12 82 66)"/>'
-         '<rect x="18" y="94" width="84" height="6" rx="3" fill="#B9781A"/><rect x="47" y="40" width="10" height="4" fill="#fff" opacity=".7"/>'),
-        ('가전', '가전 나눔', '전자레인지·밥솥·선풍기', '#E8F3FB',
-         '<rect x="28" y="24" width="64" height="76" rx="10" fill="#4C9BD6"/><rect x="28" y="24" width="64" height="16" rx="8" fill="#3A84BD"/>'
-         '<circle cx="60" cy="70" r="21" fill="#DCEEFA"/><circle cx="60" cy="70" r="14" fill="#9CCBEE"/><path d="M50 72q10-8 20 0" stroke="#fff" stroke-width="3" fill="none"/>'
-         '<circle cx="40" cy="32" r="3" fill="#fff"/><circle cx="50" cy="32" r="3" fill="#fff"/><rect x="70" y="30" width="14" height="4" rx="2" fill="#fff"/>'),
+        ('무료나눔', '무료나눔', '지금 올라온 나눔 전체', '#FFF1E6'),
+        ('가구', '가구 나눔', '책상·의자·수납장', '#F3ECE4'),
+        ('유아용품', '유아용품 나눔', '유모차·옷·장난감', '#EEF0FF'),
+        ('책', '책 나눔', '그림책·소설·문제집', '#FFF6DA'),
+        ('가전', '가전 나눔', '밥솥·전자레인지·선풍기', '#E8F3FB'),
     ]
     out += ('<section class="card fxs"><h2>우리 동네 무료나눔</h2>'
             '<p class="sub">누르면 당근에서 내 동네 기준으로 지금 올라온 나눔 글이 열려요. 직접 받으러 가는 물건이라 약속 시간을 꼭 지켜 주세요.</p><div class="fxd">'
             + ''.join(f'<a class="fxdc" href="https://www.daangn.com/kr/search/buy-sell/?q={quote(q)}" target="_blank" rel="noopener">'
-                      f'<span class="fxdi" style="background:{bg}"><svg viewBox="0 0 120 120" aria-hidden="true">{svg}</svg></span>'
-                      f'<b>{E(n)}</b><span>{E(d)}</span></a>' for n, q, d, bg, svg in dq)
+                      f'<span class="fxdi" style="background:{bg}"><svg viewBox="0 0 120 120" aria-hidden="true">{FREE_SVGS[n]}</svg></span>'
+                      f'<b>{E(n)}</b><span>{E(d)}</span></a>' for n, q, d, bg in dq)
             + '</div></section>')
     return out
 
