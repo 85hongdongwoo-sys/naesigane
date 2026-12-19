@@ -63,11 +63,12 @@ jobs:
           # 광고(핫딜 릴스)와 광고 없는 일상·꿀팁 사진을 번갈아: 하루 3칸을 이어서 세면 짝·홀 교대
           IDX=$([ "$SLOT" = am ] && echo 0 || ([ "$SLOT" = pm ] && echo 1 || echo 2))
           KIND="${{ github.event.inputs.kind }}"
-          if [ -z "$KIND" ]; then if [ $(( ( 10#$(TZ=Asia/Seoul date +%j) * 3 + IDX ) % 2 )) -eq 1 ]; then KIND=photo; else KIND=deal; fi; fi
+          # (2026-12-19) 캐릭터(진만수) 삭제 — 일상 사진 게시물은 쉬고 특가 릴스만 올려요
+          if [ -z "$KIND" ] || [ "$KIND" = photo ]; then KIND=deal; fi
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
           if [ "$KIND" = deal ]; then
-            python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" || { echo "오늘 파는 상품이 없어 일상 사진으로 대신"; KIND=photo; }
+            python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json || { echo "오늘 파는 상품이 없어 이번 편은 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; }
           fi
           echo "kind=$KIND" >> $GITHUB_OUTPUT
           if [ "$KIND" = photo ]; then
@@ -78,7 +79,7 @@ jobs:
             cp out/reel.mp4 "rd/$NAME-yt.mp4"; cp out/reel.json "rd/$NAME-yt.json"   # 릴스·쇼츠 같은 영상 하나
           fi
           # 인스타가 사진 차례일 때만 유튜브용 영상을 따로 만듦 (영상 차례면 위에서 만든 것 하나를 같이 씀)
-          [ "$KIND" = photo ] && python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json --intro "assets/grandpa_dance$(( ( $(date +%-j) + $(date +%-H) ) % 2 + 1 )).mp4" && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
+          [ "$KIND" = photo ] && python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"
           # 오래된 영상은 지우고 최근 10개만 둠
           cd rd && ls -1 *.json | grep -v state.json | grep -v -- -yt.json | sort | head -n -12 | while read f; do rm -f "$f" "${f%.json}.jpg" "${f%.json}.mp4"; done
           ls -1 *-yt.json 2>/dev/null | sort | head -n -6 | while read f; do rm -f "$f" "${f%.json}.mp4"; done

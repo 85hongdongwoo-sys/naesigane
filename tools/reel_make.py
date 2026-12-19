@@ -108,7 +108,7 @@ masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 
 _gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'grandpa_profile_480.jpg')
 if a.intro and os.path.exists(_gp):
     masc = _gp
-masc64 = ('data:image/jpeg;base64,' if masc.endswith('.jpg') else 'data:image/png;base64,') + base64.b64encode(open(masc, 'rb').read()).decode() if os.path.exists(masc) else ''
+masc64 = ''  # (2026-12-19) 캐릭터 그림 삭제
 
 T_INTRO, T_ITEM, T_OUT = (0.0 if a.intro and os.path.exists(a.intro) else 1.8), 2.7, 3.0
 KW = '득템'
@@ -147,7 +147,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 __CARDS__
 <div class="sc out" id="sx"><div class="m" style="background-image:url('__MASC__')"></div>__MLABEL__
 <div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div><div class="nums st">__NUMS__</div>
-<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div></div>
+<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 카톡 핫딜방은 프로필 링크</div></div>
 <div class="chip" id="chip">⏰ __CDATE__ 밤 12시 마감<b id="tm" style="display:none">--:--:--</b></div>
 <div class="bot">__BOT__</div>
 <script>
@@ -186,9 +186,9 @@ for k, it in enumerate(items):
 <div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
 if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
     html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">왼쪽 아래<br>프로필 사진 누르면</div>')
-    html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 진만수 카톡핫딜방은 프로필 링크</div>',
-                        '<div class="kw">진만수 카톡방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
-    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>할배 얼굴</em> 누르면 링크 👆</div>') for c in cards]
+    html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 카톡 핫딜방은 프로필 링크</div>',
+                        '<div class="kw">카톡 핫딜방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
+    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>프로필 사진</em> 누르면 링크 👆</div>') for c in cards]
     # 쇼츠 화면 왼쪽 아래 프로필 사진(할배 얼굴)을 가리키는 움직이는 화살표 — 아래쪽 25%는 유튜브 글자에 가려서 그 바로 위에
     html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px;background:#FEE500;color:#191600}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
                         '.ya .bb{display:inline-block;background:#FEE500;color:#191600;font-size:46px;font-weight:900;padding:16px 26px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
@@ -200,7 +200,7 @@ if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내
 html = (html.replace('__DATE__', DATE).replace('__CDATE__', f'{now.month}월 {now.day}일({WD})').replace('__H1__', h1).replace('__H2__', h2).replace('__N__', str(len(items)))
         .replace('__KW__', KW).replace('__NUMS__', ' '.join(f'{k+1}번' for k in range(len(items))))
         .replace('__BOT__', '광고 · 제휴 링크로 수수료를 받을 수 있어요' if MODE == 'toss' else '쿠팡 파트너스 활동으로 수수료를 받을 수 있어요')
-        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', ('' if a.yt else '<div style="font-size:30px;opacity:.75">진만수 할배 · 가상인물</div>') if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
+        .replace('__CARDS__', '\n'.join(cards)).replace('__MASC__', masc64).replace('__MLABEL__', ('' if a.yt else '') if a.intro and os.path.exists(a.intro) else '').replace('__LEFT__', str(left0))
         .replace('__TI__', str(T_INTRO)).replace('__TT__', str(T_ITEM)))
 hp = os.path.abspath(os.path.join(a.out, 'reel.html'))
 open(hp, 'w', encoding='utf-8').write(html)
@@ -231,7 +231,7 @@ if INTRO:
     dt = lambda txt, y, sz, col: (f"drawtext=fontfile={FONT}:text='{txt}':fontsize={sz}:fontcolor={col}:"
                                    f"borderw=10:bordercolor=black:x=(w-text_w)/2:y={y}")
     vf = ('setpts=PTS/1.6,scale=1080:1920,fps=' + str(a.fps) + ',' + dt(t1, 395, 110, 'white') + ',' + dt(t2, 535, 130, '0x2EE6C8') + ',' + dt(f'{now.month}월 {now.day}일({WD}) 밤 12시 마감', 285, 64, 'white') +
-          ('' if a.yt else f",drawtext=fontfile={FONT}:text='진만수 할배 · 가상인물':fontsize=40:fontcolor=white@0.75:borderw=3:bordercolor=black@0.45:x=56:y=h-120"))
+          ('' if a.yt else ''))
     ib = os.path.join(a.out, 'intro.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.intro, '-an', '-vf', vf, '-t', '3.2', '-c:v', 'libx264', '-preset', 'veryfast',
                     '-crf', '21', '-pix_fmt', 'yuv420p', ib], check=True)
@@ -264,12 +264,12 @@ _ln = []
 for k, it in enumerate(items):
     _ln.append(f'✔️ {k+1}번 {_nick(it["n"])}' + (f' — {it["p"]}' if it['p'] else '') + (f' (평소 {it["was"]}, {it["off"]}% 할인)' if it['was'] else ''))
 SRC = '선착순 특가' if MODE == 'toss' else '쿠팡 골드박스'
-caption = ((f'(광고) 👀 {h1} {h2}\n' + ('※ 가상인물 득템할배 진만수가 등장하는 게시물입니다\n' if INTRO else '')) + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n'
+caption = ((f'(광고) 👀 {h1} {h2}\n' + '') + f'📅 {DATE} {SRC} · 오늘 밤 12시 마감\n\n'
            '👇 댓글로 남겨 주세요 👇\n'
            f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
            f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'
            + '\n'.join(_ln) + '\n\n'
-           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 진만수 카톡핫딜방 무료 입장\n\n'
+           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 카톡 핫딜방 무료 입장\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
            + ('#살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
               else '#쿠팡추천템 #살림템 #생활꿀템 #꿀템추천 #쿠팡 #핫딜 #쿠팡골드박스 #득템'))

@@ -198,7 +198,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>진만수 카톡핫딜방</a></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>카톡 핫딜방</a></div></div></header>
 <main>
 {crumb_html}
 {body}
@@ -1333,7 +1333,7 @@ def home(regions_count, region_centers, guides):
     fx_r = ''.join(fx_tile(F) for F in FIX if F.get('season') != '겨울')
     _dp = __import__('deals_pages')
     _rows = [(t, '', '바로 전화', live[t], 0) for t in hot[:3]]
-    body = '<div class="mhub">' + _dp.slip_hero('우리동네', '우리동네 업체<br>할배가 대신 전화번호 찾았어요', '급할 때 부르는 동네 업체 · 전국 공공데이터 기준', _rows, '전화번호 모은 업체', '3만 곳 넘게', '전화<br>한 번에', '급할 땐 할배가 먼저 전화해요', '보일러 터지고 하수구 막히면 손주보다 할배가 빨라요. 업종이랑 동네만 고르면 바로 전화할 수 있게 모아 뒀어요.', 'local') + '</div>' + f'''<section class="card" style="display:flow-root"><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
+    body = '<div class="mhub">' + _dp.slip_hero('우리동네', '우리동네 업체<br>전화번호 한 번에 찾기', '급할 때 부르는 동네 업체 · 전국 공공데이터 기준', _rows, '전화번호 모은 업체', '3만 곳 넘게', '전화<br>한 번에', '급할 땐 바로 전화하세요', '보일러가 고장 나고 하수구가 막히면 급하잖아요. 업종이랑 동네만 고르면 바로 전화할 수 있게 모아 뒀어요.', 'local') + '</div>' + f'''<section class="card" style="display:flow-root"><p class="lead">보일러·하수구·누수·열쇠·전기·정비소처럼 급할 때 부르는 동네 업체를 업종과 동네로 찾아 바로 전화하세요. 전국 공공데이터 기준이에요.</p></section>
 <section class="card find"><h2>업종·동네로 찾기</h2>
 <label class="search"><span class="sr">업종이나 동네 검색</span><input id="q" type="search" placeholder="예: 보일러, 하수구, 연수구 정비" autocomplete="off"></label>
 <button type="button" id="near" class="btn ghost wide">내 위치에서 가까운 곳</button>

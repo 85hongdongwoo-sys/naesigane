@@ -283,8 +283,8 @@ JS = """<script>
 </script>"""
 
 
-SCN_CAP = {'daily': '휴지 쟁일 땐 1롤당 가격부터', 'food': '라면도 1봉당으로 따져 봐요', 'car': '와이퍼는 규격부터 확인', 'amazon': '관세 0%면 할배도 직구',
-           'ali': '택배 뜯는 재미가 쏠쏠', 'travel': '콩떡이 첫 비행기, 할배가 더 떨었음', 'local': '급할 땐 전화 한 통이면 돼요', 'fix': '버리기 전에 한 번 고쳐 봐요'}
+SCN_CAP = {'daily': '휴지 쟁일 땐 1롤당 가격부터', 'food': '라면도 1봉당으로 따져 봐요', 'car': '와이퍼는 규격부터 확인', 'amazon': '관세 0%면 직구가 이득',
+           'ali': '택배 뜯는 재미가 쏠쏠', 'travel': '예약 전에 총액부터', 'local': '급할 땐 전화 한 통이면 돼요', 'fix': '버리기 전에 한 번 고쳐 봐요'}
 
 
 SCN_CSS = """.scn{float:right;width:40%;max-width:230px;margin:0 0 10px 14px}.scn .scm{aspect-ratio:4/5;border-radius:16px 16px 16px 44px;overflow:hidden;background:#F3F3F3}.scn img,.scn video{display:block;width:100%;height:100%;object-fit:cover}.scn img.kb{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 40%}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}@media (prefers-reduced-motion:reduce){.scn img.kb{animation:none}}.scn figcaption{font-family:'Nanum Pen Script',cursive;font-size:20px;line-height:1.15;color:#3B3FB6;text-align:center;margin-top:5px;word-break:keep-all}.card.sh{display:flow-root}"""
@@ -307,7 +307,7 @@ CHARYE_ITEMS = [  # (분류, 이름, 4인 기준 양, 쿠팡 검색어)
 CHARYE_KWS = [it[3] for it in CHARYE_ITEMS]
 
 
-def slip_hero(no, h1, by, rows, tot_l, tot_v, seal, cap, quote, key='', alt='득템할배 진만수'):
+def slip_hero(no, h1, by, rows, tot_l, tot_v, seal, cap, quote, key='', alt='내시간에'):
     """메인과 같은 구성: 왼쪽 주문 전표(번호 매긴 3줄 + 합계 + 도장), 오른쪽 진만수 사진·영상 + 한마디"""
     import html as _h
     E = lambda x: _h.escape(str(x))
@@ -325,17 +325,17 @@ def slip_hero(no, h1, by, rows, tot_l, tot_v, seal, cap, quote, key='', alt='득
     return (f'<section class="mh"><div class="slip"><span class="no">{E(no)}</span><h1>{h1}</h1><p class="by">{E(by)}</p>'
             + (f'<ul>{li}</ul>' if li else '')
             + (f'<div class="tot"><span>{E(tot_l)}</span><b>{E(tot_v)}</b></div>' if tot_v else '')
-            + f'<span class="seal" aria-hidden="true">{seal}</span></div>'
-            f'<figure class="who">{med}<figcaption>{E(cap)}</figcaption><p>{E(quote)}</p></figure></section>')
+            + f'<span class="seal" aria-hidden="true">{seal}</span></div></section>')
 
 def scene(key):
-    """카테고리 맨 위 진만수·콩떡이 장면 (영상이 있으면 영상, 없으면 사진을 천천히 움직여요)"""
+    """(2026-12-19 캐릭터 삭제) 카테고리 맨 위 장면 — 지금은 쓰지 않아요"""
+    return ''
     b = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'v', 'scene', key)
     if os.path.exists(b + '.mp4'):
         m = (f'<video src="/v/scene/{key}.mp4" poster="/v/scene/{key}.jpg" autoplay muted loop playsinline preload="metadata" '
-             f'aria-label="득템할배 진만수와 웰시코기 콩떡이"></video>')
+             f'aria-label="내시간에와 웰시코기 콩떡이"></video>')
     elif os.path.exists(b + '.jpg'):
-        m = f'<img class="kb" src="/v/scene/{key}.jpg" alt="득템할배 진만수와 웰시코기 콩떡이" width="720" height="894" decoding="async">'
+        m = f'<img class="kb" src="/v/scene/{key}.jpg" alt="내시간에와 웰시코기 콩떡이" width="720" height="894" decoding="async">'
     else:
         return ''
     return ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap"><style>' + SCN_CSS + '</style>'
@@ -394,13 +394,13 @@ def build_deals(H):
         if not room:
             return ''
         msg = ('<b>한국 먹거리·생활용품만</b>, <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
-        return (f'<section class="card kbox"><h2>진만수 카톡핫딜방</h2><p>{msg}</p>'
-                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">진만수 카톡핫딜방 들어가기 (무료)</a>'
+        return (f'<section class="card kbox"><h2>카톡 핫딜방</h2><p>{msg}</p>'
+                f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">카톡 핫딜방 들어가기 (무료)</a>'
                 '<p class="sns" style="margin:12px 0 0;font-size:14px;line-height:1.7">영상으로도 매일 올려요 · '
                 '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
                 '<a href="https://www.threads.com/@naesigane" target="_blank" rel="noopener">스레드</a> · '
                 '<a href="https://www.youtube.com/@naesigane" target="_blank" rel="noopener">유튜브</a></p></section>'
-                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 진만수 카톡핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat', 'abroad') else ''))
+                + (f'<a class="kbar" href="{E(room)}" target="_blank" rel="noopener"><b>💬 카톡 핫딜방</b><span>무료 입장</span></a>' if where in ('hub', 'cat', 'abroad') else ''))
 
     def toss_tiles():
         out = []
@@ -446,7 +446,7 @@ def build_deals(H):
         tc = len(tt); cc = len(cp_all)
         side = (f'<a class="fb-card" href="{E(toss_page) if toss_page else "#toss"}"' + (' target="_blank" rel="nofollow sponsored noopener"' if toss_page else '') + '><span class="ic" style="background:#E8F3FF">⏰</span><span><b>토스 선착순 특가</b><span>' + (f'지금 {tc}개 · 남은 시간 실시간 표시' if tc else '수량·시간 한정 특가를 모아요') + '</span></span></a>'
                 f'<a class="fb-card" href="#cats"><span class="ic" style="background:#F1EEFF">📊</span><span><b>품목별 최저가 {len(cat)}가지</b><span>1L당·1봉당으로 바꿔 한 줄로 비교</span></span></a>'
-                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>진만수 카톡핫딜방</small><b><em>-50% 이상일 때만</em><br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
+                + (f'<a class="fb-dark" href="{E(room)}" target="_blank" rel="noopener"><small>카톡 핫딜방</small><b><em>-50% 이상일 때만</em><br>하루 3번(12·20·22시) 알려 드려요</b><span>핫딜방 들어가기 →</span></a>' if room else
                    ''))
         return (f'<div class="fb"><div><section class="fb-main"><span class="chip">오늘의 핫딜</span>'
                 f'<div class="txt"><p>장보기 전에</p><h1>생필품 최저가는<br>내시간에 하나로</h1><small>생수·라면·물티슈 · 1L당 가격 비교<br>오른 가격·품절 표시</small></div>'
@@ -620,15 +620,7 @@ def build_deals(H):
     ktext = _lines(picks[:6], f'🔥 오늘 -50% 이상 생필품 ({_d})') if picks else ''
     etext = _lines(picks[6:12] or picks[:6], f'🌙 저녁에 다시 보는 반값 특가 ({_d})') if picks else ''
     total = D.get('total', 0)
-    jm = ('<section class="card" style="display:flex;gap:14px;align-items:center;padding:14px">'
-          '<div style="position:relative;flex:0 0 auto;width:124px;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#E8E6FF">'
-          '<video src="/v/jinmansu.mp4" poster="/v/jinmansu.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block" aria-label="진만수 할배와 웰시코기 콩떡이가 춤추는 영상"></video>'
-          '<span style="position:absolute;left:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px">가상인물</span></div>'
-          '<div style="flex:1 1 0;min-width:0"><p style="margin:0 0 4px;color:#4F46E5;font-weight:800;font-size:14px">득템할배 진만수 &amp; 콩떡이</p>'
-          '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.35">오늘도 할배가<br>진짜 저렴한 것만 골라 왔다</h2>'
-          '<p style="margin:0 0 12px;color:#4E5968;font-size:14.5px;line-height:1.55">할인 뻥튀기하는 거짓말쟁이는 딱 질색인 할배예요. -50% 이상일 때만 하루 3번(12·20·22시) 카톡방에 올려 드려요.</p>'
-          + (f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;font-size:15px;padding:0 14px">진만수 카톡핫딜방 입장</a>' if room else '')
-          + '</div></section>')
+    jm = ''
     _menu = [('🔥', '오늘 특가', '#toss', '선착순·골드박스'), ('🧻', '생필품', url_path('생필품'), '휴지·세제·물티슈'), ('🍚', '먹거리', url_path('먹거리'), '생수·라면·쌀'),
              ('🗽', '아마존 직구(면세)', url_path('아마존'), '면세 200달러'), ('🛍', '알리 최저가', url_path('알리'), '소품·케이블'), ('✈️', '여행지 추천', url_path('여행'), '일본·동남아·제주'),
              ('🏘️', '우리동네 업체', url_path('우리동네'), '전화·지도'), ('🔧', '고치는 물건', url_path('고치기'), '혼자 고치기')]
@@ -662,15 +654,15 @@ def build_deals(H):
         ok = bool(t.get('low'))
         ends = t.get('ends', '')
         tday.append((o, 'toss', t.get('price'), tile(t.get('name', ''), t['url'], t.get('price'), t.get('was'), t.get('up'), t.get('per_label', ''),
-                     '할배 검사 통과' if ok else '선착순', 'ok' if ok else 'blue', '선착순 특가 · 수량 한정', t.get('img', ''),
+                     '가격 검사 통과' if ok else '선착순', 'ok' if ok else 'blue', '선착순 특가 · 수량 한정', t.get('img', ''),
                      extra=(f'<span class="cd" data-end="{E(ends)}"></span>' if ends else ''))))
     for x in gold[:16]:
         o = _pct(x.get('p'), x.get('usual'))
         ok = (x.get('drop') or 0) >= 5 and o > 0
-        tday.append((o, 'gold', x.get('p'), tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', '할배 검사 통과' if ok else '골드박스', 'ok' if ok else 'blue',
+        tday.append((o, 'gold', x.get('p'), tile(x['n'], x['l'], x['p'], x.get('usual'), None, '', '가격 검사 통과' if ok else '골드박스', 'ok' if ok else 'blue',
                      '쿠팡 골드박스 · 오늘만', x.get('i', ''), extra=(f'<span class="cd" data-end="{gold_end}"></span>' if gold_end else ''))))
     tday.sort(key=lambda z: -z[0])
-    grid = ''.join(h.replace('<a class="dt"', f'<a class="dt{" hv" if o >= 50 else ""}" data-k="{k}" data-o="{o}" data-p="{int(pr or 0)}"', 1).replace('<span class="sq">', '<span class="sq"><span class="stp" aria-label="진만수 검인">진만수<br>검인</span>' if o >= 50 else '<span class="sq">', 1) for o, k, pr, h in tday)
+    grid = ''.join(h.replace('<a class="dt"', f'<a class="dt{" hv" if o >= 50 else ""}" data-k="{k}" data-o="{o}" data-p="{int(pr or 0)}"', 1).replace('<span class="sq">', '<span class="sq"><span class="stp" aria-label="가격 검인">가격<br>검인</span>' if o >= 50 else '<span class="sq">', 1) for o, k, pr, h in tday)
     # 메인 맨 위: 만수반점 주문 전표 (오늘 가장 많이 내린 3개)
     _slip = []
     for t in toss:
@@ -691,12 +683,12 @@ def build_deals(H):
     slip_li = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">{i}</span><span class="sm">{E(n.split(",")[0].strip()[:16])}</span><span class="sp"><s>{p2:,}</s> {p1:,}</span></a></li>'
                       for i, (o, n, p1, p2, u) in enumerate(((z[0], z[1], int(z[2]), int(z[3]), z[4]) for z in _slip), 1))
     hero = ('<section class="mh"><div class="slip"><span class="no">No. ' + now.strftime('%m%d') + '</span>'
-            '<h1>오늘 진짜 저렴한 것만<br>할배가 주문받았어요</h1>'
-            f'<p class="by">만수반점 주방장 출신 득템할배 진만수 · {now.month}월 {now.day}일 {_wd}요일</p>'
+            '<h1>오늘 진짜 저렴한 것만<br>골라 뒀어요</h1>'
+            f'<p class="by">내시간에 · {now.month}월 {now.day}일 {_wd}요일</p>'
             + (f'<ul>{slip_li}</ul><div class="tot"><span>세 개 다 담아도</span><b>{_sum:,}원</b></div>' if _slip else
                '<p class="by" style="margin-top:14px">다음 선착순 특가는 밤 12시에 열려요. 열리면 여기에 제일 저렴한 것부터 적어 둘게요.</p>')
             + '<span class="seal" aria-hidden="true">뻥튀기<br>없음</span></div>'
-            '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
+            '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="내시간에와 웰시코기 콩떡이가 춤추는 영상"></video>'
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
     _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('설 차례상 비용', url_path('설-차례상-비용'), '인원수별 얼마, 장보기 목록'), ('카테고리별 상품', url_path('카테고리'), '식품·생활·가전 많이 팔리는 순위'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
@@ -705,7 +697,7 @@ def build_deals(H):
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
              + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
     deliver = (f'<a class="dv" href="{E(room)}" target="_blank" rel="noopener"><img src="/v/hero.jpg" alt="" loading="lazy"><span><b>-50% 이상일 때만 카톡으로 배달해 드려요</b>'
-               '<span>하루 세 번, 낮 12시·저녁 8시·밤 10시. 철가방 대신 카톡방으로.</span><em>진만수</em></span><strong>진만수 카톡핫딜방 무료 입장</strong></a>') if room else ''
+               '<span>하루 세 번, 낮 12시·저녁 8시·밤 10시. 철가방 대신 카톡방으로.</span></span><strong>카톡 핫딜방 무료 입장</strong></a>') if room else ''
     missed.sort(key=lambda z: -z[0])
     _end = toss_end or gold_end
     chips = ''.join(f'<button type="button" class="tf{" on" if i == 0 else ""}" data-f="{f}">{n}</button>' for i, (f, n) in enumerate(
@@ -713,13 +705,13 @@ def build_deals(H):
     today_html = (f'<section class="card" id="toss"><div class="th2"><h2>🔥 오늘 특가</h2><span class="nx" id="nx">다음 업데이트 12:00</span></div>'
                   + (timeline(_end, '선착순 특가 오늘 밤 12시 마감' if toss_end else '골드박스 오늘 밤 12시 마감') if _end and tday else '')
                   + (f'<div class="tfs" role="group" aria-label="오늘 특가 거르기">{chips}</div>'
-                     '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">할배 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 저렴한지 확인한 상품이에요.</p>'
+                     '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">가격 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 저렴한지 확인한 상품이에요.</p>'
                      f'<div class="dl-grid" id="tgrid">{grid}</div><p class="tempty" id="tempty" hidden>이 조건에 맞는 특가가 지금은 없어요. 다른 버튼을 눌러 보세요.</p>'
                      if tday else
                      '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 -50% 이상인 것만 카톡방에 먼저 올려 드려요.</span></div>')
                   + (('<div class="tmiss"><b>어제 놓친 특가 ' + str(len(missed)) + '개</b><span>'
                       + ' · '.join(f'{E(t.get("name", "").split(",")[0][:16])} {o}%' for o, t in missed[:4]) + ' (마감)</span></div>') if missed else '')
-                  + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>진만수 카톡핫딜방 무료 입장 →</span></a>' if room else '')
+                  + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>카톡 핫딜방 무료 입장 →</span></a>' if room else '')
                   + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
                   + '</section>')
     # ---------- 새 메인 (2026-12 시안: 다나와·트립닷컴·폴센트 구성) ----------
@@ -744,12 +736,11 @@ def build_deals(H):
     nh_hero = ('<section class="nhh"><div class="nht"><span class="nhb">설 시즌</span><h1>사기 전에 10초,<br>지금 사도 되는지 확인하세요</h1>'
                '<p>쿠팡·토스 가격을 매일 기록해서 1개당 진짜 가격과 평소보다 싼지 알려 드려요. 올해 설 차례상은 얼마 들까요?</p>'
                f'<a class="nhgo" href="{E(url_path("설-차례상-비용"))}">설 차례상 비용 보기</a></div>'
-               '<figure class="nhv"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 콩떡이"></video>'
-               '<figcaption>득템할배 진만수가 매일 가격을 봐요</figcaption></figure></section>')
+               '<div class="nhv">' + ''.join(f'<span><img src="{E(x["i"])}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span>' for x in gold[:6] if x.get('i')) + '</div></section>')
     nh_promo = ('<section class="nhp">'
                 f'<a href="#toss" class="r"><span>⏰ 토스 선착순 · 골드박스</span><b>오늘 밤 12시 마감 특가</b><i>아래 오늘 특가에서 보기</i></a>'
                 f'<a href="{E(url_path("카테고리"))}"><span>🏆 카테고리별 상품</span><b>많이 팔리는 순위 {sum(len(B.get("items", [])) for B in ((D.get("best") or {}).get("cats") or {}).values()):,}개</b><i>식품·생활·가전·반려동물</i></a>'
-                + (f'<a href="{E(room)}" target="_blank" rel="noopener" class="k"><span>💬 진만수 카톡핫딜방</span><b>-50% 이상만 하루 3번</b><i>무료 입장</i></a>' if room else '')
+                + (f'<a href="{E(room)}" target="_blank" rel="noopener" class="k"><span>💬 카톡 핫딜방</span><b>-50% 이상만 하루 3번</b><i>무료 입장</i></a>' if room else '')
                 + '</section>')
     nh_town = ('<section class="card"><div class="nhh2"><h2>📞 우리동네 업체 바로 전화</h2><a href="' + E(url_path('우리동네')) + '">전체 보기 ›</a></div>'
                '<p class="sub">전화번호 모은 업체 3만 곳 넘게 · 공공데이터 기준</p><div class="nhtw">'
@@ -819,11 +810,11 @@ def build_deals(H):
                         hot_all.append((c, x))
         _gr = [(x['n'].split(',')[0].strip()[:16], f"{int(x['usual']):,}" if x.get('usual') and x['usual'] > x['p'] else '', f"{int(x['p']):,}", x['l'], 1) for c, x in hot_all[:3]]
         _gsum = sum(int(x['p']) for c, x in hot_all[:3])
-        gbody = (f'<div class="dl mhub">' + slip_hero(f'No. {now.strftime("%m%d")}', f'{gname} 오늘 최저가<br>할배가 단위 가격으로 골랐어요',
+        gbody = (f'<div class="dl mhub">' + slip_hero(f'No. {now.strftime("%m%d")}', f'{gname} 오늘 최저가<br>단위 가격으로 골랐어요',
                                                    f'{"1롤당·100매당·1L당" if gname == "생필품" else "1L당·1봉당·1kg당"} 가격으로 줄 세움 · {now.month}월 {now.day}일',
                                                    _gr, '세 개 다 담아도', f'{_gsum:,}원' if _gr else '', '단위가격<br>검사',
                                                    '휴지 쟁일 땐 1롤당 가격부터' if gname == '생필품' else '라면도 1봉당으로 따져 봐요',
-                                                   '묶음 개수가 달라도 1개당 값으로 바꿔 보면 진짜 저렴한 게 보여요. 할배는 속지 않습니다.',
+                                                   '묶음 개수가 달라도 1개당 값으로 바꿔 보면 진짜 저렴한 게 보여요. 속지 않아요.',
                                                    {"생필품": "daily", "먹거리": "food"}[gname])
                  + f'{gchips(gname)}<section class="card"><p style="margin:0">{GINTRO[gname]}</p><p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(CP_DIS)}</p></section>'
                  + (f'<section class="card"><h2>{GHOT[gname]}</h2><p class="sub">{E(when)} 확인.</p><div class="dl-grid">{hot_html}</div></section>' if hot_html else '')
@@ -887,10 +878,10 @@ def build_deals(H):
             f'<a class="kbtn" style="background:{X["color"]}" href="{E(aff(X["kind"] if X["kind"] != "trv" else pk, url))}" target="_blank" rel="nofollow sponsored noopener">{E(btn)}</a></section>'
             for n, why, tip, btn, url, pk in X['items'])
         guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in X['sec'])
-        _xa = {'ali': ('중국발 면세 한도', '150달러', '알리<br>검인', '급하지 않은 소품은 알리에서', '국내에서 몇 배 비싸게 파는 작은 물건은 할배가 알리에서 먼저 찾아봅니다. 대신 아이 물건은 국내 인증품으로!', '면세'),
-               'trv': ('예약 전에 꼭', '총액 비교', '무료취소<br>먼저', '콩떡이랑 떠나는 저렴한 여행', '같은 방도 어디서 예약하냐에 따라 값이 달라요. 세금 포함 총액으로 비교하는 게 할배 원칙이에요.', '보기')}[X['kind']]
+        _xa = {'ali': ('중국발 면세 한도', '150달러', '알리<br>검인', '급하지 않은 소품은 알리에서', '국내에서 몇 배 비싸게 파는 작은 물건은 알리에서 먼저 찾아봅니다. 대신 아이 물건은 국내 인증품으로!', '면세'),
+               'trv': ('예약 전에 꼭', '총액 비교', '무료취소<br>먼저', '저렴하게 떠나는 여행', '같은 방도 어디서 예약하냐에 따라 값이 달라요. 세금 포함 총액으로 비교하는 게 내시간에 원칙이에요.', '보기')}[X['kind']]
         _xr = [(n.split('(')[0].strip()[:16], '', _xa[5], aff(X['kind'] if X['kind'] != 'trv' else pk, url), 1) for n, why, tip, btn, url, pk in X['items'][:3]]
-        xbody = (f'<div class="dl mhub">' + slip_hero(X['crumb'], E(X['h1']), f'득템할배 진만수 추천 · {now.month}월 {now.day}일', _xr, _xa[0], _xa[1], _xa[2], _xa[3], _xa[4],
+        xbody = (f'<div class="dl mhub">' + slip_hero(X['crumb'], E(X['h1']), f'내시간에 추천 · {now.month}월 {now.day}일', _xr, _xa[0], _xa[1], _xa[2], _xa[3], _xa[4],
                                                     {"ali": "ali", "trv": "travel"}[X["kind"]])
                  + f'<section class="card"><p style="margin:0">{E(X["intro"])}</p>'
                  + (f'<p class="dl-note" style="margin:8px 0 0;color:#4E5968">※ {E(X["dis"])}</p>' if on else '') + '</section>'
@@ -925,8 +916,8 @@ def build_deals(H):
         return ('<section class="mb"><h2>브랜드별로 찾기</h2><p>타는 차 브랜드를 누르면 차종별 순정 부품이 나와요.</p><div class="mbg">' + ''.join(
             f'<a href="{E(url_path(UX["slug"], b))}"><b>{E(b)}</b><i></i><span>{E(info["pb"])} · {len(info["models"])}개 차종</span></a>'
             for b, info in USCAR.items()) + '</div></section>')
-    def hero(h1, by, picks, cap='순정은 부품 번호부터!', quote='센터 부품값이 미국 두세 배면 할배는 못 참아요. 부품 번호 들고 직구하면 200달러까지 세금 0원이에요.', key='car'):
-        return slip_hero('직구 메모', h1, by, [(n, '', pz, u, 0) for n, pz, u in picks], '미국발 면세 한도', '200달러', '진만수<br>검인', cap, quote, key)
+    def hero(h1, by, picks, cap='순정은 부품 번호부터!', quote='센터 부품값이 미국 두세 배면 너무 비싸요. 부품 번호 들고 직구하면 200달러까지 세금 0원이에요.', key='car'):
+        return slip_hero('직구 메모', h1, by, [(n, '', pz, u, 0) for n, pz, u in picks], '미국발 면세 한도', '200달러', '가격<br>검인', cap, quote, key)
     guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
     picks = [('익스플로러 순정 오일필터', f'약 {uwk(8)}원~', url_path(UX['slug'], '포드') + '#m0'),
              ('랭글러 모파 에어필터', f'약 {uwk(15)}원~', url_path(UX['slug'], '지프') + '#m0'),
@@ -988,7 +979,7 @@ def build_deals(H):
     zchips2 = zchips.replace(f'href="{E(ux_root)}"', 'href="#car"')
     zbody = ('<div class="dl mhub">' + hero('아마존 직구<br>한국 면세템만 골랐어요', '200달러까지 관세·부가세 0원 · 미국산·관세 0% 전자기기·미국차 순정부품',
                                           [('롯지 무쇠 스킬렛', f'약 {uwk(25)}원~', '#z0'), ('올클래드 D3 프라이팬', f'약 {uwk(100)}원~', '#z0'), ('미국차 순정 오일필터', f'약 {uwk(8)}원~', '#car')],
-                                          '관세 0원이면 할배도 직구', '국내에서 안 만드는 미국산은 FTA로 관세 0%. 200달러 안이면 부가세도 없어요. 계산은 할배가 다 해 뒀어요.', 'main')
+                                          '관세 0원이면 직구가 이득', '국내에서 안 만드는 미국산은 FTA로 관세 0%. 200달러 안이면 부가세도 없어요. 계산은 미리 해 뒀어요.', 'main')
              + zchips2 + zsecs + carsec + zguide + howto + room_btn('abroad') + H['faq_html'](zfaq + AX['faq'][:3]) + note + '</div>')
     write(ap, page(AX['title'], AX['desc'], ap, zbody, crumbs=[('내시간에', '/'), (AX['crumb'], ap)],
                    jsonld=[H['faq_ld'](zfaq + AX['faq'][:3])], extra_head=OG + CSS + HUBCSS, scripts=JS))
@@ -1423,7 +1414,7 @@ ABROAD = [
      'title': '여행지 추천 - 일본·동남아·제주 여행 저렴하게 가는 법, 항공권·숙소 예약 팁 | 내시간에',
      'desc': '항공권, 호텔, 일본·동남아·제주 여행, 투어 입장권, eSIM을 저렴하게 예약하는 방법을 모았어요. 무료 취소, 수하물, 세금 포함 총액 비교까지 한 번에.',
      'h1': '여행지 추천과 저렴하게 예약하는 법',
-     'intro': '항공권과 숙소는 같은 날짜라도 어디서 언제 예약하느냐에 따라 값이 크게 달라요. 예약 전에 확인할 것과 자주 가는 여행지별로 아끼는 방법을 정리했어요. 득템할배 진만수도 곧 여행 특가를 들고 찾아올 거예요.',
+     'intro': '항공권과 숙소는 같은 날짜라도 어디서 언제 예약하느냐에 따라 값이 크게 달라요. 예약 전에 확인할 것과 자주 가는 여행지별로 아끼는 방법을 정리했어요. 내시간에도 곧 여행 특가를 들고 찾아올 거예요.',
      'dis': '이 페이지의 여행 예약 링크는 제휴 링크로, 예약 시 내시간에가 일정액의 수수료를 받을 수 있어요.',
      'items': [
          ('항공권', '출발일을 앞뒤 며칠 바꿔 보거나, 가는 편과 오는 편을 다른 항공사로 묶으면 더 저렴해지는 경우가 많아요.', '저비용 항공은 위탁 수하물이 빠진 가격이 많아요. 짐 값까지 더한 총액으로 비교하세요.', '항공권 가격 보기', 'https://flight.myrealtrip.com/', 'myrealtrip'),
@@ -1455,7 +1446,7 @@ NHCSS = ('<style>main:has(.nhub){max-width:1080px}'
          '.nhub .nhb{display:inline-block;font-size:13px;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:999px}'
          '.nhub .nhh h1{font-size:34px;line-height:1.25;margin:10px 0 8px;color:#fff;word-break:keep-all}.nhub .nhh p{margin:0 0 14px;color:#E6E8FF;line-height:1.6}'
          '.nhub .nhgo{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:9px;background:rgba(255,255,255,.92);color:#1B1F4B;font-weight:700;font-size:14px;text-decoration:none}'
-         '.nhub .nhv{margin:0;text-align:center}.nhub .nhv video{width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;margin:0 auto}'
+         '.nhub .nhv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nhub .nhv span{aspect-ratio:1;background:rgba(255,255,255,.92);border-radius:14px;overflow:hidden;padding:4px}.nhub .nhv img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}'
          '.nhub .nhv figcaption{font-size:12px;color:#DDE0FF;margin-top:6px}'
          '.nhub .nhs{position:relative;margin:-40px 18px 16px;background:#fff;border:1px solid #D6D9EE;border-radius:16px;padding:12px 14px;box-shadow:0 10px 28px rgba(27,31,75,.12)}'
          '.nhub .nhq{display:flex;border:2px solid #C9CCF2;border-radius:12px;overflow:hidden}.nhub .nhq input{flex:1;min-width:0;border:0;height:46px;padding:0 14px;font:inherit;font-size:16px;outline:none}'
