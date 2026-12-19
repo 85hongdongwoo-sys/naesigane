@@ -724,6 +724,19 @@ def build_deals(H):
                   + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>내시간에 핫딜방 무료 입장 →</span></a>' if room else '')
                   + (f'<p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}<br>※ {E(CP_DIS)}</p>' if tday else '')
                   + '</section>')
+    # 토스에서 지금 많이 팔리는 BEST (쉐어링크, 가격은 토스 앱에서만 보여요)
+    _tb = _load('data/deals/toss_best.json', {'items': []}).get('items', [])[:24]
+    toss_best_html = ''
+    if _tb:
+        _cells = ''.join(
+            f'<a class="dt" href="{E(t["url"])}" target="_blank" rel="nofollow sponsored noopener"><span class="sq">{img(t.get("img", ""), t.get("name", ""))}'
+            f'<span class="bd {"ok" if t.get("low") else "blue"}">{"30일 내 최저가" if t.get("low") else "BEST " + str(i + 1)}</span></span>'
+            f'<span class="nm">{E(t.get("name", ""))}</span><span class="pr" style="font-size:15px;color:#3B3FB6">토스에서 가격 확인 ›</span>'
+            + (f'<span class="ml">👀 {E(t["views"])}명이 봤어요</span>' if t.get('views') else '') + '</a>'
+            for i, t in enumerate(_tb))
+        toss_best_html = ('<section class="card" id="tossbest"><div class="th2"><h2>토스에서 지금 많이 팔리는 것</h2></div>'
+                          '<p class="sub" style="margin:0 0 10px">토스쇼핑 판매량 순위예요. 가격은 토스 앱에서 확인할 수 있어요.</p>'
+                          f'<div class="dl-grid">{_cells}</div><p class="dl-note" style="margin:10px 0 0">※ {E(TOSS_DIS)}</p></section>')
     # ---------- 새 메인 (2026-12 시안: 다나와·트립닷컴·폴센트 구성) ----------
     _pu = lambda pid: url_path('상품', str(pid))
     _unit = {'생수': '1L', '탄산수': '1L', '라면': '1개', '컵라면': '1개'}
@@ -761,7 +774,7 @@ def build_deals(H):
                 ('🧾 광고가 아닌 가격순', '순서는 가격과 판매 순위로 정해요. 수수료는 받지만 순서를 바꾸지 않아요'),
                 ('🔗 같은 가격', '쿠팡·토스 같은 상품 페이지로 연결돼요. 여기서 사도 내는 값은 같아요')]) + '</section>')
     body = (f'<div class="dl mhub nhub">{nh_hero}{nh_search}{nh_promo}'
-            + today_html
+            + today_html + toss_best_html
             + (f'<section class="card"><div class="nhh2"><h2>1개당 얼마? 오늘 단가 1위</h2><a href="{E(url_path("생필품"))}">품목 전체 ›</a></div><p class="sub">용량·개수로 나눈 진짜 가격이에요. 누르면 가격 기록과 비슷한 상품을 볼 수 있어요.</p><div class="nhg">{per_html}</div></section>' if per_html else '')
             + (f'<section class="card"><div class="nhh2"><h2>쿠팡 카테고리 베스트</h2><a href="{E(url_path("카테고리"))}">카테고리 전체 ›</a></div><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
             + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
