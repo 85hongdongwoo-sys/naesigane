@@ -43,7 +43,7 @@
   }
   function login(back) {
     var to = back || location.href.split('#')[0];
-    location.href = N.api + '/auth/v1/authorize?provider=kakao&scopes=' + encodeURIComponent('profile_nickname profile_image') + '&redirect_to=' + encodeURIComponent(to);
+    location.href = N.api + '/auth/v1/authorize?provider=' + encodeURIComponent('custom:kakao') + '&redirect_to=' + encodeURIComponent(to);
   }
   function logout() {
     var s = load(); save(null);
