@@ -575,7 +575,7 @@ main:has(#bd){max-width:1180px}
 @media(min-width:901px){.gnb a{padding:0 9px!important;font-size:14.5px!important}}
 .bd-tabs a{line-height:1.45;display:inline-flex;align-items:center}
 /* 0원·공짜: 토스 선착순 + 당근 무료나눔 */
-.fxs{margin:0 0 14px}
+.fxs{display:block!important;margin:0 0 14px}
 .fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
 .fx{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;background:#fff;border:1px solid #E3E6F5;border-radius:14px;padding:8px}
 .fi{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#F3F4FB}
