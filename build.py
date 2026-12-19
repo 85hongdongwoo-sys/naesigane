@@ -151,8 +151,8 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('오늘 특가', '/'), ('카테고리별 상품', '/카테고리/'), ('1개당 얼마?', '/생필품/'), ('얼마 들어?', '/설-차례상-비용/'), ('직구(아마존·알리)', '/아마존/'), ('여행', '/여행/'), ('우리동네 업체', '/우리동네/')]
-GNB_ALSO = {'/': [], '/생필품/': ['/핫딜/', '/먹거리/'], '/아마존/': ['/알리/']}
+GNB = [('오늘 특가', '/'), ('0원·공짜', '/공짜/'), ('핫딜 게시판', '/핫딜/'), ('장터', '/장터/'), ('카테고리', '/카테고리/'), ('1개당 얼마?', '/생필품/'), ('얼마 들어?', '/설-차례상-비용/'), ('직구', '/아마존/'), ('여행', '/여행/'), ('동네 업체', '/우리동네/')]
+GNB_ALSO = {'/': [], '/생필품/': ['/먹거리/'], '/아마존/': ['/알리/']}
 
 def gnb(path):
     def hit(u):
@@ -982,6 +982,22 @@ def static_pages():
     pages[p] = page('내 요청 | 내시간에', '내 예약 요청과 업체 답변', p, '<div id="my" aria-live="polite"></div>', noindex=True, scripts=f'<script src="/flow.js?v={V("flow.js")}" defer></script>')
     p = url_path('답변')
     pages[p] = page('손님 요청에 답하기 | 내시간에', '사장님 답변 화면', p, '<div id="reply" aria-live="polite"></div>', noindex=True, scripts=f'<script src="/flow.js?v={V("flow.js")}" defer></script>')
+    BJS = f'<script src="/board.js?v={V("board.js")}" defer></script>'
+    p = url_path('핫딜')
+    pages[p] = page('핫딜 게시판 - 회원이 직접 올리는 특가 제보, 쿠팡·토스·G마켓 핫딜 | 내시간에',
+                    '회원이 직접 찾은 특가를 올리고 추천하는 핫딜 제보 게시판이에요. 쇼핑몰별·분류별로 보고, 끝난 핫딜은 종료 표시돼요.', p,
+                    '<div class="bd-top"><h1>🔥 핫딜 게시판</h1><p class="lead">회원이 직접 찾은 특가를 올리고, 추천이 10개 넘으면 인기 핫딜이 돼요. 보는 건 누구나, 쓰기·추천은 카카오 로그인 한 번이면 돼요.</p></div>'
+                    '<div id="bd" data-kind="deal" aria-live="polite"><noscript>이 게시판은 자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
+    p = url_path('장터')
+    pages[p] = page('장터 - 회원끼리 사고파는 중고·새 상품 직거래 | 내시간에',
+                    '내시간에 회원끼리 사고파는 장터예요. 새 제품 최저가와 비교해 보고, 거래 전 사기 조회를 꼭 해 주세요.', p,
+                    '<div class="bd-top"><h1>📦 장터</h1><p class="lead">회원끼리 사고파는 곳이에요. 판매 글마다 새 제품 최저가를 같이 보여 줘요. 레벨 3부터 팔 수 있어요.</p></div>'
+                    '<div id="bd" data-kind="market" aria-live="polite"><noscript>장터는 자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
+    p = url_path('공짜')
+    pages[p] = page('0원·공짜로 받기 - 무료 샘플, 0원 딜, 나라에서 주는 공짜 모음 | 내시간에',
+                    '0원·1,000원 딜, 무료 샘플, 나라에서 주는 지원, 생일 쿠폰을 한곳에 모았어요. 목록은 누구나 보고, 받기 링크는 회원만 열려요.', p,
+                    '<div class="bd-top"><h1>🎁 0원·공짜로 받기</h1><p class="lead">매일 아침 새로 확인해요. 목록은 누구나 보고, <b>받기 링크는 회원만</b> 열려요 (카카오로 1초 가입).</p></div>'
+                    '<div id="bd" data-kind="free" aria-live="polite"><noscript>자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
     p = url_path('소개')
     pages[p] = page('내시간에 소개 | 원하는 시간에 맞춰 답하는 동네 업체', '손님이 원하는 시간을 먼저 정하면 동네 업체가 맞춰 답하는 서비스, 내시간에를 소개해요.', p, f'''<section class="hero"><h1>돈 내는 손님이<br>시간을 먼저 정해요</h1><p class="lead">내시간에는 동네 업체를 찾고, 원하는 시간에 맞춰 예약할 수 있게 돕는 서비스예요.</p></section>
 <section class="card"><h2>지금 할 수 있는 것</h2><ul class="plain"><li>지역별 자동차 정비소 목록, 전화번호, 위치, 정비 종류 보기</li><li>번호를 눌러 바로 전화하기</li><li>막힘·누수처럼 급한 일에 먼저 해 볼 것 안내</li></ul></section>
@@ -2337,7 +2353,7 @@ def main():
     urls += build_deals({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
                          'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG, 'cp_href': cp_href})
     _hd = '/'
-    write(url_path('핫딜'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>내시간에 생필품 핫딜</title><link rel="canonical" href="{E(BASE)}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/"></head><body><a href="/">생필품 핫딜로 가기</a></body></html>')
+    pass  # /핫딜/ 은 이제 핫딜 제보 게시판 (community pages)
     write(url_path('쇼핑'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생필품 핫딜로 옮겼어요</title><link rel="canonical" href="{E(abs_url(_hd))}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={E(_hd)}"></head><body><a href="{E(_hd)}">생필품 핫딜로 가기</a></body></html>')
     p, h = home(rc, centers, guides); write(p, h); urls.append(p)
     for p, h in static_pages().items():

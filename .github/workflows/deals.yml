@@ -39,8 +39,14 @@ jobs:
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-          COUPANG_MAX_CALLS: '15'
+          COUPANG_MAX_CALLS: '14'
         run: python3 tools/deals_fetch.py deals-out --hist /tmp/hist.json
+      - name: 핫딜 게시판 쿠팡 주소를 제휴 링크로
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: python3 tools/deal_links.py || echo "건너뜀"
       - name: 상품 DB(Supabase)에 넣기
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
