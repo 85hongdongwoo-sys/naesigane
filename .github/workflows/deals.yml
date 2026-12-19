@@ -21,7 +21,21 @@ jobs:
           python-version: '3.12'
       - name: 지난 가격 기록 받기
         run: |
-          git fetch -q --depth 1 origin data-deals && git show FETCH_HEAD:hist.json > /tmp/hist.json || echo "첫 실행이라 기록이 없어요"
+          # 기록 브랜치가 있는데 못 받아 오면 새로 시작하지 않고 멈춰요 (기록이 지워지는 것 방지)
+          for i in 1 2 3 4 5; do
+            if git fetch -q --depth 1 origin data-deals; then
+              git show FETCH_HEAD:hist.json > /tmp/hist.json && break
+            fi
+            echo "기록 받기 실패 ($i번째), 다시 시도해요"; sleep $((i*10))
+          done
+          if [ ! -s /tmp/hist.json ]; then
+            set +e; git ls-remote --exit-code --heads origin data-deals >/dev/null 2>&1; rc=$?; set -e
+            if [ "$rc" != "2" ]; then
+              echo "::error::기록을 받아 오지 못했어요(코드 $rc). 기록을 지우지 않으려고 이번 실행은 멈춰요."; exit 1
+            fi
+            echo "첫 실행이라 기록이 없어요"
+          fi
+          echo "지난 기록 상품 수: $(python3 -c "import json;print(len(json.load(open('/tmp/hist.json')).get('items',{})))" 2>/dev/null || echo 0)"
       - name: 쿠팡 가격 모으기
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
@@ -30,6 +44,17 @@ jobs:
         run: python3 tools/deals_fetch.py deals-out --hist /tmp/hist.json
       - name: data-deals 브랜치에 저장
         run: |
+          python3 - <<'PY'
+          import json, os, sys
+          old = json.load(open('/tmp/hist.json')) if os.path.exists('/tmp/hist.json') and os.path.getsize('/tmp/hist.json') else {}
+          new = json.load(open('deals-out/hist.json'))
+          o, n = len(old.get('items', {})), len(new.get('items', {}))
+          od = max((len(v.get('p', {})) for v in old.get('items', {}).values()), default=0)
+          nd = max((len(v.get('p', {})) for v in new.get('items', {}).values()), default=0)
+          print(f'기록 상품 {o} → {n}, 가장 긴 기록 {od}일 → {nd}일')
+          if o >= 100 and (n < o * 0.5 or nd < od):
+              print('::error::새 기록이 지난 기록보다 크게 줄었어요. 덮어쓰지 않고 멈춰요.'); sys.exit(1)
+          PY
           cd deals-out
           git init -q && git checkout -q -b data-deals
           git config user.name "github-actions" && git config user.email "actions@github.com"
