@@ -649,7 +649,17 @@ def build_deals(H):
             if t.get('price'):
                 missed.append((o, t))
             continue
-        if not t.get('price') or t.get('soldout'):
+        if t.get('soldout'):
+            continue
+        if not t.get('price'):
+            # 가격은 토스 앱에서만 보여요 → 가격 대신 '토스에서 가격 확인' + 조회 수 + 남은 시간
+            ends = t.get('ends', '')
+            _b, _c = ('30일 내 최저가', 'ok') if t.get('low') else ('선착순', 'blue')
+            _v = f'<span class="ml">👀 {E(t["views"])}명이 봤어요</span>' if t.get('views') else ''
+            tday.append((-1, 'toss', 0, f'<a class="dt" href="{E(t["url"])}" target="_blank" rel="nofollow sponsored noopener"><span class="sq">{img(t.get("img", ""), t.get("name", ""))}'
+                         f'<span class="bd {_c}">{E(_b)}</span></span><span class="nm">{E(t.get("name", ""))}</span>'
+                         f'<span class="pr" style="font-size:15px;color:#3B3FB6">토스에서 가격 확인 ›</span>{_v}'
+                         + (f'<span class="cd" data-end="{E(ends)}"></span>' if ends else '') + '</a>'))
             continue
         ok = bool(t.get('low'))
         ends = t.get('ends', '')
