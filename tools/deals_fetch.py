@@ -234,7 +234,9 @@ BEST = {'1012': '식품', '1014': '생활용품', '1013': '주방용품', '1011'
         '1029': '반려동물', '1017': '스포츠·레저', '1018': '자동차용품', '1020': '완구·취미',
         '1021': '문구·오피스', '1002': '남성패션', '1001': '여성패션', '1030': '유아동패션', '1019': '도서·음반'}
 hist['best'].setdefault('cats', {})
-for cid, cname in BEST.items():
+# 오래 안 받은 카테고리부터 (한 번도 안 받은 것 맨 앞) — 매 실행 앞쪽 6개만 도는 문제를 막아요
+_order = sorted(BEST.items(), key=lambda kv: (hist['best']['cats'].get(kv[0]) or {}).get('d') or '')
+for cid, cname in _order:
     if CP_CALLS >= CP_MAX - 3:
         break
     old_b = hist['best']['cats'].get(cid) or {}
