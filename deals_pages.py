@@ -291,6 +291,22 @@ SCN_CSS = """.scn{float:right;width:40%;max-width:230px;margin:0 0 10px 14px}.sc
 
 
 
+# ---------------------------------------------------------------- 설 차례상 비용 (시즌 도구)
+CHARYE_ITEMS = [  # (분류, 이름, 4인 기준 양, 쿠팡 검색어)
+    ('과일', '사과', '5개', '차례용 사과'), ('과일', '배', '5개', '차례용 배'), ('과일', '곶감', '10개', '곶감'),
+    ('과일', '밤', '1kg', '깐밤'), ('과일', '대추', '400g', '대추'),
+    ('채소·나물', '도라지', '400g', '도라지 나물'), ('채소·나물', '고사리', '400g', '고사리'), ('채소·나물', '시금치', '400g', '시금치'),
+    ('채소·나물', '대파', '1단', '대파'), ('채소·나물', '무', '1개', '무'),
+    ('고기·생선', '소고기 (산적용)', '600g', '산적용 소고기'), ('고기·생선', '돼지고기 (수육용)', '1kg', '수육용 돼지고기'),
+    ('고기·생선', '닭 (육계)', '1마리', '생닭'), ('고기·생선', '동태포', '800g', '동태포'), ('고기·생선', '조기', '3마리', '참조기'),
+    ('고기·생선', '계란', '10개', '계란'),
+    ('가공식품', '떡국떡', '1kg', '떡국떡'), ('가공식품', '두부', '2모', '두부'), ('가공식품', '부침가루', '1kg', '부침가루'),
+    ('가공식품', '식혜', '1.5L', '식혜'), ('가공식품', '약과', '1봉', '약과'), ('가공식품', '청주', '1병', '차례주 청주'),
+    ('간편하게', '냉동 모둠전', '1kg', '냉동 모둠전'), ('간편하게', '손질 나물 세트', '1세트', '삼색나물'),
+]
+CHARYE_KWS = [it[3] for it in CHARYE_ITEMS]
+
+
 def slip_hero(no, h1, by, rows, tot_l, tot_v, seal, cap, quote, key='', alt='득템할배 진만수'):
     """메인과 같은 구성: 왼쪽 주문 전표(번호 매긴 3줄 + 합계 + 도장), 오른쪽 진만수 사진·영상 + 한마디"""
     import html as _h
@@ -683,7 +699,7 @@ def build_deals(H):
             '<figure class="who"><video src="/v/hero.mp4" poster="/v/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="득템할배 진만수와 웰시코기 콩떡이가 춤추는 영상"></video>'
             '<figcaption>웍 대신 장바구니 든 지 3년째</figcaption>'
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
-    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('카테고리별 상품', url_path('카테고리'), '식품·생활·가전 많이 팔리는 순위'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
+    _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('설 차례상 비용', url_path('설-차례상-비용'), '인원수별 얼마, 장보기 목록'), ('카테고리별 상품', url_path('카테고리'), '식품·생활·가전 많이 팔리는 순위'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
               ('아마존 직구(면세)', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 최저가', url_path('알리'), '소품·케이블·정리함'),
               ('여행지 추천', url_path('여행'), '일본·동남아·제주'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법')]
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
@@ -1074,6 +1090,60 @@ def build_deals(H):
                             f'쿠팡 {B["name"]} 카테고리에서 지금 가장 많이 팔리는 상품 {len(its)}개를 1위부터 순서대로, 오늘 가격과 로켓배송 여부까지 보여 드려요. 1위: {its[0]["n"][:40] if its else ""}',
                             cp_, body, crumbs=[('내시간에', '/'), ('카테고리별 상품', cl_root), (B['name'], cp_)], jsonld=[H['faq_ld'](bfaq), ld_list], extra_head=OG + CSS + CLCSS, scripts=JS))
             urls.append(cp_)
+
+    # ---------------------------------------------------------------- 설 차례상 비용 (시즌 도구)
+    cy = url_path('설-차례상-비용')
+    cp_href = H.get('cp_href') or (lambda k: 'https://www.coupang.com/np/search?q=' + k)
+    groups = []
+    for g in dict.fromkeys(it[0] for it in CHARYE_ITEMS):
+        rows = ''.join(f'<li><label><input type="checkbox" checked data-c> <b>{E(n)}</b> <span class="q">{E(q)}</span></label>'
+                       f'<a href="{E(cp_href(kw))}" target="_blank" rel="nofollow sponsored noopener">쿠팡 가격</a></li>'
+                       for gg, n, q, kw in CHARYE_ITEMS if gg == g)
+        groups.append(f'<h3>{E(g)}</h3><ul class="cy-l">{rows}</ul>')
+    cyfaq = [('2026년 설 차례상 비용은 얼마였어요?', 'aT(한국농수산식품유통공사)가 설 직전에 조사한 4인 가족 차례상 평균 비용은 20만 2,691원이었고, 전통시장이 대형유통업체보다 약 19% 저렴했어요. 한국물가정보 조사로는 전통시장 약 29만 6,500원, 대형마트 약 40만 6,880원이었어요. 조사 기관마다 품목과 양이 달라 금액이 차이 나요.'),
+             ('2027년 설 차례상 비용은 언제 나와요?', '보통 설 2~3주 전에 aT와 한국물가정보 등이 조사 결과를 발표해요. 발표되면 이 페이지 숫자를 바로 바꿔 둘게요.'),
+             ('인원이 늘면 비용도 그대로 늘어나요?', '과일·고기처럼 양이 늘어나는 품목은 비슷하게 늘지만, 술·약과·제기처럼 인원과 상관없는 품목도 있어서 정확히 비례하지는 않아요. 여기 숫자는 4인 기준을 인원수만큼 늘린 대략적인 값이에요.'),
+             ('전통시장과 마트 중 어디가 싸요?', '2026년 설 조사에서는 전통시장이 대체로 저렴했어요. 다만 과일·계란은 마트가, 고기·나물은 전통시장이 유리한 경우가 많다는 조사도 있으니 품목별로 나눠 사면 더 아낄 수 있어요.'),
+             ('차례상을 간소하게 차려도 되나요?', '최근에는 음식 가짓수를 줄이고 전은 사서 쓰는 집이 많아요. 냉동 모둠전, 손질된 나물 세트를 쓰면 장보는 양과 시간이 크게 줄어요.')]
+    cjs = ('<script>(function(){var B=[202691,296500,406880],n=4,b=document.querySelectorAll(".cy-n button");'
+           'function f(v){return Math.round(v/1000)*1000}function w(v){return (v/10000).toFixed(1).replace(/\\.0$/,"")+"만원"}'
+           'function r(){var k=n/4;document.getElementById("cy-a").textContent="약 "+w(f(B[0]*k));'
+           'document.getElementById("cy-m").textContent=w(f(B[1]*k));document.getElementById("cy-t").textContent=w(f(B[2]*k));'
+           'document.getElementById("cy-p").textContent=n+"명";b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.n==n?"true":"false")})}'
+           'b.forEach(function(x){x.onclick=function(){n=+x.dataset.n;r()}});'
+           'var c=document.querySelectorAll("[data-c]"),o=document.getElementById("cy-cnt");function u(){var k=0;c.forEach(function(x){if(x.checked)k++});o.textContent=k+"가지"}'
+           'c.forEach(function(x){x.onchange=u});u();r()})();</script>')
+    CYCSS = ('<style>.cy-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}'
+             '.cy-n button{height:48px;border:1px solid #D6D9EE;border-radius:12px;background:#fff;color:#1B1F4B;font:inherit;font-size:16px;cursor:pointer}'
+             '.cy-n button[aria-pressed=true]{border:2px solid #3B3FB6;background:#EEF0FA;color:#3B3FB6;font-weight:700}'
+             '.cy-r{background:#1B1F4B;color:#fff;border-radius:18px;padding:18px}.cy-r p{margin:0;color:#C9CCF2;font-size:15px}'
+             '.cy-r .big{font-family:"Black Han Sans",sans-serif;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}'
+             '.cy-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cy-g div{background:#2A2F66;border-radius:12px;padding:10px 12px}'
+             '.cy-g b{display:block;font-size:20px;color:#fff}.cy-l{list-style:none;margin:0 0 8px;padding:0}'
+             '.cy-l li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0FA}'
+             '.cy-l label{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.cy-l input{width:20px;height:20px;accent-color:#3B3FB6}'
+             '.cy-l .q{color:#4A4F7A;font-size:14px}.cy-l a{flex:none;font-weight:700;font-size:14px;color:#3B3FB6;white-space:nowrap}'
+             '.cy-t{list-style:none;margin:0;padding:0}.cy-t li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0}.cy-t b{color:#3B3FB6}</style>')
+    cbody = (f'<div class="dl"><section class="card"><h1 style="margin:0 0 6px">설 차례상 비용 얼마? 인원수별로 바로 확인</h1>'
+             '<p style="margin:0">2026년 설 aT·한국물가정보 조사 금액을 기준으로, 우리 집 인원수에 맞춰 대략 얼마 드는지 보여 드려요. 2027년 설 조사가 발표되면 바로 바꿔 둘게요.</p></section>'
+             '<section class="card"><h2>몇 명이 드세요?</h2><div class="cy-n">'
+             + ''.join(f'<button type="button" data-n="{k}">{k}명</button>' for k in (2, 4, 6, 8)) + '</div>'
+             '<div class="cy-r"><p><span id="cy-p">4명</span> 차례상 예상 비용 (aT 평균 기준)</p><div class="big" id="cy-a">약 20.3만원</div>'
+             '<p>2026년 설 직전 aT 조사 평균 202,691원(4인)을 인원수만큼 늘린 대략적인 값이에요.</p>'
+             '<div class="cy-g"><div><p>전통시장 (한국물가정보)</p><b id="cy-m">29.7만원</b></div><div><p>대형마트 (한국물가정보)</p><b id="cy-t">40.7만원</b></div></div></div></section>'
+             f'<section class="card"><h2>장보기 목록 · <span id="cy-cnt">0가지</span></h2><p class="sub">집에 있는 건 체크를 풀어 두세요. "쿠팡 가격"을 누르면 그 재료의 오늘 가격을 볼 수 있어요.</p>{"".join(groups)}</section>'
+             '<section class="card"><h2>언제 무엇을 살까</h2><ul class="cy-t"><li><b>설 2주 전</b><span>곶감·밤·대추, 약과·청주 같은 상온 재료와 제기</span></li>'
+             '<li><b>설 1주 전</b><span>사과·배 같은 과일, 떡국떡</span></li><li><b>설 2~3일 전</b><span>고기·생선, 나물·두부·계란 같은 신선 재료</span></li></ul></section>'
+             '<section class="card"><h2>이렇게 하면 아껴요</h2><ul style="margin:0;padding-left:20px;line-height:1.8">'
+             '<li>과일은 차례에 올릴 것만 큰 것으로, 나머지는 실속형으로 사세요.</li><li>전과 나물은 냉동 모둠전·손질 나물 세트로 바꾸면 재료비와 시간이 같이 줄어요.</li>'
+             '<li>고기·나물은 전통시장, 과일·계란은 마트가 유리했다는 조사가 많아요. 나눠 사 보세요.</li></ul></section>'
+             + room_btn('cat') + H['faq_html'](cyfaq)
+             + '<p class="dl-note" style="color:#4E5968">출처: 한국농수산식품유통공사(aT) 2026년 설 차례상 비용 조사, 한국물가정보 2026년 설 차례상 비용 조사(4인 기준). 금액은 조사 기관·품목·양에 따라 달라요.</p>'
+             f'<p class="dl-note">{E(H["DISCLOSURE"])}</p></div>')
+    write(cy, page('설 차례상 비용 얼마? 2027 설 인원수별 장보기 목록 | 내시간에',
+                   '설 차례상 비용을 2명·4명·6명·8명 인원수별로 바로 확인하세요. 2026년 aT 조사 평균 20만 2천원, 전통시장·대형마트 비교, 장보기 목록과 사는 시기까지.',
+                   cy, cbody, crumbs=[('내시간에', '/'), ('설 차례상 비용', cy)], jsonld=[H['faq_ld'](cyfaq)], extra_head=OG + CSS + CYCSS, scripts=JS + cjs))
+    urls.append(cy)
     urls.insert(0, hub)
     return urls
 

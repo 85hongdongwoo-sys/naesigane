@@ -2206,7 +2206,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
