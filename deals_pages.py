@@ -1048,7 +1048,7 @@ def build_deals(H):
                     + '</nav>')
         def cl_cards(items, start=1):
             return '<div class="cp">' + ''.join(
-                f'<a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener"><span class="im">'
+                f'<a href="{E(url_path("상품", str(x["id"])) if x.get("id") else x["l"])}"><span class="im">'
                 + (f'<img src="{E(x["i"])}" alt="{E(x["n"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
                 + f'<span class="rk">{k}위</span></span><span class="nm">{E(x["n"])}</span><span class="pr">{won(x["p"])}</span>'
                 + ('<span class="rc">로켓배송</span>' if x.get('r') else '') + '</a>'
@@ -1090,6 +1090,9 @@ def build_deals(H):
                             f'쿠팡 {B["name"]} 카테고리에서 지금 가장 많이 팔리는 상품 {len(its)}개를 1위부터 순서대로, 오늘 가격과 로켓배송 여부까지 보여 드려요. 1위: {its[0]["n"][:40] if its else ""}',
                             cp_, body, crumbs=[('내시간에', '/'), ('카테고리별 상품', cl_root), (B['name'], cp_)], jsonld=[H['faq_ld'](bfaq), ld_list], extra_head=OG + CSS + CLCSS, scripts=JS))
             urls.append(cp_)
+
+    # ---------------------------------------------------------------- 상품 상세 (상품마다 1페이지, 같은 틀)
+    urls += build_products(H, D, OG, CSS, JS, room_btn, when)
 
     # ---------------------------------------------------------------- 설 차례상 비용 (시즌 도구)
     cy = url_path('설-차례상-비용')
@@ -1405,3 +1408,179 @@ ABROAD = [
          ('여기 링크로 예약하면 더 비싸요?', '아니에요. 가격은 같아요. 내시간에가 제휴 수수료를 받을 수 있을 뿐이에요.'),
      ]},
 ]
+
+
+# ==================================================================== 상품 상세 페이지
+PD_UNIT = {'생수': ('1L', 'L'), '탄산수': ('1L', 'L'), '라면': ('1개', '개'), '컵라면': ('1개', '개'), '참치캔': ('100g', 'g'),
+           '우유': ('1L', 'L'), '두유': ('1개', '개'), '커피믹스': ('1개', '개'), '캡슐커피': ('1개', '개'), '물티슈': ('100매', '매'),
+           '화장지': ('1m', 'm'), '키친타월': ('1매', '매'), '각티슈': ('100매', '매'), '기저귀': ('1장', '장'), '생리대': ('1개', '개')}
+PDCSS = ('<style>main:has(.pd){max-width:1120px}'
+         '.pd-top{display:grid;grid-template-columns:280px minmax(0,1fr) 280px;gap:20px;align-items:start}'
+         '.pd-img{aspect-ratio:1;border:1px solid #EEF0FA;border-radius:14px;overflow:hidden;background:#fff}.pd-img img{width:100%;height:100%;object-fit:contain;display:block}'
+         '.pd h1{font-size:22px;line-height:1.35;margin:0 0 4px;word-break:keep-all;overflow-wrap:anywhere}.pd .spec{margin:0;color:#5B5F86;font-size:13px}'
+         '.pd-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.pd-price b{font-size:28px;color:#3B3FB6}'
+         '.pd-go{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:9px;border:1px solid #C9CCF2;background:#EEF0FA;color:#3B3FB6;font-weight:700;text-decoration:none;font-size:14px}'
+         '.pd-badge{display:inline-block;background:#EEF0FA;color:#3B3FB6;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin:0 6px 6px 0}.pd-badge.g{background:#E3F4EA;color:#13693F}.pd-badge.r{background:#FDECEC;color:#B3261E}'
+         '.pd-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.pd-tbl td,.pd-tbl th{padding:8px 4px;border-top:1px solid #EEF0FA;text-align:left}.pd-tbl td.r{text-align:right}'
+         '.pd-box{background:#fff;border:1px solid #D6D9EE;border-radius:14px;padding:12px 14px;margin:0 0 12px}.pd-box b.t{display:block;font-size:15px;margin-bottom:6px}'
+         '.pd-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px;text-align:center;margin-top:6px}.pd-3 div{border-radius:8px;padding:5px 2px;background:#F5F6FC}.pd-3 b{display:block;font-size:13px}'
+         '.pd-end{background:#FDECEC;border:1px solid #F3C5C5;color:#B3261E;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:700}'
+         '.pd-sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pd-sim a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#1B1F4B;min-width:0;font-size:13px}'
+         '.pd-sim .im{aspect-ratio:1;border:1px solid #EEF0FA;border-radius:10px;overflow:hidden;background:#fff}.pd-sim img{width:100%;height:100%;object-fit:contain}'
+         '.pd-sim .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.pd-sim .u{color:#13693F;font-size:12px}'
+         '.pd-note{color:#5B5F86;font-size:12px;margin:6px 0 0}'
+         '.pd-bar{display:none}'
+         '@media (max-width:860px){.pd-top{grid-template-columns:1fr}.pd-img{max-width:320px;margin:0 auto}.pd h1{font-size:19px}'
+         '.pd-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #D6D9EE}'
+         '.pd-bar a{flex:1;justify-content:center}body:has(.pd-bar){padding-bottom:64px}body:has(.pd-bar) .kbar{display:none}}'
+         '</style>')
+
+
+def _pd_series(hp):
+    """가격 기록 {날짜: 가격} → 정렬된 목록"""
+    return sorted((k, v) for k, v in (hp or {}).items() if v)
+
+
+def _pd_svg(series):
+    if len(series) < 2:
+        return ('<svg viewBox="0 0 300 70" width="100%" height="70" role="img" aria-label="가격 기록 시작"><line x1="0" y1="35" x2="300" y2="35" stroke="#EEF0FA"/>'
+                '<circle cx="290" cy="35" r="4" fill="#3B3FB6"/><text x="180" y="25" font-size="11" fill="#5B5F86">오늘부터 기록</text></svg>')
+    ps = [v for _, v in series]; lo, hi = min(ps), max(ps); rng = (hi - lo) or 1
+    n = len(series)
+    pts = ' '.join(f'{round(i * 300 / (n - 1), 1)},{round(60 - (v - lo) / rng * 50, 1)}' for i, (_, v) in enumerate(series))
+    return (f'<svg viewBox="0 0 300 70" width="100%" height="70" role="img" aria-label="최근 {n}일 가격 흐름">'
+            f'<polyline points="{pts}" fill="none" stroke="#3B3FB6" stroke-width="2"/></svg>')
+
+
+def build_products(H, D, OG, CSS, JS, room_btn, when):
+    page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
+    _h = _load('data/deals/live/hist.json', {})
+    hist, short = _h.get('items', {}), _h.get('short', {})
+    # 오늘 있는 상품 모으기 (id → 상품, 묶음 이름)
+    live, groups = {}, {}
+    def add(x, gname, gkey, unit_cat=None):
+        if not (x.get('id') and x.get('p') and x.get('l') and x.get('n')):
+            return
+        if x['id'] not in live:
+            live[x['id']] = dict(x, _g=gname, _gk=gkey, _uc=unit_cat)
+        groups.setdefault(gkey, (gname, []))[1].append(x['id'])
+    for x in (D.get('gold') or {}).get('items', []):
+        add(x, '오늘의 골드박스', 'gold')
+    for cid, B in ((D.get('best') or {}).get('cats') or {}).items():
+        for x in B.get('items', []):
+            add(x, B.get('name', '카테고리'), 'b' + cid)
+    for slug, C in (D.get('cats') or {}).items():
+        for x in C.get('items', []):
+            add(x, slug, 'c' + slug, slug)
+    if not live:
+        return []
+    root = url_path('상품')
+    cat_root = url_path('카테고리')
+    urls = []
+
+    def purl(pid):
+        return url_path('상품', str(pid))
+
+    def sim_cards(pid, gkey):
+        ids = [i for i in groups.get(gkey, ('', []))[1] if i != pid][:8]
+        out = ''
+        for i in ids:
+            y = live[i]
+            uc = y.get('_uc'); unit = PD_UNIT.get(uc) if uc else None
+            out += (f'<a href="{E(purl(i))}"><span class="im">' + (f'<img src="{E(y["i"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if y.get('i') else '')
+                    + f'</span><span class="nm">{E(y["n"])}</span><b>{won(y["p"])}</b>'
+                    + (f'<span class="u">{unit[0]}당 {uwon(y["up"])}</span>' if unit and y.get('up') else '') + '</a>')
+        return out
+
+    def one(pid, x, ended=False):
+        name = x['n']; p = x['p']; series = _pd_series((hist.get(pid) or {}).get('p'))
+        if not series:
+            series = [(D.get('date', ''), p)]
+        days = len(series); ps = [v for _, v in series]
+        hi, lo = max(ps), min(ps)
+        mid = sorted(ps)[len(ps) // 2]
+        uc = x.get('_uc'); unit = PD_UNIT.get(uc) if uc else None
+        up = x.get('up') if unit else None
+        # 같은 묶음 안 단가 순위
+        rank_txt = ''
+        if up:
+            same = sorted((live[i]['up'] for i in groups[x['_gk']][1] if live[i].get('up')))
+            if same:
+                rk = same.index(up) + 1 if up in same else None
+                if rk:
+                    rank_txt = (f'오늘 {uc} {len(same)}개 중 {unit[0]}당 가장 저렴해요' if rk == 1 else f'오늘 {uc} {len(same)}개 중 {unit[0]}당 {rk}번째로 저렴해요')
+        # 판정
+        if days >= 14 and p <= lo:
+            badge = ('g', f'⚖ 최근 {days}일 중 가장 싸요')
+        elif days >= 14 and p > mid * 1.05:
+            badge = ('r', f'⚖ 평소({won(mid)})보다 비싸요')
+        elif days >= 14:
+            badge = ('', f'⚖ 평소 가격이에요 (평소 {won(mid)})')
+        else:
+            badge = ('', f'⚖ 판정 준비 중 · 가격 기록 {days}일째')
+        link = x['l']
+        g_name = x['_g']
+        crumbs = [('내시간에', '/'), ('카테고리별 상품', cat_root), (name[:30], purl(pid))]
+        go = f'<a class="pd-go" href="{E(link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 {won(p)} 보기</a>'
+        top = (f'<div class="pd-top"><div><div class="pd-img">' + (f'<img src="{E(x["i"])}" alt="{E(name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
+               + '</div><p class="pd-note">사진·상품 정보: 쿠팡 파트너스 제공</p></div>'
+               + f'<div><h1>{E(name)}</h1><p class="spec">{E(g_name)}' + (f' · {unit[0]}당 {uwon(up)}' if up else '') + (' · 로켓배송' if x.get('r') else '') + f' · 상품번호 {E(str(pid))}</p>'
+               + f'<div class="pd-price"><span>최저가</span><b>{won(p)}</b>{go}</div>'
+               + f'<span class="pd-badge {badge[0]}">{E(badge[1])}</span>' + (f'<span class="pd-badge g">✔ {E(rank_txt)}</span>' if rank_txt else '')
+               + '<table class="pd-tbl"><tr><th>판매처</th><th>가격</th><th>배송</th><th></th></tr>'
+               + f'<tr><td>{E(x.get("m") or "쿠팡")}</td><td><b>{won(p)}</b></td><td>{"무료배송(로켓)" if x.get("r") else "판매처 확인"}</td><td class="r"><a href="{E(link)}" target="_blank" rel="nofollow sponsored noopener">사러 가기</a></td></tr>'
+               + '<tr><td style="color:#8A8FB8">토스쇼핑·기타</td><td style="color:#8A8FB8">—</td><td style="color:#8A8FB8">제휴 연결 후 표시</td><td></td></tr></table>'
+               + f'<p class="pd-note">{E(when)} 기준 · 쿠팡 가격은 하루에도 여러 번 바뀌어요. 결제 전에 꼭 확인하세요.</p></div>'
+               + f'<div><div class="pd-box"><b class="t">가격 흐름</b>{_pd_svg(series)}'
+               + f'<div class="pd-3"><div style="background:#FDECEC">▲ 기록 최고<b>{won(hi)}</b></div><div>평소<b>{won(mid) if days >= 7 else "기록 중"}</b></div><div style="background:#E3F4EA">▼ 기록 최저<b>{won(lo)}</b></div></div>'
+               + f'<p class="pd-note">매일 가격을 기록해요 · 지금 {days}일째</p></div>'
+               + '<div class="pd-box"><b class="t">후기</b><p class="pd-note" style="margin:0 0 6px">후기는 쿠팡에서 확인해요</p>'
+               + f'<a class="pd-go" href="{E(link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡 후기 보기</a></div></div></div>')
+        # 상품마다 다른 설명
+        para = f'{E(when)} 기준 쿠팡 가격은 {won(p)}이에요.'
+        if up:
+            para += f' 묶음 전체를 {unit[0]} 단위로 나누면 {unit[0]}당 {uwon(up)}이에요.'
+        if rank_txt:
+            para += f' {E(rank_txt)}.'
+        if days >= 2:
+            para += f' 내시간에가 기록한 {days}일 동안 가장 쌌을 때는 {won(lo)}, 가장 비쌌을 때는 {won(hi)}이었어요.'
+        else:
+            para += ' 오늘부터 가격을 매일 기록해서, 기록이 쌓이면 지금 사도 되는지 알려 드려요.'
+        if x.get('r'):
+            para += ' 로켓배송 상품이라 보통 다음 날 도착해요.'
+        faqs = [(f'{name[:40]} 지금 가격은 얼마예요?', f'{when} 기준 {won(p)}이에요.' + (f' {unit[0]}당 {uwon(up)}이에요.' if up else '')),
+                (f'{name[:40]} 가장 쌌을 때는 언제예요?', (f'기록한 {days}일 중 가장 낮은 가격은 {won(lo)}이에요.' if days >= 2 else '오늘부터 기록을 시작했어요. 기록이 쌓이면 여기에 가장 쌌던 날을 보여 드려요.')),
+                ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 이 사이트는 쿠팡 파트너스 활동으로 수수료 일부를 받지만, 사는 사람이 내는 값은 같아요.')]
+        sims = sim_cards(pid, x['_gk'])
+        body = ('<div class="dl pd">' + ('<div class="pd-end">이 상품은 오늘 목록에서 빠졌어요. 품절이거나 판매가 끝났을 수 있어요. 아래 비슷한 상품을 확인해 보세요.</div>' if ended else '')
+                + top
+                + f'<section class="card" style="margin-top:16px"><h2 style="margin:0 0 6px;font-size:18px">{E(name[:40])}, 지금 사도 될까?</h2><p style="margin:0;line-height:1.8">{para}</p></section>'
+                + (f'<section class="card"><h2 style="margin:0 0 10px;font-size:18px">비슷한 상품 · {E(g_name)}</h2><div class="pd-sim">{sims}</div></section>' if sims else '')
+                + room_btn('cat') + H['faq_html'](faqs)
+                + f'<p class="dl-note" style="color:#4E5968">※ {E(CP_DIS)}</p>'
+                + f'<div class="pd-bar"><a class="pd-go" href="{E(link)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 {won(p)} 보기</a></div></div>')
+        ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': name, 'sku': str(pid)}
+        if x.get('i'):
+            ld['image'] = x['i']
+        if not ended:
+            ld['offers'] = {'@type': 'Offer', 'price': p, 'priceCurrency': 'KRW', 'availability': 'https://schema.org/InStock', 'url': H['abs_url'](purl(pid))}
+        title = f'{name[:48]} 가격 {won(p)}' + (f' · {unit[0]}당 {uwon(up)}' if up else '') + ' | 내시간에'
+        desc = (f'{name[:60]} 오늘 쿠팡 가격 {won(p)}' + (f', {unit[0]}당 {uwon(up)}' if up else '') + f'. 매일 기록한 가격 흐름(최저 {won(lo)})과 비슷한 상품을 같이 보여 드려요.')
+        write(purl(pid), page(title, desc, purl(pid), body, crumbs=crumbs, jsonld=[ld, H['faq_ld'](faqs)], extra_head=OG + CSS + PDCSS,
+                              noindex=ended, scripts=JS))
+        if not ended:
+            urls.append(purl(pid))
+
+    for pid, x in live.items():
+        one(pid, x)
+    # 오늘 목록에서 빠졌지만 30일 안에 본 상품 → "목록에서 빠졌어요" 페이지 (검색 제외)
+    for pid, h in hist.items():
+        if pid in live or not h.get('p') or not h.get('n'):
+            continue
+        last_d, last_p = _pd_series(h['p'])[-1]
+        gk = 'c' + h.get('c', '') if ('c' + h.get('c', '')) in groups else next(iter(groups))
+        lk = short.get(pid)
+        if not lk:  # 제휴 링크가 없으면 페이지를 만들지 않아요 (수수료 안 생기는 링크 금지)
+            continue
+        one(pid, {'id': pid, 'n': h['n'], 'p': last_p, 'l': lk, '_g': groups[gk][0], '_gk': gk, '_uc': None}, ended=True)
+    return urls
