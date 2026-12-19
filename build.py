@@ -953,10 +953,11 @@ def free_extra():
             continue
         live.append(t)
     cheap = sorted([t for t in live if t.get('price') and t['price'] <= 3000], key=lambda t: t['price'])
-    pick = (cheap or live)[:8]
+    # 가격을 아는 3천원 이하 상품만 올려요. 가격을 모르면(토스 앱에서만 보임) 공짜 페이지에 올리지 않아요.
+    pick = cheap[:8]
     toss_all = (CFG.get('toss_sale_url') or '').strip()
     out = ''
-    if pick or toss_all:
+    if pick:
         cells = ''.join(
             f'<a class="fx" href="{E(t["url"])}" target="_blank" rel="nofollow sponsored noopener">'
             f'<span class="fi"><img src="{E(t.get("img", ""))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>'
