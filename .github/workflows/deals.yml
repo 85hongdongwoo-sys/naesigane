@@ -41,6 +41,10 @@ jobs:
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
           COUPANG_MAX_CALLS: '15'
         run: python3 tools/deals_fetch.py deals-out --hist /tmp/hist.json
+      - name: 상품 DB(Supabase)에 넣기
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 tools/products_upsert.py deals-out/deals.json deals-out/hist.json || echo "상품 DB 넣기 건너뜀"
       - name: data-deals 브랜치에 저장
         run: |
           python3 - <<'PY'
