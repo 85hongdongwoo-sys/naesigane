@@ -756,8 +756,8 @@ def build_deals(H):
                  '<input id="nhq" type="search" placeholder="무엇을 사려고요? 생수, 라면, 기저귀, 물티슈…" autocomplete="off">'
                  '<button type="submit">확인</button></form><div class="nhr" id="nhr" hidden></div>'
                  '<div class="nhk"><b>많이 찾는</b>' + ''.join(f'<a href="{E(u)}">{E(k)}</a>' for k, u in _qk) + f'<span>{E(when)} 기준</span></div></section>')
-    nh_hero = ('<section class="nhh nhph"><div class="nht"><span class="nhb">설 시즌</span><h1>사기 전에 10초,<br>지금 사도 되는지 확인하세요</h1>'
-               '<p>쿠팡·토스 가격을 매일 기록해서 1개당 진짜 가격과 평소보다 싼지 알려 드려요. 올해 설 차례상은 얼마 들까요?</p>'
+    nh_hero = ('<section class="nhh nhph"><div class="nht"><span class="nhb">설 시즌</span><h1>생필품 최저가·핫딜,<br>사기 전에 10초 확인하세요</h1>'
+               '<p>생수·라면·휴지·물티슈 같은 생필품 가격을 매일 기록해서 1개당 최저가와 오늘 핫딜을 알려 드려요. 밤 12시 마감 선착순 특가와 100원딜도 한눈에 볼 수 있어요.</p>'
                f'<a class="nhgo" href="{E(url_path("설-차례상-비용"))}">설 차례상 비용 보기</a></div>'
                '</section>')
     _sc = [('deal', '오늘 특가', '밤 12시 마감 선착순', '#toss'), ('living', '생필품 1개당 얼마', '휴지·생수·세제', url_path('생필품')),
@@ -796,9 +796,16 @@ def build_deals(H):
     _idx += [[n, u, 0] for n, u in [('설 차례상 비용', url_path('설-차례상-비용')), ('카테고리별 상품', url_path('카테고리')), ('생필품 최저가 1개당 가격', url_path('생필품')),
                                     ('아마존 직구 면세', url_path('아마존')), ('알리 최저가', url_path('알리')), ('여행지 추천', url_path('여행')), ('우리동네 업체 전화', url_path('우리동네'))]]
     write(url_path('nh-index'), json.dumps(_idx, ensure_ascii=False, separators=(',', ':')))
-    write(hub, page('내시간에 - 생필품 핫딜, 생수·라면·물티슈 오늘 최저가 모음',
-                    f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지를 매일 단위 가격(1L당·1봉당)으로 비교해 평소보다 저렴한 핫딜만 모았어요. 토스 선착순 특가, 쿠팡 핫딜, 오른 가격·품절 표시까지.',
-                    hub, body, crumbs=None, jsonld=[H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/')}], extra_head=OG + CSS + HUBCSS + NHCSS, scripts=JS + NHJS))
+    _tp = sorted([t for t in toss if t.get('price') and t.get('was') and t['price'] < t['was']], key=lambda t: t['price'] / t['was'])[:20]
+    _tn = ', '.join(f"{re.split(r'[,(/]', t['name'])[0].strip()[:16].strip()} {t['price']:,}원" for t in _tp[:3])
+    _ld_today = ({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '오늘 생필품 핫딜·최저가 특가', 'numberOfItems': len(_tp), 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': t['name'], **({'image': t['img']} if t.get('img') else {}),
+         'offers': {'@type': 'Offer', 'price': t['price'], 'priceCurrency': 'KRW', 'url': t['url'], 'availability': 'https://schema.org/InStock'}}} for i, t in enumerate(_tp)]}
+                 if len(_tp) >= 3 else None)
+    write(hub, page('생필품 최저가·핫딜 오늘 특가 모음 - 100원딜·1개당 가격 비교 | 내시간에',
+                    (f'오늘 핫딜: {_tn} 등. ' if _tn else '') + f'생수·라면·물티슈·휴지 등 생필품 {len(cat)}가지 최저가를 매일 1개당 가격으로 비교하고, 밤 12시 마감 선착순 특가·100원딜·쿠팡 골드박스 핫딜을 모았어요.',
+                    hub, body, crumbs=None, jsonld=[x for x in [H['faq_ld'](HUB_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '내시간에', 'url': H['abs_url']('/'),
+                    'potentialAction': {'@type': 'SearchAction', 'target': H['abs_url']('/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string'}}, _ld_today] if x], extra_head=OG + CSS + HUBCSS + NHCSS, scripts=JS + NHJS))
     # 방장용: 오늘 카톡방 글 한 번에 복사 (/카톡글/, 검색 제외)
     _ap = (os.environ.get('ADMIN_PATH') or '').strip().strip('/')
     kp = url_path(_ap) if _ap else None
