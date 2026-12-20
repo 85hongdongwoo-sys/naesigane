@@ -81,7 +81,9 @@ def main():
     text = meta.get('threads') or '오늘 특가 모음 👉 naesigane.co.kr (광고·제휴링크)'
     photo = meta.get('kind') == 'photo'
     text = strip_links(text)
-    with_link = (not photo) and link_day()
+    best = meta.get('best') or (meta.get('items') or [{}])[0]
+    link = (best.get('l') or '').strip()
+    with_link = (not photo) and bool(link)     # 글마다 댓글에 링크 1개 (본문에 나온 상품)
     if not with_link:                        # 링크 댓글이 없는 날은 '링크는 댓글에' 문구도 빼요
         text = re.sub(r'[^\n]*링크는 댓글[^\n]*?(\(광고\))?\s*$', lambda m: m.group(1) or '', text, flags=re.M).strip()
     print('스레드 본문:\n' + text + '\n(링크 댓글: ' + ('달아요' if with_link else '안 달아요') + ')')
@@ -104,8 +106,8 @@ def main():
     print('스레드 올림:', pid)
     if not with_link:
         return
-    # 링크는 본문이 아니라 댓글(답글)에 — 3일에 한 번만
-    reply = '👉 하루 3번 특가 받는 내시간에 핫딜방\nhttps://open.kakao.com/o/grwpTR0i\n(광고·제휴링크)'
+    # 링크는 본문이 아니라 댓글(답글)에 — 글마다 1개, 본문에 나온 상품 링크
+    reply = f'👉 {best.get("n", "오늘 특가")}\n{link}\n(광고) ' + (meta.get('dis') or '제휴링크')
     time.sleep(5)
     r = call('POST', 'me/threads', media_type='TEXT', text=reply, reply_to_id=pid)
     time.sleep(3)
