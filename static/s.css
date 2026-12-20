@@ -593,3 +593,5 @@ main:has(#bd){max-width:1180px}
 .fxq{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .fxq a{padding:8px 13px;border-radius:999px;border:1px solid #D9DCF2;background:#fff;color:#2B2F6B;text-decoration:none;font-size:14.5px}
 .fxdi img{width:100%;height:100%;object-fit:cover;display:block}
+/* 헤더: 1000~1200px 폭에서 로그인 버튼이 밀려나지 않게 메뉴만 줄어들게 */
+@media(min-width:901px){.top-in .gnb{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}.top-in .gnb::-webkit-scrollbar{display:none}.top-r,.brand{flex-shrink:0}}
