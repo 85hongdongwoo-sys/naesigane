@@ -151,14 +151,41 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('오늘 특가', '/'), ('0원·공짜', '/공짜/'), ('핫딜 게시판', '/핫딜/'), ('장터', '/장터/'), ('카테고리', '/카테고리/'), ('1개당 얼마?', '/생필품/'), ('얼마 들어?', '/설-차례상-비용/'), ('직구', '/아마존/'), ('여행', '/여행/'), ('동네 업체', '/우리동네/')]
+GNB = [('오늘 특가', '/'), ('1000원·공짜', '/공짜/'),
+       ('쇼핑', [('카테고리별 상품', '/카테고리/', '식품·생활·가전 많이 팔리는 순위'), ('1개당 얼마?', '/생필품/', '휴지·세제·생수 단가 비교'),
+                ('얼마 들어?', '/설-차례상-비용/', '설 차례상·장보기 비용'), ('해외직구', '/아마존/', '아마존·알리 면세')]),
+       ('여행', '/여행/'),
+       ('커뮤니티', [('핫딜 게시판', '/핫딜/', '회원이 올리는 특가 제보'), ('장터', '/장터/', '회원끼리 사고팔기')]),
+       ('동네 업체', '/우리동네/')]
 GNB_ALSO = {'/': [], '/생필품/': ['/먹거리/'], '/아마존/': ['/알리/']}
+
+def _gnb_flat():
+    for n, u in GNB:
+        if isinstance(u, list):
+            for sn, su, _ in u:
+                yield sn, su
+        else:
+            yield n, u
 
 def gnb(path):
     def hit(u):
         return path == u or (u != '/' and path.startswith(u)) or any(path.startswith(a) for a in GNB_ALSO.get(u, []))
-    cur = next((u for _, u in sorted(GNB, key=lambda x: -len(x[1])) if hit(u)), '')
-    return ''.join(f'<a href="{E(u)}"' + (' class="on" aria-current="page"' if u == cur else '') + f'>{E(n)}</a>' for n, u in GNB)
+    cur = next((u for _, u in sorted(_gnb_flat(), key=lambda x: -len(x[1])) if hit(u)), '')
+    out = []
+    for i, (n, u) in enumerate(GNB):
+        if isinstance(u, list):
+            on = any(su == cur for _, su, _ in u)
+            out.append(f'<div class="gg"><button type="button" class="gb{" on" if on else ""}" aria-expanded="false" aria-controls="gd{i}">{E(n)}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>'
+                       f'<div class="gd" id="gd{i}">' + ''.join(f'<a href="{E(su)}"' + (' class="on" aria-current="page"' if su == cur else '') + f'>{E(sn)}<small>{E(sd)}</small></a>' for sn, su, sd in u) + '</div></div>')
+        else:
+            out.append(f'<a href="{E(u)}"' + (' class="on" aria-current="page"' if u == cur else '') + f'>{E(n)}</a>')
+    return ''.join(out)
+
+GNB_JS = ('<script>(function(){var g=document.querySelectorAll(".gg");function shut(x){g.forEach(function(e){if(e!==x){e.classList.remove("op");e.querySelector(".gb").setAttribute("aria-expanded","false")}})}'
+          'g.forEach(function(e){var b=e.querySelector(".gb"),d=e.querySelector(".gd");b.addEventListener("click",function(v){v.stopPropagation();var o=!e.classList.contains("op");shut(e);e.classList.toggle("op",o);b.setAttribute("aria-expanded",o?"true":"false");'
+          'if(o&&innerWidth<=980){var r=document.querySelector(".top").getBoundingClientRect();d.style.top=r.bottom+"px"}})});'
+          'document.addEventListener("click",function(v){if(!v.target.closest(".gg"))shut()});document.addEventListener("keydown",function(v){if(v.key==="Escape")shut()});'
+          'addEventListener("scroll",function(){if(innerWidth<=980)shut()},{passive:true})})()</script>')
 
 def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noindex=False, scripts=''):
     canonical = abs_url(path)
@@ -198,7 +225,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav><script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a><div id="me" class="me"></div></div></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav>{GNB_JS}<script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on, .gb.on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a><div id="me" class="me"></div></div></div></header>
 <main>
 {crumb_html}
 {body}
@@ -1045,9 +1072,9 @@ def static_pages():
                     '<div class="bd-top"><h1>📦 장터</h1><p class="lead">회원끼리 사고파는 곳이에요. 판매 글마다 새 제품 최저가를 같이 보여 줘요. 레벨 3부터 팔 수 있어요.</p></div>'
                     '<div id="bd" data-kind="market" aria-live="polite"><noscript>장터는 자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
     p = url_path('공짜')
-    pages[p] = page('0원·공짜로 받기 - 무료 샘플, 0원 딜, 나라에서 주는 공짜 모음 | 내시간에',
+    pages[p] = page('1000원·공짜 - 1,000원 선착순 특가, 무료 샘플, 무료나눔 모음 | 내시간에',
                     '0원·1,000원 딜, 무료 샘플, 나라에서 주는 지원, 생일 쿠폰을 한곳에 모았어요. 목록은 누구나 보고, 받기 링크는 회원만 열려요.', p,
-                    '<div class="bd-top"><h1>🎁 0원·공짜로 받기</h1><p class="lead">매일 아침 새로 확인해요. 목록은 누구나 보고, <b>받기 링크는 회원만</b> 열려요 (카카오로 1초 가입).</p></div>'
+                    '<div class="bd-top"><h1>🎁 1000원·공짜</h1><p class="lead">매일 아침 새로 확인해요. 목록은 누구나 보고, <b>받기 링크는 회원만</b> 열려요 (카카오로 1초 가입).</p></div>'
                     + free_extra() +
                     '<div id="bd" data-kind="free" aria-live="polite"><noscript>자바스크립트가 필요해요.</noscript></div>', scripts=BJS)
     p = url_path('소개')
