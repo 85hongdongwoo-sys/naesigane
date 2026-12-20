@@ -56,6 +56,7 @@ def main(src):
         items.append(it)
     items.sort(key=lambda x: (-('price' in x), -int(str(x['views']).replace(',', '').replace('만', '0000'))))
     d['items'] = items
+    d['date'] = (items[0]['ends'][:10] if items and items[0].get('ends') else datetime.date.today().isoformat())   # 릴스가 오늘 것인지 볼 때 씀
     json.dump(d, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'토스 선착순특가 {len(items)}개 저장 (마감 {items[0]["ends"]})')
 

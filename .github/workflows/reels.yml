@@ -68,7 +68,9 @@ jobs:
           NAME="$(TZ=Asia/Seoul date +%F)-$SLOT"
           echo "name=$NAME" >> $GITHUB_OUTPUT
           if [ "$KIND" = deal ]; then
-            python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json || { echo "오늘 파는 상품이 없어 이번 편은 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; }
+            # 인스타판(댓글 → 링크 DM 안내)과 유튜브판(프로필 사진 안내)을 따로 만듦 — 토스 선착순 상품만
+            python3 tools/reel_make.py --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out out --used /tmp/used.json --toss data/deals/toss.json || { echo "오늘 토스 선착순 상품이 없어 이번 편은 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; }
+            python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json || echo "유튜브판 못 만듦"
           fi
           echo "kind=$KIND" >> $GITHUB_OUTPUT
           if [ "$KIND" = photo ]; then
@@ -76,7 +78,7 @@ jobs:
             cp out/card.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
           else
             cp out/reel.mp4 "rd/$NAME.mp4"; cp out/cover.jpg "rd/$NAME.jpg"; cp out/reel.json "rd/$NAME.json"
-            cp out/reel.mp4 "rd/$NAME-yt.mp4"; cp out/reel.json "rd/$NAME-yt.json"   # 릴스·쇼츠 같은 영상 하나
+            [ -f ytout/reel.mp4 ] && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; }
           fi
           # 인스타가 사진 차례일 때만 유튜브용 영상을 따로 만듦 (영상 차례면 위에서 만든 것 하나를 같이 씀)
           [ "$KIND" = photo ] && python3 tools/reel_make.py --yt --music /tmp/bgm.mp3 --credit "$CREDIT" --deals /tmp/deals.json --slot $SLOT --out ytout --used /tmp/used.json --toss data/deals/toss.json && { cp ytout/reel.mp4 "rd/$NAME-yt.mp4"; cp ytout/reel.json "rd/$NAME-yt.json"; } || echo "유튜브용 영상 못 만듦"

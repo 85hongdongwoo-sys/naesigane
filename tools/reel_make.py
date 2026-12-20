@@ -38,6 +38,8 @@ if a.toss and os.path.exists(a.toss):
                 return True
         TOSS = [t for t in tj.get('items', []) if t.get('url') and t.get('img') and not t.get('soldout') and _live(t)]
 MODE = 'toss' if len(TOSS) >= 3 else 'coupang'
+if MODE != 'toss':   # (2026-12-20) 릴스·스레드는 토스 선착순 상품만
+    print('오늘 토스 선착순 상품이 3개 안 돼서 이번 편은 쉬어요'); sys.exit(2)
 SKIP = ('체크인', '입장권', '스튜디오', '스위트', '객실', '호텔', '리조트', '항공')
 cands = []
 _gd = (D.get('gold') or {}).get('d', '')
@@ -56,7 +58,7 @@ if MODE == 'toss':
     tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
     tl = [t for t in tl if t['id'] not in used] or tl   # 이미 올린 상품은 건너뜀
-    tl.sort(key=lambda t: -((1 - t['p'] / t['was']) if t['was'] > t['p'] > 0 else 0))   # 할인율 큰 순
+    tl.sort(key=lambda t: (0 if t['p'] else 1, -((1 - t['p'] / t['was']) if t['was'] > t['p'] > 0 else 0)))   # 가격 나온 것 먼저, 할인율 큰 순
     pick = tl[:3] if a.slot in ('am', 'nt') else (tl[3:6] or tl[:3])
     if a.slot.startswith('g'):                      # g0·g1·g2: 3개씩 나눠 여러 편
         g = int(a.slot[1:] or 0); pick = tl[g * 3:(g + 1) * 3] or tl[:3]
@@ -97,12 +99,13 @@ items = [{'n': it['n'], 'p': (f"{it['p']:,}원" if it['p'] else ''), 'was': (f"{
           'rating': it.get('rating'), 'low': it.get('low')} for k, it in enumerate(pick)]
 _offs = [it.get('off', 0) for it in items]
 _n = len(items)
+import random as _rh
+_rh.seed(now.strftime('%Y%m%d') + a.slot + 'h')
+_hooks = [('오늘만 열리는', f'대박 특가 {_n}가지'), ('이 가격 실화?', f'대박 특가 {_n}가지'), ('밤 12시면 끝!', f'대박 특가 {_n}가지'),
+          ('지금 안 사면 손해', f'대박 특가 {_n}가지'), ('선착순 마감 전에', f'대박 특가 {_n}가지')]
 if _offs and min(_offs) >= 50:
-    h1, h2 = '나만 몰랐던', f'반값 생필품 {_n}가지'
-elif MODE == 'toss':
-    h1, h2 = '밤 12시면 끝나는', f'선착순 특가 {_n}가지'
-else:
-    h1, h2 = '쿠팡 오늘만', f'특가템 {_n}가지'
+    _hooks = [('반값 넘게 빠진', f'대박 특가 {_n}가지'), ('-50% 실화?', f'대박 특가 {_n}가지')]
+h1, h2 = _rh.choice(_hooks)
 
 masc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'img', 'mascot.png')
 _gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'grandpa_profile_480.jpg')
@@ -126,16 +129,16 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","
 .hook .b{font-size:150px;font-weight:900;line-height:1.15;color:#2EE6C8}
 .it .ti{position:absolute;left:40px;right:40px;top:310px;text-align:center;font-size:86px;font-weight:900;line-height:1.15;word-break:keep-all}
 .it .no{display:inline-block;background:#2EE6C8;color:#191f28;-webkit-text-stroke:0;border-radius:24px;padding:0 22px;margin-right:16px}
-.it .im{position:absolute;left:70px;right:70px;top:560px;height:810px;background:#fff center/contain no-repeat;border-radius:48px;box-shadow:0 24px 50px rgba(20,20,80,.18)}
-.it .of{position:absolute;right:40px;top:510px;width:250px;height:250px;border-radius:50%;background:#f04452;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-10deg);box-shadow:0 16px 30px rgba(120,0,20,.35)}
+.it .im{position:absolute;left:70px;right:70px;top:500px;height:560px;background:#fff center/contain no-repeat;border-radius:48px;box-shadow:0 24px 50px rgba(20,20,80,.18)}
+.it .of{position:absolute;right:40px;top:450px;width:250px;height:250px;border-radius:50%;background:#f04452;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-10deg);box-shadow:0 16px 30px rgba(120,0,20,.35)}
 .it .of b{font-size:92px;line-height:1}.it .of span{font-size:44px}
-.it .pr{position:absolute;left:0;right:0;top:1400px;text-align:center;font-size:170px;font-weight:900;line-height:1;letter-spacing:-6px}
-.it .was{position:absolute;left:0;right:0;top:1585px;text-align:center;font-size:58px;font-weight:800;color:#6b7684;letter-spacing:-1px}
+.it .pr{position:absolute;left:0;right:0;top:1085px;text-align:center;font-size:170px;font-weight:900;line-height:1;letter-spacing:-6px}
+.it .was{position:absolute;left:0;right:0;top:1265px;text-align:center;font-size:58px;font-weight:800;color:#6b7684;letter-spacing:-1px}
 .it .was s{color:#8b95a1}
-.cm{position:absolute;left:60px;right:60px;bottom:90px;height:120px;border-radius:30px;background:#191f28;color:#fff;font-size:54px;font-weight:900;text-align:center;line-height:120px;letter-spacing:-1px}
+.cm{position:absolute;left:60px;right:60px;top:1350px;height:120px;border-radius:30px;background:#191f28;color:#fff;font-size:54px;font-weight:900;text-align:center;line-height:120px;letter-spacing:-1px}
 .cm em{font-style:normal;color:#2EE6C8}
 .out{background:linear-gradient(160deg,#1d2a8f 0%,#3b49df 50%,#7a5cff 100%);text-align:center;padding-top:330px;color:#fff}
-.out .m{width:280px;height:280px;border-radius:50%;margin:0 auto 14px;background:#fff center/cover;border:8px solid #fff}
+.out .m{display:none;width:280px;height:280px;border-radius:50%;margin:0 auto 14px;background:#fff center/cover;border:8px solid #fff}
 .out .q{margin-top:40px;font-size:92px;font-weight:900;line-height:1.2}
 .out .nums{margin-top:30px;font-size:80px;font-weight:900;color:#B8F25A}
 .out .kw{display:inline-block;margin:44px 0 26px;background:#F04452;color:#fff;font-size:150px;font-weight:900;padding:6px 70px;border-radius:40px}
@@ -183,14 +186,14 @@ for k, it in enumerate(items):
 {f'<div class="of"><b>{it["off"]}%</b><span>할인</span></div>' if it['off'] else ''}
 {f'<div class="pr st">{it["p"]}</div>' if it['p'] else '<div class="pr st" style="font-size:110px">가격은 링크에서</div>'}
 {('<div class="was">' + (f'평소 <s>{it["was"]}</s>' if it['was'] else '') + (' · ' if it['was'] and it.get('low') else '') + ('30일 최저가' if it.get('low') else '') + '</div>') if (it['was'] or it.get('low')) else ''}
-<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div></div>''')
+<div class="cm">댓글에 <em>"{KW}"</em> 또는 <em>{k+1}번</em> → 링크 DM 📩</div></div>''')
 if a.yt:   # 유튜브엔 DM이 없어서 마지막 화면·상품 화면 안내를 설명란으로
     html = html.replace('<div class="q st">궁금한 번호를<br>댓글로 남겨 주세요</div>', '<div class="q st">왼쪽 아래<br>프로필 사진 누르면</div>')
     html = html.replace('<div class="kw">__KW__</div><div class="s">만 적어도 링크 DM 📩</div><div class="k">-50% 이상일 때만 · 내시간에 핫딜방은 프로필 링크</div>',
                         '<div class="kw">내시간에 핫딜방</div><div class="s">들어오시면 -50% 특가<br>매일 올려 드려요</div>')
-    cards = [c.replace(f'<div class="cm">댓글에 <em>"{KW}"</em> → 링크 DM</div>', '<div class="cm"><em>프로필 사진</em> 누르면 링크 👆</div>') for c in cards]
+    
     # 쇼츠 화면 왼쪽 아래 프로필 사진(할배 얼굴)을 가리키는 움직이는 화살표 — 아래쪽 25%는 유튜브 글자에 가려서 그 바로 위에
-    html = html.replace('</style>', '.cm{display:none}.it .im{top:550px;height:650px}.it .of{top:500px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px;background:#FEE500;color:#191600}.it .pr{top:1235px}.it .was{top:1415px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1500px;z-index:9;pointer-events:none}'
+    html = html.replace('</style>', '.cm{display:none}.it .im{top:500px;height:560px}.it .of{top:450px}.out .m{display:none}.out .nums{display:none}.it .no{display:none}.out .kw{font-size:110px;padding:10px 50px;background:#FEE500;color:#191600}.it .pr{top:1085px}.it .was{top:1265px}.out{padding-top:330px}.ya{position:absolute;left:40px;top:1345px;z-index:9;pointer-events:none}'
                         '.ya .bb{display:inline-block;background:#FEE500;color:#191600;font-size:46px;font-weight:900;padding:16px 26px;border-radius:30px;white-space:nowrap;letter-spacing:-2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}'
                         '.ya svg{display:block;margin-top:6px}</style>', 1)
     html = html.replace('<div class="bot">', '<div class="ya" id="ya"><div class="bb">왼쪽 아래 프로필 사진 → 카톡방</div>'
@@ -269,9 +272,9 @@ caption = ((f'(광고) 👀 {h1} {h2}\n' + '') + f'📅 {DATE} {SRC} · 오늘 �
            f'👉 궁금한 번호 ({" / ".join(f"{k+1}번" for k in range(len(items)))})\n'
            f'👉 또는 "{KW}"만 적어도 상품 링크를 DM으로 보내드려요 📩\n\n'
            + '\n'.join(_ln) + '\n\n'
-           '🔔 -50% 이상일 때만 하루 3번(12·20·22시) 알려 드려요 → 프로필 링크에서 내시간에 핫딜방 무료 입장\n\n'
+           '🔔 -50% 이상일 때만 하루 3번(9·15·21시) 알려 드려요 → 프로필 링크에서 내시간에 핫딜방 무료 입장\n\n'
            f'{DIS}\n' + (f'🎵 {a.credit}\n' if a.credit and a.music and os.path.exists(a.music) else '') + '\n'
-           + ('#살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
+           + ('#대박특가 #살림템 #생활꿀템 #꿀템추천 #핫딜 #반값 #선착순특가 #오늘의특가 #득템' if MODE == 'toss'
               else '#쿠팡추천템 #살림템 #생활꿀템 #꿀템추천 #쿠팡 #핫딜 #쿠팡골드박스 #득템'))
 
 _best = max(items, key=lambda x: x.get('off', 0))
