@@ -57,6 +57,9 @@ pick = (fresh[3:6] if a.slot == 'pm' and len(fresh) >= 6 else fresh[6:9] if a.sl
 if MODE == 'toss':
     tl = [{'id': t['url'].rsplit('/', 1)[-1], 'n': t['name'], 'p': int(t.get('price') or 0), 'was': int(t.get('was') or 0), 'l': t['url'], 'i': t['img'], 'r': False,
            'rating': t.get('rating'), 'low': t.get('low')} for t in TOSS]
+    tl = [t for t in tl if t['was'] > t['p'] > 0 and t['p'] <= t['was'] * 0.5]   # (2026-12-20) 카톡방처럼 -50% 이상만
+    if len(tl) < 2:
+        print('오늘 -50% 이상 선착순 상품이 모자라서 이번 편은 쉬어요:', len(tl)); sys.exit(2)
     tl = [t for t in tl if t['id'] not in used] or tl   # 이미 올린 상품은 건너뜀
     tl.sort(key=lambda t: (0 if t['p'] else 1, -((1 - t['p'] / t['was']) if t['was'] > t['p'] > 0 else 0)))   # 가격 나온 것 먼저, 할인율 큰 순
     pick = tl[:3] if a.slot in ('am', 'nt') else (tl[3:6] or tl[:3])
