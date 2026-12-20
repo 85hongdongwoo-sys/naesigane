@@ -6,8 +6,8 @@
 (async () => {
   const api = '/api-public/v3/shopping/sharelink';
   let all = [], cur = null;
-  for (let i = 0; i < 10; i++) {
-    const res = await fetch(api + '/curation-sections/TODAY_DEAL/items?size=50' + (cur ? '&cursor=' + encodeURIComponent(cur) : ''));
+  for (let i = 0; i < 12; i++) {
+    const res = await fetch(api + '/curation-sections/TODAY_DEAL/items?size=50' + (cur ? '&nextCursor=' + encodeURIComponent(cur) : ''));
     if (res.status === 401 || res.status === 403) return 'LOGIN ' + res.status;
     const r = await res.json();
     if (r.resultType !== 'SUCCESS') return 'LOGIN ' + JSON.stringify(r).slice(0, 200);
@@ -18,7 +18,7 @@
     if (!cur || all.length === before) break;
   }
   const m = new Map();
-  for (const x of all) m.set(x.productId, x);
+  for (const x of all) m.set(x.taca.productView.tacaItemId, x);
   const out = [];
   for (const x of m.values()) {
     if (!x.linkIssueAvailability || !x.linkIssueAvailability.available) continue;
@@ -35,9 +35,15 @@
   // 많이 팔리는 BEST 100 (가격 없음, 판매량 순)
   const best = [];
   try {
-    const j = await (await fetch(api + '/curation-sections/BEST_SELLING/items?size=100')).json();
+    let bl = [], bc = null;
+    for (let i = 0; i < 4; i++) {
+      const j = await (await fetch(api + '/curation-sections/BEST_SELLING/items?size=100' + (bc ? '&nextCursor=' + encodeURIComponent(bc) : ''))).json();
+      const s = j.success || {}; const n0 = bl.length;
+      bl.push(...(s.items || [])); bc = s.paging && s.paging.nextCursor;
+      if (!bc || bl.length === n0) break;
+    }
     const seen = new Set();
-    for (const x of (j.success && j.success.items) || []) {
+    for (const x of bl) {
       const v = x.taca.productView;
       if (seen.has(v.tacaItemId) || !x.linkIssueAvailability || !x.linkIssueAvailability.available) continue;
       seen.add(v.tacaItemId);

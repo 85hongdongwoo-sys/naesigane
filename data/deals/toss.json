@@ -2,92 +2,14 @@
  "_note": "직접 고른 토스쇼핑 특가. url=토스쇼핑 '쉐어링크 공유하기'로 만든 링크(일반 공유 링크는 수수료가 안 생겨요), price=판매가, was=원래 가격(없으면 빼도 돼요), up=단위 가격, per_label=단위(예: 1L당), ends=마감 시각(한국 시간, 예: 2026-12-11T23:59:00+09:00), img=상품 사진 주소(없으면 빼도 돼요). 마감 하루 지나면 자동으로 안 보여요.",
  "items": [
   {
-   "name": "예진원 ABC주스, 80ml, 35개",
-   "url": "https://toss.shopping/_m/RYupNPDb",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-28%2F780143de-df4a-49b0-9700-2d92628fb408.jpeg",
+   "name": "한돈 1+등급 뒷고기, 요리용, 500g, 2팩",
+   "url": "https://toss.shopping/_m/1Un2edT3",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FODQwMDZm%2FQVBhcGFsZi9Ycy9XMGs1T0ZQWjJLMUREWEx5aVQrYWxwZDNrbE1VRVVzRkk.png",
    "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "20만"
-  },
-  {
-   "name": "메르헨트 딥 모이스춰 바세린 바디로션, 1L, 2개",
-   "url": "https://toss.shopping/_m/x3Jy806j",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-03-11%2F37457952-7663-483c-8a4d-de281c018829.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "11만"
-  },
-  {
-   "name": "트루나 군고구마빠, 50g, 10팩",
-   "url": "https://toss.shopping/_m/5ph7qwnp",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-13%2F749db5e5-9a39-4966-b4ef-3a5a037e0392.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "7만"
-  },
-  {
-   "name": "고기중독 매운 돼지갈비찜, 800g, 2개",
-   "url": "https://toss.shopping/_m/P8a0jN7t",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FN2YxODg0%2FTEJ0aHMyWTNEREpwODJzd3l5L0xBRHd2TE1EemM3UjY0bk5hNThxT3RZUT0.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "6만"
-  },
-  {
-   "name": "오즈랜드 오트 초코칩쿠키, 480g, 1개",
-   "url": "https://toss.shopping/_m/ZF8BilTc",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FOGZkM2Iw%2FS3huT3hpbkV4NXZTMWxOYVpMUHJqdFR3b1U2dkVHeVJaeFIxS3RNSW5LVT0.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "6만"
-  },
-  {
-   "name": "모나리자 에코 미용티슈, 300매, 12입, 1박스",
-   "url": "https://toss.shopping/_m/ZI5EpFTa",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-08%2F131ff3ca-add9-4eb4-887d-a5bfc5f03ac0.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "5만"
-  },
-  {
-   "name": "푸드앳홈 냉동 블루베리 실속형, 1kg, 2팩",
-   "url": "https://toss.shopping/_m/ZR0xSORB",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-04-28%2F665d6355-0bf8-462a-afb0-a8d58155e74f.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "4만"
-  },
-  {
-   "name": "휴스톰 이오닉 플라즈마 드라이기, BLDC-SB, 베이지, 1개",
-   "url": "https://toss.shopping/_m/NOe66wT7",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-04%2F033b08a2-4dd0-4242-81b9-59c91d63067c.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "4만"
-  },
-  {
-   "name": "대식가 일키로 부대찌개, 1kg, 2팩",
-   "url": "https://toss.shopping/_m/HnMy22C1",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-03-25%2F3ecb9078-b3d3-4eea-aa88-27a85b448346.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "3만"
-  },
-  {
-   "name": "G7 커피 퓨어블랙 라이트, 0.9g, 110개입, 2개",
-   "url": "https://toss.shopping/_m/lUpkAdBg",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FMTU1NzAz%2FU1U1bEppY21rTnZjMnlNa2dTVGt5VXRrQ1pZY2xpSmJ0bHZkQjdKYkFMdz0.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "3만"
-  },
-  {
-   "name": "지민푸드 통통왕족발, 800, 2팩",
-   "url": "https://toss.shopping/_m/LxHpZYSh",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMGI0ZjQw%2FQU9OTTJ1eWNZSTVKbWF4T1VCTE15MGFzbmJKcjViV0l4cGh6WWVTVjFBRWY.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "3만"
+   "low": true,
+   "views": "5,543",
+   "price": 160,
+   "was": 26000
   },
   {
    "name": "지그비 컴팩트 초미세모 칫솔, 22개입, 1세트",
@@ -95,15 +17,309 @@
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-11-24%2F17bf3af3-1a4f-45f0-bd43-f2047cced52a.jpeg",
    "ends": "2026-12-20T23:59:59+09:00",
    "low": false,
-   "views": "3만"
+   "views": "3만",
+   "price": 210,
+   "was": 31900
   },
   {
-   "name": "해담별 제주 흑돼지 왕구이, 1.2kg, 2개",
-   "url": "https://toss.shopping/_m/DTqSQ0p",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMmY5OTFm%2FQVBneVFOcVd6UDJVRkRTa2VwQ1NRVVZqc1JCdGdNM2dreisrYkg3d0NPdng.png",
+   "name": "고추명가 초간편 오징어볶음, 360g, 1개",
+   "url": "https://toss.shopping/_m/vJeExfrA",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-21%2Fc214dee9-1984-4524-bcc6-af5f6ce92500.jpeg",
    "ends": "2026-12-20T23:59:59+09:00",
    "low": true,
-   "views": "3만"
+   "views": "570",
+   "price": 150,
+   "was": 16900
+  },
+  {
+   "name": "윔지스 밸류백 천연덴탈껌 강아지, 칫솔 XXS, 360g, 1개",
+   "url": "https://toss.shopping/_m/Dyv58B7p",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-05-12%2F272ca665-57c4-467b-9438-d5fff9fe23ff.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,092",
+   "price": 260,
+   "was": 27000
+  },
+  {
+   "name": "티아시아 커리 6종 세트, 170g, 6개",
+   "url": "https://toss.shopping/_m/FzzL91X8",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZWYzNzUy%2FQU5nUHRwbHo5cHpENCtUeGZwUGN5OHZ0NURTMXRWeVhaSkVRYnRtUUVybGE.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "9,866",
+   "price": 590,
+   "was": 29360
+  },
+  {
+   "name": "밀크아트 플레인 요구르트, 무가당, 1L, 2개",
+   "url": "https://toss.shopping/_m/DMmaLe8f",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZmJhZjEw%2FSkpMSE04TTVjSXd5ekJqbUhUTENjZWNMWll4QzdKQlduYkNnNldaUEtXMD0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,857",
+   "price": 380,
+   "was": 15500
+  },
+  {
+   "name": "유한메디 카마그네슘 엔 탑 400 맥스 1200mg, 90정, 2개",
+   "url": "https://toss.shopping/_m/JpYlr1Eb",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-02-11%2Fca836eb0-521c-4790-902f-ac44e20db684.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "9,922",
+   "price": 2580,
+   "was": 95800
+  },
+  {
+   "name": "메르헨트 딥 모이스춰 바세린 바디로션, 1L, 2개",
+   "url": "https://toss.shopping/_m/x3Jy806j",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-03-11%2F37457952-7663-483c-8a4d-de281c018829.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "11만",
+   "price": 1120,
+   "was": 40000
+  },
+  {
+   "name": "데일리룸 와이드 2in1 IH 멀티팟 찜솥, 34cm, 1개",
+   "url": "https://toss.shopping/_m/HTWxFY6u",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYWIzYzJj%2FSHJvZDRXeko1WitqTmdUZUxtZDkrRStaOFNZcGpaeVkwN3l6MDBKQnZWZz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "9,594",
+   "price": 6590,
+   "was": 199000
+  },
+  {
+   "name": "모노케어 3구개별 안전커버 멀티탭, 화이트, 5m, 1개",
+   "url": "https://toss.shopping/_m/nZLar7Ws",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-22%2Fa29f603c-119f-4792-aaf1-2c831bf7dec6.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "7,278",
+   "price": 1060,
+   "was": 29600
+  },
+  {
+   "name": "더마올로지 하이드로 배리어 딥 폼 클렌징, 500ml, 2개",
+   "url": "https://toss.shopping/_m/vJIWlcHr",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-07%2F275da487-3a16-49c6-b033-681c118d200f.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2,246",
+   "price": 1090,
+   "was": 30000
+  },
+  {
+   "name": "센티베르 미셀라 페이셜 폼클렌징, 500ml, 2개",
+   "url": "https://toss.shopping/_m/p7SDeet6",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-07%2Fb954ea2f-1789-47d0-832a-2e8b592dd5fc.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1,570",
+   "price": 1090,
+   "was": 30000
+  },
+  {
+   "name": "슈틸루스터 휴대용 무선 칫솔살균기 ST-TBS100, 화이트, 1개",
+   "url": "https://toss.shopping/_m/pMTsPjT3",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FOWQwMTlk%2FQUo5c002eHB6c2lTbGpNbG15bnVadWJhVE5iWjJUTTNTaTIyYld6clVETFY.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3,414",
+   "price": 1215,
+   "was": 29000
+  },
+  {
+   "name": "오지끄 물고기 반지, 실버, 여성용반지 + 남성용 반지, 1개",
+   "url": "https://toss.shopping/_m/fiFQ8Mmv",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-21%2Fe4f62b78-2fd2-4d7c-b50d-78a011afed54.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 1210,
+   "was": 28800
+  },
+  {
+   "name": "통영 비법양념 생굴무침, 300g, 1개",
+   "url": "https://toss.shopping/_m/dvMxaUq6",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-11%2Fcce6f3c0-100c-4843-8267-5c102e1b365d.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,338",
+   "price": 1300,
+   "was": 29900
+  },
+  {
+   "name": "여성용 럭셔리 무지 장목 양말, 블랙, FREE, 10켤레",
+   "url": "https://toss.shopping/_m/fQrmf9Dm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYjE4YTU3%2FQU41OEo0ZUo0M0k4S1N3bnRteUhMbnh0bU1raFNWNi9CbjhrUzJ5eVliYVo.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,724",
+   "price": 900,
+   "was": 18500
+  },
+  {
+   "name": "디어커스 원데이 수세미 에코컷, 그레이, 100매, 6팩",
+   "url": "https://toss.shopping/_m/9zX6ceo6",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-01%2F91f1bede-df15-4db0-b0d7-b46c8bb8358c.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,473",
+   "price": 3020,
+   "was": 59400
+  },
+  {
+   "name": "일양약품 우리가족 멀티비타민 츄어블, 60정, 4개",
+   "url": "https://toss.shopping/_m/NyIEHWqA",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-23%2F710346bd-e4bc-4303-86ad-bc00c2e54660.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,049",
+   "price": 3300,
+   "was": 60000
+  },
+  {
+   "name": "센토 프라임 초미세 딥클린 점보 칫솔, 12개입, 2개",
+   "url": "https://toss.shopping/_m/hqUgblV8",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-11-05%2F3285eccd-790e-4bb3-a732-f548238d5a0b.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "5,414",
+   "price": 2900,
+   "was": 49800
+  },
+  {
+   "name": "센티베르 맥주효모 바이오틴 탈모증상완화 대용량 샴푸, 1L, 2개",
+   "url": "https://toss.shopping/_m/vWnEeJ7f",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-03-11%2Fa2924262-1b37-47bf-83b7-be3f36bb6139.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "6,131",
+   "price": 2750,
+   "was": 40000
+  },
+  {
+   "name": "농가살리기 전통 호박 인절미, 20g, 75개",
+   "url": "https://toss.shopping/_m/l3Cp4vov",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMjc4MzYy%2FWmh0OEtmNWFPYkRIUmhpVndZL3hDanFValRtbDByUzFGck1UVXBsTC9Taz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 1790,
+   "was": 25900
+  },
+  {
+   "name": "플로비즈 시그니처 야생화꿀, 2kg, 1개",
+   "url": "https://toss.shopping/_m/1TvyAZ7t",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZjgyMTM3%2FQUxUbnNPRmJjazhQbk16eThHY2pUczhZWExNNTUrUEswQW9mTlEvMTRPNUY.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 3120,
+   "was": 45000
+  },
+  {
+   "name": "G7 커피 퓨어블랙 라이트, 0.9g, 110개입, 2개",
+   "url": "https://toss.shopping/_m/lUpkAdBg",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FMTU1NzAz%2FU1U1bEppY21rTnZjMnlNa2dTVGt5VXRrQ1pZY2xpSmJ0bHZkQjdKYkFMdz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3만",
+   "price": 3620,
+   "was": 49800
+  },
+  {
+   "name": "모나리자 에코 미용티슈, 300매, 12입, 1박스",
+   "url": "https://toss.shopping/_m/ZI5EpFTa",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-08%2F131ff3ca-add9-4eb4-887d-a5bfc5f03ac0.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "5만",
+   "price": 3450,
+   "was": 46900
+  },
+  {
+   "name": "트루나 군고구마빠, 50g, 10팩",
+   "url": "https://toss.shopping/_m/5ph7qwnp",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-13%2F749db5e5-9a39-4966-b4ef-3a5a037e0392.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "7만",
+   "price": 1490,
+   "was": 20000
+  },
+  {
+   "name": "라오메뜨 전설의패치 레전드, 준대형, 40매, 2개",
+   "url": "https://toss.shopping/_m/HTlP62Cm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FYWUyMGI0%2FZkRRTER2dmg1SDFIbXpubTZoT1IvTjhEWkhnSVBOL2lzQTNEK203a01BVT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "5,774",
+   "price": 2980,
+   "was": 40000
+  },
+  {
+   "name": "위니즈 질레트 호환용 퓨전 프로쉴드 5중 면도날, 24개 + 면도기, 1개",
+   "url": "https://toss.shopping/_m/Jlqn0lAm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYTlhMjdi%2FQU9jeDVqTE9jQzFtSFdaU3g3RkcySm40SEZpWmp6eURSc2ZoVTR0NCthbDA.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "7,323",
+   "price": 2982,
+   "was": 39700
+  },
+  {
+   "name": "메르헨트 실내 고체탈취제, 에어리 허브, 350g, 2개",
+   "url": "https://toss.shopping/_m/X9f3TeVi",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-21%2F12ac5000-20e4-40eb-90ac-0d2be2044f24.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,276",
+   "price": 3010,
+   "was": 40000
+  },
+  {
+   "name": "모짜치즈떡, 1kg, 2봉",
+   "url": "https://toss.shopping/_m/pa7nIEDg",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMGJmZWY1%2FQUpObUpveUhacUdjY3VlSUZtWU52Z05aUkg2RFdRME9Dd01aUTIveTgyaHc.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2만",
+   "price": 1130,
+   "was": 14900
+  },
+  {
+   "name": "먼프리 맥주효모 올인원 탈모증상 완화 샴푸, 1059ml, 2개입",
+   "url": "https://toss.shopping/_m/tiezzTGr",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-11-27%2F6c5b7894-2704-492f-8e99-25567ea91c67.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "5,070",
+   "price": 4600,
+   "was": 59900
+  },
+  {
+   "name": "대식가 일키로 부대찌개, 1kg, 2팩",
+   "url": "https://toss.shopping/_m/HnMy22C1",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-03-25%2F3ecb9078-b3d3-4eea-aa88-27a85b448346.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3만",
+   "price": 2595,
+   "was": 27900
+  },
+  {
+   "name": "고기중독 매운 돼지갈비찜, 800g, 2개",
+   "url": "https://toss.shopping/_m/P8a0jN7t",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FN2YxODg0%2FTEJ0aHMyWTNEREpwODJzd3l5L0xBRHd2TE1EemM3UjY0bk5hNThxT3RZUT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "6만",
+   "price": 4510,
+   "was": 47000
   },
   {
    "name": "코코에르 심플 다이닝 4인세트, 내추럴/웜, 1세트",
@@ -111,22 +327,736 @@
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNTY5N2U2%2FQUx4eCtPUzBjems5aFRtdWMwWDVPUE5WN09kc2Z1ejFaSzZnSDVnZkFjT2E.png",
    "ends": "2026-12-20T23:59:59+09:00",
    "low": false,
-   "views": "3만"
+   "views": "3만",
+   "price": 6710,
+   "was": 69000
+  },
+  {
+   "name": "푸드앳홈 냉동 블루베리 실속형, 1kg, 2팩",
+   "url": "https://toss.shopping/_m/ZR0xSORB",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-04-28%2F665d6355-0bf8-462a-afb0-a8d58155e74f.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4만",
+   "price": 2790,
+   "was": 26900
+  },
+  {
+   "name": "대식가 일키로 고추군만두, 1kg, 2팩",
+   "url": "https://toss.shopping/_m/XsPuMV6z",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-02-03%2F726b3825-826d-4879-b3d7-2a5eb82ea74f.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "4,637",
+   "price": 2200,
+   "was": 20900
+  },
+  {
+   "name": "이장네푸드 진한 들기름, 350ml, 4개",
+   "url": "https://toss.shopping/_m/drGSlPBw",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-24%2Fea5c5018-f9b5-44e5-8929-2c198e104bd9.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "5,433",
+   "price": 12800,
+   "was": 106000
+  },
+  {
+   "name": "스위칠랜드아미 IH 저압냄비, 7리터, 아이보리, 28cm, 1개",
+   "url": "https://toss.shopping/_m/ZMn2pqqA",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-12-01%2F657e0544-32d2-4c19-bf78-4099a23d0b38.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 11890,
+   "was": 91700
+  },
+  {
+   "name": "아이워너 맨즈 육각 아령, 7kg, 2개입, 1세트",
+   "url": "https://toss.shopping/_m/P2cusbQs",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMTU2ZjQ4%2FQU4wMlhuaEp6VzJGYTFiYWRMOG5FV08wT09ZR21PMDJ0R1prdkY3SHhGdlo.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,975",
+   "price": 3688,
+   "was": 28120
+  },
+  {
+   "name": "메르헨트 실내 고체탈취제, 프레쉬 린넨, 350g, 3개",
+   "url": "https://toss.shopping/_m/BWS1PJ9k",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-01%2Fdc7f4884-9a91-4d2b-bb15-17861b5b53dd.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 8090,
+   "was": 60000
+  },
+  {
+   "name": "더마올로지 8중 히알루론산 모이스처 대용량 수분크림, 1L, 1개",
+   "url": "https://toss.shopping/_m/pk4M9qll",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-01-23%2F53dadf58-9f79-4949-94a9-0723b7c2ca92.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "4,177",
+   "price": 2720,
+   "was": 20000
+  },
+  {
+   "name": "올바른 식물성 엑스트라버진 올리브오일 캡슐 100, 30캡슐, 12박스",
+   "url": "https://toss.shopping/_m/jfHOmYQx",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZjY3OTlm%2FQUxGTHRjNG15KzZsU3hSVm5EVzhLbk5OTGJVc09XanplYnEwYloxUzFyamE.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "6,381",
+   "price": 17920,
+   "was": 129900
+  },
+  {
+   "name": "휴스톰 이오닉 플라즈마 드라이기, BLDC-SB, 베이지, 1개",
+   "url": "https://toss.shopping/_m/NOe66wT7",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-04%2F033b08a2-4dd0-4242-81b9-59c91d63067c.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4만",
+   "price": 14090,
+   "was": 99000
+  },
+  {
+   "name": "통수족발 국내산 왕족발, 앞다리, 1.3kg, 1개",
+   "url": "https://toss.shopping/_m/Dn3IS4Ar",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYzgxYWJi%2FQUw1VXBYbWZmUEcwUFBuTnAyRThENGJUWVlmMjU4UXc4YTNRZGo1VG5JNFo.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 3773,
+   "was": 25900
+  },
+  {
+   "name": "사각 고기불판, 가스레인지용, 31cm, 1개",
+   "url": "https://toss.shopping/_m/9kqJBCCw",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZGYzZmQy%2FU1RNdG5XbTJNYmxtc3pNejN0UFRNenpKem1mbHpCeG1NNHh4bHNjMHpsaz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,527",
+   "price": 5820,
+   "was": 39900
+  },
+  {
+   "name": "앙쥬 무결점 블랙에센셜 커버팩트, 21호, 본품+리필, 1세트",
+   "url": "https://toss.shopping/_m/TuIdT35p",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-02-06%2F4a70d8ea-9c9e-4418-bd97-66ab161e946c.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2만",
+   "price": 8150,
+   "was": 55000
+  },
+  {
+   "name": "프로프룻 세척 부사사과, 2kg, 1박스",
+   "url": "https://toss.shopping/_m/bz152YC7",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-21%2Fd289f62f-61d3-4143-b707-8a62b8fc5858.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 5960,
+   "was": 39900
+  },
+  {
+   "name": "해담별 제주 흑돼지 왕구이, 1.2kg, 2개",
+   "url": "https://toss.shopping/_m/DTqSQ0p",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMmY5OTFm%2FQVBneVFOcVd6UDJVRkRTa2VwQ1NRVVZqc1JCdGdNM2dreisrYkg3d0NPdng.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3만",
+   "price": 3900,
+   "was": 25900
+  },
+  {
+   "name": "지민푸드 통통왕족발, 800, 2팩",
+   "url": "https://toss.shopping/_m/LxHpZYSh",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMGI0ZjQw%2FQU9OTTJ1eWNZSTVKbWF4T1VCTE15MGFzbmJKcjViV0l4cGh6WWVTVjFBRWY.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3만",
+   "price": 5000,
+   "was": 30420
+  },
+  {
+   "name": "완도 햇 파래김 생김, 100장, 160g, 2봉",
+   "url": "https://toss.shopping/_m/FDhOoUoq",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2F8a2%2Flive%2Fproduct%2F686010017%2F8a263bef-bdf7-40b2-b03d-a1d6715e7a7d.jpg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 6660,
+   "was": 39900
+  },
+  {
+   "name": "원더 스마트 해외 여행용 멀티 어댑터 BYJ-SMA001, 핑크, 1개",
+   "url": "https://toss.shopping/_m/tNRlTUbu",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYjc3ODlh%2FQU16Wnp4dHpaampNak15bVkzTXpteGtaSkN3MnpPYkV5MmJaRHd5WjZUTXo.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "3,798",
+   "price": 5590,
+   "was": 31900
+  },
+  {
+   "name": "드림이음 루테인 지아잔틴 아스타잔틴 플러스, 30정, 12개",
+   "url": "https://toss.shopping/_m/Rkz7JLbu",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-07%2F2ac8ed50-026f-4010-925d-4d4e106b4b99.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,209",
+   "price": 42350,
+   "was": 240000
+  },
+  {
+   "name": "한울 정성가득 비빔밥용 나물세트, 125g, 4개",
+   "url": "https://toss.shopping/_m/HaulKLBB",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNDhjNDZl%2FUnRqd2NwOXIwNE5wTmo3ZXBQYk5pUnJENDNabVdEdUo4YXl5bkY2RlRYQT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,382",
+   "price": 4800,
+   "was": 26800
+  },
+  {
+   "name": "올림 다용도 명란, 500g, 2개",
+   "url": "https://toss.shopping/_m/vFdfbHCm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNjFkYmYz%2FQU8yeXNtMGMyVGFueXhzVnRKdHBSc21YTEM3YkhuU3AyV2VTeDVldFZtSG0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2,109",
+   "price": 5510,
+   "was": 29900
+  },
+  {
+   "name": "셰프초이스 한판 닭갈비, 1.5kg, 1개",
+   "url": "https://toss.shopping/_m/T64UjzHh",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMWZjZTIw%2FQU01ejlqUnZOT0diRHkwTVBUbzVVbmZ6TnY1R3lQdjRYcnkxZ1hxQVE0eWc.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "3,331",
+   "price": 3880,
+   "was": 20900
+  },
+  {
+   "name": "프로프룻 제주 햇 브로콜리, 특품, 2kg, 1박스",
+   "url": "https://toss.shopping/_m/zthfMu94",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-24%2F452ad3c2-451c-404d-9a7f-19f15d6592c4.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2만",
+   "price": 8440,
+   "was": 44900
+  },
+  {
+   "name": "국내산 제철 홍게, 박달, 4kg, 1박스",
+   "url": "https://toss.shopping/_m/bVjryXT2",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-29%2F45f7f1c7-1660-4ac3-9c31-e2269ee02bb2.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 9160,
+   "was": 48700
+  },
+  {
+   "name": "프랑드유로 지중해 클렌즈 오일만 주스 EMF-5, 30포, 1박스",
+   "url": "https://toss.shopping/_m/Bx4GitCr",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-12%2F92b763c4-e907-4403-85a7-a2375afa8d2c.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1,468",
+   "price": 7810,
+   "was": 40000
+  },
+  {
+   "name": "로로보아 매직 스트레이트너 판고데기, VMK-R2506TYH, 핑크, 1개",
+   "url": "https://toss.shopping/_m/ZpAUxMTs",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-08%2Fc5207151-18c3-417c-862f-171149f4d657.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 9590,
+   "was": 49000
+  },
+  {
+   "name": "봄마중 황매실청, 1000ml, 2개",
+   "url": "https://toss.shopping/_m/dSvrlD6u",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-04%2F123cf14f-9253-4c93-a816-0fd9f12dd353.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 4680,
+   "was": 23800
+  },
+  {
+   "name": "이롬 유기농 ABC주스, 140ml, 60팩",
+   "url": "https://toss.shopping/_m/VHB5CIRs",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-23%2F30251e8f-a8e9-45fc-be82-76ca74e51b87.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2,912",
+   "price": 20080,
+   "was": 102000
+  },
+  {
+   "name": "서울약사신협 프로바이오틱스 생유산균 골드, 2.5g, 120포, 2개",
+   "url": "https://toss.shopping/_m/bbnDma7k",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-05-26%2F06ad2db3-99cc-49ae-9144-0cec4e43e609.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 9160,
+   "was": 45800
+  },
+  {
+   "name": "메르헨트 맥주효모 바이오틴 탈모증상완화 샴푸, 1L, 4개",
+   "url": "https://toss.shopping/_m/nOBdCe7z",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-04-07%2F64ffa74b-549f-4929-9034-0caa4aa47fb0.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,433",
+   "price": 16200,
+   "was": 80000
+  },
+  {
+   "name": "풍년보감 고려홍삼정 투데이굿타임, 15g, 300포 + 쇼핑백, 1개, 1세트",
+   "url": "https://toss.shopping/_m/TdWO2jnb",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNDU4ZDIw%2FT0VXKysvakZQbnh0MXYyNzF5dS85ekJqSEh6d3d4NTU2TlMzM3dqVTQ0ND0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,234",
+   "price": 28115,
+   "was": 135900
+  },
+  {
+   "name": "라오메뜨 전설의앰플 퍼펙트 사카로미세스, 100ml, 1개",
+   "url": "https://toss.shopping/_m/jmhE4Uo1",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-08-14%2F1d0d1af3-dc99-47fe-aba8-16124223dcc5.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "769",
+   "price": 9100,
+   "was": 43900
+  },
+  {
+   "name": "스카이 핏 ANC H1X 블루투스 헤드셋, 어반블랙, 1개",
+   "url": "https://toss.shopping/_m/79ymdS8",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-07-07%2Feed39dce-5f29-4eb1-985a-7eb2dab1d9ea.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "5,800",
+   "price": 12960,
+   "was": 59990
+  },
+  {
+   "name": "더 빅토리아, 플레인, 500ml, 40개",
+   "url": "https://toss.shopping/_m/5Fy0HJW7",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNTQ2NmVh%2FU2h6bXl5L3h5NXlnVHpCeURiaklyeEowRDNMTncxYk5OandyR3QzbGthND0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "5,246",
+   "price": 5840,
+   "was": 26900
+  },
+  {
+   "name": "리프레쉬 한입 쏙 구운동전쥐포, 1000g, 1봉",
+   "url": "https://toss.shopping/_m/JSBj1LmA",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNmM2YjAz%2FQUs4MER4dm13UjR6WEp4c2NoSmNtTnM3VGFMbjBIaGpUSVBsSE1oL0FNczI.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "441",
+   "price": 14690,
+   "was": 65990
+  },
+  {
+   "name": "키친플라워 세이지 인덕션 주물 후라이팬, 후라이팬 28cm 1개 + 궁중팬 28cm 1개, 1세트",
+   "url": "https://toss.shopping/_m/9pAPdhB7",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-01-27%2Fed7b1f64-0f98-484f-98e1-6d506b1fcdd0.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "9,635",
+   "price": 14730,
+   "was": 64900
+  },
+  {
+   "name": "벌컥 국내산 배 도라지 즙, 100ml, 50포, 1개",
+   "url": "https://toss.shopping/_m/VPlNVhck",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-07%2Faf78bc7e-6b0e-4167-9642-06c50d772586.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "8,196",
+   "price": 13310,
+   "was": 58500
   },
   {
    "name": "바스 차량용 탈취제 컴팩트, 코튼향, 140g, 1개",
    "url": "https://toss.shopping/_m/5AY3eaqz",
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYWU0Mjkx%2FU3M2MlBUOCtUL1NGa2JQVFV1RnRibWxldExHMUc3UFIwYTlOTGtyQXR0RT0.png",
    "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "3만",
+   "price": 6920,
+   "was": 29900
+  },
+  {
+   "name": "메르헨트 퍼퓸 바디로션, 라벤더머스크향, 1000ml, 2개",
+   "url": "https://toss.shopping/_m/nzl0w6Cr",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-23%2Fc590b955-a7b7-475c-ae53-4b18aa62aca1.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "6,800",
+   "price": 9420,
+   "was": 40000
+  },
+  {
+   "name": "탐나유 햇밤 알밤, 5kg, 1개",
+   "url": "https://toss.shopping/_m/RFZgAqpg",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-11%2F9bb755c2-0773-40a6-890a-1b36ad35810c.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "6,648",
+   "price": 11210,
+   "was": 45900
+  },
+  {
+   "name": "더맛 통삼겹살, 2kg, 1개",
+   "url": "https://toss.shopping/_m/dMgQtXl1",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-03%2Fcb143435-53c5-467d-8087-89e2440ed5ee.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 8510,
+   "was": 32900
+  },
+  {
+   "name": "메이홉 바디트리머, MA-0400, 오로라 화이트, 1개",
+   "url": "https://toss.shopping/_m/rvZ3E4Si",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNWI4MDJm%2FQU9OWTg1NGNMc0ZiY3M2OFBjUHdEa1E4SDhQQWpqaytoY1BCUEQ5Q3RkVnE.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 18460,
+   "was": 69800
+  },
+  {
+   "name": "홀리데이즈 대용량 밀크씨슬, 1000mg, 210정, 1개",
+   "url": "https://toss.shopping/_m/Hs4P5aHm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-05-13%2F9f36c082-3303-40df-a3dd-6273b4bad5bb.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
    "low": false,
-   "views": "3만"
+   "views": "2,039",
+   "price": 10710,
+   "was": 39800
+  },
+  {
+   "name": "마니커 닭다리 북채, 국내산, 냉장, 1kg, 2개",
+   "url": "https://toss.shopping/_m/XvujULEm",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-02-13%2F2c099d04-86af-495f-b600-ff9ec223304e.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,143",
+   "price": 9970,
+   "was": 36000
+  },
+  {
+   "name": "홍주부 제주당근주스, 100ml, 60개",
+   "url": "https://toss.shopping/_m/TaOFCT7t",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-12%2F01e01bc0-4053-45b3-951c-b9c33736c236.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 13180,
+   "was": 45900
+  },
+  {
+   "name": "이장네 전통압착 참기름 + 들기름 세트, 350ml, 총 4병",
+   "url": "https://toss.shopping/_m/zpkCamqb",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-06%2F372d2a11-7d43-414a-bcd7-f403ca0a41ea.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2,507",
+   "price": 15010,
+   "was": 51600
+  },
+  {
+   "name": "잔망루피 미니약과도넛 황치즈, 400g, 1개",
+   "url": "https://toss.shopping/_m/zcl7JHUn",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-16%2F7871ff85-6459-40dc-88e2-57244ae45947.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,704",
+   "price": 9240,
+   "was": 31600
+  },
+  {
+   "name": "맛장군 배추 포기김치, 10kg, 1박스",
+   "url": "https://toss.shopping/_m/BlJSGNSd",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMzM1MGQ2%2FT09SNWplTXdCbSs5K0xjdmx1QzNoam1rVTVkRTlDK1g2alQ5V2gvdzRXZz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,192",
+   "price": 17890,
+   "was": 58900
+  },
+  {
+   "name": "메르헨트 퍼퓸 대용량 바디워시, 호텔 딥 우드, 1L, 2개",
+   "url": "https://toss.shopping/_m/TKVK5GDB",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-17%2Ff20454ba-50de-4383-ae2b-a5eaa2fbd352.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 9200,
+   "was": 30000
+  },
+  {
+   "name": "픽앤고 대용량 롤링카트 장바구니 60L, 롤링블랙, 1개",
+   "url": "https://toss.shopping/_m/vONTFqpq",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYjFmMTQ3%2FQUwrYzdIcFV2Qm92aTBSLzc3aThQOXZUaGd4emVlMTNISDhROUNNcVhOR2M.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,585",
+   "price": 15530,
+   "was": 49900
+  },
+  {
+   "name": "브리츠 오픈형 무선 블루투스 이어폰, BZ-RX7Pro, 블랙, 1개",
+   "url": "https://toss.shopping/_m/VU86VK85",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FM2Q3OTk5%2FZE1OdkhrTmpPbzRaTk9EeHQ3eVlZV2JMQjQ5T1MwOE9tVEg0ZWVQaEc4TT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,098",
+   "price": 22690,
+   "was": 69000
+  },
+  {
+   "name": "국내산 1등급 발골 통 돼지머리, 2.8kg 이상, 1개",
+   "url": "https://toss.shopping/_m/ZH2nOKkv",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNWExODcz%2FQU1xTWNqUGxwLzFzSy9tTGpOTnIvQTN5TVBKbHgwSU1ad3pwRGhzaHZmdng.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "6,014",
+   "price": 18620,
+   "was": 55900
+  },
+  {
+   "name": "빌리스홈 퍼팩트 클린 실내건조 캡슐세제, 라벤더, 8g, 200개입, 1팩",
+   "url": "https://toss.shopping/_m/5gJeF2Un",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-23%2F055ff865-d00c-483d-8621-71cf4028d910.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 7100,
+   "was": 20000
+  },
+  {
+   "name": "오즈랜드 오트 초코칩쿠키, 480g, 1개",
+   "url": "https://toss.shopping/_m/ZF8BilTc",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FOGZkM2Iw%2FS3huT3hpbkV4NXZTMWxOYVpMUHJqdFR3b1U2dkVHeVJaeFIxS3RNSW5LVT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "6만",
+   "price": 6160,
+   "was": 17000
+  },
+  {
+   "name": "랑카스 하이올레익 땅콩버터 100%, 크런치, 500g, 2개",
+   "url": "https://toss.shopping/_m/juxRUN8z",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-25%2F9f404f3c-bfff-41d7-bd32-f9f3035aafc9.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1만",
+   "price": 9430,
+   "was": 25900
+  },
+  {
+   "name": "산지도매센타 구룡포 과메기 + 야채 세트, 완전손질 10미/20쪽, 1세트",
+   "url": "https://toss.shopping/_m/JfbXj8Ih",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2024-11-26%2F1618e160-b953-4c53-8b3f-ec5ee36c4097.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "584",
+   "price": 16460,
+   "was": 45000
+  },
+  {
+   "name": "Bhc 리치치즈 치킨브리또, 치즈맛, 125g, 10개",
+   "url": "https://toss.shopping/_m/DdC51Jrl",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FODYyMGZl%2FWFJCSWNyZE10UXhDKzBQelBRUWNYSUxiODR0QXEwaHlQVlMxak1LclNITT0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "2,113",
+   "price": 12810,
+   "was": 35000
+  },
+  {
+   "name": "방탄푸드 닭가슴살 소시지 4종, 70g, 25개",
+   "url": "https://toss.shopping/_m/3hoQyi9",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-19%2F18529d6f-8575-4b3a-a42a-065f0c65e754.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "1,181",
+   "price": 13770,
+   "was": 37500
+  },
+  {
+   "name": "그린올린 경기미, 26년산, 상등급, 3kg, 2개",
+   "url": "https://toss.shopping/_m/DnvxISq1",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-10%2Fd5de31df-c68a-4427-8c79-bcc6451daff0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2,213",
+   "price": 8900,
+   "was": 23900
+  },
+  {
+   "name": "토바 미니 패딩백 TVB002, 블랙, 라지, 1개",
+   "url": "https://toss.shopping/_m/V65UMoDc",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-12-24%2F78c24d33-7fe9-4c86-80fb-621c4d46e39f.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "4,137",
+   "price": 15400,
+   "was": 41000
+  },
+  {
+   "name": "예진원 ABC주스, 80ml, 35개",
+   "url": "https://toss.shopping/_m/RYupNPDb",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-28%2F780143de-df4a-49b0-9700-2d92628fb408.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "20만",
+   "price": 7500,
+   "was": 19900
+  },
+  {
+   "name": "데이그린 여성 골지 민소매 티셔츠, 3개",
+   "url": "https://toss.shopping/_m/ht72JHTx",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-22%2Fa64fea1a-8a97-4d88-a586-22ff1f215651.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 7600,
+   "was": 19900
+  },
+  {
+   "name": "베베쿡 사르르쿵 바나나·딸기 + 꼬소미콘칩, 15g, 9개",
+   "url": "https://toss.shopping/_m/pOiwhQCh",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-19%2Fea6c4e7b-c15a-4c97-8630-d96f9bb57724.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "4,421",
+   "price": 7020,
+   "was": 18000
+  },
+  {
+   "name": "이지앤프리 담은 김치통, 블랙, 3.2L, 2통",
+   "url": "https://toss.shopping/_m/JKq5uBAh",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2F9a2%2Flive%2Fproduct%2F846585429%2F9a204993-3731-4186-8353-22d252d815af.jpg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "2만",
+   "price": 6460,
+   "was": 15800
+  },
+  {
+   "name": "키친아트 볼트 전기주전자, KAEK-BT18, 1.8L, 1개",
+   "url": "https://toss.shopping/_m/tByCPFX8",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMjg3ZjU1%2FWlB5TkhyTGpYcG5iWnZUd3o1eXpZenlaenlmOEsxUzJ3K2tzSGo4VzAraz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "6,584",
+   "price": 9180,
+   "was": 21900
+  },
+  {
+   "name": "생활공작소 초미세모 콤팩트 칫솔, 24개입, 1개",
+   "url": "https://toss.shopping/_m/7V4HYr7p",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMmZhMGQy%2FYmJON0k5ZWNOS2JTbkN0U2JkT2JNMU9jcENkeTNGSmtqYmFubkNsSnhwaz0.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,165",
+   "price": 8710,
+   "was": 20000
+  },
+  {
+   "name": "오즈랜드 말차쿠키 화이트초코칩 콕콕, 말차맛, 12g, 30개입, 1박스",
+   "url": "https://toss.shopping/_m/vSLVjZ7a",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-19%2Fc4efd958-8e50-42f7-8092-acb9df39a0d0.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 8640,
+   "was": 18900
+  },
+  {
+   "name": "이장네푸드 고춧가루, 보통맛, 반찬용, 중간입자, 1kg, 1개",
+   "url": "https://toss.shopping/_m/FejeoBCh",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-06%2F3a903351-6f47-429e-a64a-547e035b7d14.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 9260,
+   "was": 18900
+  },
+  {
+   "name": "교동 버섯들깨탕, 500g, 3개",
+   "url": "https://toss.shopping/_m/nhN09is6",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FYWM0Zjcw%2FQUxLeU82cmFrODg5WXRtVHJhUlBncDAySEJFUkhuSEhxVm5yUmZsbTFMRHc.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "9,082",
+   "price": 8530,
+   "was": 16500
+  },
+  {
+   "name": "김삼두장인 두부야채어묵바, 150g, 5봉",
+   "url": "https://toss.shopping/_m/zV8Nbhs3",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-06-05%2F04ca20ba-b4fb-4b0a-b6bb-1306650cd638.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": true,
+   "views": "8,860",
+   "price": 8810,
+   "was": 16900
+  },
+  {
+   "name": "소소락 멸치수제비 6인분, 생수제비 1kg + 멸치맛스프 12g 6봉, 1세트",
+   "url": "https://toss.shopping/_m/vd39bFF2",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMTIzZGIy%2FQVBESE9GUFNIWTRsS2xuVXZTME5xYmZkUFQ1RmNhekI4STUwM2xvMXNDV1k.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 6260,
+   "was": 11900
+  },
+  {
+   "name": "국내산 깍두기, 3kg, 1개",
+   "url": "https://toss.shopping/_m/vcMr9TTx",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-07-31%2Fe002c6c2-e723-4316-9974-d0b7ee1839c6.jpeg",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "4,705",
+   "price": 9070,
+   "was": 15900
+  },
+  {
+   "name": "익스트림 블랙마카 맥스 부스터, 600mg, 120정, 1개",
+   "url": "https://toss.shopping/_m/B3sPjIc5",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-10-12%2Ff0a5a428-8029-46e1-b984-d0006f92b19d.png",
+   "ends": "2026-12-20T23:59:59+09:00",
+   "low": false,
+   "views": "1만",
+   "price": 7410,
+   "was": 12500
   },
   {
    "name": "법성포 정품 영광 굴비, 18cm 내외, 20마리, 1.2-1.3kg, 1세트",
    "url": "https://toss.shopping/_m/nEbNSPCv",
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZmY2ZDQ4%2FQU1PeXhuRTg0Vm5TQjZVWlNqTFZKQ0xKQmRhZW8yaWxrVm5ONUthS2tvUWY.png",
    "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
+   "low": true,
    "views": "2만"
   },
   {
@@ -146,14 +1076,6 @@
    "views": "2만"
   },
   {
-   "name": "모짜치즈떡, 1kg, 2봉",
-   "url": "https://toss.shopping/_m/pa7nIEDg",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FMGJmZWY1%2FQUpObUpveUhacUdjY3VlSUZtWU52Z05aUkg2RFdRME9Dd01aUTIveTgyaHc.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "2만"
-  },
-  {
    "name": "라온르 사계절 PTC 온풍기 초절전 AI 전기히터, 그레이시 블루, 1개",
    "url": "https://toss.shopping/_m/PVG8lxbj",
    "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-12-18%2F0a49c703-429a-42c7-807b-ebb92fc78992.png",
@@ -162,84 +1084,12 @@
    "views": "2만"
   },
   {
-   "name": "프로프룻 제주 햇 브로콜리, 특품, 2kg, 1박스",
-   "url": "https://toss.shopping/_m/zthfMu94",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-24%2F452ad3c2-451c-404d-9a7f-19f15d6592c4.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "2만"
-  },
-  {
-   "name": "홍주부 제주당근주스, 100ml, 60개",
-   "url": "https://toss.shopping/_m/TaOFCT7t",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-12%2F01e01bc0-4053-45b3-951c-b9c33736c236.jpeg",
+   "name": "남성 천연 양가죽 겨울 방한 장갑, 블랙, FREE, 1개",
+   "url": "https://toss.shopping/_m/x0SDPfmv",
+   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-12-15%2F121f8104-edf2-4455-ab83-d0972ce58e9a.jpeg",
    "ends": "2026-12-20T23:59:59+09:00",
    "low": false,
    "views": "1만"
-  },
-  {
-   "name": "국내산 세척사과, 5kg, 1박스",
-   "url": "https://toss.shopping/_m/bcz2roDl",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-07%2Fa632e06d-22bc-4d02-a12a-6a532bc5197a.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "1만"
-  },
-  {
-   "name": "할리스 블랙아리아 아메리카노, 550ml, 24개",
-   "url": "https://toss.shopping/_m/7PthJk8o",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FOWMwNDcy%2FQVBIUDhhOFBFd096T0h5K1hNZURRNnM0Zkx3MDlZSExTVkorTmJhdEVNNTU.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "1만"
-  },
-  {
-   "name": "플로비즈 시그니처 야생화꿀, 2kg, 1개",
-   "url": "https://toss.shopping/_m/1TvyAZ7t",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FZjgyMTM3%2FQUxUbnNPRmJjazhQbk16eThHY2pUczhZWExNNTUrUEswQW9mTlEvMTRPNUY.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "1만"
-  },
-  {
-   "name": "국내산 제철 홍게, 박달, 4kg, 1박스",
-   "url": "https://toss.shopping/_m/bVjryXT2",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-29%2F45f7f1c7-1660-4ac3-9c31-e2269ee02bb2.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "1만"
-  },
-  {
-   "name": "유한메디 카마그네슘 엔 탑 400 맥스 1200mg, 90정, 2개",
-   "url": "https://toss.shopping/_m/JpYlr1Eb",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-02-11%2Fca836eb0-521c-4790-902f-ac44e20db684.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "9,922"
-  },
-  {
-   "name": "헬로바이오 알파CD 원데이핏 알파시클로덱스트린 난소화성말토덱스트린, 3g, 14포, 12개",
-   "url": "https://toss.shopping/_m/p92YuLm",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-11-05%2F00d4a0b2-f806-4ec8-affb-71f91babddf9.jpeg",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": false,
-   "views": "9,154"
-  },
-  {
-   "name": "라오메뜨 전설의패치 레전드, 준대형, 40매, 10개",
-   "url": "https://toss.shopping/_m/xKrduVDb",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2Fv2%2FZDVlNjBl%2FZVBBTEgvdkZQRzBQbTM4azVoTVIvSjhENG5pQlBGL2lNQTNMK3UrME1BRT0.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "5,314"
-  },
-  {
-   "name": "더 빅토리아, 플레인, 500ml, 40개",
-   "url": "https://toss.shopping/_m/5Fy0HJW7",
-   "img": "https://resources-fe.toss.im/image-optimize/width=720,quality=80/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftaca%2Fai%2FNTQ2NmVh%2FU2h6bXl5L3h5NXlnVHpCeURiaklyeEowRDNMTncxYk5OandyR3QzbGthND0.png",
-   "ends": "2026-12-20T23:59:59+09:00",
-   "low": true,
-   "views": "5,246"
   }
  ],
  "date": "2026-12-14"
