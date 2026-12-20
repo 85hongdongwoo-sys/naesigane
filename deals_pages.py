@@ -797,7 +797,7 @@ def build_deals(H):
                                     ('아마존 직구 면세', url_path('아마존')), ('알리 최저가', url_path('알리')), ('여행지 추천', url_path('여행')), ('우리동네 업체 전화', url_path('우리동네'))]]
     write(url_path('nh-index'), json.dumps(_idx, ensure_ascii=False, separators=(',', ':')))
     _tp = sorted([t for t in toss if t.get('price') and t.get('was') and t['price'] < t['was']], key=lambda t: t['price'] / t['was'])[:20]
-    _tn = ', '.join(f"{re.split(r'[,(/]', t['name'])[0].strip()[:16].strip()} {t['price']:,}원" for t in _tp[:3])
+    _tn = ', '.join(f"{__import__('re').split(r'[,(/]', t['name'])[0].strip()[:16].strip()} {t['price']:,}원" for t in _tp[:3])
     _ld_today = ({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '오늘 생필품 핫딜·최저가 특가', 'numberOfItems': len(_tp), 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': t['name'], **({'image': t['img']} if t.get('img') else {}),
          'offers': {'@type': 'Offer', 'price': t['price'], 'priceCurrency': 'KRW', 'url': t['url'], 'availability': 'https://schema.org/InStock'}}} for i, t in enumerate(_tp)]}
