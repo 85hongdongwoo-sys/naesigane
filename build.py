@@ -181,11 +181,12 @@ def gnb(path):
             out.append(f'<a href="{E(u)}"' + (' class="on" aria-current="page"' if u == cur else '') + f'>{E(n)}</a>')
     return ''.join(out)
 
-GNB_JS = ('<script>(function(){var g=document.querySelectorAll(".gg");function shut(x){g.forEach(function(e){if(e!==x){e.classList.remove("op");e.querySelector(".gb").setAttribute("aria-expanded","false")}})}'
-          'g.forEach(function(e){var b=e.querySelector(".gb"),d=e.querySelector(".gd");b.addEventListener("click",function(v){v.stopPropagation();var o=!e.classList.contains("op");shut(e);e.classList.toggle("op",o);b.setAttribute("aria-expanded",o?"true":"false");'
-          'if(o&&innerWidth<=980){var r=document.querySelector(".top").getBoundingClientRect();d.style.top=r.bottom+"px"}})});'
-          'document.addEventListener("click",function(v){if(!v.target.closest(".gg"))shut()});document.addEventListener("keydown",function(v){if(v.key==="Escape")shut()});'
-          'addEventListener("scroll",function(){if(innerWidth<=980)shut()},{passive:true})})()</script>')
+GNB_JS = ('<script>(function(){var g=[].slice.call(document.querySelectorAll(".gg"));function shut(x){g.forEach(function(e){if(e!==x){e.classList.remove("op");e._d.classList.remove("op");e.querySelector(".gb").setAttribute("aria-expanded","false")}})}'
+          'g.forEach(function(e){var b=e.querySelector(".gb"),d=e.querySelector(".gd");e._d=d;b.addEventListener("click",function(v){v.stopPropagation();var o=!e.classList.contains("op");shut(e);'
+          'if(o&&innerWidth<=980){if(d.parentNode!==document.body)document.body.appendChild(d);d.style.top=document.querySelector(".top").getBoundingClientRect().bottom+"px"}'
+          'e.classList.toggle("op",o);d.classList.toggle("op",o);b.setAttribute("aria-expanded",o?"true":"false");y0=scrollY})});'
+          'var y0=0;document.addEventListener("click",function(v){if(!v.target.closest(".gg,.gd"))shut()});document.addEventListener("keydown",function(v){if(v.key==="Escape")shut()});'
+          'addEventListener("scroll",function(){if(Math.abs(scrollY-y0)>40)shut()},{passive:true})})()</script>')
 
 def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noindex=False, scripts=''):
     canonical = abs_url(path)
