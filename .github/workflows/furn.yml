@@ -2,7 +2,7 @@ name: 홍라이프 3D 인테리어 가구·전자제품 상품 모으기 (쿠팡
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 * * * *'   # 매시간 7분 (핫딜 수집 31분과 겹치지 않게, 실행당 5회 — 둘 합쳐 1시간 30회 아래)
+    - cron: '7 * * * *'   # 매시간 7분 (핫딜 수집 31분과 겹치지 않게, 실행당 8회 — 핫딜 14회와 합쳐 1시간 30회 아래)
 permissions:
   contents: write
 concurrency:
@@ -23,7 +23,7 @@ jobs:
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-          FURN_MAX_CALLS: '5'
+          FURN_MAX_CALLS: '8'
         run: python3 tools/furn_fetch.py /tmp/furn.json /tmp/furn_new.json
       - name: data-furn 브랜치에 저장
         run: |
