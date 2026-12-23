@@ -1,0 +1,34 @@
+name: 홍라이프 3D 인테리어 가구·전자제품 상품 모으기 (쿠팡)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 * * * *'   # 매시간 7분 (핫딜 수집 31분과 겹치지 않게, 실행당 5회 — 둘 합쳐 1시간 30회 아래)
+permissions:
+  contents: write
+concurrency:
+  group: furn
+  cancel-in-progress: false
+jobs:
+  furn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 지난 목록 받기
+        run: git fetch -q --depth 1 origin data-furn && git show FETCH_HEAD:furn.json > /tmp/furn.json || echo "처음이에요"
+      - name: 쿠팡에서 모으기
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          FURN_MAX_CALLS: '5'
+        run: python3 tools/furn_fetch.py /tmp/furn.json /tmp/furn_new.json
+      - name: data-furn 브랜치에 저장
+        run: |
+          mkdir -p /tmp/out && cp /tmp/furn_new.json /tmp/out/furn.json && cd /tmp/out
+          git init -q && git checkout -q -b data-furn
+          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane add furn.json
+          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane commit -qm "가구 상품 $(date +%F_%H%M)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-furn
