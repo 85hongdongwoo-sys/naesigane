@@ -36,6 +36,8 @@ def size(name, t):
     if t == 'bed':
         for k in ['라지킹', '슈퍼싱글', '싱글', '더블', '퀸', '킹']:
             if k in n: return list(BED[k])
+        m = re.search(r'(?<![A-Za-z])(SS|Q|K)(?![A-Za-z])', n)
+        if m: return list(BED[m.group(1).lower()])
     if t == 'sofa':
         m = re.search(r'([1-5])\s*인', n)
         if m: return [{1: 90, 2: 160, 3: 210, 4: 260, 5: 300}[int(m.group(1))], 90]
@@ -57,7 +59,7 @@ def main(src, dst):
             if not pid: continue
             nm = (it.get('productName') or '')[:90]
             db['items'][pid] = {'t': t, 'q': q, 'n': nm, 'p': it.get('productPrice'), 'l': it.get('productUrl', ''), 'i': it.get('productImage', ''),
-                                'r': bool(it.get('isRocket')), 's': size(nm, t), 'at': now}
+                                'r': bool(it.get('isRocket')), 's': size(nm, t) or size(q, t), 'at': now}
         print(q, len(prods))
     db['cur'] = cur % len(Q); db['upd'] = now; db['n'] = len(db['items'])
     json.dump(db, open(dst, 'w'), ensure_ascii=False, separators=(',', ':'))
