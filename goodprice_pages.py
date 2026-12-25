@@ -68,7 +68,11 @@ def build_goodprice(H):
     E, url_path, page, write = H['E'], H['url_path'], H['page'], H['write']
     rows = load()
     if not rows:
-        print('착한가격업소: 데이터 없음 (페이지 안 만듦)')
+        print('착한가격업소: 데이터 없음 (준비 중 페이지만)')
+        p = url_path('착한가격업소')
+        write(p, page('착한가격업소 - 준비 중 | 내시간에', '착한가격업소 동네별 메뉴 가격을 준비하고 있어요.', p,
+                      '<div class="dl pp-home"><div class="pph"><h1>착한가격업소 · 준비 중</h1></div><section class="ppb"><p style="padding:14px">동네별 착한가격 가게와 메뉴 가격을 곧 올려 드려요. '
+                      f'그동안 <a href="{E(url_path("우리동네"))}">우리동네 업체</a>를 이용해 주세요.</p></section></div>', noindex=True))
         return []
     urls = []
     by = {}
