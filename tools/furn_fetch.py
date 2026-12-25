@@ -36,6 +36,11 @@ Q = [(k, t) for _, t, L in BASE for k in L]
 COLORS = ['화이트', '그레이', '베이지', '월넛', '블랙']
 HOT = [('퀸 침대 프레임','bed'),('슈퍼싱글 침대','bed'),('수납 침대','bed'),('3인 소파','sofa'),('2인 소파','sofa'),('모듈 소파','sofa'),('4인 식탁','table'),('6인 식탁','table'),('거실 테이블','table'),('컴퓨터 책상','desk'),('화장대','desk'),('사무용 의자','chair'),('식탁 의자','chair'),('옷장','wardrobe'),('서랍장','storage'),('책장','storage'),('수납장','storage'),('신발장','storage'),('협탁','storage'),('TV 거실장','tvstand'),('거실 러그','rug'),('암막 커튼','curtain'),('장스탠드','lamp'),('양문형 냉장고','fridge'),('드럼 세탁기','washer'),('스탠드 에어컨','ac'),('공기청정기','purifier'),('전자레인지','microwave')]
 Q += [(c + ' ' + k, t) for k, t in HOT for c in COLORS]
+# 2026-12-25 상품 더 늘리기: 가구 검색어 전부에 색 5가지를 붙여 한 바퀴 더 (전자제품은 색 대신 브랜드)
+_hot = set(k for k, _ in HOT)
+Q += [(c + ' ' + k, t) for _, t, L in BASE if t in ('bed','sofa','table','desk','chair','wardrobe','storage','tvstand','rug','curtain','lamp','plant') for k in L if k not in _hot for c in COLORS]
+BRANDS = ['삼성', 'LG', '위니아', '쿠쿠', '샤오미']
+Q += [(b + ' ' + k, t) for _, t, L in BASE if t in ('tv','fridge','kfridge','washer','dryer','ac','wac','purifier','microwave','water','robot','monitor','speaker') for k in L for b in BRANDS]
 
 def cp_get(path, params):
     ak, sk = os.environ.get('COUPANG_ACCESS_KEY'), os.environ.get('COUPANG_SECRET_KEY')
@@ -87,6 +92,16 @@ def main(src, dst):
         print(q, len(prods))
     db['cur'] = cur % len(Q); db['upd'] = now; db['n'] = len(db['items'])
     json.dump(db, open(dst, 'w'), ensure_ascii=False, separators=(',', ':'))
+    # 2026-12-25 가구 종류별로 나눈 가벼운 파일 (사이트는 필요한 종류만 받음): t/종류.json
+    sd = os.environ.get('FURN_SPLIT_DIR')
+    if sd:
+        os.makedirs(sd, exist_ok=True); by = {}
+        for pid, x in db['items'].items():
+            by.setdefault(x.get('t') or 'etc', {})[pid] = {k: x[k] for k in ('n', 'p', 'i', 'r', 's') if k in x}
+        for t, d in by.items():
+            json.dump({'t': t, 'upd': now, 'n': len(d), 'items': d}, open(os.path.join(sd, t + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        json.dump({'upd': now, 'n': len(db['items']), 'types': {t: len(d) for t, d in by.items()}}, open(os.path.join(sd, 'index.json'), 'w'), ensure_ascii=False)
+        print('종류별 파일', len(by), '개')
     print('총', db['n'], '개')
 
 if __name__ == '__main__':

@@ -24,11 +24,12 @@ jobs:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
           FURN_MAX_CALLS: '8'
+          FURN_SPLIT_DIR: /tmp/split
         run: python3 tools/furn_fetch.py /tmp/furn.json /tmp/furn_new.json
       - name: data-furn 브랜치에 저장
         run: |
-          mkdir -p /tmp/out && cp /tmp/furn_new.json /tmp/out/furn.json && cd /tmp/out
+          mkdir -p /tmp/out/t && cp /tmp/furn_new.json /tmp/out/furn.json && cp /tmp/split/*.json /tmp/out/t/ && cd /tmp/out
           git init -q && git checkout -q -b data-furn
-          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane add furn.json
+          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane add furn.json t
           git -c user.email=bot@naesigane.co.kr -c user.name=naesigane commit -qm "가구 상품 $(date +%F_%H%M)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-furn
