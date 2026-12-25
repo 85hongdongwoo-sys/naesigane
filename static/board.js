@@ -67,9 +67,23 @@
     document.getElementById('bd-w').onclick = function () { need('특가를 제보하려면 로그인해 주세요').then(function (u) { if (u) location.href = link({ w: 1 }); }); };
     document.getElementById('bd-s').onsubmit = function (e) { e.preventDefault(); location.href = link({ q: this.q.value.trim() }); };
     fillMe();
-    get('deals_public?' + f.join('&')).then(function (rows) {
+    // 첫 쪽(전체·필터 없음)에는 내시간에가 매일 찾은 특가를 '자동' 표시로 위에 붙여요 (회원 글과 구분)
+    var showAuto = page === 1 && cat === '전체' && !mall && !kw && !hot10;
+    function addAuto() {
+      if (!showAuto) return;
+      fetch('/auto-deals/').then(function (r) { return r.json(); }).then(function (j) {
+        var A = (j.items || []).slice(0, 15), tb = root.querySelector('tbody'); if (!A.length || !tb) return;
+        var em = tb.querySelector('.bd-empty'); if (em) em.parentNode.remove();
+        tb.insertAdjacentHTML('afterbegin', A.map(function (d) {
+          return '<tr class="auto"><td class="n"><span class="bd-tag">자동</span></td><td class="im">' + (d.i ? '<img src="' + esc(d.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</td>' +
+            '<td class="t"><a href="' + esc(d.u) + '" target="_blank" rel="nofollow sponsored noopener"><b class="mall">[' + esc(d.m) + ']</b> ' + esc(d.n) + ' <span class="pr">(' + (d.p ? won(d.p) : '토스에서 가격 확인') + ')</span></a><div class="sub">[' + esc(d.k) + '] 내시간에가 찾은 오늘 특가</div></td>' +
+            '<td class="w">내시간에</td><td class="d">오늘</td><td class="u">-</td><td class="v">' + esc(d.v || '-') + '</td></tr>';
+        }).join(''));
+      }).catch(function () {});
+    }
+    get('deals_public?' + f.join('&')).catch(function () { return []; }).then(function (rows) {
       var tb = root.querySelector('tbody');
-      if (!Array.isArray(rows) || !rows.length) { tb.innerHTML = '<tr><td colspan="7" class="bd-empty">아직 글이 없어요. 첫 특가를 제보해 주세요! (+30P)</td></tr>'; return; }
+      if (!Array.isArray(rows) || !rows.length) { tb.innerHTML = '<tr><td colspan="7" class="bd-empty">아직 글이 없어요. 첫 특가를 제보해 주세요! (+30P)</td></tr>'; addAuto(); return; }
       tb.innerHTML = rows.map(function (d) {
         var hot = d.up >= 10;
         return '<tr class="' + (d.ended ? 'end' : '') + (hot ? ' hot' : '') + '"><td class="n">' + d.id + '</td><td class="im">' + (d.img ? '<img src="' + esc(d.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</td>' +
@@ -77,6 +91,7 @@
           '<b class="mall">[' + esc(d.mall) + ']</b> ' + esc(d.title) + ' <span class="pr">(' + won(d.price) + '/' + esc(d.ship) + ')</span>' + (d.comments ? ' <b class="cm">' + d.comments + '</b>' : '') + '</a><div class="sub">[' + esc(d.cat) + ']</div></td>' +
           '<td class="w">' + lvl(d.level) + ' ' + esc(d.nickname) + '</td><td class="d">' + when(d.created_at) + '</td><td class="u"><b>' + d.up + '</b> - ' + d.down + '</td><td class="v">' + d.views + '</td></tr>';
       }).join('');
+      addAuto();
       root.querySelector('.bd-pager').innerHTML = (page > 1 ? '<a href="' + esc(link({ c: cat === '전체' ? '' : cat, m: mall, q: kw, p: page - 1 })) + '">‹ 이전</a>' : '') + '<b>' + page + '</b>' + (rows.length === 30 ? '<a href="' + esc(link({ c: cat === '전체' ? '' : cat, m: mall, q: kw, p: page + 1 })) + '">다음 ›</a>' : '');
     });
   }

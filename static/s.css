@@ -786,3 +786,8 @@ main .kbox>h2:first-child{background:#FFF4B8!important;border-bottom-color:#E8C8
 .bd-tabs{border-bottom-color:#2E3192!important}.bd-tabs a.on{background:#2E3192!important;color:#fff!important}
 .bd-tbl thead th{background:#F8F8FC!important;border-bottom:2px solid #2E3192!important;font-size:13px}
 .bd-tbl td{font-size:13.5px}
+.bd-tbl tr.auto td{background:#FBFBFE}.bd-tbl tr.auto .t a{color:#1F2340}
+.ppit{padding:10px 14px;font-size:13.5px;line-height:1.75;color:#3A3F5C}.ppit p{margin:0 0 6px}.ppit a{color:#2E3192}
+#tgrid:not(.all) .dt:nth-child(n+31){display:none!important}
+.ppmore{display:block;width:100%;margin:0;padding:10px;border:0;border-top:1px solid #EEEFF4;background:#F8F8FC;color:#2E3192;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.ppmore:hover{background:#EEF0FA}
