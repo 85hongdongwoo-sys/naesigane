@@ -703,7 +703,7 @@ def build_deals(H):
             '<p>40년 짜장 볶던 손으로 이제 가격을 볶습니다. 정가 부풀린 할인은 피노키오 같아서 질색이에요.</p></figure></section>')
     _menu2 = [('오늘 특가', '#toss', '선착순·골드박스, 밤 12시 마감'), ('설 차례상 비용', url_path('설-차례상-비용'), '인원수별 얼마, 장보기 목록'), ('카테고리별 상품', url_path('카테고리'), '식품·생활·가전 많이 팔리는 순위'), ('생필품 최저가', url_path('생필품'), '휴지·세제·물티슈'), ('먹거리', url_path('먹거리'), '생수·라면·쌀'),
               ('아마존 직구(면세)', url_path('아마존'), '관세 0% 노트북·면세 200달러'), ('알리 최저가', url_path('알리'), '소품·케이블·정리함'),
-              ('여행지 추천', url_path('여행'), '일본·동남아·제주'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법')]
+              ('여행지 추천', url_path('여행'), '일본·동남아·제주'), ('우리동네 업체', url_path('우리동네'), '전화·지도로 바로'), ('착한가격 가게', url_path('착한가격업소'), '짜장면 5,000원·커트 8,000원 동네 가게'), ('고치는 물건', url_path('고치기'), '혼자 고치는 법')]
     board = ('<nav class="mb" aria-label="카테고리"><h2>장 보는 메뉴판</h2><p>필요한 걸 골라 들어가세요.</p><div class="mbg">'
              + ''.join(f'<a href="{E(u)}"><b>{E(n)}</b><i aria-hidden="true"></i><span>{E(d)}</span></a>' for n, u, d in _menu2) + '</div></nav>')
     deliver = (f'<a class="dv" href="{E(room)}" target="_blank" rel="noopener"><img src="/v/hero.jpg" alt="" loading="lazy"><span><b>-50% 이상일 때만 카톡으로 배달해 드려요</b>'
@@ -797,7 +797,7 @@ def build_deals(H):
     pp_cpbest = ppbox('쿠팡 카테고리 베스트', url_path('카테고리'), best_html.replace('class="dl-grid"', 'class="pp-list"')) if best_html else ''
     pp_cats = ppbox('품목별 최저가', '', f'<div class="cats pp-cats">{"".join(cat_tiles)}</div>', sid='cats', sub='누르면 단위 가격 순위·가격 흐름')
     pp_town = ppbox('📞 우리동네 업체 바로 전화', url_path('우리동네'), '<div class="pp-tags">'
-                    + ''.join(f'<a href="{E(url_path("우리동네"))}">{ic} {nm}</a>' for ic, nm in [('♨', '보일러'), ('❄', '수도 동파'), ('⤓', '하수구'), ('🔑', '열쇠'), ('🚗', '자동차 정비'), ('💊', '약국'), ('🩺', '병원'), ('🍗', '음식점')])
+                    + f'<a href="{E(url_path("착한가격업소"))}" style="border-color:#2E3192;color:#2E3192;font-weight:700">🏷 우리 동네 착한가격 가게</a>' + ''.join(f'<a href="{E(url_path("우리동네"))}">{ic} {nm}</a>' for ic, nm in [('♨', '보일러'), ('❄', '수도 동파'), ('⤓', '하수구'), ('🔑', '열쇠'), ('🚗', '자동차 정비'), ('💊', '약국'), ('🩺', '병원'), ('🍗', '음식점')])
                     + '</div>', sub='전화번호 모은 업체 3만 곳 넘게')
     side_login = ('<div class="ppb ppme"><b>내시간에 회원</b><p>특가 제보 +30P · 댓글 +2P · 출석 +10P</p>'
                   f'<a class="ppk" href="{E(url_path("핫딜"))}">카카오로 시작 · 출석체크</a></div>')

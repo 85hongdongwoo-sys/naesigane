@@ -152,7 +152,7 @@ def km(a, b):
 # ---------------------------------------------------------------- layout
 
 GNB = [('오늘 특가', '/'), ('핫딜 게시판', '/핫딜/'), ('1000원·공짜', '/공짜/'), ('카테고리별 상품', '/카테고리/'), ('1개당 얼마?', '/생필품/'),
-       ('얼마 들어?', '/설-차례상-비용/'), ('해외직구', '/아마존/'), ('여행', '/여행/'), ('장터', '/장터/'), ('동네 업체', '/우리동네/')]
+       ('얼마 들어?', '/설-차례상-비용/'), ('해외직구', '/아마존/'), ('여행', '/여행/'), ('장터', '/장터/'), ('동네 업체', '/우리동네/'), ('착한가격 가게', '/착한가격업소/')]
 GNB_ALSO = {'/': [], '/생필품/': ['/먹거리/'], '/아마존/': ['/알리/']}
 
 def _gnb_flat():
@@ -2430,6 +2430,8 @@ def main():
     from deals_pages import build_deals
     urls += build_deals({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
                          'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG, 'cp_href': cp_href})
+    from goodprice_pages import build_goodprice
+    urls += build_goodprice({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'write': write})
     _hd = '/'
     pass  # /핫딜/ 은 이제 핫딜 제보 게시판 (community pages)
     write(url_path('쇼핑'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생필품 핫딜로 옮겼어요</title><link rel="canonical" href="{E(abs_url(_hd))}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={E(_hd)}"></head><body><a href="{E(_hd)}">생필품 핫딜로 가기</a></body></html>')

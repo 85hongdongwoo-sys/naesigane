@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir -p data/deals/live
           git fetch -q --depth 1 origin data-deals && git show FETCH_HEAD:deals.json > data/deals/live/deals.json && git show FETCH_HEAD:hist.json > data/deals/live/hist.json || echo "no deals data yet"
+      - name: 착한가격업소 자료 받기 (공공데이터포털)
+        run: python3 tools/goodprice_fetch.py
       - run: python3 build.py
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
