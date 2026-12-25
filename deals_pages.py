@@ -781,14 +781,48 @@ def build_deals(H):
                 ('⚖ 근거를 보여 줘요', '매일 모은 가격 기록과 1개당 가격으로 판단하고, 확인한 시각을 적어요'),
                 ('🧾 광고가 아닌 가격순', '순서는 가격과 판매 순위로 정해요. 수수료는 받지만 순서를 바꾸지 않아요'),
                 ('🔗 같은 가격', '쿠팡·토스 같은 상품 페이지로 연결돼요. 여기서 사도 내는 값은 같아요')]) + '</section>')
-    body = (f'<div class="dl mhub nhub">{nh_hero}{nh_search}{nh_scene}{nh_promo}'
-            + today_html + toss_best_html
-            + (f'<section class="card"><div class="nhh2"><h2>1개당 얼마? 오늘 단가 1위</h2><a href="{E(url_path("생필품"))}">품목 전체 ›</a></div><p class="sub">용량·개수로 나눈 진짜 가격이에요. 누르면 가격 기록과 비슷한 상품을 볼 수 있어요.</p><div class="nhg">{per_html}</div></section>' if per_html else '')
-            + (f'<section class="card"><div class="nhh2"><h2>쿠팡 카테고리 베스트</h2><a href="{E(url_path("카테고리"))}">카테고리 전체 ›</a></div><p class="sub">지금 쿠팡에서 가장 많이 팔리는 생필품이에요.</p>{best_html}</section>' if best_html else '')
-            + f'<section class="card" id="cats"><h2>품목별 최저가</h2><p class="sub">품목을 누르면 오늘 단위 가격 순위와 가격 흐름을 볼 수 있어요.</p><div class="cats">{"".join(cat_tiles)}</div></section>'
-            + nh_town + nh_trust + room_btn('hub')
+    # ---------- 뽐뿌식 메인 (2026-12-26: 머리말 검색 + 메뉴줄 + 촘촘한 목록 상자 + 오른쪽 칸) ----------
+    def ppbox(title, more_url, inner, sid='', sub='', more='더보기'):
+        return (f'<section class="ppb"' + (f' id="{sid}"' if sid else '') + f'><div class="ppbh"><h2>{title}</h2>'
+                + (f'<span class="pps">{sub}</span>' if sub else '') + (f'<a href="{E(more_url)}">{more} ›</a>' if more_url else '') + f'</div>{inner}</section>')
+    _wd2 = '월화수목금토일'[now.weekday()]
+    pp_head = (f'<div class="pph"><h1>오늘의 생필품 핫딜·최저가</h1><span>{now.month}월 {now.day}일 {_wd2}요일 · ' + (f'{E(when)} 기준 · ' if when else '') + '매일 밤 12시 새 특가</span></div>')
+    pp_today = today_html.replace('<section class="card" id="toss">', '<section class="ppb pptoday" id="toss">', 1).replace('class="dl-grid" id="tgrid"', 'class="pp-list" id="tgrid"', 1)
+    pp_best = toss_best_html.replace('<section class="card" id="tossbest">', '<section class="ppb" id="tossbest">', 1).replace('class="dl-grid"', 'class="pp-list"', 1)
+    pp_board = ppbox('🔥 핫딜 게시판 <small>회원 제보</small>', url_path('핫딜'),
+                     '<ol class="pp-rows" id="pphot"><li class="ppe">불러오는 중…</li></ol>'
+                     f'<a class="ppw" href="{E(url_path("핫딜"))}?w=1">✏ 특가 제보하기 <small>+30P</small></a>')
+    pp_market = ppbox('🤝 장터 새 글', url_path('장터'), '<ol class="pp-rows" id="ppmk"><li class="ppe">불러오는 중…</li></ol>')
+    pp_per = ppbox('1개당 얼마? 오늘 단가 1위', url_path('생필품'), f'<div class="pp-list pp-per">{per_html}</div>', sub='용량·개수로 나눈 진짜 가격') if per_html else ''
+    pp_cpbest = ppbox('쿠팡 카테고리 베스트', url_path('카테고리'), best_html.replace('class="dl-grid"', 'class="pp-list"')) if best_html else ''
+    pp_cats = ppbox('품목별 최저가', '', f'<div class="cats pp-cats">{"".join(cat_tiles)}</div>', sid='cats', sub='누르면 단위 가격 순위·가격 흐름')
+    pp_town = ppbox('📞 우리동네 업체 바로 전화', url_path('우리동네'), '<div class="pp-tags">'
+                    + ''.join(f'<a href="{E(url_path("우리동네"))}">{ic} {nm}</a>' for ic, nm in [('♨', '보일러'), ('❄', '수도 동파'), ('⤓', '하수구'), ('🔑', '열쇠'), ('🚗', '자동차 정비'), ('💊', '약국'), ('🩺', '병원'), ('🍗', '음식점')])
+                    + '</div>', sub='전화번호 모은 업체 3만 곳 넘게')
+    side_login = ('<div class="ppb ppme"><b>내시간에 회원</b><p>특가 제보 +30P · 댓글 +2P · 출석 +10P</p>'
+                  f'<a class="ppk" href="{E(url_path("핫딜"))}">카카오로 시작 · 출석체크</a></div>')
+    side_room = (f'<a class="ppb ppkk" href="{E(room)}" target="_blank" rel="noopener"><b>💬 내시간에 핫딜방</b><span>-50% 이상만 하루 3번<br>낮 12시·저녁 8시·밤 10시</span><i>무료 입장 ›</i></a>') if room else ''
+    side_rank = ('<div class="ppb"><div class="ppbh"><h2>많이 찾는 검색어</h2></div><ol class="pp-rank">'
+                 + ''.join(f'<li><a href="{E(u)}"><i>{i}</i>{E(k)}</a></li>' for i, (k, u) in enumerate(_qk, 1)) + '</ol></div>')
+    side_menu = ('<nav class="ppb" aria-label="바로가기"><div class="ppbh"><h2>바로가기</h2></div><ul class="pp-menu2">'
+                 + ''.join(f'<li><a href="{E(u)}"><b>{E(n)}</b><span>{E(d)}</span></a></li>' for n, u, d in _menu2) + '</ul></nav>')
+    side_note = ('<div class="ppb"><div class="ppbh"><h2>알려 드려요</h2></div><ul class="pp-note">'
+                 + ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in [('근거', '매일 모은 가격 기록·1개당 가격으로 판단해요'), ('순서', '광고가 아닌 가격·판매 순위로 정해요'), ('가격', '쿠팡·토스 같은 상품 페이지로 연결돼요. 내는 값은 같아요')]) + '</ul></div>')
+    pp_js = ("<script>(function(){var N=window.NSG||{};function esc(t){return String(t==null?'':t).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]})}"
+             "function when(s){var d=new Date(s),n=new Date();return d.toDateString()===n.toDateString()?d.toTimeString().slice(0,5):(d.getMonth()+1)+'/'+d.getDate()}"
+             "function load(id,path,row,empty){var el=document.getElementById(id);if(!el)return;if(!N.api){el.innerHTML='<li class=\"ppe\">'+empty+'</li>';return}"
+             "fetch(N.api+'/rest/v1/'+path,{headers:{apikey:N.key,Authorization:'Bearer '+N.key}}).then(function(r){return r.json()}).then(function(R){"
+             "el.innerHTML=Array.isArray(R)&&R.length?R.map(row).join(''):'<li class=\"ppe\">'+empty+'</li>'}).catch(function(){el.innerHTML='<li class=\"ppe\">'+empty+'</li>'})}"
+             "load('pphot','deals_public?select=id,mall,title,price,ship,up,comments,created_at&ended=is.false&order=id.desc&limit=10',function(d){return '<li'+(d.up>=10?' class=\"hot\"':'')+'><a href=\"/핫딜/글/'+d.id+'/\">'+(d.up>=10?'<em class=\"tg r\">인기</em>':'')+'<b class=\"ml\">['+esc(d.mall)+']</b> '+esc(d.title)+' <span class=\"pc\">('+(+d.price||0).toLocaleString('ko-KR')+'원/'+esc(d.ship)+')</span>'+(d.comments?' <b class=\"cm\">'+d.comments+'</b>':'')+'</a><span class=\"mt\">'+when(d.created_at)+' · 추천 '+d.up+'</span></li>'},'아직 제보가 없어요. 첫 특가를 올려 주세요!');"
+             "load('ppmk','market_public?select=*&order=id.desc&limit=6',function(d){return '<li><a href=\"/장터/글/'+d.id+'/\"><b class=\"ml\">['+esc(d.cat)+']</b> '+esc(d.title)+' <span class=\"pc\">'+(+d.price||0).toLocaleString('ko-KR')+'원</span></a><span class=\"mt\">'+esc(d.region||'지역 미정')+' · '+when(d.bumped_at||d.created_at)+'</span></li>'},'아직 글이 없어요.')"
+             "})()</script>")
+    body = (f'<div class="dl pp-home">{pp_head}<div class="ppg"><div class="ppm">'
+            + pp_today
+            + f'<div class="pp2"><div>{pp_board}{pp_market}{pp_per}</div><div>{pp_best}</div></div>'
+            + pp_cpbest + pp_cats + pp_town
             + H['faq_html'](HUB_FAQ)
-            + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>')
+            + f'<p class="dl-note">{E(H["DISCLOSURE"])} 토스쇼핑 링크는 쉐어링크 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 쿠팡 가격은 쿠팡 파트너스 API로 확인한 값이에요.</p></div>'
+            + f'<aside class="pps2">{side_login}{side_room}{side_rank}{side_menu}{side_note}</aside></div></div>' + pp_js)
     # 메인 검색용 목록 (상품 페이지 + 주요 페이지)
     _idx = [[x['n'], _pu(x['id']), int(x['p'])] for x in {**{y['id']: y for C in (D.get('cats') or {}).values() for y in C.get('items', []) if y.get('id')},
                                                           **{y['id']: y for B in ((D.get('best') or {}).get('cats') or {}).values() for y in B.get('items', []) if y.get('id')},

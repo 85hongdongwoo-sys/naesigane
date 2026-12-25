@@ -151,12 +151,8 @@ def km(a, b):
 
 # ---------------------------------------------------------------- layout
 
-GNB = [('오늘 특가', '/'), ('1000원·공짜', '/공짜/'),
-       ('쇼핑', [('카테고리별 상품', '/카테고리/', '식품·생활·가전 많이 팔리는 순위'), ('1개당 얼마?', '/생필품/', '휴지·세제·생수 단가 비교'),
-                ('얼마 들어?', '/설-차례상-비용/', '설 차례상·장보기 비용'), ('해외직구', '/아마존/', '아마존·알리 면세')]),
-       ('여행', '/여행/'),
-       ('커뮤니티', [('핫딜 게시판', '/핫딜/', '회원이 올리는 특가 제보'), ('장터', '/장터/', '회원끼리 사고팔기')]),
-       ('동네 업체', '/우리동네/')]
+GNB = [('오늘 특가', '/'), ('핫딜 게시판', '/핫딜/'), ('1000원·공짜', '/공짜/'), ('카테고리별 상품', '/카테고리/'), ('1개당 얼마?', '/생필품/'),
+       ('얼마 들어?', '/설-차례상-비용/'), ('해외직구', '/아마존/'), ('여행', '/여행/'), ('장터', '/장터/'), ('동네 업체', '/우리동네/')]
 GNB_ALSO = {'/': [], '/생필품/': ['/먹거리/'], '/아마존/': ['/알리/']}
 
 def _gnb_flat():
@@ -226,7 +222,9 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><span class="top-bar" aria-hidden="true"></span><nav class="gnb" aria-label="주 메뉴">{gnb(path)}</nav>{GNB_JS}<script>(function(){{var n=document.querySelector(".gnb"),a=n&&n.querySelector(".on, .gb.on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>내시간에 핫딜방</a><div id="me" class="me"></div></div></div></header>
+<div class="pp-util"><div class="pp-in"><span>매일 밤 12시 새 특가 · 가격 기록으로 진짜 싼 것만</span><span class="pp-ul"><a href="/핫딜/?w=1">특가 제보</a><a href="/장터/">장터</a><a href="/소개/">소개</a></span></div></div>
+<header class="top pp-top"><div class="pp-in pp-row"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><form class="pp-q" role="search" action="/찾기/" method="get"><label class="sr" for="ppq">사이트 검색</label><input id="ppq" name="q" type="search" placeholder="상품·핫딜 검색 (생수, 라면, 기저귀…)" autocomplete="off"><button type="submit">검색</button></form><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>💬 핫딜방</a><div id="me" class="me"></div></div></div>
+<nav class="gnb pp-menu" aria-label="주 메뉴"><div class="pp-in">{gnb(path)}</div></nav><script>(function(){{var n=document.querySelector(".pp-menu .pp-in"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script></header>
 <main>
 {crumb_html}
 {body}
