@@ -24,12 +24,14 @@ def get(params, url=None):
     req = urllib.request.Request((url or URL) + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr)'})
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            t0 = time.time()
+            with urllib.request.urlopen(req, timeout=20) as r:
                 j = json.load(r)
+            print(f"  {params.get('contentTypeId') or 'img'} p{params.get('pageNo')} {time.time() - t0:.1f}초", flush=True)
             items = ((j.get('response') or {}).get('body') or {}).get('items') or {}
             return items.get('item') or [] if isinstance(items, dict) else []
         except Exception as e:
-            print('다시 시도', i + 1, e)
+            print('다시 시도', i + 1, e, flush=True)
             time.sleep(3 * (i + 1))
     return None
 

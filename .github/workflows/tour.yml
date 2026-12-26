@@ -9,7 +9,7 @@ permissions:
 jobs:
   tour:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: 지난 목록 받기
@@ -18,7 +18,7 @@ jobs:
         env:
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python3 tools/tour_fetch.py /tmp/tour.json /tmp/tour_old.json
+        run: python3 -u tools/tour_fetch.py /tmp/tour.json /tmp/tour_old.json
       - name: data-tour 브랜치에 저장
         run: |
           mkdir -p /tmp/out && cp /tmp/tour.json /tmp/out/tour.json && cd /tmp/out
