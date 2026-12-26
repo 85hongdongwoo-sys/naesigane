@@ -2,3 +2,4 @@ _site/
 __pycache__/
 data/deals/live/
 data/goodprice.csv
+data/weather/

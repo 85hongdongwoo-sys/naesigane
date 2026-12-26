@@ -1,0 +1,30 @@
+name: 동파 위험 날씨 받기 (기상청 단기예보, 하루 1번)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *'   # 매일 한국 시간 아침 6시 23분 (05시 발표 예보)
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: weather
+  cancel-in-progress: false
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/weather_fetch.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - run: |
+          cd weather-out
+          git init -q && git checkout -q -b data-weather
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add weather.json && git commit -qm "weather $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-weather
+      - name: 사이트 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo ${{ github.repository }} --ref main
