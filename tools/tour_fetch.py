@@ -7,14 +7,16 @@ KEY = (os.environ.get('TOUR_API_KEY') or os.environ.get('DATA_GO_KR_KEY') or '')
 URL = 'https://apis.data.go.kr/B551011/KorService2/areaBasedList2'
 IMG_URL = 'https://apis.data.go.kr/B551011/KorService2/detailImage2'
 # (지역 이름, areaCode, sigunguCode, 주소에 들어가야 할 말, 아고다 도시 주소)
+# (지역 이름, 법정동 시도 코드, 법정동 시군구 코드, 주소에 들어가야 할 말, 아고다 도시 주소)
+# 새로 올라온 자료는 예전 지역코드(areaCode)가 비어 있어서 법정동 코드로 불러요.
 REGIONS = [
-    ('제주', 39, None, '제주', 'https://www.agoda.com/ko-kr/city/jeju-kr.html'),
-    ('부산', 6, None, '부산', 'https://www.agoda.com/ko-kr/city/busan-kr.html'),
-    ('서울', 1, None, '서울', 'https://www.agoda.com/ko-kr/city/seoul-kr.html'),
-    ('강릉', 32, 1, '강릉', 'https://www.agoda.com/ko-kr/city/gangneung-si-kr.html'),
-    ('경주', 35, 2, '경주', 'https://www.agoda.com/ko-kr/city/gyeongju-si-kr.html'),
-    ('여수', 38, 13, '여수', 'https://www.agoda.com/ko-kr/city/yeosu-si-kr.html'),
-    ('인천', 2, None, '인천', 'https://www.agoda.com/ko-kr/city/incheon-kr.html'),
+    ('제주', 50, None, '제주', 'https://www.agoda.com/ko-kr/city/jeju-kr.html'),
+    ('부산', 26, None, '부산', 'https://www.agoda.com/ko-kr/city/busan-kr.html'),
+    ('서울', 11, None, '서울', 'https://www.agoda.com/ko-kr/city/seoul-kr.html'),
+    ('강릉', 51, 150, '강릉', 'https://www.agoda.com/ko-kr/city/gangneung-si-kr.html'),
+    ('경주', 47, 130, '경주', 'https://www.agoda.com/ko-kr/city/gyeongju-si-kr.html'),
+    ('여수', 46, 130, '여수', 'https://www.agoda.com/ko-kr/city/yeosu-si-kr.html'),
+    ('인천', 28, None, '인천', 'https://www.agoda.com/ko-kr/city/incheon-kr.html'),
 ]
 PER = 12
 
@@ -52,8 +54,11 @@ def main():
         got = {}
         for key, ctype in (('items', 12), ('stay', 32)):
             rows = []
-            for page in (1, 2, 3):  # 사진 있는 것 순(Q)으로 넉넉히 받아 주소로 걸러요
-                part = get({'areaCode': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 100, 'pageNo': page})
+            for page in (1, 2, 3, 4, 5):  # 넉넉히 받아 사진 있는 것만 골라요
+                q = {'lDongRegnCd': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 100, 'pageNo': page}
+                if sig:
+                    q['lDongSignguCd'] = sig
+                part = get(q)
                 if not part:
                     break
                 rows += part
