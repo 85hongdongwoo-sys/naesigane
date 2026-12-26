@@ -1,0 +1,19 @@
+name: lc-test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/lc_test.py', '.github/workflows/lc-test.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/lc_test.py 28185 '인천광역시 연수구' | tee out.txt
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - if: always()
+        run: |
+          mkdir -p /tmp/r && cp out.txt /tmp/r/ 2>/dev/null; cp out/lc_test.json /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q && git checkout -q -b lc-data && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "lc test result" && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lc-data
