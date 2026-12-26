@@ -7,6 +7,14 @@
     var seg=decodeURIComponent(location.pathname).split('/').filter(Boolean);
     try{gtag('event','phone_call_click',{section:seg[0]||'home',sub1:seg[1]||'',sub2:seg[2]||'',link_text:(a.textContent||'').trim().slice(0,30)})}catch(_){}
   },true);
+  // ---- 제휴 링크(쿠팡·토스·여행)를 누르면 어느 페이지 어느 자리에서 눌렸는지 기록
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[rel~="sponsored"],a[href*="link.coupang.com"],a[href*="toss.im"],a[href*="myrealtrip"],a[href*="agoda"],a[href*="klook"]'); if(!a||typeof gtag!=='function')return;
+    var h=a.hostname||'',to=/coupang/.test(h)?'coupang':/toss/.test(h)?'toss':/myrealtrip/.test(h)?'myrealtrip':/agoda/.test(h)?'agoda':/klook/.test(h)?'klook':/amazon/.test(h)?'amazon':/ali/.test(h)?'ali':h;
+    var box=a.closest('.bar')?'bottom_bar':(a.closest('[id]')||{}).id||((a.closest('section,nav,.card')||{}).className||'').split(' ')[0]||'page';
+    var seg=decodeURIComponent(location.pathname).split('/').filter(Boolean);
+    try{gtag('event','aff_click',{to:to,section:seg[0]||'home',sub1:seg[1]||'',place:String(box).slice(0,30),link_text:(a.textContent||'').trim().slice(0,30)})}catch(_){}
+  },true);
   // ---- 지금 영업 중 표시
   var now=new Date(), wd=now.getDay(), mins=now.getHours()*60+now.getMinutes();
   function toMin(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null}
