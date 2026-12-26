@@ -18,7 +18,7 @@ while True:
     try:
         j = json.loads(raw)
     except Exception:
-        print('응답이 JSON이 아님:', raw[:500]); sys.exit(1)
+        print('응답이 JSON이 아님:', re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',raw,flags=re.S))[:800]); sys.exit(1)
     data = j.get('data') or j.get('body', {}).get('items') or []
     if page == 1:
         print('키 목록:', list(j)[:10], '총', j.get('totalCount') or j.get('matchCount'))
