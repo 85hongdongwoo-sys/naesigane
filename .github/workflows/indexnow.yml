@@ -19,4 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 tools/indexnow.py "${{ github.event.inputs.prefix || '/메뉴추천/' }}"
+      - run: python3 tools/indexnow.py "${{ github.event.inputs.prefix || '/메뉴추천/,/고치기/동파-위험/' }}"

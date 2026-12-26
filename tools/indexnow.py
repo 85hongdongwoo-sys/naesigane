@@ -17,9 +17,9 @@ for sm in maps:
     except Exception as e:
         print('사이트맵 못 읽음', sm, e)
 urls = list(dict.fromkeys(u.strip() for u in urls))
-if pre:
-    q = urllib.parse.quote(pre)
-    urls = [u for u in urls if urllib.parse.urlparse(u).path.startswith(q) or urllib.parse.unquote(urllib.parse.urlparse(u).path).startswith(pre)]
+if pre:  # 쉼표로 여러 개
+    ps = [x.strip() for x in pre.split(',') if x.strip()]
+    urls = [u for u in urls if any(urllib.parse.unquote(urllib.parse.urlparse(u).path).startswith(x) for x in ps)]
 print('보낼 주소', len(urls))
 for ep in ('https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow'):
     for i in range(0, len(urls), 9000):
