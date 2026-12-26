@@ -13,6 +13,22 @@ except Exception as e:
     print('simgate: no keep list, skipped', e); sys.exit(0)
 if len(keep) < 50:
     print('simgate: keep list too small, skipped'); sys.exit(0)
+# 자료가 페이지마다 다른 곳은 유사도와 상관없이 검색에 남긴다 (2026-12-26)
+#  - 수익 페이지(고치기·진단·정보·핫딜 품목·여행·카테고리·직구·생필품·먹거리)
+#  - 목록 페이지는 제목의 'N곳'이 충분할 때만: 음식점·정비소 20곳+, 착한가격업소 5곳+
+REV = ('/고치기/', '/진단/', '/정보/', '/여행/', '/카테고리/', '/아마존/', '/알리/', '/생필품/', '/먹거리/', '/미국차-순정부품/', '/비교/')
+CNT = re.compile(r'<title>[^<]*?([\d,]+)곳')
+def exempt(u, s):
+    if u.startswith(REV) or (u.startswith('/핫딜/') and u.count('/') == 3):
+        return True
+    m = CNT.search(s)
+    n = int(m.group(1).replace(',', '')) if m else 0
+    if u.startswith('/착한가격업소/'):
+        return n >= 5
+    if u.startswith(('/음식점/', '/자동차정비/')):
+        return n >= 20
+    return False
+exempted = 0
 ROB = re.compile(r'<meta\s+name=["\'](robots|googlebot)["\'][^>]*>\s*', re.I)
 held = 0; kept = 0
 for dd, _, fs in os.walk(root):
@@ -30,6 +46,8 @@ for dd, _, fs in os.walk(root):
             continue
         if u in keep or rel in keep:
             kept += 1; continue
+        if exempt(u, s):
+            keep.add(u); kept += 1; exempted += 1; continue
         s2 = ROB.sub('', s)
         s2 = re.sub(r'(<head[^>]*>)', r'\1<meta name="robots" content="noindex,follow"><meta name="hl-sim-hold" content="1">', s2, count=1)
         open(f, 'w', encoding='utf-8').write(s2); held += 1
@@ -46,4 +64,4 @@ for fn in os.listdir(root):
         s = open(fp, encoding='utf-8').read()
         s2 = re.sub(r'<item>.*?<link>([^<]+)</link>.*?</item>', lambda m: m.group(0) if keep_url(m.group(1).strip()) else '', s, flags=re.S)
         open(fp, 'w', encoding='utf-8').write(s2)
-print('simgate: kept', kept, 'held (noindex)', held)
+print('simgate: kept', kept, '(exempt', exempted, ') held (noindex)', held)
