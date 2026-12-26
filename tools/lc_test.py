@@ -7,8 +7,14 @@ URL = 'https://apis.data.go.kr/B190001/localFranchisesV3/franchiseV3'
 rows, page = [], 1
 while True:
     q = {'serviceKey': KEY, 'page': page, 'perPage': 1000, 'returnType': 'JSON', 'cond[usage_rgn_cd::EQ]': RGN}
-    with urllib.request.urlopen(URL + '?' + urllib.parse.urlencode(q), timeout=60) as r:
-        raw = r.read().decode('utf-8')
+    raw = None
+    for base in (URL, URL.replace('https://', 'http://')):
+        try:
+            with urllib.request.urlopen(base + '?' + urllib.parse.urlencode(q), timeout=40) as r:
+                raw = r.read().decode('utf-8'); print('연결됨:', base.split('/')[0]); break
+        except Exception as e:
+            print('연결 실패:', base.split('/')[0], type(e).__name__, e)
+    if raw is None: sys.exit(1)
     try:
         j = json.loads(raw)
     except Exception:
