@@ -26,6 +26,8 @@ jobs:
         run: |
           mkdir -p data/weather
           git fetch -q --depth 1 origin data-weather && git show FETCH_HEAD:weather.json > data/weather/live.json || echo "no weather data yet"
+      - name: 국내 관광지 받기 (data-tour 브랜치)
+        run: git fetch -q --depth 1 origin data-tour && git show FETCH_HEAD:tour.json > data/tour.json || echo "no tour data yet"
       - name: 착한가격업소 자료 받기 (공공데이터포털)
         run: python3 tools/goodprice_fetch.py
       - run: python3 build.py

@@ -1,0 +1,32 @@
+name: 국내 관광지 사진 받기 (한국관광공사, 매주)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * 0'   # 매주 월요일 새벽 3시 17분 (한국 시간)
+permissions:
+  contents: write
+  actions: write
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지난 목록 받기
+        run: git fetch -q --depth 1 origin data-tour && git show FETCH_HEAD:tour.json > /tmp/tour_old.json || echo "처음이에요"
+      - name: 관광지 받기
+        env:
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 tools/tour_fetch.py /tmp/tour.json /tmp/tour_old.json
+      - name: data-tour 브랜치에 저장
+        run: |
+          mkdir -p /tmp/out && cp /tmp/tour.json /tmp/out/tour.json && cd /tmp/out
+          git init -q && git checkout -q -b data-tour
+          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane add tour.json
+          git -c user.email=bot@naesigane.co.kr -c user.name=naesigane commit -qm "관광지 $(date +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-tour
+      - name: 사이트 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo ${{ github.repository }} --ref main

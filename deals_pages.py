@@ -1071,9 +1071,57 @@ def build_deals(H):
             return ''
         li = ''.join(f'<li style="margin:0 0 12px"><b>{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st[1])
         return f'<section class="card" id="how"><h2>{st[0]}</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p><ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>'
+    def tour_html():
+        T = _load('data/tour.json', {})
+        regs = [r for r in T.get('regions', []) if r.get('items')]
+        if not regs:
+            return ''
+        tabs = ''.join(f'<a href="#tr-{i}">{E(r["name"])}</a>' for i, r in enumerate(regs))
+        secs = ''
+        for i, r in enumerate(regs):
+            ah = E(aff('agoda', r['agoda']))
+            def pcount(it):
+                n = len(it.get('g') or [])
+                return f' · 사진 {n}장' if n > 1 else ''
+            def rows(lst, go):
+                return ''.join(
+                    f'<li><a class="trr" href="{ah}" target="_blank" rel="nofollow sponsored noopener" data-big="{E(it["i"])}" data-go="{E(go)} 보기">'
+                    f'<span class="trp"><img src="{E(it["th"])}" alt="{E(it["t"])}" loading="lazy" referrerpolicy="no-referrer"></span>'
+                    f'<span class="trx"><b>{E(it["t"])}</b><em>{E(it["a"])}{pcount(it)}</em></span><span class="trgo">{E(go)}</span>'
+                    + (f'<span class="trgal">' + ''.join(f'<img class="trth" data-src="{E(u)}" alt="" referrerpolicy="no-referrer">' for u in it['g'][:8]) + '</span>' if len(it.get('g') or []) > 1 else '')
+                    + '</a></li>'
+                    for it in lst[:12])
+            stay = r.get('stay') or []
+            secs += (f'<section class="card trs" id="tr-{i}"><div class="trh"><h2>{E(r["name"])}</h2>'
+                     f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a></div>'
+                     f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소")}</ul>'
+                     + (f'<h3 class="trk">묵을 만한 곳 <small>사진을 누르면 크게 보여요</small></h3><ul class="trl">{rows(stay, "숙소 가격")}</ul>' if stay else '')
+                     + '</section>')
+        css = ('<style>.trtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding:2px 0}.trtabs a{flex:none;padding:8px 14px;border:1px solid #DADCE6;border-radius:999px;background:#fff;color:#1B1F4B;text-decoration:none;font-size:14px;font-weight:600}'
+               '.trh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.trh h2{margin:0;font-size:19px;white-space:nowrap}.trb{flex:none;display:inline-flex!important;width:auto!important;min-height:0!important;margin:0!important;padding:8px 14px!important;font-size:13.5px!important;background:#0E7C86!important}.trk{margin:14px 0 4px;font-size:15px;color:#1B1F4B}.trk small{font-weight:400;font-size:12px;color:#8A8EA8;margin-left:6px}'
+               '.trl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}'
+               '.trl li{border-top:1px solid #ECEDF3}.trr{display:flex;align-items:center;gap:12px;padding:10px 2px;text-decoration:none;color:#1B1F4B}'
+               '.trp{flex:none;width:120px;height:90px;border-radius:3px;overflow:hidden;background:#E9EAF8;transition:width .25s,height .25s}.trp img{width:100%;height:100%;object-fit:cover;display:block}'
+               '.trx{flex:1;min-width:0}.trx b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trx em{display:block;font-style:normal;font-size:12.5px;color:#8A8EA8;margin-top:3px}'
+               '.trgo{flex:none;font-size:12.5px;color:#0E7C86;font-weight:700}.trgo:after{content:" ›"}'
+               '.trl li:has(.big){grid-column:1/-1}.trr.big{flex-wrap:wrap}.trgal{display:none}.trr.big .trgal{display:flex;gap:6px;width:100%;overflow-x:auto;order:2}.trgal img{flex:none;width:64px;height:48px;object-fit:cover;border-radius:3px;border:2px solid transparent;cursor:pointer}.trgal img.on{border-color:#0E7C86}.trr.big .trx,.trr.big .trgo{order:3}.trr.big .trp{width:100%;max-width:760px;height:auto;aspect-ratio:16/10}.trr.big .trgo{padding:6px 12px;border-radius:3px;background:#0E7C86;color:#fff}'
+               '@media (max-width:720px){.trl{grid-template-columns:1fr}.trp{width:104px;height:78px}}</style>')
+        js = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".trr");if(!a)return;'
+              'var th=e.target.closest(".trth");if(th){e.preventDefault();a.querySelector(".trp img").src=th.src;a.querySelectorAll(".trth").forEach(function(o){o.classList.toggle("on",o===th)});return;}'
+              'if(a.classList.contains("big"))return;e.preventDefault();'
+              'document.querySelectorAll(".trr.big").forEach(function(o){o.classList.remove("big")});'
+              'var im=a.querySelector(".trp img");if(im&&a.dataset.big)im.src=a.dataset.big;'
+              'a.querySelectorAll(".trth").forEach(function(o,k){if(!o.src)o.src=o.dataset.src;o.classList.toggle("on",k===0)});a.classList.add("big");'
+              'a.querySelector(".trgo").textContent=a.dataset.go||"보기";},true);</script>')
+        return (css + '<section class="card"><h2>국내 여행지 사진으로 고르기</h2><p class="sub">한국관광공사 자료로 지역마다 가볼 만한 곳을 모았어요. 사진을 누르면 크게 보이고, 한 번 더 누르면 숙소로 가요.</p>'
+                f'<nav class="trtabs" aria-label="지역 고르기">{tabs}</nav></section>' + secs + js
+                + f'<p class="dl-note">사진·관광지 정보 출처: 한국관광공사 (공공누리) · {E(T.get("date", ""))} 기준</p>')
+
     for X in ABROAD:
         if X.get('custom') or X['slug'] == '아마존':
             continue
+        if X['kind'] == 'trv':
+            X['top'] = tour_html() + X.get('top', '')
         xp = url_path(X['slug'])
         on = (X['kind'] == 'amz' and (CFG.get('amazon_tag') or '').strip()) or (X['kind'] != 'amz' and CFG.get('ali_aff' if X['kind'] == 'ali' else 'travel_aff'))
         cards = ''.join(

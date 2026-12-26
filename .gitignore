@@ -3,3 +3,4 @@ __pycache__/
 data/deals/live/
 data/goodprice.csv
 data/weather/
+data/tour.json
