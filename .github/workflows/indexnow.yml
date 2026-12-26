@@ -1,0 +1,22 @@
+name: 검색엔진에 새 주소 알리기 (IndexNow · 네이버·빙)
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: '보낼 주소 앞부분 (all = 사이트맵 전체, 비우면 /메뉴추천/)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '7 22 * * *'   # 매일 한국 시간 아침 7시 7분, 매일 바뀌는 /메뉴추천/ 만 (하루 한 번)
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/indexnow.py "${{ github.event.inputs.prefix || '/메뉴추천/' }}"
