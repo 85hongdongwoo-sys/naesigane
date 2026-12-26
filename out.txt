@@ -1,0 +1,14 @@
+/home/runner/work/naesigane/naesigane/tools/api_probe.py:5: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  KST = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+== 제주 법정동 5 200 0.9초 122
+{"total": 602, "n": 5, "img": 5, "addr": ["제주특별자치도 서귀포시", "제주특별자치도 서귀포시", "제주특별자치도 서귀포시", "제주특별자치도 제주시 ", "제주특별자치도 제주시 "]}
+
+== 제주 법정동 40 200 1.3초 172
+{"total": 602, "n": 40, "img": 40, "addr": ["제주특별자치도 서귀포시", "제주특별자치도 서귀포시", "제주특별자치도 서귀포시", "제주특별자치도 제주시 ", "제주특별자치도 제주시 ", "제주특별자치도 서귀포시", "제주특별자치도 서귀포시", "제주특별자치도 서귀포시"]}
+
+== 제주 지역코드 5 200 1.0초 121
+{"total": 11, "n": 5, "img": 5, "addr": ["제주특별자치도 제주시 ", "제주특별자치도 제주시 ", "제주특별자치도 제주시 ", "제주특별자치도 제주시 ", "제주특별자치도 서귀포시"]}
+
+== 사진 1개 200 0.8초 52
+{"total": 8, "n": 3, "img": 0, "addr": ["", "", ""]}
+
