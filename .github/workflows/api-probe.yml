@@ -1,0 +1,19 @@
+name: api-probe
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/api_probe.py', '.github/workflows/api-probe.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/api_probe.py 2>&1 | tee out.txt
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - if: always()
+        run: |
+          mkdir -p /tmp/r && cp out.txt /tmp/r/ 2>/dev/null; cp out/api_probe.json /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q && git checkout -q -b probe-data && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "api probe result" && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
