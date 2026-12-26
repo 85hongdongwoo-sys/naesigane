@@ -2316,7 +2316,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -2435,6 +2435,8 @@ def main():
                          'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG, 'cp_href': cp_href})
     from boiler_pages import build_boiler
     urls += build_boiler({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT, 'cp_href': cp_href, 'cp_search': cp_search})
+    from freeze_pages import build_freeze
+    urls += build_freeze({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT, 'cp_href': cp_href})
     from menu_pages import build_menus
     urls += build_menus({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT})
     from goodprice_pages import build_goodprice

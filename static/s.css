@@ -800,3 +800,34 @@ main .kbox>h2:first-child{background:#FFF4B8!important;border-bottom-color:#E8C8
 #tgrid:not(.all) .dt:nth-child(n+31){display:none!important}
 .ppmore{display:block;width:100%;margin:0;padding:10px;border:0;border-top:1px solid #EEEFF4;background:#F8F8FC;color:#2E3192;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .ppmore:hover{background:#EEF0FA}
+/* ===== 카테고리 페이지를 '오늘 특가'(홈)와 같은 모양으로 맞춤 ===== */
+body:has(main){background:#F1F2F6}
+/* 제목: 홈처럼 20px 굵게 + 회색 날짜 줄 */
+.mh .slip .no{display:none!important}
+.mh .slip{border-top:1px solid #DADCE6!important;padding:12px 14px!important}
+.mh .slip h1,.dl-hero h1{font-size:20px!important;font-weight:800!important}
+.hero{padding:14px 4px 6px}
+.hero h1,main>.hero h1{font-size:20px!important;font-weight:800!important;line-height:1.4!important}
+.hero .lead{font-size:13.5px;color:#737791;margin:4px 0 0}
+/* 혼자 고치기: 검은 큰 상자 → 홈 카드 모양 */
+.fx-hero{background:#fff!important;color:#1F2340!important;border:1px solid #DADCE6!important;border-radius:3px!important;padding:14px 16px!important;box-shadow:none!important;background-image:none!important}
+.fx-hero:before,.fx-hero:after{display:none!important}
+.fx-hero h1{font-size:20px!important;font-weight:800!important;color:#1B1F4B!important;line-height:1.4!important;margin:2px 0 6px!important}
+.fx-hero p{color:#737791!important;font-size:13.5px!important}
+.fx-hero .eyebrow{color:#2E3192!important;font-size:12px!important;font-weight:700;letter-spacing:0!important}
+.topdate{font-size:12.5px;color:#8A8EA8;text-align:left!important;margin:8px 4px 6px}
+/* 카드: 홈 상자처럼 얇은 테두리·각진 모서리 */
+main .card,main section.card{border:1px solid #DADCE6!important;border-radius:3px!important;box-shadow:none!important}
+.fxgt,main h2.sec-t{font-size:15px!important;font-weight:800!important;color:#1B1F4B!important}
+.fx{border:1px solid #DADCE6!important;border-radius:3px!important;box-shadow:none!important}
+/* 메뉴·보일러·동파 도구(.mn)도 같은 상자 모양 */
+body .mn .sec{border:1px solid #DADCE6;border-radius:3px;padding:0 14px 14px}
+body .mn .sec>h2:first-child,body .mn .sec>h3:first-child{margin:0 -14px 12px!important;padding:9px 14px!important;border-bottom:2px solid #2E3192;background:#F8F8FC;font-size:15px!important;font-weight:800!important;color:#1B1F4B}
+body .mn .sec>:first-child:not(h2):not(h3){margin-top:14px}
+body .mn .hero{padding:12px 0 0}
+body .mn h1{font-size:20px!important;font-weight:800!important}
+body .mn .ab-main{background:#2E3192!important;color:#fff!important}
+body .mn .seed-chip__root[data-checked]{border-color:#2E3192!important;box-shadow:inset 0 0 0 1px #2E3192!important}
+body .mn .seed-chip__root[data-checked] .seed-chip__label{color:#2E3192!important}
+body .mn .seed-segmented-control__item[data-checked]{box-shadow:inset 0 -2px 0 #2E3192!important;color:#1B1F4B!important}
+body .mn .ad{border-radius:3px}
