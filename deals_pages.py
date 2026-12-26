@@ -6,7 +6,7 @@
 - data/deals/toss.json : 직접 고른 토스쇼핑 특가 (쉐어링크·가격·마감시간)
 build.py 의 main() 이 build_deals(H) 를 불러요. H 는 build.py 의 도우미 함수 모음이에요.
 """
-import datetime, json, os
+import datetime, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -27,6 +27,105 @@ def uwon(v):
     if v is None:
         return '-'
     return f'{v:,.1f}원' if v < 100 else f'{int(round(v)):,}원'
+
+
+# ---------------------------------------------------------------- 상품 이름에서 용량·개수 읽기 (카드·목록 표시용)
+_SN = r'(\d+(?:[.,]\d+)?)'
+_S_VOL = re.compile(_SN + r'\s*(ml|㎖|mL|ML|l|L|ℓ|리터)(?![a-zA-Z가-힣])')
+_S_WT = re.compile(_SN + r'\s*(kg|KG|Kg|㎏|킬로|g|G|그램)(?![a-zA-Z가-힣])')
+_S_CNT = re.compile(r'(\d+)\s*(개입|개|병|입|팩|캔|ea|EA|Ea|p|P|봉지|봉|구|매입|매|박스|BOX|box|세트|묶음|판|통|알|롤|캡슐|스틱|포|정|장)(?![a-wyzA-WYZ가-힣])')
+_S_MUL = re.compile(r'(?<![\d.])[x×X\*]\s*(\d+)(?!\s*(?:ml|mL|L|l|g|kg|cm|mm|m|매|롤)(?![a-zA-Z]))')
+_S_LEN = re.compile(_SN + r'\s*m(?![a-zA-Z])')
+# 안쪽 단위(낱개를 세는 단위) — 있으면 이것으로 1개당 값을 내요
+_S_IN = {'롤': '롤', '매': '매', '매입': '매', '캡슐': '캡슐', '스틱': '스틱', '알': '알', '구': '구', '봉': '봉', '봉지': '봉', '캔': '캔', '병': '병', '포': '포', '정': '정', '장': '매'}
+
+
+def _sf(s):
+    return float(s.replace(',', '.')) if s.count(',') == 1 and len(s.split(',')[1]) != 3 else float(s.replace(',', ''))
+
+
+def _sfmt(v):
+    return (f'{v:.1f}'.rstrip('0').rstrip('.')) if v % 1 else f'{int(v):,}'
+
+
+def spec(name, price=None):
+    """'삼다수 2L, 12개' → {'t': '2L × 12개', 'u': [('1L당', 375.0), ('1개당', 750.0)]}. 못 읽으면 None (숫자를 만들지 않아요)"""
+    t = (name or '').replace('，', ',')
+    if '+' in t or '&' in t:  # '라면 5봉 + 짜장 4봉'처럼 섞인 묶음은 읽지 않아요
+        return None
+    vols = {round(_sf(n) * (1 if u.lower() in ('ml', '㎖') else 1000)) for n, u in _S_VOL.findall(t)}
+    vols = {v for v in vols if 10 <= v <= 20000}
+    wts = {round(_sf(n) * (1000 if u.lower() in ('kg', '㎏', '킬로') else 1)) for n, u in _S_WT.findall(t)}
+    wts = {w for w in wts if 1 <= w <= 40000}
+    vol = vols.pop() if len(vols) == 1 else None
+    wt = wts.pop() if len(wts) == 1 and not vol else None
+    toks = list(dict.fromkeys((int(n), u) for n, u in _S_CNT.findall(t) if 0 < int(n) <= 5000))
+    muls = [int(n) for n in _S_MUL.findall(t) if 0 < int(n) <= 200]
+    inner = [(n, _S_IN[u]) for n, u in toks if u in _S_IN]
+    iu = None
+    if len({u for _, u in inner}) > 1:  # 안쪽 단위가 둘 이상이면 우선순위 높은 것
+        for want in ('롤', '매', '캡슐', '스틱', '알', '포', '정', '구', '봉', '캔', '병'):
+            if any(u == want for _, u in inner):
+                inner = [(n, u) for n, u in inner if u == want]; break
+    if inner:
+        if len({n for n, _ in inner}) > 1:  # '500매 400매'처럼 옵션이 섞이면 읽지 않아요
+            return None
+        iu = inner[0][1]
+        n_in = inner[0][0]
+    outer = list(dict.fromkeys(v for v in [n for n, u in toks if u not in _S_IN] + muls if not inner or v != n_in))
+    mult = 1
+    for v in outer:
+        mult *= v
+    if mult > 5000:
+        return None
+    pieces = (n_in * mult) if inner else mult
+    unit = iu or '개'
+    parts = []
+    if vol:
+        parts.append(f'{_sfmt(vol / 1000)}L' if vol >= 1000 else f'{vol}ml')
+    elif wt:
+        parts.append(f'{_sfmt(wt / 1000)}kg' if wt >= 1000 else f'{wt}g')
+    if inner:
+        parts.append(f'{n_in:,}{iu}' + (f' × {mult}' if mult > 1 else ''))
+    elif mult > 1:
+        parts.append(f'{mult:,}개')
+    if not parts or (not (vol or wt) and pieces <= 1):
+        return None
+    ln = [_sf(n) for n in _S_LEN.findall(t)]
+    if iu == '롤' and len(set(ln)) == 1 and 5 <= ln[0] <= 300:
+        parts.insert(0, f'{_sfmt(ln[0])}m')
+    txt = ' · '.join(parts) if not (vol or wt) else ' × '.join(parts)
+    if (vol or wt) and pieces > 1:
+        tot = (vol or wt) * pieces
+        txt += f' (총 {_sfmt(tot / 1000)}{"L" if vol else "kg"})' if tot >= 1000 else f' (총 {_sfmt(tot)}{"ml" if vol else "g"})'
+    elif inner and mult > 1:
+        txt += f' (총 {pieces:,}{iu})'
+    ups = []
+    if price and (toks or muls):  # 개수가 이름에 없으면 묶음인지 몰라서 단가를 내지 않아요
+        if vol and vol * pieces >= 100:
+            ups.append(('1L당', price / (vol * pieces / 1000)))
+        if wt and wt >= 1000:
+            ups.append(('1kg당', price / (wt * pieces / 1000)))
+        elif wt and wt * pieces >= 10:
+            ups.append(('100g당', price / (wt * pieces / 100)))
+        if pieces > 1:
+            pu = ('100매당', price / pieces * 100) if iu == '매' and pieces >= 300 else (f'1{unit}당', price / pieces)
+            if not (ups and round(ups[-1][1]) == round(pu[1])):
+                ups.append(pu)
+    return {'t': txt, 'u': ups}
+
+
+def spec_html(name, price, skip=''):
+    """카드·목록에 붙이는 '용량·개수 + 단가' 줄. skip: 이미 보여 준 단가 이름(예: '1L당')은 빼요"""
+    r = spec(name, price)
+    if not r:
+        return ''
+    us = ' · '.join(f'{a} {uwon(b)}' for a, b in r['u'] if a != skip)
+    return f'<span class="spc"><span class="sx">{_E(r["t"])}</span>' + (f'<span class="su">{us}</span>' if us else '') + '</span>'
+
+
+def _E(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
 def kdate(iso, t=''):
@@ -136,6 +235,15 @@ CSS = """<style>
 .dt .up{margin:1px 2px 0;font-size:12.5px;color:var(--vio);font-weight:700}
 .dt .ml{margin:1px 2px 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dt.off{opacity:.55}
+.gtabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px}
+.gtab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 15px;border:1px solid #D6D9EE;border-radius:999px;background:#fff;color:#191F28;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none;vertical-align:middle}
+.gtab .gi{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font-size:16px;line-height:1}
+.gtab.on{background:#4F46E5;border-color:#4F46E5;color:#fff}
+@media(max-width:560px){.gtabs{flex-wrap:nowrap;gap:6px;padding:10px}.gtab{flex:1 1 auto;min-width:0;padding:0 10px;font-size:14px;gap:5px}.gtab .gi{width:16px;font-size:15px}}
+.dl .spc{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:4px 2px 0;font-size:12px;line-height:1.4;min-width:0;color:#4E5378;font-weight:500;text-align:left}
+.dl .spc .sx{display:inline-block;margin:0;max-width:100%;padding:1px 7px;border-radius:6px;background:#EEF0FF;color:#3B3FB6;font-weight:600;font-size:11.5px;overflow-wrap:anywhere}
+.dl .spc .su{display:inline;margin:0;font-size:12px;color:#5B4BD6;font-weight:600;overflow-wrap:anywhere}
+.dl .pd-spc{margin:6px 0 10px;font-size:14px}.dl .pd-spc .su{font-size:14px}.dl .pd-spc .sx{font-size:13.5px;padding:2px 9px}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(min-width:560px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cat{aspect-ratio:1/1;border-radius:20px;background:#fff;border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);min-width:0;transition:transform .2s ease}
@@ -170,7 +278,7 @@ CSS = """<style>
 .kbar{position:fixed;left:50%;bottom:14px;z-index:30;transform:translateX(-50%);width:min(92vw,520px);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:999px;background:#FEE500;color:#191919;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);text-decoration:none}
 .kbar b{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kbar span{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font-size:13px;font-weight:700}
-.dl{padding-bottom:70px}
+.dl{padding-bottom:0}
 .dl-note{margin-top:14px;font-size:12.5px;color:var(--mut);line-height:1.65}
 .tips li{margin:6px 0}
 .fb{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
@@ -368,7 +476,8 @@ def build_deals(H):
     GUIDE = _load('data/deals/guides.json', {})
     D = _load('data/deals/live/deals.json', {})
     toss = [t for t in _load('data/deals/toss.json', {'items': []}).get('items', []) if t.get('url')]
-    room = (H['CFG'].get('kakao_room_url') or '').strip()
+    # 카톡 '내시간에 핫딜방' 안내는 2026-12-26 사이트에서 뺐어요 (config 의 kakao_room_url 은 영상 설명용으로만 남겨 둬요)
+    room = ''
     toss_page = (H['CFG'].get('toss_sale_url') or '').strip()
     live = bool(D.get('total'))
     when = kdate(D.get('date', ''), D.get('time', '')) if live else ''
@@ -387,12 +496,16 @@ def build_deals(H):
                 + (f'<span class="bd {badge_cls}">{E(badge)}</span>' if badge else '')
                 + (f'<span class="rk">{rank}</span>' if rank else '')
                 + f'</span><span class="nm">{E(name)}</span><span class="pr">' + (f'<i class="pc">-{int((1 - price / was) * 100)}%</i>' if was and was > price else '') + f'{won(price)}' + (f'<s>{won(was)}</s>' if was and was > price else '') + '</span>'
+                + spec_html(name, price, per_label if up else '')
                 + (f'<span class="up">{E(per_label)} {uwon(up)}</span>' if up else '')
                 + (f'<span class="ml">{E(mall)}</span>' if mall else '') + extra + '</a>')
 
     def room_btn(where):
-        if not room:
-            return ''
+        if not room:  # 핫딜방 없이 SNS 안내만 작게
+            return ('<p class="sns dl-note" style="margin:14px 0 0;font-size:13.5px;line-height:1.7">영상으로도 매일 올려요 · '
+                    '<a href="https://www.instagram.com/naesigane/" target="_blank" rel="noopener">인스타그램</a> · '
+                    '<a href="https://www.threads.com/@naesigane" target="_blank" rel="noopener">스레드</a> · '
+                    '<a href="https://www.youtube.com/@naesigane" target="_blank" rel="noopener">유튜브</a></p>')
         msg = ('<b>한국 먹거리·생활용품만</b>, <b>-50% 이상일 때만</b> 골라서 <b>낮 12시·저녁 8시·밤 10시 하루 세 번</b> 카톡방에 올려 드려요. 토스 선착순 특가도 마감 전에 알려 드려요. 들어오고 나가는 건 언제든 자유예요.')
         return (f'<section class="card kbox"><h2>내시간에 핫딜방</h2><p>{msg}</p>'
                 f'<a class="kbtn" href="{E(room)}" target="_blank" rel="noopener">내시간에 핫딜방 들어가기 (무료)</a>'
@@ -505,7 +618,7 @@ def build_deals(H):
                 ch = x.get('ch')
                 chg = '<span class="chg up">올랐어요</span>' if ch == 'up' else ('<span class="chg down">내렸어요</span>' if ch == 'down' else '')
                 rows += (f'<tr><td>{i}</td><td><img class="th" src="{E(x.get("i", ""))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></td>'
-                         f'<td class="n"><a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a><small>{E(x.get("m", ""))}{chg}</small></td>'
+                         f'<td class="n"><a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>{spec_html(x["n"], x["p"], c["per_label"] if x.get("up") else "")}<small>{E(x.get("m", ""))}{chg}</small></td>'
                          f'<td class="p">{won(x["p"])}' + (f'<small>{E(c["per_label"])} {uwon(x["up"])}</small>' if x.get('up') else '') + '</td></tr>')
             table = (f'<section class="card"><h2>{E(c["name"])} {E(c["per_label"])} 가격 순위</h2><p class="sub">상품 이름에 적힌 용량·개수로 계산했어요. 이름에 양이 없거나 읽기 어려운 상품은 아래쪽에 두었어요. '
                      f'어제보다 5% 넘게 바뀐 상품은 ‘올랐어요·내렸어요’로 표시해요.</p><div style="overflow-x:auto"><table class="rtab"><thead><tr><th>#</th><th></th><th>상품</th><th style="text-align:right">가격</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
@@ -718,7 +831,7 @@ def build_deals(H):
                      '<p class="sub" style="margin:0 0 10px">할인율이 큰 순서예요. <b style="color:#0F6E56">가격 검사 통과</b>는 쿠팡 가격 기록이나 30일 최저가 표시로 진짜 저렴한지 확인한 상품이에요.</p>'
                      f'<div class="dl-grid" id="tgrid">{grid}</div><p class="tempty" id="tempty" hidden>이 조건에 맞는 특가가 지금은 없어요. 다른 버튼을 눌러 보세요.</p>'
                      if tday else
-                     '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 -50% 이상인 것만 카톡방에 먼저 올려 드려요.</span></div>')
+                     '<div class="tnone"><b>다음 선착순 특가는 밤 12시에 열려요</b><span>새 특가가 열리면 여기에 할인율 큰 순서로 바로 올려 둘게요.</span></div>')
                   + (('<div class="tmiss"><b>어제 놓친 특가 ' + str(len(missed)) + '개</b><span>'
                       + ' · '.join(f'{E(t.get("name", "").split(",")[0][:16])} {o}%' for o, t in missed[:4]) + ' (마감)</span></div>') if missed else '')
                   + (f'<a class="tkk" href="{E(room)}" target="_blank" rel="noopener"><b>-50% 이상일 때만 카톡으로 먼저 알려 드려요</b><span>내시간에 핫딜방 무료 입장 →</span></a>' if room else '')
@@ -748,7 +861,7 @@ def build_deals(H):
                 per1.append((slug, its[0]))
     def nh_card(x, badge, note):
         return (f'<a class="nhc" href="{E(_pu(x["id"]))}"><span class="im">' + (f'<img src="{E(x["i"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
-                + f'<em>{E(badge)}</em></span><span class="nt">{E(note)}</span><span class="nm">{E(x["n"])}</span><b>{won(x["p"])}</b></a>')
+                + f'<em>{E(badge)}</em></span><span class="nt">{E(note)}</span><span class="nm">{E(x["n"])}</span><b>{won(x["p"])}</b>{spec_html(x["n"], x["p"], note.split(" ")[0])}</a>')
     per_html = ''.join(nh_card(x, f'{sl} 1위', f'{_unit[sl]}당 {uwon(x["up"])}') for sl, x in per1)
     _qk = [('계란 한 판', url_path('카테고리', '식품')), ('설 차례상 비용', url_path('설-차례상-비용')), ('생수 1L당', url_path('생필품')), ('기저귀', url_path('카테고리', '출산-유아')),
            ('라면', url_path('카테고리', '식품')), ('아마존 면세', url_path('아마존')), ('보일러 고장', url_path('우리동네'))]
@@ -873,11 +986,12 @@ def build_deals(H):
     kbody = '<div class="dl">' + kbox('아침 글', 'ktext', ktext) + kbox('저녁 글', 'etext', etext) + '</div>'
     if kp: write(kp, page('오늘의 카톡방 글 | 내시간에', '오늘의 생필품 핫딜 카톡방 글', kp, kbody, extra_head=OG + CSS, noindex=True, scripts=JS))
     # ------------------------------------------------ 카테고리 페이지 (생필품 · 먹거리 · 차량용품)
+    def gtab(href, ic, lab, on=False):
+        return (f'<a class="gtab{" on" if on else ""}" href="{E(href)}"' + (' aria-current="page"' if on else '') + f'><span class="gi" aria-hidden="true">{ic}</span><span>{E(lab)}</span></a>')
+
     def gchips(cur):
-        return ('<nav class="card" aria-label="최저가 분류" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;'
-            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {n}</a>'
-            for ic, n in (('🧻', '생필품'), ('🍚', '먹거리'))) + '<a href="/#cats" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;background:#fff;border:1px solid #D6D9EE;color:#191F28">🔥 품목별 최저가</a></nav>')
+        return ('<nav class="card gtabs" aria-label="최저가 분류">' + ''.join(gtab(url_path(n), ic, n, n == cur) for ic, n in (('🧻', '생필품'), ('🍚', '먹거리')))
+                + gtab('/#cats', '🔥', '품목별 최저가') + '</nav>')
     GROUPS = [('생필품', ('생활용품', '주방', '육아'), '휴지·물티슈·세제·샴푸', '두루마리 화장지, 물티슈, 액체 세탁세제, 주방세제, 샴푸, 치약, 기저귀, 지퍼백, 쓰레기봉투처럼 떨어지면 바로 사야 하는 생필품'),
               ('먹거리', ('먹거리',), '생수·라면·쌀·고기', '생수, 라면, 즉석밥, 쌀, 계란, 우유, 삼겹살, 닭가슴살, 커피믹스처럼 매주 장바구니에 들어가는 먹거리')]
     for gname, gset, short, longd in GROUPS:
@@ -949,10 +1063,8 @@ def build_deals(H):
             w = w.get(kind, '')
         return w.replace('{u}', quote(u, safe='')) if w and '{u}' in w else u
     def xchips(cur):
-        return ('<nav class="card" aria-label="해외직구·여행" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
-            f'<a href="{E(url_path(n))}" style="padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;'
-            + ('background:#4F46E5;color:#fff' if n == cur else 'background:#fff;border:1px solid #D6D9EE;color:#191F28') + f'">{ic} {lab}</a>'
-            for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
+        return ('<nav class="card gtabs" aria-label="해외직구·여행">' + ''.join(gtab(url_path(n), ic, lab, n == cur)
+                for ic, n, lab in (('🗽', '아마존', '아마존 직구'), ('🛍', '알리', '알리 직구'), ('✈️', '여행', '여행 특가'))) + '</nav>')
     def steps_html(kind):
         st = {'ali': ('알리 상품 사는 순서', ALI_STEPS), 'amz': ('아마존 상품 사는 순서', AMZ_STEPS)}.get(kind)
         if not st:
@@ -1171,7 +1283,7 @@ def build_deals(H):
             return '<div class="cp">' + ''.join(
                 f'<a href="{E(url_path("상품", str(x["id"])) if x.get("id") else x["l"])}"><span class="im">'
                 + (f'<img src="{E(x["i"])}" alt="{E(x["n"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
-                + f'<span class="rk">{k}위</span></span><span class="nm">{E(x["n"])}</span><span class="pr">{won(x["p"])}</span>'
+                + f'<span class="rk">{k}위</span></span><span class="nm">{E(x["n"])}</span><span class="pr">{won(x["p"])}</span>{spec_html(x["n"], x["p"])}'
                 + ('<span class="rc">로켓배송</span>' if x.get('r') else '') + '</a>'
                 for k, x in enumerate(items, start) if x.get('l') and x.get('p')) + '</div>'
         n_all = sum(len(B['items']) for _, B in CL)
@@ -1604,7 +1716,7 @@ PDCSS = ('<style>main:has(.pd){max-width:1120px}'
          '.pd-bar{display:none}'
          '@media (max-width:860px){.pd-top{grid-template-columns:1fr}.pd-img{max-width:320px;margin:0 auto}.pd h1{font-size:19px}'
          '.pd-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #D6D9EE}'
-         '.pd-bar a{flex:1;justify-content:center}body:has(.pd-bar){padding-bottom:64px}body:has(.pd-bar) .kbar{display:none}}'
+         '.pd-bar a{flex:1;justify-content:center}body:has(.pd-bar){padding-bottom:calc(68px + env(safe-area-inset-bottom))}body:has(.pd-bar) .kbar{display:none}}'
          '</style>')
 
 
@@ -1627,6 +1739,8 @@ def _pd_svg(series):
 def build_products(H, D, OG, CSS, JS, room_btn, when):
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
     _h = _load('data/deals/live/hist.json', {})
+    # 단가 이름은 품목표(catalog)의 per_label 과 똑같이 (예전 PD_UNIT 은 화장지 '1m당'처럼 계산 단위와 달랐어요)
+    PD_UNIT = {c['slug']: (c['per_label'][:-1], '') for c in _load('data/deals/catalog.json', {'items': []})['items'] if c.get('per_label', '').endswith('당')}
     hist, short = _h.get('items', {}), _h.get('short', {})
     # 오늘 있는 상품 모으기 (id → 상품, 묶음 이름)
     live, groups = {}, {}
@@ -1670,7 +1784,8 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
             uc = y.get('_uc'); unit = PD_UNIT.get(uc) if uc else None
             out += (f'<a href="{E(purl(i))}"><span class="im">' + (f'<img src="{E(y["i"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if y.get('i') else '')
                     + f'</span><span class="nm">{E(y["n"])}</span><b>{won(y["p"])}</b>'
-                    + (f'<span class="u">{unit[0]}당 {uwon(y["up"])}</span>' if unit and y.get('up') else '') + '</a>')
+                    + (f'<span class="u">{unit[0]}당 {uwon(y["up"])}</span>' if unit and y.get('up') else '')
+                    + spec_html(y['n'], y['p'], f'{unit[0]}당' if unit and y.get('up') else '') + '</a>')
         return out
 
     def one(pid, x, ended=False):
@@ -1706,6 +1821,7 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
         top = (f'<div class="pd-top"><div><div class="pd-img">' + (f'<img src="{E(x["i"])}" alt="{E(name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else '')
                + '</div><p class="pd-note">사진·상품 정보: 쿠팡 파트너스 제공</p></div>'
                + f'<div><h1>{E(name)}</h1><p class="spec">{E(g_name)}' + (f' · {unit[0]}당 {uwon(up)}' if up else '') + (' · 로켓배송' if x.get('r') else '') + f' · 상품번호 {E(str(pid))}</p>'
+               + spec_html(name, p, f'{unit[0]}당' if up else '').replace('class="spc"', 'class="spc pd-spc"')
                + f'<div class="pd-price"><span>최저가</span><b>{won(p)}</b>{go}</div>'
                + f'<span class="pd-badge {badge[0]}">{E(badge[1])}</span>' + (f'<span class="pd-badge g">✔ {E(rank_txt)}</span>' if rank_txt else '')
                + '<table class="pd-tbl"><tr><th>판매처</th><th>가격</th><th>배송</th><th></th></tr>'

@@ -75,9 +75,15 @@ main{max-width:720px;margin:0 auto;padding:0 16px 24px}
 .search input{width:100%;min-height:52px;padding:0 14px;border:1px solid #D1D6DB;border-radius:12px;font:inherit;font-size:16px}
 .find .links{margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.foot{max-width:720px;margin:24px auto 0;padding:20px 20px 40px;font-size:13px;color:#4E5968;border-top:1px solid #E5E8EB}
+.foot{max-width:720px;margin:16px auto 0;padding:18px 20px calc(28px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6;color:#4E5968;border-top:1px solid #E5E8EB}
 .foot p{margin:4px 0}
 .foot a{color:#4E5968}
+.foot .fl{display:flex;flex-wrap:wrap;gap:2px 16px;margin:10px 0 0}
+.foot .fl a{padding:3px 0;font-size:13.5px;color:#3B3FB6;text-decoration:none;white-space:nowrap}
+.foot .fl2 a{font-size:12.5px;color:#5D6283}
+.foot .fl a:hover{text-decoration:underline}
+.foot .muted{margin-top:10px;font-size:12px;color:#6B6F8A}
+@media(min-width:900px){body:has(.nhub) .foot,body:has(.pd) .foot,body:has(#bd) .foot,body:has(.cl-side) .foot{max-width:1080px}}
 .leaflet-container{font-family:inherit}
 .mk{width:24px;height:24px;border-radius:12px;background:#1B64DA;color:#fff;border:2px solid #fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 #req{background:#fff;margin:14px -16px 0;padding:8px 16px 24px;min-height:70vh}

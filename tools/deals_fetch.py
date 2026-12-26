@@ -92,12 +92,19 @@ def parse_amount(title, unit):
         c = counts(rest)
         return max(ss) * c if c else None
     if unit == 'roll':
-        rs = [int(n) for n, u in RE_CNT.findall(t) if u == '롤' and 1 <= int(n) <= 200]
-        if not rs:
-            return None
-        ms = [int(n) for n in RE_MUL.findall(t) if 0 < int(n) <= 20 and int(n) not in rs]
+        toks = RE_CNT.findall(t)
+        rs = [int(n) for n, u in toks if u == '롤' and 1 <= int(n) <= 200]
+        if not rs:  # '30m, 30개입, 1개'처럼 롤 대신 개입으로 적은 화장지
+            rs = [int(n) for n, u in toks if u in ('개입', '입') and 4 <= int(n) <= 100]
+            if not rs and any(u in ('매', '매입') for _, u in toks):  # 키친타월 '150매, 8개' → 8롤
+                rs = [int(n) for n, u in toks if u == '개' and 2 <= int(n) <= 50][:1]
+                return rs[0] if rs else None
+            if not rs:
+                return None
         tot = max(rs)
-        for m in ms:
+        # 묶음 수: 'x 3' 또는 '30롤, 2개'·'30롤 3팩'의 개·팩 (같은 숫자는 한 번만)
+        ms = [int(n) for n in RE_MUL.findall(t)] + [int(n) for n, u in toks if u in ('개', '팩', '묶음', '세트', '박스', 'BOX', 'box')]
+        for m in dict.fromkeys(m for m in ms if 1 < m <= 20 and m not in rs):
             tot *= m
         return tot
     return None

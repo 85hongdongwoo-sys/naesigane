@@ -29,8 +29,7 @@
 
   // ── 공통: 오른쪽 칸 (로그인·출석·레벨) ─────────────────
   function side(extra) {
-    return '<aside class="bd-side"><div class="bd-card" id="bd-me"><b>로그인 없이 보기 · 글쓰기는 로그인</b><div class="bd-me-in"></div></div>' + (extra || '') +
-      '<a class="bd-room" href="' + esc((document.querySelector('.top-cta') || {}).href || '/') + '" target="_blank" rel="noopener">💬 추천 많은 핫딜, 카톡방으로 먼저 받기 ›</a></aside>';
+    return '<aside class="bd-side"><div class="bd-card" id="bd-me"><b>로그인 없이 보기 · 글쓰기는 로그인</b><div class="bd-me-in"></div></div>' + (extra || '') + '</aside>';
   }
   function fillMe() {
     var box = document.querySelector('#bd-me .bd-me-in'); if (!box) return;
