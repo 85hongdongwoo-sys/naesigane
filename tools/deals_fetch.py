@@ -251,8 +251,17 @@ for cid, cname in _order:
 hist['best']['d'] = TODAY; hist['best']['t'] = NOWT
 
 # ---------------------------------------------------------------- 3) 품목 검색 (남은 호출 수만큼 돌아가며)
+def _menu_reserve():  # 오늘 아직 못 받은 메뉴 재료가 있으면 메뉴용으로 5번 남겨 둬요
+    try:
+        mn = json.load(open(os.path.join(ROOT, 'data', 'menus', 'menus.json'), encoding='utf-8'))['menus']
+    except Exception:
+        return 0
+    kws = {i['k'] for m in mn for i in m['ing'] if i.get('k')} | {m['kit'] for m in mn if m.get('kit')}
+    left = sum(1 for k in kws if (hist.get('menu') or {}).get(k, {}).get('d') != TODAY)
+    return min(5, left)
+MRES = _menu_reserve()
 n = len(CAT); ptr = hist.get('ptr', 0) % n; done = 0
-while CP_CALLS < CP_MAX - 2 and done < n:
+while CP_CALLS < CP_MAX - 2 - MRES and done < n:
     c = CAT[(ptr + done) % n]
     if hist['last'].get(c['slug'], {}).get('d') == TODAY:
         done += 1; continue
