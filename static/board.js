@@ -55,13 +55,13 @@
     if (mall) f.push('mall=eq.' + encodeURIComponent(mall));
     if (noEnd) f.push('ended=is.false');
     if (kw) f.push('title=ilike.' + encodeURIComponent('*' + kw + '*'));
-    root.innerHTML = '<div class="bd-wrap"><div><div class="bd-card bd-head"><b>▸ 핫딜 게시판</b><span>싸게 산 것·싸게 파는 것을 나누는 곳이에요.</span><a href="#rules">이용 규칙</a></div>' +
+    root.innerHTML = '<div class="bd-wrap"><div><div class="bd-card bd-head"><b>▸ 핫딜 게시판</b><span>저렴하게 산 것·저렴하게 파는 것을 나누는 곳이에요.</span><a href="#rules">이용 규칙</a></div>' +
       '<div class="bd-tabs">' + CATS.map(function (c) { return '<a href="' + esc(link({ c: c === '전체' ? '' : c, m: mall })) + '" class="' + (c === cat ? 'on' : '') + (c.indexOf('인기') > -1 ? ' hot' : '') + '">' + esc(c) + '</a>'; }).join('') + '</div>' +
       '<div class="bd-card bd-malls"><b>쇼핑몰</b> <a href="' + esc(link({ c: cat === '전체' ? '' : cat })) + '">필터 초기화</a><div>' + MALLS.map(function (m) { return '<a class="bd-pill' + (m === mall ? ' on' : '') + '" href="' + esc(link({ c: cat === '전체' ? '' : cat, m: m === mall ? '' : m })) + '">' + esc(m) + '</a>'; }).join('') + '</div></div>' +
       '<div class="bd-opts"><label><input type="checkbox" id="bd-noend"' + (noEnd ? ' checked' : '') + '> 종료 상품 빼기</label><label><input type="checkbox" id="bd-hot"' + (hot10 ? ' checked' : '') + '> 추천 10개 이상</label><button type="button" class="bd-write" id="bd-w">✏ 특가 제보하기</button></div>' +
       '<table class="bd-tbl"><thead><tr><th class="n">번호</th><th></th><th class="t">제목</th><th class="w">글쓴이</th><th class="d">등록</th><th class="u">추천</th><th class="v">조회</th></tr></thead><tbody><tr><td colspan="7" class="bd-empty">불러오는 중…</td></tr></tbody></table>' +
       '<div class="bd-pager"></div><form class="bd-search" id="bd-s"><input name="q" value="' + esc(kw) + '" placeholder="제목 검색"><button class="bd-btn">검색</button></form></div>' +
-      side('<div class="bd-card"><b>내시간에가 찾은 오늘 특가</b> <span class="bd-tag">자동</span><p class="bd-mut">가격 기록으로 평소보다 싼 것만 자동으로 올려요</p><a href="/">오늘 특가 보기 ›</a></div>') + '</div>' + rules();
+      side('<div class="bd-card"><b>내시간에가 찾은 오늘 특가</b> <span class="bd-tag">자동</span><p class="bd-mut">가격 기록으로 평소보다 저렴한 것만 자동으로 올려요</p><a href="/">오늘 특가 보기 ›</a></div>') + '</div>' + rules();
     document.getElementById('bd-noend').onchange = function () { location.href = link({ c: cat === '전체' ? '' : cat, m: mall, e: this.checked ? '' : '0', h: hot10 ? '1' : '' }); };
     document.getElementById('bd-hot').onchange = function () { location.href = link({ c: cat === '전체' ? '' : cat, m: mall, e: noEnd ? '' : '0', h: this.checked ? '1' : '' }); };
     document.getElementById('bd-w').onclick = function () { need('특가를 제보하려면 로그인해 주세요').then(function (u) { if (u) location.href = link({ w: 1 }); }); };
@@ -135,7 +135,7 @@
       '<label>상품 이름 *<input name="title" required maxlength="100" placeholder="예) 가정용 부사사과 중과 A급 3kg"></label>' +
       '<div class="bd-2"><label>가격(원) *<input name="price" type="number" min="0" required></label><label>배송비 *<select name="ship"><option>무료</option><option>무료(조건)</option><option>유료</option></select></label></div>' +
       '<label>상품 사진 주소 (있으면)<input name="img" type="url" placeholder="https://… 사진 주소"></label>' +
-      '<label>본문<textarea name="body" rows="6" placeholder="어떻게 싸게 사는지 (쿠폰·카드·와우 등), 써 본 느낌"></textarea></label>' +
+      '<label>본문<textarea name="body" rows="6" placeholder="어떻게 저렴하게 사는지 (쿠폰·카드·와우 등), 써 본 느낌"></textarea></label>' +
       '<p class="bd-prev">미리보기 제목: <b id="bd-pt">-</b></p>' +
       '<label class="bd-chk"><input type="checkbox" name="ad"> 판매자·업체 관계자예요 ("광고" 표시가 붙어요)</label>' +
       '<button class="bd-submit">올리기 (+30P)</button></form>' + rules() + '</div>';

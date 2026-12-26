@@ -113,7 +113,7 @@ def build_goodprice(H):
            'var g=x.getAttribute("data-g");document.querySelectorAll(".gp-r").forEach(function(r){r.hidden=!(g==="all"||r.getAttribute("data-g")===g)})}})})()</script>')
     SRC_NOTE = ('<p class="gp-note">자료: 공공데이터포털 「행정안전부_착한가격업소 등록현황」(분기마다 갱신, 이용 제한 없음). 가격·영업 여부는 바뀔 수 있으니 가기 전에 전화로 확인해 주세요. '
                 f'정보가 다르면 <a href="{E(url_path("정보-수정-삭제-요청"))}">수정·삭제 요청</a>을 보내 주세요.</p>')
-    FAQ = [('착한가격업소가 뭐예요?', '행정안전부와 지자체가 지역 평균보다 값이 싸고 위생·서비스가 좋은 가게를 골라 지정한 곳이에요. 식당·미용실·이발소·세탁소·목욕탕 등이 있어요.'),
+    FAQ = [('착한가격업소가 뭐예요?', '행정안전부와 지자체가 지역 평균보다 값이 저렴하고 위생·서비스가 좋은 가게를 골라 지정한 곳이에요. 식당·미용실·이발소·세탁소·목욕탕 등이 있어요.'),
            ('가격은 언제 기준이에요?', '공공데이터포털에 올라온 행정안전부 자료(분기마다 갱신)를 그대로 옮겼어요. 가게 사정으로 바뀌었을 수 있으니 가기 전에 확인해 주세요.'),
            ('착한가격업소는 어떻게 지정돼요?', '가게가 시·군·구청에 신청하면 가격, 위생, 서비스 등을 심사해 지정해요. 지정된 가게에는 문 앞에 착한가격업소 표찰이 붙어 있어요.'),
            ('우리 가게 정보가 틀려요.', '아래 수정·삭제 요청으로 알려 주시면 확인해서 고쳐 드려요. 공공데이터 원본은 해당 시·군·구청에서 고칠 수 있어요.')]
@@ -138,7 +138,7 @@ def build_goodprice(H):
             if c:
                 p, it, x = min(c, key=lambda z: z[0])
                 best.append((n, p, it, x, len(c)))
-        btab = ('<table class="gp-tb"><thead><tr><th>메뉴</th><th>가장 싼 곳</th><th>가격</th></tr></thead><tbody>'
+        btab = ('<table class="gp-tb"><thead><tr><th>메뉴</th><th>가장 저렴한 곳</th><th>가격</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td><a href="{E(menu_url(n))}">{E(n)}</a></td><td>{E(x["name"])} <small style="color:#8A8EA8">({E(it)})</small></td><td class="p">{won(p)}</td></tr>' for n, p, it, x, k in best[:14])
                 + '</tbody></table>') if best else ''
         chips = '<div class="gp-f" role="group" aria-label="업종 거르기"><button type="button" class="on" data-g="all">전체 ' + str(len(L)) + '</button>' + ''.join(
@@ -172,22 +172,22 @@ def build_goodprice(H):
             k = (x['sido'], x['sgg'])
             if k not in rr or p_ < rr[k][0]:
                 rr[k] = (p_, it, x)
-        rtab = ('<table class="gp-tb"><thead><tr><th>지역</th><th>가장 싼 곳</th><th>가격</th></tr></thead><tbody>'
+        rtab = ('<table class="gp-tb"><thead><tr><th>지역</th><th>가장 저렴한 곳</th><th>가격</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td><a href="{E(reg_url(*k))}">{E(short(*k))}</a></td><td>{E(x["name"])} <small style="color:#8A8EA8">({E(it)})</small></td><td class="p">{won(p_)}</td></tr>'
                           for k, (p_, it, x) in sorted(rr.items(), key=lambda z: (SIDO_ORDER.index(z[0][0]), z[1][0])))
                 + '</tbody></table>')
         top = '<ol class="pp-rows">' + ''.join(row_html(x, f' <span class="pc" style="color:#D9302C;font-weight:700">{E(it)} {won(p_)}</span> <span class="mt" style="font-size:12px;color:#8A8EA8">{E(short(x["sido"], x["sgg"]))}</span>')
                                                for p_, it, x in c[:50]) + '</ol>'
-        body = (f'<div class="pph"><h1>{E(n)} 싼 집 · 전국 착한가격업소 {len(c)}곳</h1><span>가운데 값 {won(med)} · 가장 싼 곳 {won(ps[0])}</span></div>'
-                + box(f'{E(n)} 가격은 얼마쯤?', f'<p class="gp-lead">전국 착한가격업소의 {E(n)} 가격은 가장 싼 곳 <b>{won(ps[0])}</b>, 가운데 값 <b>{won(med)}</b>이에요. '
-                      f'{len(rr)}개 시·군·구에 {E(n)} 착한가격 가게가 있어요. 아래에서 가장 싼 순서와 우리 동네 최저가를 볼 수 있어요.</p>')
+        body = (f'<div class="pph"><h1>{E(n)} 싼 집 · 전국 착한가격업소 {len(c)}곳</h1><span>가운데 값 {won(med)} · 가장 저렴한 곳 {won(ps[0])}</span></div>'
+                + box(f'{E(n)} 가격은 얼마쯤?', f'<p class="gp-lead">전국 착한가격업소의 {E(n)} 가격은 가장 저렴한 곳 <b>{won(ps[0])}</b>, 가운데 값 <b>{won(med)}</b>이에요. '
+                      f'{len(rr)}개 시·군·구에 {E(n)} 착한가격 가게가 있어요. 아래에서 가장 저렴한 순서와 우리 동네 최저가를 볼 수 있어요.</p>')
                 + box(f'{E(n)} 전국 최저가 50곳', top)
                 + box(f'지역별 {E(n)} 최저가', rtab)
                 + box('다른 메뉴', '<div class="pp-tags">' + ''.join(f'<a href="{E(menu_url(m))}">{E(m)}</a>' for m, _ in MENUS if m != n and len(M.get(m, [])) >= 5) + '</div>')
                 + H['faq_html'](FAQ) + SRC_NOTE)
         p = menu_url(n)
         write(p, gp_page(f'{n} 싼 집 전국 착한가격업소 {len(c)}곳 - 가장 싼 {won(ps[0])} | 내시간에',
-                         f'전국 착한가격업소 {n} 가격: 가장 싼 곳 {won(ps[0])}, 가운데 값 {won(med)}. {len(rr)}개 지역의 {n} 최저가 가게와 주소를 모았어요.',
+                         f'전국 착한가격업소 {n} 가격: 가장 저렴한 곳 {won(ps[0])}, 가운데 값 {won(med)}. {len(rr)}개 지역의 {n} 최저가 가게와 주소를 모았어요.',
                          p, body, [('내시간에', '/'), ('착한가격업소', url_path('착한가격업소')), (n, p)]))
         urls.append(p)
 
@@ -197,7 +197,7 @@ def build_goodprice(H):
         c = M.get(n, [])
         if len(c) >= 5:
             msum.append((n, min(z[0] for z in c), int(statistics.median([z[0] for z in c])), len(c)))
-    mtab = ('<table class="gp-tb"><thead><tr><th>메뉴</th><th>가장 싼 곳</th><th>가운데 값</th><th>가게 수</th></tr></thead><tbody>'
+    mtab = ('<table class="gp-tb"><thead><tr><th>메뉴</th><th>가장 저렴한 곳</th><th>가운데 값</th><th>가게 수</th></tr></thead><tbody>'
             + ''.join(f'<tr><td><a href="{E(menu_url(n))}">{E(n)}</a></td><td class="p">{won(lo)}</td><td>{won(md)}</td><td>{k:,}</td></tr>' for n, lo, md, k in msum) + '</tbody></table>')
     sido_html = ''
     for s in SIDO_ORDER:
@@ -205,9 +205,9 @@ def build_goodprice(H):
         if gs:
             sido_html += box(f'{E(s)} <small>{sum(n for _, n in gs):,}곳</small>', '<div class="gp-reg">' + ''.join(f'<a href="{E(reg_url(s, g))}">{E(g)}<small>{n}</small></a>' for g, n in gs) + '</div>')
     body = (f'<div class="pph"><h1>착한가격업소 전국 {TOT:,}곳 · 우리 동네 싼 가게</h1><span>행정안전부 지정 · 메뉴 가격까지</span></div>'
-            + box('착한가격업소란?', f'<p class="gp-lead">착한가격업소는 지역 평균보다 값이 싸면서 위생·서비스가 좋은 가게를 행정안전부와 지자체가 골라 지정한 곳이에요. '
-                  f'전국 {TOT:,}곳의 메뉴와 가격을 동네별로 모았어요. 짜장면·김치찌개·커트처럼 메뉴별로 가장 싼 곳도 찾아볼 수 있어요.</p>')
-            + box('메뉴별 전국 최저가', mtab, sub='누르면 가장 싼 순서')
+            + box('착한가격업소란?', f'<p class="gp-lead">착한가격업소는 지역 평균보다 값이 저렴하면서 위생·서비스가 좋은 가게를 행정안전부와 지자체가 골라 지정한 곳이에요. '
+                  f'전국 {TOT:,}곳의 메뉴와 가격을 동네별로 모았어요. 짜장면·김치찌개·커트처럼 메뉴별로 가장 저렴한 곳도 찾아볼 수 있어요.</p>')
+            + box('메뉴별 전국 최저가', mtab, sub='누르면 가장 저렴한 순서')
             + sido_html + H['faq_html'](FAQ) + SRC_NOTE)
     p = url_path('착한가격업소')
     write(p, gp_page(f'착한가격업소 전국 {TOT:,}곳 - 동네별 메뉴 가격·위치 | 내시간에',

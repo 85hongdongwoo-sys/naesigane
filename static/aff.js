@@ -20,8 +20,8 @@
     var diff = Math.abs(A.total - B.total);
     var win = A.total === B.total ? '두 제품의 총비용이 같아요.' :
       '<b>' + (A.total < B.total ? '제품 A' : '제품 B') + '</b>가 ' + years + '년 동안 <b>' + won(diff) + '</b> 덜 들어요.';
-    var cheap = (A.price < B.price && A.total > B.total) ? ' 구매가는 A가 싸지만 오래 쓰면 B가 이득이에요.' :
-                (B.price < A.price && B.total > A.total) ? ' 구매가는 B가 싸지만 오래 쓰면 A가 이득이에요.' : '';
+    var cheap = (A.price < B.price && A.total > B.total) ? ' 구매가는 A가 저렴하지만 오래 쓰면 B가 이득이에요.' :
+                (B.price < A.price && B.total > A.total) ? ' 구매가는 B가 저렴하지만 오래 쓰면 A가 이득이에요.' : '';
     out.innerHTML = '<p class="cc-win">' + win + cheap + '</p>' +
       '<div class="tbl"><table><thead><tr><th scope="col">' + years + '년 기준</th><th scope="col">제품 A</th><th scope="col">제품 B</th></tr></thead><tbody>' +
       row('구매가', won(A.price), won(B.price)) +

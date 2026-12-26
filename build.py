@@ -225,7 +225,7 @@ def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noind
 <link rel="stylesheet" href="/s.css?v={V('s.css')}">
 {extra_head}{ld}</head>
 <body>
-<div class="pp-util"><div class="pp-in"><span>매일 밤 12시 새 특가 · 가격 기록으로 진짜 싼 것만</span><span class="pp-ul"><a href="/핫딜/?w=1">특가 제보</a><a href="/장터/">장터</a><a href="/소개/">소개</a></span></div></div>
+<div class="pp-util"><div class="pp-in"><span>매일 밤 12시 새 특가 · 가격 기록으로 진짜 저렴한 것만</span><span class="pp-ul"><a href="/핫딜/?w=1">특가 제보</a><a href="/장터/">장터</a><a href="/소개/">소개</a></span></div></div>
 <header class="top pp-top"><div class="pp-in pp-row"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><b>내시간에</b></a><form class="pp-q" role="search" action="/찾기/" method="get"><label class="sr" for="ppq">사이트 검색</label><input id="ppq" name="q" type="search" placeholder="상품·핫딜 검색 (생수, 라면, 기저귀…)" autocomplete="off"><button type="submit">검색</button></form><div class="top-r"><a class="top-ic" href="/찾기/" aria-label="사이트 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a><a class="top-cta" href="{E(CFG.get('kakao_room_url') or '/')}"{' target="_blank" rel="noopener"' if CFG.get('kakao_room_url') else ''}>💬 핫딜방</a><div id="me" class="me"></div></div></div>
 <nav class="gnb pp-menu" aria-label="주 메뉴"><div class="pp-in">{gnb(path)}</div></nav><script>(function(){{var n=document.querySelector(".pp-menu .pp-in"),a=n&&n.querySelector(".on");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})()</script></header>
 <main>
@@ -997,7 +997,7 @@ def free_extra():
             + (f'<b class="fp">{t["price"]:,}원</b>' if t.get('price') else '<b class="fp q">토스에서 가격 확인</b>') + '</a>'
             for t in pick)
         out += ('<section class="card fxs"><h2>오늘 1,000원 안팎 선착순</h2>'
-                '<p class="sub">토스 선착순 특가 중 가장 싼 것부터 보여 줘요. 밤 12시에 바뀌고, 수량이 끝나면 정가로 돌아가요.</p>'
+                '<p class="sub">토스 선착순 특가 중 가장 저렴한 것부터 보여 줘요. 밤 12시에 바뀌고, 수량이 끝나면 정가로 돌아가요.</p>'
                 + (f'<div class="fxg">{cells}</div>' if cells else '')
                 + (f'<a class="fxall" href="{E(toss_all)}" target="_blank" rel="nofollow sponsored noopener">토스 선착순 특가 전체 보기</a>' if toss_all else '')
                 + f'<p class="dl-note">※ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>')
@@ -1965,7 +1965,7 @@ def purifier_calc_page():
                 f'<label>소비전력 (W, 자주 쓰는 바람 세기 기준)<input type="number" inputmode="numeric" id="{k}-w" value="{watt}" min="0" step="1"></label></fieldset>')
     faqs = [('소비전력은 어디서 봐요?', '제품 설명서나 판매 페이지의 사양표에 "소비전력"으로 적혀 있어요. 최대 바람 세기 기준 숫자인 경우가 많아서, 평소엔 그보다 적게 써요. 정확히 하려면 자주 쓰는 세기의 숫자를 넣으세요.'),
             ('필터 교체 주기는 제조사 숫자대로 하면 되나요?', '제조사 권장 주기는 하루 사용 시간·공기 상태를 가정한 값이에요. 하루 종일 켜 두거나 미세먼지가 심한 지역은 더 빨리 바꿔야 할 수 있어요. 필터 교체 알림이 있는 제품이면 그 알림을 따르세요.'),
-            ('정품 필터와 호환 필터 중 뭐가 나아요?', '호환 필터는 싸지만 성능(등급)과 크기가 정품과 같은지 확인해야 해요. 계산기에 두 가격을 각각 넣어 보면 5년 동안 얼마 차이가 나는지 바로 보여요.'),
+            ('정품 필터와 호환 필터 중 뭐가 나아요?', '호환 필터는 저렴하지만 성능(등급)과 크기가 정품과 같은지 확인해야 해요. 계산기에 두 가격을 각각 넣어 보면 5년 동안 얼마 차이가 나는지 바로 보여요.'),
             ('전기요금 단가는 얼마로 넣어요?', '집마다, 계절마다, 사용량 구간마다 달라요. 전기요금 고지서의 사용량(kWh)과 전력량 요금을 보고 대략적인 1kWh당 금액을 넣으면 가장 정확해요. 기본값은 예시예요.')]
     body = ('<section class="hero"><h1>공기청정기 5년 총비용 계산기<br><small>저렴하게 샀는데 필터값이 더 들 수도 있어요</small></h1>'
             '<p class="lead">공기청정기는 사는 값보다 필터값과 전기료가 오래 쌓여요. 두 제품의 구매가·필터 가격·교체 주기·소비전력을 넣으면 몇 년 동안 실제로 얼마가 드는지 바로 비교해 드려요.</p>'

@@ -338,8 +338,8 @@ def build_menus(H):
             return ('<p class="sub" style="margin-top:12px">이 메뉴는 착한가격업소 메뉴 자료가 아직 적어요. '
                     f'<a href="{E(url_path("착한가격업소"))}">동네 착한가격 가게 보기</a></p>')
         return (f'<h3>착한가격업소 {E(g["name"])} 가격</h3><div class="gp"><img src="{img("📍")}" alt=""><div style="flex:1">'
-                f'<b>전국 {g["cnt"]:,}곳 · 가장 싼 곳 {won(g["min"])}</b><div class="sub">가운데 값 {won(g["med"])} · 행정안전부 지정 착한가격업소</div></div></div>'
-                f'<a class="{AB} ab-line w100" href="{E(g["url"])}">우리 동네 {E(g["name"])} 싼 집 보기</a>'
+                f'<b>전국 {g["cnt"]:,}곳 · 가장 저렴한 곳 {won(g["min"])}</b><div class="sub">가운데 값 {won(g["med"])} · 행정안전부 지정 착한가격업소</div></div></div>'
+                f'<a class="{AB} ab-line w100" href="{E(g["url"])}">우리 동네 {E(g["name"])} 저렴한 집 보기</a>'
                 '<p class="sub" style="font-size:12.5px;margin-top:8px">가격은 지자체 조사 기준이라 지금과 다를 수 있어요. 가기 전에 영업 여부를 확인하세요.</p>')
 
     def detail(m, tab):
@@ -429,7 +429,7 @@ def build_menus(H):
         cost = f" {m['sv']} 재료비 {'약 ' if not m['cost_full'] else ''}{won(m['cost'])}" if m.get('cost') else ''
         title = (f"{m['n']} 재료{cost} - 장보기 목록·만드는 순서 | 내시간에" if m['steps'] else f"{m['n']} 추천 - 오늘 특가·밀키트 | 내시간에")
         desc = (f"{m['n']} {m['sv']} 재료 {', '.join(i['n'] for i in m['ing'])}." + (f" 오늘 쿠팡 가격으로 재료비{' 약' if not m['cost_full'] else ''} {won(m['cost'])}." if m.get('cost') else '')
-                + (f" 착한가격업소 {m['gp']['name']} 가장 싼 곳 {won(m['gp']['min'])}." if m.get('gp') else '') + ' 만드는 순서까지 정리했어요.')
+                + (f" 착한가격업소 {m['gp']['name']} 가장 저렴한 곳 {won(m['gp']['min'])}." if m.get('gp') else '') + ' 만드는 순서까지 정리했어요.')
         write(m['url'], page(title, desc, m['url'], body, [('홈', '/'), ('점심·저녁 메뉴', url_path('메뉴추천')), (m['n'], m['url'])], extra_head=CSS))
         urls.append(m['url'])
     print(f'점심·저녁 메뉴: 메뉴 {len(menus)}개 · 재료 가격 {sum(1 for m in menus for i in m["ing"] if i.get("it"))}/{sum(1 for m in menus for i in m["ing"] if i["k"])} · 페이지 {len(urls)}쪽')

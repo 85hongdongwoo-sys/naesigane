@@ -5,7 +5,7 @@ GitHub Actions(.github/workflows/deals.yml)가 매일 새벽에 돌려요.
 1) 골드박스(매일 특가)·카테고리 베스트를 하루 한 번 받아요.
 2) 남은 호출 수만큼 품목 검색을 돌아가며 해요 (실행마다 호출 수 제한이 있어서 새벽에 몇 번 나눠 실행).
 3) 상품 이름에서 용량·개수를 읽어 '1L당·1봉당' 단위 가격을 계산하고,
-4) 지난 기록(hist.json)과 비교해 '평소보다 싸요·올랐어요·목록에서 사라짐'을 표시해요.
+4) 지난 기록(hist.json)과 비교해 '평소보다 저렴해요·올랐어요·목록에서 사라짐'을 표시해요.
 결과: OUT/deals.json(사이트가 읽는 요약), OUT/hist.json(가격 기록)
 
 환경변수: COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY, COUPANG_MAX_CALLS(기본 10)
@@ -384,9 +384,9 @@ for c in CAT:
         r.pop('hot', None)
         why = None; score = 0
         if (r.get('drop') or 0) >= 15:
-            why = f"평소보다 {r['drop']}% 싸요"; score = r['drop']
+            why = f"평소보다 {r['drop']}% 저렴해요"; score = r['drop']
         elif typical and r.get('up') and r['id'] in cheap3 and r['up'] <= typical * 0.9:
-            score = round((1 - r['up'] / typical) * 100); why = f"{c['per_label']} 평소보다 {score}% 싸요"
+            score = round((1 - r['up'] / typical) * 100); why = f"{c['per_label']} 평소보다 {score}% 저렴해요"
         if why:
             r['hot'] = why; hot.append((score, r))
     hot.sort(key=lambda x: -x[0])
