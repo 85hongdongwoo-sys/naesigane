@@ -1823,11 +1823,40 @@ def shop_btns(kw, label='쿠팡에서 보기'):
     return (f'<nav class="pk-btns" aria-label="구매처"><a class="btn cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a>'
             f'<a class="btn ghost" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버 최저가</a></nav>')
 
+_FIXH = None
+def fix_item(kw):
+    """혼자 고치기 물건의 쿠팡 파트너스 상품(이름·사진·링크). deals 작업이 hist.json 'fix' 에 받아 둬요.
+    아직 없으면 이미 받아 둔 상품(pool)에서 이름이 맞는 것을 쓰고, 그것도 없으면 None (사진 없이 검색 버튼만)."""
+    global _FIXH
+    if _FIXH is None:
+        try:
+            _FIXH = json.load(open(os.path.join(ROOT, 'data', 'deals', 'live', 'hist.json'), encoding='utf-8'))
+        except Exception:
+            _FIXH = {}
+    from menu_pages import name_ok, pick_item
+    rows = [r for r in (((_FIXH.get('fix') or {}).get(kw) or {}).get('items') or []) if r.get('i')]
+    if not rows and min((len(w) for w in kw.split()), default=0) >= 2:
+        rows = [r for r in (_FIXH.get('pool') or {}).values() if r.get('i') and name_ok(kw, r.get('n', ''), True)]
+        rows.sort(key=lambda r: (not r.get('r'), r.get('p', 0)))
+    return pick_item(rows[:5])
+
+def fix_photo(p, cls='pk-photo'):
+    it = fix_item(p['kw'])
+    if not it:
+        return ''
+    return (f'<a class="{cls}" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">'
+            f'<img src="{E(it["i"])}" alt="{E(p["name"])}" loading="lazy" width="120" height="120" referrerpolicy="no-referrer">'
+            f'<span>{E(it["n"][:44])}</span></a>')
+
 def pick_card(p, i):
+    it = fix_item(p['kw'])
+    btns = shop_btns(p['kw'])
+    if it:
+        btns = btns.replace(E(cp_href(p['kw'])), E(it['l']), 1)
     return (f'<article class="pick"><div class="pk-head"><span class="pk-n">{i}</span><h3>{E(p["name"])}</h3></div>'
-            f'<p class="pk-use">{E(p["use"])}</p>'
+            f'{fix_photo(p)}<p class="pk-use">{E(p["use"])}</p>'
             f'<dl class="pk-dl"><dt>고르는 법</dt><dd>{E(p["how"])}</dd><dt>주의할 점</dt><dd>{E(p["care"])}</dd></dl>'
-            f'{shop_btns(p["kw"])}</article>')
+            f'{btns}</article>')
 
 def disclosure_html():
     return f'<footer class="aff-note">{E(DISCLOSURE)}</footer>'
@@ -1838,11 +1867,15 @@ def fix_teaser(kind, where=''):
         return ''
     first = F['steps'][0]
     names = ', '.join(p['name'] for p in F['picks'][:2])
+    ph = [x for x in (fix_photo(p, 'tz-ph') for p in F['picks']) if x][:3]
+    tz_photos = f'<div class="tz-photos" aria-label="쿠팡에서 바로 사기">{"".join(ph)}</div>' if ph else ''
     return (f'<nav class="card teaser" aria-label="혼자 고치기 안내"><p class="tz-k">업체 부르기 전에 5분</p>'
             f'<h2>{E(where + " " if where else "")}{E(F["name"])}, 혼자 먼저 해 볼 수 있어요</h2>'
             f'<p><b>먼저 이것부터:</b> {E(first[0])} — {E(first[1])}</p>'
             f'<p class="muted">필요한 물건: {E(names)} 등</p>'
-            f'<a class="btn blue wide" href="{E(fix_path(F))}">혼자 고치는 순서와 필요한 물건 보기</a></nav>')
+            f'{tz_photos}'
+            f'<a class="btn blue wide" href="{E(fix_path(F))}">혼자 고치는 순서와 필요한 물건 보기</a>'
+            f'{disclosure_html() if tz_photos else ""}</nav>')
 
 def fix_page(F):
     path = fix_path(F)

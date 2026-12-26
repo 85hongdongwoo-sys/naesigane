@@ -831,3 +831,10 @@ body .mn .seed-chip__root[data-checked]{border-color:#2E3192!important;box-shado
 body .mn .seed-chip__root[data-checked] .seed-chip__label{color:#2E3192!important}
 body .mn .seed-segmented-control__item[data-checked]{box-shadow:inset 0 -2px 0 #2E3192!important;color:#1B1F4B!important}
 body .mn .ad{border-radius:3px}
+
+.pk-photo{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:8px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.4}
+.pk-photo img{flex:none;width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff}
+.tz-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.tz-ph{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);font-size:12.5px;line-height:1.35;background:#fff}
+.tz-ph img{width:100%;aspect-ratio:1;height:auto;object-fit:contain;border-radius:8px}
+.tz-ph span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

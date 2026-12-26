@@ -337,6 +337,35 @@ for kw in todo:
 if MKW:
     print(f"메뉴 재료: 검색 {mcalls}번, 오늘 받은 것 {sum(1 for k in MKW if MENU.get(k, {}).get('d') == TODAY)}/{len(MKW)}")
 
+# ---------------------------------------------------------------- 3-1c) 혼자 고치기 물건 (검색어마다 7일에 한 번, 실행당 최대 4번) → hist['fix']
+try:
+    _FX = json.load(open(os.path.join(ROOT, 'data', 'fix.json'), encoding='utf-8'))['pages']
+except Exception:
+    _FX = []
+FKW = list(dict.fromkeys(p['kw'] for F in _FX for p in F.get('picks', []) if p.get('kw')))
+FIXH = hist.setdefault('fix', {})
+for k in list(FIXH):
+    if k not in FKW:
+        del FIXH[k]
+_week_ago = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=7)).isoformat()
+ftodo = [k for k in FKW if (FIXH.get(k) or {}).get('d', '') <= _week_ago]
+fcalls = 0
+for kw in ftodo:
+    if fcalls >= 4 or CP_CALLS >= CP_MAX - 2:
+        break
+    res = cp_get('/products/search', {'keyword': kw, 'limit': 10})
+    fcalls += 1
+    if res is None:
+        break
+    rows = []
+    for it in cp_list(res):
+        r = cp_row(it)
+        if r['id'] and r['l'] and r['n'] and r['i']:
+            rows.append({'id': r['id'], 'n': r['n'], 'p': r['p'], 'l': r['l'], 'i': r['i'], 'r': r['r']})
+    FIXH[kw] = {'d': TODAY, 'items': rows[:5]}
+if FKW:
+    print(f"혼자 고치기 물건: 검색 {fcalls}번, 받아 둔 것 {sum(1 for k in FKW if (FIXH.get(k) or {}).get('items'))}/{len(FKW)}")
+
 # ---------------------------------------------------------------- 3-2) 새 상품 찾기 (남은 호출로 검색어를 돌아가며) → hist['pool']
 try:
     DISC = json.load(open(os.path.join(ROOT, 'data', 'deals', 'discover.json'), encoding='utf-8'))['kw']
