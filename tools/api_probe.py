@@ -4,7 +4,13 @@ KEY = os.environ['DATA_GO_KR_KEY'].strip()
 KST = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
 today = KST.strftime('%Y%m%d')
 ym = (KST.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y%m')
+TOUR = {'MobileOS': 'ETC', 'MobileApp': 'naesigane', '_type': 'json', 'numOfRows': 3, 'pageNo': 1}
 TESTS = {
+ '관광정보 KorService2 지역기반': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=39)),
+ '관광정보 KorService1 지역기반': ('https://apis.data.go.kr/B551011/KorService1/areaBasedList1', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=39, listYN='Y')),
+ '관광사진 PhotoGalleryService1': ('https://apis.data.go.kr/B551011/PhotoGalleryService1/galleryList1', dict(TOUR, arrange='A')),
+}
+_OLD = {
  **{f'단기예보 {n}줄': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': n, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 73, 'ny': 134}) for n in (50, 150, 300, 600, 1000)},
  '상가(상권)정보': ('https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInDong', {'divId': 'signguCd', 'key': '11680', 'numOfRows': 3, 'pageNo': 1, 'type': 'json'}),
  '단기예보': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': 12, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 60, 'ny': 127}),
