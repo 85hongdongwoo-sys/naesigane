@@ -7,9 +7,10 @@ today = KST.strftime('%Y%m%d')
 ym = (KST.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y%m')
 TOUR = {'MobileOS': 'ETC', 'MobileApp': 'naesigane', '_type': 'json', 'numOfRows': 3, 'pageNo': 1}
 TESTS = {
- '부산 관광 100': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=6, numOfRows=100)),
- '부산 관광 법정동 26': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=26, numOfRows=100)),
- '강릉 관광 법정동': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=51, lDongSignguCd=150, numOfRows=100)),
+ '제주 법정동 5': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=50, numOfRows=5)),
+ '제주 법정동 40': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=50, numOfRows=40)),
+ '제주 지역코드 5': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=39, numOfRows=5)),
+ '사진 1개': ('https://apis.data.go.kr/B551011/KorService2/detailImage2', dict(TOUR, contentId=1621059, imageYN='Y')),
 }
 _OLD = {
  **{f'단기예보 {n}줄': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': n, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 73, 'ny': 134}) for n in (50, 150, 300, 600, 1000)},
