@@ -5,6 +5,7 @@ KST = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
 today = KST.strftime('%Y%m%d')
 ym = (KST.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y%m')
 TESTS = {
+ **{f'단기예보 {n}줄': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': n, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 73, 'ny': 134}) for n in (50, 150, 300, 600, 1000)},
  '상가(상권)정보': ('https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInDong', {'divId': 'signguCd', 'key': '11680', 'numOfRows': 3, 'pageNo': 1, 'type': 'json'}),
  '단기예보': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': 12, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 60, 'ny': 127}),
  '조폐공사 가맹점': ('https://apis.data.go.kr/B190001/localFranchisesV3/franchiseV3', {'page': 1, 'perPage': 3, 'returnType': 'JSON', 'cond[usage_rgn_cd::EQ]': '28185'}),
@@ -14,6 +15,7 @@ TESTS = {
 out = {}
 for name, (url, q) in TESTS.items():
     q = dict(q, serviceKey=KEY)
+    t0 = __import__('time').time()
     try:
         req = urllib.request.Request(url + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)'})
         with urllib.request.urlopen(req, timeout=40) as r:
@@ -23,6 +25,6 @@ for name, (url, q) in TESTS.items():
     except Exception as e:
         code, body = 'ERR', f'{type(e).__name__} {e}'
     out[name] = {'status': code, 'head': body[:700]}
-    print('==', name, code); print(body[:700]); print()
+    print('==', name, code, f"{__import__('time').time()-t0:.1f}초", len(body)); print(body[:700]); print()
 os.makedirs('out', exist_ok=True)
 json.dump(out, open('out/api_probe.json', 'w'), ensure_ascii=False, indent=1)
