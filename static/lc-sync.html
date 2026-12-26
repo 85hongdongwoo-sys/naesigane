@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>지역화폐 가맹점 받기</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:30px auto;padding:0 16px;color:#1F2350}
+h1{font-size:20px;font-weight:600}label{display:block;margin:14px 0 6px;font-size:14px}
+input{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #CDD2EE;border-radius:4px;font-size:14px}
+button{margin-top:14px;padding:10px 16px;border:0;border-radius:4px;background:#4A56B8;color:#fff;font-size:14px}
+#log{margin-top:16px;font-size:13px;white-space:pre-wrap;color:#4A4F7A}</style></head>
+<body><h1>지역화폐 가맹점 받기</h1>
+<label for="k">공공데이터포털 인증키</label><input id="k" type="password" autocomplete="off">
+<label for="r">지역 코드 (쉼표로 여러 개, 예: 28185 = 인천 연수구)</label><input id="r" value="28185">
+<button id="go" type="button">받기</button><div id="log"></div>
+<script>
+const K=document.getElementById('k'),R=document.getElementById('r'),L=document.getElementById('log');
+try{K.value=localStorage.getItem('dgk')||''}catch(e){}
+const U='https://apis.data.go.kr/B190001/localFranchisesV3/franchiseV3';
+const log=t=>{L.textContent+=t+'\n'};
+document.getElementById('go').onclick=async()=>{
+  const key=K.value.trim(); if(!key){log('인증키를 넣어 주세요');return}
+  try{localStorage.setItem('dgk',key)}catch(e){}
+  for(const rg of R.value.split(/[ ,]+/).filter(Boolean)){
+    const out=[];let p=1;
+    while(true){
+      const q=new URLSearchParams({serviceKey:key,page:p,perPage:1000,returnType:'JSON','cond[usage_rgn_cd::EQ]':rg});
+      let j;try{j=await (await fetch(U+'?'+q)).json()}catch(e){log(rg+' 오류: '+e);break}
+      const d=j.data||[]; if(p===1)log(rg+' 전체 '+(j.totalCount??j.matchCount??'?')+'곳');
+      for(const x of d)out.push(x);
+      if(d.length<1000||p>200)break; p++;
+    }
+    const blob=new Blob([JSON.stringify({rgn:rg,date:new Date().toISOString().slice(0,10),rows:out})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lc_'+rg+'.json';document.body.appendChild(a);a.click();a.remove();
+    log(rg+' '+out.length+'곳 저장 → 다운로드 폴더 lc_'+rg+'.json');
+  }
+};
+</script></body></html>
