@@ -17,29 +17,34 @@ for r, (la, lo, nx, ny) in geo.items():
 
 def get(nx, ny):
     q = {'serviceKey': KEY, 'pageNo': 1, 'numOfRows': 1000, 'dataType': 'JSON', 'base_date': base_date, 'base_time': base_time, 'nx': nx, 'ny': ny}
-    for t in range(4):
-        base = URL if t % 2 == 0 else URL.replace('https://', 'http://')  # https가 자주 끊겨서 http도 번갈아 시도
+    for t in range(3):
+        base = URL
         try:
             req = urllib.request.Request(base + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)'})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=12) as r:
                 j = json.loads(r.read().decode('utf-8'))
             if j['response']['header']['resultCode'] == '00':
                 return j['response']['body']['items']['item']
             print('응답 오류', nx, ny, j['response']['header'])
         except Exception as e:
             print('연결 실패', nx, ny, base[:5], type(e).__name__, str(e)[:80])
-        time.sleep(1 + t * 2)
+        time.sleep(3 + t * 5)
     return None
 
-from concurrent.futures import ThreadPoolExecutor
-t0 = time.time()
-with ThreadPoolExecutor(8) as ex:
-    got = dict(zip(grids, ex.map(lambda g: get(*g), list(grids))))
+# 한꺼번에 여러 개를 부르면 서버가 한동안 응답을 멈춰서, 하나씩 천천히 받아요 (최대 30분)
+t0, got = time.time(), {}
+for i, g in enumerate(grids):
+    if time.time() - t0 > 1800:
+        print('30분이 지나 여기서 멈춰요'); break
+    got[g] = get(*g)
+    time.sleep(0.4)
+    if i % 25 == 0:
+        print(f'{i + 1}/{len(grids)} · {time.time() - t0:.0f}초 · 성공 {sum(1 for v in got.values() if v)}')
 print(f'받기 {time.time() - t0:.0f}초')
 
 out, fail = {}, 0
 for (nx, ny), regs in grids.items():
-    items = got[(nx, ny)]
+    items = got.get((nx, ny))
     if not items:
         fail += 1; continue
     days = {}
@@ -63,7 +68,7 @@ for (nx, ny), regs in grids.items():
     for r in regs:
         out[r] = row
 print(f'기준 {base_date} {base_time} · 격자 {len(grids)}곳 중 실패 {fail} · 지역 {len(out)}곳')
-if len(out) < len(geo) * 0.7:
+if len(out) < len(geo) * 0.5:
     raise SystemExit('받은 지역이 너무 적어서 저장하지 않아요.')
 os.makedirs('weather-out', exist_ok=True)
 json.dump({'base': f'{base_date} {base_time}', 'regions': out}, open('weather-out/weather.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
