@@ -24,12 +24,12 @@ PER = 12
 def get(params, url=None):
     q = dict(params, serviceKey=KEY, MobileOS='ETC', MobileApp='naesigane', _type='json')
     req = urllib.request.Request((url or URL) + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr)'})
-    for i in range(3):
+    for i in range(2):
         try:
             t0 = time.time()
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 j = json.load(r)
-            print(f"  {params.get('contentTypeId') or 'img'} p{params.get('pageNo')} {time.time() - t0:.1f}초", flush=True)
+            print(f"  {params.get('contentTypeId') or 'img'} p{params.get('pageNo')} {time.time() - t0:.1f}초 {len(((j.get('response') or {}).get('body') or {}).get('items') or {} and (j['response']['body']['items'].get('item') or []))}개", flush=True)
             items = ((j.get('response') or {}).get('body') or {}).get('items') or {}
             return items.get('item') or [] if isinstance(items, dict) else []
         except Exception as e:
@@ -54,8 +54,8 @@ def main():
         got = {}
         for key, ctype in (('items', 12), ('stay', 32)):
             rows = []
-            for page in (1, 2, 3, 4, 5):  # 넉넉히 받아 사진 있는 것만 골라요
-                q = {'lDongRegnCd': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 100, 'pageNo': page}
+            for page in range(1, 9):  # 넉넉히 받아 사진 있는 것만 골라요
+                q = {'lDongRegnCd': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 40, 'pageNo': page}
                 if sig:
                     q['lDongSignguCd'] = sig
                 part = get(q)
