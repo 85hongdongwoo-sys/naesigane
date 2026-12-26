@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/lc_test.py 28185 '인천광역시 연수구' | tee out.txt
+      - run: python3 -u tools/lc_test.py 28185 '인천광역시 연수구' 2>&1 | tee out.txt
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - if: always()
