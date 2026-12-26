@@ -20,15 +20,16 @@ SEASON = 'cold' if TODAY.month in (11, 12, 1, 2, 3) else ('hot' if TODAY.month i
 GP_MAP = {'김치찌개': '김치찌개', '된장찌개': '된장찌개', '순두부찌개': '순두부찌개', '칼국수': '칼국수', '잔치국수': '국수',
           '비빔국수': '국수', '김밥': '김밥', '라면': '라면', '냉면': '냉면', '돈가스': '돈가스', '삼겹살': '삼겹살',
           '짜장면': '짜장면', '짬뽕': '짬뽕', '갈비탕': '백반·정식', '육개장': '국밥'}
-SCEN = [  # 검색용 고정 쪽: (주소, 제목 앞부분, 설명, 거르기)
-    ('점심메뉴-추천', '오늘 점심 메뉴 추천', '점심 메뉴 고민될 때', dict(meal='lunch')),
-    ('저녁메뉴-추천', '오늘 저녁 메뉴 추천', '저녁 메뉴 고민될 때', dict(meal='dinner')),
-    ('간단한-저녁메뉴', '간단한 저녁 메뉴', '15분 안에 끝나는 저녁', dict(meal='dinner', tmax=15)),
-    ('혼밥-메뉴', '혼밥 메뉴 추천', '혼자 먹기 좋은 한 끼', dict(who=1)),
-    ('가족-저녁메뉴', '가족 저녁 메뉴', '3~4명 가족 저녁', dict(meal='dinner', who=4)),
-    ('비오는날-메뉴', '비 오는 날 메뉴', '비 오는 날 당기는 음식', dict(w='rain')),
-    ('겨울-국물요리', '겨울 국물 요리', '추운 날 따뜻한 국물', dict(w='cold')),
-    ('배달음식-추천', '배달 음식 추천', '오늘 시켜 먹을 메뉴', dict(how='deli')),
+SCEN = [  # 검색용 고정 쪽: (주소, 제목 앞부분, 설명, 거르기) — 네이버 월간 검색량(2026-12 조회) 기준으로 고름
+    ('저녁메뉴-추천', '오늘 저녁 메뉴 추천', '저녁 메뉴 고민될 때', dict(meal='dinner')),          # 저녁메뉴추천 84,500 · 저녁메뉴 30,410
+    ('점심메뉴-추천', '오늘 점심 메뉴 추천', '점심 메뉴 고민될 때', dict(meal='lunch')),           # 점심메뉴추천 31,480 · 점심메뉴 8,860
+    ('밀키트-추천', '밀키트 추천', '오늘 저녁 밀키트로 해결', dict(kit=True)),                   # 밀키트 30,600
+    ('간단한-저녁메뉴', '간단한 저녁 메뉴', '15분 안에 끝나는 저녁', dict(meal='dinner', tmax=15)), # 간단한저녁메뉴 12,600
+    ('국물요리-추천', '국물 요리 추천', '추운 날 따뜻한 국물', dict(w='cold')),                    # 국물요리 6,740
+    ('배달음식-추천', '배달 음식 추천', '오늘 시켜 먹을 메뉴', dict(how='deli')),                  # 배달음식 7,840 · 배달음식추천 5,360
+    ('야식-추천', '야식 추천', '늦은 밤 출출할 때', dict(meal='dinner', how='quick')),              # 야식추천 4,730
+    ('비오는날-메뉴', '비 오는 날 메뉴', '비 오는 날 당기는 음식', dict(w='rain')),               # 비오는날저녁메뉴 950
+    ('혼밥-메뉴', '혼밥 메뉴 추천', '혼자 먹기 좋은 한 끼', dict(who=1)),                         # 혼밥메뉴 300
 ]
 HOW_L = {'home': '집밥', 'quick': '간단히', 'deli': '배달·포장', 'out': '나가서'}
 
@@ -160,6 +161,7 @@ def score(m, f, seed):
     if f.get('w'): s += 4 if f['w'] in m['w'] else -3
     if SEASON and SEASON in m['w']: s += 2
     if f.get('tmax') and not (0 < m['t'] <= f['tmax']): s -= 10
+    if f.get('kit'): s += 8 if m.get('kit_it') else (-6 if m.get('kit') else -20)
     return s + seed.random() * 2.5
 
 
@@ -204,7 +206,7 @@ CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 .steps{margin:0;padding-left:22px;line-height:1.75;color:#333D4B}
 .gp{display:flex;gap:12px;align-items:center;padding:14px;border-radius:8px;background:#FAFAFA;border:1px solid #F0F0F0}.gp img{width:44px;height:44px}.gp b{font-size:16px}
 .dl{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.dl img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#F7F8FA}.dl>div{flex:1;min-width:0}.dl b{display:block;font-size:14.5px;line-height:1.4}.dl .seed-action-button{flex:none}
-.bar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}.bar.show{transform:none}.bar[hidden]{display:none!important}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.bar[hidden]{display:none!important}
 .bar .bs{display:flex;flex-direction:column;min-width:0;flex:1}.bar .bs small{font-size:12.5px;color:#767676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .bs b{font-size:19px;color:#111}.bar a{flex:none;min-width:46%}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags a{padding:7px 12px;border:1px solid #DDD;border-radius:999px;color:#333;font-size:14px;text-decoration:none}
 #res,#detail,#ask{scroll-margin-top:132px}.lic{font-size:11.5px;color:#8B95A1;margin-top:8px}
@@ -218,6 +220,29 @@ BADGE = 'seed-badge__root seed-badge__root--size_medium seed-badge__root--tone_n
 AD_NOTE = ('이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. '
            '토스쇼핑 링크도 토스 쉐어링크 활동으로 수수료를 받아요. 수수료는 구매 가격에 더해지지 않아요.')
 LIC = '<p class="lic">버튼·칩: <a href="/menu/SEED-LICENSE.txt">SEED Design (Apache License 2.0)</a> · 음식 그림: <a href="/menu/img/FLUENT-EMOJI-LICENSE.txt">Microsoft Fluent Emoji (MIT)</a></p>'
+
+
+def bar_html(m, tab='home'):
+    """아래 고정 칸: 처음부터 항상 보여요. 링크가 없으면 오늘 특가로."""
+    from html import escape as Q
+    got = [i for i in m['ing'] if i.get('it')]
+    if tab == 'home' and got:
+        s1 = f"{m['n']} 재료 {len(got)}개" if m.get('cost') else f"{m['n']} 재료"
+        s2 = won(m['cost']) if m.get('cost') else '가격 보기'
+        href, label, ext = got[0]['it']['l'], '쿠팡에서 보기', True
+    elif tab == 'deli' and (m.get('toss') or m.get('kit_it')):
+        t = m['toss'][0]['l'] if m.get('toss') else None
+        s1 = '토스 선착순 특가' if t else f"{m['n']} 밀키트"
+        s2 = '오늘' if t else won(m['kit_it']['p'])
+        href, label, ext = (t or m['kit_it']['l']), ('토스에서 보기' if t else '쿠팡에서 보기'), True
+    elif tab == 'out' and m.get('gp'):
+        s1, s2, href, label, ext = f"착한가격업소 {m['gp']['name']}", won(m['gp']['min']) + '~', m['gp']['url'], '우리 동네 보기', False
+    else:
+        s1, s2, href, label, ext = '쿠팡·토스 오늘 특가', '매일 밤 12시', '/', '오늘 특가 보기', False
+    adv = '<span class="adt">광고</span>' if ext else ''
+    att = ' target="_blank" rel="sponsored nofollow noopener"' if ext else ''
+    return (f'<div class="bar" id="barw"><div class="bs"><small id="bs1">{Q(s1)}</small><b id="bs2">{Q(s2)}</b></div>'
+            f'<a class="{AB} ab-main" href="{Q(href)}" id="bar"{att}>{label}{adv}</a></div>')
 
 
 def badge(t, cls=''):
@@ -371,7 +396,7 @@ def build_menus(H):
                 '<section class="sec"><h2>상황별 메뉴</h2><div class="tags" style="margin-top:10px">'
                 + ''.join(f'<a href="{E(url_path("메뉴추천", s))}">{E(t)}</a>' for s, t, _, _ in SCEN) + '</div></section>'
                 + LIC +
-                f'<div class="bar" id="barw"><div class="bs"><small id="bs1"></small><b id="bs2"></b></div><a class="{AB} ab-main" href="#detail" id="bar" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div></div>'
+                bar_html(m1, tab) + '</div>'
                 f'<script>window.MN={json.dumps(lite, ensure_ascii=False, separators=(",", ":"))};'
                 f'window.MNF={json.dumps(dict(f, meal=meal, tab=tab, first=[m["id"] for m in L]), ensure_ascii=False)};window.MNS="{SEASON}";window.MND="{TODAY.isoformat()}"</script>'
                 '<script src="/menu/menu.js?v=1" defer></script>')
@@ -400,7 +425,7 @@ def build_menus(H):
                 f'<section class="sec">{out_html(m)}</section>'
                 '<section class="sec"><h2>같이 보면 좋은 메뉴</h2>' + ''.join(card(r) for r in rel) + '</section>'
                 f'<section class="sec"><a class="{AB} ab-line w100" style="margin-top:0" href="{E(url_path("메뉴추천"))}">다른 메뉴 추천받기</a></section>'
-                + LIC + '</div>')
+                + LIC + bar_html(m) + '</div>')
         cost = f" {m['sv']} 재료비 {'약 ' if not m['cost_full'] else ''}{won(m['cost'])}" if m.get('cost') else ''
         title = (f"{m['n']} 재료{cost} - 장보기 목록·만드는 순서 | 내시간에" if m['steps'] else f"{m['n']} 추천 - 오늘 특가·밀키트 | 내시간에")
         desc = (f"{m['n']} {m['sv']} 재료 {', '.join(i['n'] for i in m['ing'])}." + (f" 오늘 쿠팡 가격으로 재료비{' 약' if not m['cost_full'] else ''} {won(m['cost'])}." if m.get('cost') else '')

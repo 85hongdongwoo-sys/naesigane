@@ -52,7 +52,8 @@
     if (tab === 'home' && m.fl) { b1.textContent = m.c ? m.n + ' 재료 ' + m.ni + '개' : m.n + ' 재료'; b2.textContent = m.c ? won(m.c) : '가격 보기'; a.href = m.fl; a.innerHTML = '쿠팡에서 보기<span class="adt">광고</span>'; a.target = '_blank'; w.hidden = false }
     else if (tab === 'deli' && (m.tl || m.kl)) { b1.textContent = m.tl ? '토스 선착순 특가' : m.n + ' 밀키트'; b2.textContent = m.kp && !m.tl ? won(m.kp) : '오늘'; a.href = m.tl || m.kl; a.innerHTML = (m.tl ? '토스에서 보기' : '쿠팡에서 보기') + '<span class="adt">광고</span>'; a.target = '_blank'; w.hidden = false }
     else if (tab === 'out' && m.gu) { b1.textContent = '착한가격업소 ' + m.n; b2.textContent = won(m.g) + '~'; a.href = m.gu; a.textContent = '우리 동네 보기'; a.removeAttribute('target'); w.hidden = false }
-    else w.hidden = true;
+    else { b1.textContent = '쿠팡·토스 오늘 특가'; b2.textContent = '매일 밤 12시'; a.href = '/'; a.textContent = '오늘 특가 보기'; a.removeAttribute('target') }
+    w.hidden = false;
   }
   document.querySelectorAll('[data-k]').forEach(function (g) {
     g.addEventListener('click', function (e) {
@@ -72,8 +73,6 @@
   $('again').addEventListener('click', function () { rec() });
   fetch('/menu/pre.json?d=' + (window.MND || '')).then(function (r) { return r.json() }).then(function (j) { PRE = j }).catch(function () {});
   bar(BY[cur]);
-  var bw = $('barw');
-  if (window.IntersectionObserver) new IntersectionObserver(function (es) { bw.classList.toggle('show', !es[0].isIntersecting) }, { rootMargin: '-140px 0px 0px 0px' }).observe($('ask'));
   // 서버에서 그린 첫 칸의 탭도 바로 동작하게 (pre.json 오기 전)
   $('detail').addEventListener('click', function (e) { if (!PRE && e.target.closest('#tabs button')) fetch('/menu/pre.json?d=' + (window.MND || '')).then(function (r) { return r.json() }).then(function (j) { PRE = j; draw() }) }, true);
 })();
