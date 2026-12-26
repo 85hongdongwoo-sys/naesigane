@@ -49,10 +49,14 @@ def main():
     for name, area, sig, must, agoda in REGIONS:
         got = {}
         for key, ctype in (('items', 12), ('stay', 32)):
-            p = {'areaCode': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 40, 'pageNo': 1}
-            if sig:
-                p['sigunguCode'] = sig
-            rows = get(p)
+            rows = []
+            for page in (1, 2, 3):  # 사진 있는 것 순(Q)으로 넉넉히 받아 주소로 걸러요
+                part = get({'areaCode': area, 'contentTypeId': ctype, 'arrange': 'Q', 'numOfRows': 100, 'pageNo': page})
+                if not part:
+                    break
+                rows += part
+                if sum(1 for it in rows if it.get('firstimage') and must in (it.get('addr1') or '')) >= PER:
+                    break
             lst = []
             for it in rows or []:
                 img = it.get('firstimage') or ''
