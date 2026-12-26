@@ -156,13 +156,13 @@ if(s&&D.r[s.n]&&s.n.indexOf($('sd').value+' ')===0){fill();$('sg').value=s.n;H=s
     urls = []
     if has:
         allnames = list(R)
-        cold = sorted(allnames, key=lambda n: (R[n][1] if R[n][1] is not None else 99))[:10]
+        cold = sorted(allnames, key=lambda n: min([x for x in R[n][:2] if x is not None] or [99]))[:10]
         cards = ''.join(
             f'<a class="dl" style="text-decoration:none;color:inherit" href="{E(url_path("고치기", "동파-위험", s))}"><div><b>{E(s)}</b>'
             f'<span class="sub" style="font-size:13px">가장 추운 곳 {E(min((n for n in allnames if n.startswith(s + " ")), key=lambda n: R[n][1] if R[n][1] is not None else 99).split(" ", 1)[1])} · 내일 {deg(min((R[n][1] for n in allnames if n.startswith(s + " ") and R[n][1] is not None), default=None))}</span></div>'
             f'{lvtag(max((R[n][4] for n in allnames if n.startswith(s + " ") and R[n][4] is not None), default=None))}</a>' for s in sidos if any(n.startswith(s + ' ') for n in allnames))
         main = (f'<section class="sec"><h2>전국 {len(allnames)}개 시·군·구 위험 단계</h2><p class="sub">오늘과 내일 최저기온 중 더 추운 날 기준이에요.</p>{counts(allnames)}'
-                f'<h3>내일 아침 가장 추운 곳</h3>{table(cold, True)}</section>'
+                f'<h3>오늘·내일 가장 추운 곳</h3>{table(cold, True)}</section>'
                 f'<section class="sec"><h2>시·도별로 보기</h2>{cards}</section>')
     else:
         main = '<section class="sec"><h2>예보를 받는 중이에요</h2><p class="sub">기상청 예보가 들어오면 지역별 위험 단계가 여기에 나와요. 아래 단계별 할 일은 지금도 볼 수 있어요.</p></section>'

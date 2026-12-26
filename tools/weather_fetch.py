@@ -32,17 +32,17 @@ def get(nx, ny):
     return None
 
 # 한꺼번에 여러 개를 부르면 서버가 한동안 응답을 멈춰서, 하나씩 천천히 받아요.
-# 연결이 안 되는 곳은 건너뛰고, 세 바퀴까지 다시 돌아요 (모두 합쳐 최대 35분).
+# 연결이 안 되는 곳은 건너뛰고, 세 바퀴까지 다시 돌아요 (모두 합쳐 최대 45분).
 t0, got = time.time(), {}
 for rnd in range(3):
     todo = [g for g in grids if not got.get(g)]
-    if not todo or time.time() - t0 > 2100:
+    if not todo or time.time() - t0 > 2700:
         break
     if rnd:
         print(f'{rnd + 1}바퀴: 남은 {len(todo)}곳, 2분 쉬고 다시'); time.sleep(120)
     miss = 0
     for i, g in enumerate(todo):
-        if time.time() - t0 > 2100:
+        if time.time() - t0 > 2700:
             break
         got[g] = get(*g)
         miss = 0 if got[g] else miss + 1
