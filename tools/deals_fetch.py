@@ -292,6 +292,35 @@ for i in range(0, len(miss), 20):
 if miss:
     print(f'검색 링크 변환: {len(miss)}개 중 {sum(1 for u in miss if u in CPL)}개')
 
+# ---------------------------------------------------------------- 3-1b) 점심·저녁 메뉴 재료 (검색어마다 하루 한 번, 실행당 최대 5번) → hist['menu']
+try:
+    _MN = json.load(open(os.path.join(ROOT, 'data', 'menus', 'menus.json'), encoding='utf-8'))['menus']
+except Exception:
+    _MN = []
+MKW = list(dict.fromkeys([i['k'] for m in _MN for i in m['ing'] if i.get('k')] + [m['kit'] for m in _MN if m.get('kit')]))
+MENU = hist.setdefault('menu', {})
+for k in list(MENU):
+    if k not in MKW:
+        del MENU[k]
+todo = [k for k in MKW if MENU.get(k, {}).get('d') != TODAY]
+mcalls = 0
+for kw in todo:
+    if mcalls >= 5 or CP_CALLS >= CP_MAX - 2:
+        break
+    res = cp_get('/products/search', {'keyword': kw, 'limit': 10})
+    mcalls += 1
+    if res is None:
+        break
+    rows = []
+    for it in cp_list(res):
+        r = cp_row(it)
+        if r['id'] and r['p'] > 0 and r['l'] and r['n']:
+            rows.append({'id': r['id'], 'n': r['n'], 'p': r['p'], 'l': r['l'], 'i': r['i'], 'r': r['r']})
+    if rows:
+        MENU[kw] = {'d': TODAY, 'items': rows[:5]}
+if MKW:
+    print(f"메뉴 재료: 검색 {mcalls}번, 오늘 받은 것 {sum(1 for k in MKW if MENU.get(k, {}).get('d') == TODAY)}/{len(MKW)}")
+
 # ---------------------------------------------------------------- 3-2) 새 상품 찾기 (남은 호출로 검색어를 돌아가며) → hist['pool']
 try:
     DISC = json.load(open(os.path.join(ROOT, 'data', 'deals', 'discover.json'), encoding='utf-8'))['kw']
