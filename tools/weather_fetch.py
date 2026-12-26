@@ -16,24 +16,30 @@ for r, (la, lo, nx, ny) in geo.items():
     grids.setdefault((nx, ny), []).append(r)
 
 def get(nx, ny):
-    q = {'serviceKey': KEY, 'pageNo': 1, 'numOfRows': 1200, 'dataType': 'JSON', 'base_date': base_date, 'base_time': base_time, 'nx': nx, 'ny': ny}
-    for t in range(3):
+    q = {'serviceKey': KEY, 'pageNo': 1, 'numOfRows': 1000, 'dataType': 'JSON', 'base_date': base_date, 'base_time': base_time, 'nx': nx, 'ny': ny}
+    for t in range(4):
+        base = URL if t % 2 == 0 else URL.replace('https://', 'http://')  # https가 자주 끊겨서 http도 번갈아 시도
         try:
-            req = urllib.request.Request(URL + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)'})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            req = urllib.request.Request(base + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)'})
+            with urllib.request.urlopen(req, timeout=25) as r:
                 j = json.loads(r.read().decode('utf-8'))
             if j['response']['header']['resultCode'] == '00':
                 return j['response']['body']['items']['item']
             print('응답 오류', nx, ny, j['response']['header'])
         except Exception as e:
-            print('연결 실패', nx, ny, type(e).__name__, e)
-        time.sleep(2 + t * 3)
+            print('연결 실패', nx, ny, base[:5], type(e).__name__, str(e)[:80])
+        time.sleep(1 + t * 2)
     return None
+
+from concurrent.futures import ThreadPoolExecutor
+t0 = time.time()
+with ThreadPoolExecutor(8) as ex:
+    got = dict(zip(grids, ex.map(lambda g: get(*g), list(grids))))
+print(f'받기 {time.time() - t0:.0f}초')
 
 out, fail = {}, 0
 for (nx, ny), regs in grids.items():
-    items = get(nx, ny)
-    time.sleep(0.15)
+    items = got[(nx, ny)]
     if not items:
         fail += 1; continue
     days = {}
