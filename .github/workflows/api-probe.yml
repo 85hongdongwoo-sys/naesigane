@@ -13,6 +13,7 @@ jobs:
       - run: python3 -u tools/api_probe.py 2>&1 | tee out.txt
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
       - if: always()
         run: |
           mkdir -p /tmp/r && cp out.txt /tmp/r/ 2>/dev/null; cp out/api_probe.json /tmp/r/ 2>/dev/null || true

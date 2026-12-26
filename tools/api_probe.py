@@ -1,6 +1,7 @@
 """공공데이터 활용신청 승인된 API가 실제로 열리는지 한 번씩 불러 본다."""
 import os, json, urllib.parse, urllib.request, datetime
 KEY = os.environ['DATA_GO_KR_KEY'].strip()
+TKEY = (os.environ.get('TOUR_API_KEY') or '').strip() or KEY  # 관광정보는 다른 아이디의 키일 수 있어요
 KST = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
 today = KST.strftime('%Y%m%d')
 ym = (KST.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y%m')
@@ -20,7 +21,7 @@ _OLD = {
 }
 out = {}
 for name, (url, q) in TESTS.items():
-    q = dict(q, serviceKey=KEY)
+    q = dict(q, serviceKey=TKEY if 'B551011' in url else KEY)
     t0 = __import__('time').time()
     try:
         req = urllib.request.Request(url + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)'})
