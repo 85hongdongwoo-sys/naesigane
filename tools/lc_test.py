@@ -10,7 +10,7 @@ while True:
     raw = None
     for base in (URL, URL.replace('https://', 'http://')):
         try:
-            with urllib.request.urlopen(base + '?' + urllib.parse.urlencode(q), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(base + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'Mozilla/5.0 (naesigane.co.kr build)', 'Accept': 'application/json'}), timeout=40) as r:
                 raw = r.read().decode('utf-8'); print('연결됨:', base.split('/')[0]); break
         except Exception as e:
             print('연결 실패:', base.split('/')[0], type(e).__name__, e)
