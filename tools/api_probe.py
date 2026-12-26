@@ -7,12 +7,9 @@ today = KST.strftime('%Y%m%d')
 ym = (KST.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y%m')
 TOUR = {'MobileOS': 'ETC', 'MobileApp': 'naesigane', '_type': 'json', 'numOfRows': 3, 'pageNo': 1}
 TESTS = {
- '강원 Q': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=32, numOfRows=2)),
- '강원 A': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='A', contentTypeId=12, areaCode=32, numOfRows=2)),
- '강원 법정동 51': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=51, numOfRows=2)),
- '강릉 법정동 51-150': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=51, lDongSignguCd=150, numOfRows=2)),
- '부산 숙박 Q': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=32, areaCode=6, numOfRows=2)),
- '부산 숙박 searchStay': ('https://apis.data.go.kr/B551011/KorService2/searchStay2', dict(TOUR, arrange='Q', areaCode=6, numOfRows=2)),
+ '부산 관광 100': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, areaCode=6, numOfRows=100)),
+ '부산 관광 법정동 26': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=26, numOfRows=100)),
+ '강릉 관광 법정동': ('https://apis.data.go.kr/B551011/KorService2/areaBasedList2', dict(TOUR, arrange='Q', contentTypeId=12, lDongRegnCd=51, lDongSignguCd=150, numOfRows=100)),
 }
 _OLD = {
  **{f'단기예보 {n}줄': ('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {'pageNo': 1, 'numOfRows': n, 'dataType': 'JSON', 'base_date': today, 'base_time': '0500', 'nx': 73, 'ny': 134}) for n in (50, 150, 300, 600, 1000)},
@@ -34,6 +31,11 @@ for name, (url, q) in TESTS.items():
         code, body = e.code, e.read().decode('utf-8', 'replace')
     except Exception as e:
         code, body = 'ERR', f'{type(e).__name__} {e}'
+    try:
+        jj = json.loads(body); bd = jj['response']['body']; its = (bd.get('items') or {}).get('item') or []
+        body = json.dumps({'total': bd.get('totalCount'), 'n': len(its), 'img': sum(1 for x in its if x.get('firstimage')), 'addr': [x.get('addr1', '')[:12] for x in its[:8]]}, ensure_ascii=False)
+    except Exception:
+        pass
     out[name] = {'status': code, 'head': body[:700]}
     print('==', name, code, f"{__import__('time').time()-t0:.1f}초", len(body)); print(body[:700]); print()
 os.makedirs('out', exist_ok=True)
