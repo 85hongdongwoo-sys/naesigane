@@ -204,6 +204,14 @@ CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-weight:700;color:#4E5968}.sum b{font-size:22px;color:#191F28}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.vs div{padding:14px;border-radius:8px;background:#FAFAFA;border:1px solid #F0F0F0}.vs .best{background:#fff;border-color:#111}.vs small{display:block;color:#4E5968;font-size:12.5px;font-weight:700}.vs b{font-size:19px}
 .steps{margin:0;padding-left:22px;line-height:1.75;color:#333D4B}
+.rxi{margin:0 0 10px;color:#4E5968;line-height:1.7}
+.rx{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rx li{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #ECEDF3;border-radius:3px;background:#fff}
+.rxe{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:3px;background:#FFF4E8;font-size:34px;line-height:1}
+.rxe i{position:absolute;left:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#2E3192;color:#fff;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rx b{font-size:15.5px;color:#191F28;margin-right:6px}.rx em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.rxf{background:#FFE9E6;color:#D9302C}.rxm{background:#EEF0FA;color:#2E3192}.rx p{margin:5px 0 0;color:#333D4B;line-height:1.65;font-size:14.5px}.rx .rxt{color:#6B5A2E;font-size:13.5px}
+.rxl{margin:0;padding-left:20px;line-height:1.75;color:#333D4B}.rxq{margin:0}.rxq dt{font-weight:700;margin-top:8px;color:#191F28}.rxq dd{margin:2px 0 0 26px;color:#4E5968;line-height:1.6}
+.rxk{margin:12px 0 0;padding:10px 12px;background:#F2F8FF;border-radius:3px;color:#33475B;font-size:14px}
 .gp{display:flex;gap:12px;align-items:center;padding:14px;border-radius:8px;background:#FAFAFA;border:1px solid #F0F0F0}.gp img{width:44px;height:44px}.gp b{font-size:16px}
 .dl{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.dl img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#F7F8FA}.dl>div{flex:1;min-width:0}.dl b{display:block;font-size:14.5px;line-height:1.4}.dl .seed-action-button{flex:none}
 .bar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.bar[hidden]{display:none!important}
@@ -255,6 +263,12 @@ def build_menus(H):
     if not os.path.exists(src):
         return []
     menus = resolve(json.load(open(src, encoding='utf-8'))['menus'], load_live())
+    try:  # 자세한 만드는 법 (단계별 그림·불 세기·시간, 실패 원인, 대체 재료) — data/menus/rx.json
+        RX = json.load(open(os.path.join(ROOT, 'data', 'menus', 'rx.json'), encoding='utf-8'))
+    except Exception:
+        RX = {}
+    for m in menus:
+        m['rx'] = RX.get(m['id'])
     toss, coupons = toss_for(menus)
     gps = goodprice_stats()
     for m in menus:
@@ -308,7 +322,25 @@ def build_menus(H):
             k = m['kit_it']
             h += (f'<a class="{AB} ab-line w100" style="margin-top:8px" href="{E(k["l"])}" target="_blank" rel="sponsored nofollow noopener">'
                   f'{E(m["n"])} 밀키트 {won(k["p"])}<span class="adt">광고</span></a>')
-        if m['steps']:
+        R = m.get('rx')
+        if R and R.get('steps'):
+            h += f'<h3>만드는 법 · {len(R["steps"])}단계 · 약 {m["t"]}분</h3>'
+            if R.get('intro'):
+                h += f'<p class="rxi">{E(R["intro"])}</p>'
+            h += '<ol class="rx">' + ''.join(
+                f'<li><span class="rxe" aria-hidden="true">{E(st.get("e", "🍳"))}<i>{n}</i></span><div><b>{E(st["t"])}</b>'
+                + (f'<em class="rxf">{E(st["fire"])}</em>' if st.get('fire') else '') + (f'<em class="rxm">⏱ {st["m"]}분</em>' if st.get('m') else '')
+                + f'<p>{E(st["d"])}</p>' + (f'<p class="rxt">💡 {E(st["tip"])}</p>' if st.get('tip') else '') + '</div></li>'
+                for n, st in enumerate(R['steps'], 1)) + '</ol>'
+            if R.get('tips'):
+                h += '<h3>맛있게 만드는 요령</h3><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['tips']) + '</ul>'
+            if R.get('fail'):
+                h += '<h3>이럴 땐 이렇게</h3><dl class="rxq">' + ''.join(f'<dt>😥 {E(a)}</dt><dd>{E(b)}</dd>' for a, b in R['fail']) + '</dl>'
+            if R.get('swap'):
+                h += '<h3>재료가 없으면</h3><ul class="rxl">' + ''.join(f'<li><b>{E(a)}</b> 대신 {E(b)}</li>' for a, b in R['swap']) + '</ul>'
+            if R.get('keep'):
+                h += f'<p class="rxk">🧊 남으면 · {E(R["keep"])}</p>'
+        elif m['steps']:
             h += f'<h3>만드는 순서 · {m["t"]}분</h3><ol class="steps">' + ''.join(f'<li>{E(s)}</li>' for s in m['steps']) + '</ol>'
         if not h:
             h = '<p class="sub" style="margin-top:12px">이 메뉴는 집에서 만들기보다 배달·포장이 나아요. 위 \'특가·포장\'을 눌러 보세요.</p>'
