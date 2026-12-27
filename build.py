@@ -282,6 +282,7 @@ window.NSG.call=function(fn,args){{return fetch(NSG.api+'/rest/v1/rpc/'+fn,{{met
 <script src="/auth.js?v={V('auth.js')}" defer></script>
 <script src="/app.js?v={V('app.js')}" defer></script>
 <script src="/tools.js?v={V('tools.js')}" defer></script>
+<script src="/peek.js?v={V('peek.js')}" defer></script>
 {scripts}
 </body>
 </html>
