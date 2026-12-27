@@ -337,12 +337,16 @@ for kw in todo:
 if MKW:
     print(f"메뉴 재료: 검색 {mcalls}번, 오늘 받은 것 {sum(1 for k in MKW if MENU.get(k, {}).get('d') == TODAY)}/{len(MKW)}")
 
-# ---------------------------------------------------------------- 3-1c) 혼자 고치기 물건 (검색어마다 7일에 한 번, 실행당 최대 4번) → hist['fix']
+# ---------------------------------------------------------------- 3-1c) 혼자 고치기 물건 + 관련 상품 (검색어마다 7일에 한 번, 실행당 최대 5번) → hist['fix']
 try:
     _FX = json.load(open(os.path.join(ROOT, 'data', 'fix.json'), encoding='utf-8'))['pages']
 except Exception:
     _FX = []
-FKW = list(dict.fromkeys(p['kw'] for F in _FX for p in F.get('picks', []) if p.get('kw')))
+try:  # 업체 안내·고치기 페이지의 '관련 상품' 검색어도 같이 (사진·가격 붙이려고)
+    _PR = {k: v for k, v in json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding='utf-8')).items() if not k.startswith('_')}
+except Exception:
+    _PR = {}
+FKW = list(dict.fromkeys([p['kw'] for F in _FX for p in F.get('picks', []) if p.get('kw')] + [kw for g in _PR.values() for _, items in g for _, kw in items]))
 FIXH = hist.setdefault('fix', {})
 for k in list(FIXH):
     if k not in FKW:
@@ -351,7 +355,7 @@ _week_ago = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=7)).is
 ftodo = [k for k in FKW if (FIXH.get(k) or {}).get('d', '') <= _week_ago]
 fcalls = 0
 for kw in ftodo:
-    if fcalls >= 4 or CP_CALLS >= CP_MAX - 2:
+    if fcalls >= 5 or CP_CALLS >= CP_MAX - 2:
         break
     res = cp_get('/products/search', {'keyword': kw, 'limit': 10})
     fcalls += 1

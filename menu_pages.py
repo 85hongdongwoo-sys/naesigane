@@ -200,7 +200,7 @@ CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 .ing{width:100%;border-collapse:collapse;font-size:15px}.ing td{padding:10px 2px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ing .q{color:#8B95A1;font-size:13px;white-space:nowrap}.ing .p{text-align:right;font-weight:700;white-space:nowrap}.ing .hm{color:#8B95A1;font-weight:600;font-size:13px}
 .ing .pn{display:block;color:#8B95A1;font-size:12px;font-weight:400;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ing a{color:inherit;text-decoration:none}
+.ing a{color:inherit;text-decoration:none}.ing td.it{width:54px}.ingi{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #E6E7EE;border-radius:3px;overflow:hidden;background:#F7F8FA;font-size:20px}.ingi img{width:100%;height:100%;object-fit:cover}.ing .ingb{display:inline-flex;flex-direction:column;align-items:flex-end;color:#D9302C}.ing .ingb small{font-size:11.5px;font-weight:700;color:#fff;background:#E52528;border-radius:3px;padding:1px 6px;margin-top:2px}
 .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-weight:700;color:#4E5968}.sum b{font-size:22px;color:#191F28}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.vs div{padding:14px;border-radius:8px;background:#FAFAFA;border:1px solid #F0F0F0}.vs .best{background:#fff;border-color:#111}.vs small{display:block;color:#4E5968;font-size:12.5px;font-weight:700}.vs b{font-size:19px}
 .steps{margin:0;padding-left:22px;line-height:1.75;color:#333D4B}
@@ -237,7 +237,7 @@ def bar_html(m, tab='home'):
     if tab == 'home' and got:
         s1 = f"{m['n']} 재료 {len(got)}개" if m.get('cost') else f"{m['n']} 재료"
         s2 = won(m['cost']) if m.get('cost') else '가격 보기'
-        href, label, ext = got[0]['it']['l'], '쿠팡에서 보기', True
+        href, label, ext = '#ing', f'재료 {len(got)}가지 가격 보기 ↑', False  # 한 상품으로 바로 보내지 않고 재료 목록으로
     elif tab == 'deli' and (m.get('toss') or m.get('kit_it')):
         t = m['toss'][0]['l'] if m.get('toss') else None
         s1 = '토스 선착순 특가' if t else f"{m['n']} 밀키트"
@@ -293,17 +293,18 @@ def build_menus(H):
     def shop_html(m):
         h = ''
         if any(i['k'] for i in m['ing']):
-            h += f'<h3>{E(m["sv"])} 장보기</h3><table class="ing">'
+            h += f'<h3 id="ing">{E(m["sv"])} 장보기 <small style="font-weight:400;color:#8B95A1;font-size:12.5px">재료마다 누르면 그 상품으로 가요</small></h3><table class="ing">'
             for i in m['ing']:
                 it = i['it']
                 if not i['k']:
                     price = '<span class="hm">집에 있는 것</span>'; nm = ''
                 elif it:
-                    price = f'<a href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">{won(it["p"])}</a>'
+                    price = f'<a class="ingb" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">{won(it["p"])}<small>쿠팡 ›</small></a>'
                     nm = f'<span class="pn">{E(it["n"])}</span>'
                 else:
                     price = '<span class="hm">가격 준비 중</span>'; nm = ''
-                h += f'<tr><td>{E(i["n"])}{nm}</td><td class="q">{E(i["q"])}</td><td class="p">{price}</td></tr>'
+                th = (f'<a class="ingi" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener"><img src="{E(it["i"])}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>' if it and it.get('i') else '<span class="ingi">🥢</span>')
+                h += f'<tr><td class="it">{th}</td><td>{E(i["n"])}{nm}</td><td class="q">{E(i["q"])}</td><td class="p">{price}</td></tr>'
             h += '</table>'
             if not m.get('cost') and any(i.get('it') for i in m['ing']):
                 h += '<p class="sub" style="font-size:12.5px;margin-top:8px">나머지 재료 가격은 매일 조금씩 채워져요. 모든 재료 가격이 나오면 합계를 보여 드려요.</p>'
@@ -314,10 +315,7 @@ def build_menus(H):
             got = [i for i in m['ing'] if i.get('it')]
             if got:
                 first = got[0]['it']['l']
-                h += (f'<a class="{AB} ab-main w100" href="{E(first)}" target="_blank" rel="sponsored nofollow noopener" data-cp="ing">'
-                      f'재료 쿠팡에서 보기<span class="adt">광고</span></a>')
-                if len(got) > 1:
-                    h += '<p class="sub" style="font-size:12.5px;margin-top:6px">재료마다 가격을 누르면 그 상품으로 바로 가요.</p>'
+                h += '<p class="sub" style="font-size:12.5px;margin-top:6px">사진이나 가격을 누르면 그 재료 상품(쿠팡)으로 바로 가요. 가격은 오늘 확인한 값이에요.</p>'
         if m.get('kit_it'):
             k = m['kit_it']
             h += (f'<a class="{AB} ab-line w100" style="margin-top:8px" href="{E(k["l"])}" target="_blank" rel="sponsored nofollow noopener">'

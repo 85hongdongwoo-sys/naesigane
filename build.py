@@ -1860,11 +1860,17 @@ def fix_path(F):
     return url_path('고치기', F['slug'])
 
 def shop_btns(kw, label='쿠팡에서 보기'):
-    return (f'<nav class="pk-btns" aria-label="구매처"><a class="btn cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a>'
-            f'<a class="btn ghost" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버 최저가</a></nav>')
+    it = fix_item(kw)
+    return (f'<nav class="pk-btns pk-one" aria-label="구매처"><a class="btn cp" href="{E(it["l"] if it else cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">{E(label)}</a></nav>')
 
 _FIXH = None
+_FIX_MEMO = {}
 def fix_item(kw):
+    if kw not in _FIX_MEMO:
+        _FIX_MEMO[kw] = _fix_item(kw)
+    return _FIX_MEMO[kw]
+
+def _fix_item(kw):
     """혼자 고치기 물건의 쿠팡 파트너스 상품(이름·사진·링크). deals 작업이 hist.json 'fix' 에 받아 둬요.
     아직 없으면 이미 받아 둔 상품(pool)에서 이름이 맞는 것을 쓰고, 그것도 없으면 None (사진 없이 검색 버튼만)."""
     global _FIXH
@@ -1886,13 +1892,10 @@ def fix_photo(p, cls='pk-photo'):
         return ''
     return (f'<a class="{cls}" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">'
             f'<img src="{E(it["i"])}" alt="{E(p["name"])}" loading="lazy" width="120" height="120" referrerpolicy="no-referrer">'
-            f'<span>{E(it["n"][:44])}</span></a>')
+            f'<span><b class="pk-pn">{E(it["n"][:44])}</b>' + (f'<em class="pk-pp">{int(it["p"]):,}원</em><small>오늘 쿠팡 가격 · 바뀔 수 있어요</small>' if it.get('p') else '') + '</span></a>')
 
 def pick_card(p, i):
-    it = fix_item(p['kw'])
     btns = shop_btns(p['kw'])
-    if it:
-        btns = btns.replace(E(cp_href(p['kw'])), E(it['l']), 1)
     return (f'<article class="pick"><div class="pk-head"><span class="pk-n">{i}</span><h3>{E(p["name"])}</h3></div>'
             f'{fix_photo(p)}<p class="pk-use">{E(p["use"])}</p>'
             f'<dl class="pk-dl"><dt>고르는 법</dt><dd>{E(p["how"])}</dd><dt>주의할 점</dt><dd>{E(p["care"])}</dd></dl>'
@@ -2143,10 +2146,17 @@ def related_box(topic, seed, title, n=8):
         rows = [(nm, kw) for g, nm, kw in flat if g == gi]
         if not rows:
             continue
-        lis = ''.join(f'<li><span class="rl-n">{E(nm)}</span><a class="rl-cp" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener">쿠팡</a>'
-                      f'<a class="rl-nv" href="{E(nv_search(kw))}" target="_blank" rel="nofollow noopener">네이버</a></li>' for nm, kw in rows)
+        def li(nm, kw):
+            it = fix_item(kw)
+            if not it:
+                return (f'<li><a class="rl-a" href="{E(cp_href(kw))}" target="_blank" rel="sponsored nofollow noopener"><span class="rl-im rl-no" aria-hidden="true">🛒</span>'
+                        f'<span class="rl-t"><b>{E(nm)}</b><small>쿠팡에서 찾아보기</small></span><span class="rl-cp">쿠팡</span></a></li>')
+            return (f'<li><a class="rl-a" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener"><span class="rl-im"><img src="{E(it["i"])}" alt="{E(nm)}" loading="lazy" referrerpolicy="no-referrer"></span>'
+                    f'<span class="rl-t"><b>{E(nm)}</b><small>{E(it["n"][:40])}</small></span>'
+                    + (f'<span class="rl-p">{int(it["p"]):,}원</span>' if it.get('p') else '') + '<span class="rl-cp">쿠팡</span></a></li>')
+        lis = ''.join(li(nm, kw) for nm, kw in rows)
         out.append(f'<h3 class="rl-g">{E(gname)}</h3><ul class="rl">{lis}</ul>')
-    return (f'<nav class="card rel" aria-label="관련 상품"><h2>{E(title)}</h2><p class="muted">버튼을 누르면 판매처 검색 결과에서 지금 가격을 비교할 수 있어요.</p>'
+    return (f'<nav class="card rel" aria-label="관련 상품"><h2>{E(title)}</h2><p class="muted">사진과 가격은 쿠팡에서 확인한 값이에요. 누르면 그 상품으로 가요.</p>'
             f'{"".join(out)}{disclosure_html()}</nav>')
 
 def inject_after_teaser(h, box):
