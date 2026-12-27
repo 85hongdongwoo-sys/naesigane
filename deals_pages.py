@@ -954,6 +954,13 @@ def build_deals(H):
         _auto.append({'m': '토스쇼핑', 'n': t.get('name', ''), 'u': t['url'], 'p': int(t.get('price') or 0), 'w': int(t.get('was') or 0), 'i': t.get('img', ''), 'v': t.get('views', ''), 'k': '선착순'})
     for x in gold[:16]:
         _auto.append({'m': '쿠팡', 'n': x['n'], 'u': x['l'], 'p': int(x.get('p') or 0), 'w': int(x.get('usual') or 0), 'i': x.get('i', ''), 'v': '', 'k': '골드박스'})
+    # 카테고리 오른쪽 칸 '오늘 특가'용: 평소보다 많이 내린 상품 (가격 기록 기준)
+    _sd = []
+    for x in (D.get('hub') or []):
+        if not (x.get('l') and x.get('p') and x.get('s')):
+            continue
+        _sd.append({'n': x.get('n', ''), 'c': x.get('cn') or x.get('c', ''), 'u': x['l'], 'p': int(x['p']), 'd': int(x['s']), 'i': x.get('i', ''), 'm': x.get('m', '쿠팡')})
+    write(url_path('side-deals'), json.dumps({'d': now.strftime('%Y-%m-%d'), 'items': _sd[:80]}, ensure_ascii=False, separators=(',', ':')))
     write(url_path('auto-deals'), json.dumps({'d': now.strftime('%Y-%m-%d'), 'items': _auto[:40]}, ensure_ascii=False, separators=(',', ':')))
     # 메인 검색용 목록 (상품 페이지 + 주요 페이지)
     _idx = [[x['n'], _pu(x['id']), int(x['p'])] for x in {**{y['id']: y for C in (D.get('cats') or {}).values() for y in C.get('items', []) if y.get('id')},
