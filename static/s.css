@@ -680,12 +680,12 @@ body:has(.pp-home){background:#F1F2F6}
 .pp2:empty{display:none}
 /* 목록 한 줄: 사진 · [몰] 이름 · 가격 · 조회/남은 시간 */
 :is(.pp-list,.dl-grid){display:block!important;margin:0}
-:is(.pp-list,.dl-grid) .dt,:is(.pp-list,.dl-grid) .nhc{position:relative;display:grid!important;grid-template-columns:56px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:1px;align-items:center;min-height:0;margin:0;padding:8px 12px!important;border:0!important;border-bottom:1px solid #EEEFF4!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;text-decoration:none;color:#1F2340;transform:none!important}
+:is(.pp-list,.dl-grid) .dt,:is(.pp-list,.dl-grid) .nhc{position:relative;display:grid!important;grid-template-columns:var(--th,56px) minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:1px;align-items:center;min-height:0;margin:0;padding:8px 12px!important;border:0!important;border-bottom:1px solid #EEEFF4!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;text-decoration:none;color:#1F2340;transform:none!important}
 :is(.pp-list,.dl-grid) .dt:hover,:is(.pp-list,.dl-grid) .nhc:hover{background:#F6F7FD!important}
 :is(.pp-list,.dl-grid) .dt:last-child{border-bottom:0!important}
 :is(.pp-list,.dl-grid) .dt[hidden]{display:none!important}
 :is(.pp-list,.dl-grid) .dt.off{opacity:.45}
-:is(.pp-list,.dl-grid) .sq,:is(.pp-list,.dl-grid) .nhc .im{grid-row:1/3;grid-column:1;position:relative;width:56px!important;height:56px!important;aspect-ratio:auto!important;margin:0!important;border:1px solid #E6E7EE!important;border-radius:3px!important;overflow:hidden;background:#F6F6F9}
+:is(.pp-list,.dl-grid) .sq,:is(.pp-list,.dl-grid) .nhc .im{grid-row:1/3;grid-column:1;position:relative;width:var(--th,56px)!important;height:var(--th,56px)!important;aspect-ratio:auto!important;margin:0!important;border:1px solid #E6E7EE!important;border-radius:3px!important;overflow:hidden;background:#F6F6F9}
 :is(.pp-list,.dl-grid) .sq img,:is(.pp-list,.dl-grid) .nhc .im img{width:100%;height:100%;object-fit:cover}
 :is(.pp-list,.dl-grid) .sq .dph{font-size:22px}
 :is(.pp-list,.dl-grid) .sq .bd,:is(.pp-list,.dl-grid) .sq .rk,:is(.pp-list,.dl-grid) .sq .stp,:is(.pp-list,.dl-grid) .nhc .im em{display:none}
@@ -838,3 +838,14 @@ body .mn .ad{border-radius:3px}
 .tz-ph{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--text);font-size:12.5px;line-height:1.35;background:#fff}
 .tz-ph img{width:100%;aspect-ratio:1;height:auto;object-fit:contain;border-radius:8px}
 .tz-ph span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 카테고리 공통 오른쪽 칸 */
+.ppgx{max-width:1180px;margin:0 auto}
+.pp-tools b i{font-style:normal;font-size:11px;color:#9A9DB3}
+.pp-notice{list-style:none;margin:0;padding:4px 0}.pp-notice a{display:block;padding:6px 12px;font-size:13px;color:#1F2340;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-notice a:hover{background:#F6F7FD}.pp-notice em{font-style:normal;color:#2E3192;font-weight:700;font-size:11.5px;margin-right:6px}
+.ppask p{margin:6px 12px;font-size:12.5px;color:#5A5E80}.ppask a{display:inline-block;margin:2px 0 10px 12px;padding:6px 12px;border:1px solid #2E3192;border-radius:3px;font-size:13px;font-weight:700;color:#2E3192;text-decoration:none}.ppask a+a{margin-left:4px;border-color:#DADCE6;color:#1F2340}
+.pp-other{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px}.pp-other a{padding:4px 8px!important;border:1px solid #ECEDF3;border-radius:3px;font-size:12.5px!important}
+main:has(.ppgx){max-width:1180px}
+.pp-deal{list-style:none;margin:0;padding:2px 0}.pp-deal a{display:flex;gap:8px;align-items:center;padding:7px 12px;text-decoration:none;color:#1F2340}.pp-deal a:hover{background:#F6F7FD}
+.pp-deal img{flex:none;width:44px;height:44px;object-fit:cover;border:1px solid #E6E7EE;border-radius:3px}.pp-deal span{min-width:0}.pp-deal b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-deal em{font-style:normal;font-weight:800;font-size:13px;color:#D9302C}.pp-deal small{margin-left:6px;font-size:11px;color:#9A9DB3}

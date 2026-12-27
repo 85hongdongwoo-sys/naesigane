@@ -187,8 +187,47 @@ GNB_JS = ('<script>(function(){var g=[].slice.call(document.querySelectorAll(".g
           'var y0=0;document.addEventListener("click",function(v){if(!v.target.closest(".gg,.gd"))shut()});document.addEventListener("keydown",function(v){if(v.key==="Escape")shut()});'
           'addEventListener("scroll",function(){if(Math.abs(scrollY-y0)>40)shut()},{passive:true})})()</script>')
 
+try:
+    SIDE = json.load(open(os.path.join(ROOT, 'data', 'side.json'), encoding='utf-8'))
+except Exception:
+    SIDE = {}
+
+def gnb_section(path):
+    """이 주소가 속한 메뉴 칸의 주소 (없으면 '')."""
+    def hit(u):
+        return path == u or (u != '/' and path.startswith(u)) or any(path.startswith(a) for a in GNB_ALSO.get(u, []))
+    return next((u for _, u in sorted(_gnb_flat(), key=lambda x: -len(x[1])) if hit(u)), '')
+
+def side_html(path):
+    """카테고리 공통 오른쪽 칸: 회원 · 이 카테고리 도구(새 창) · 공지 · 문의 · 바로가기."""
+    sec = gnb_section(path)
+    S = (SIDE.get('sections') or {})
+    conf = S.get(sec) or S.get('*') or {}
+    tools = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener"><b>{E(n)} <i aria-hidden="true">↗</i></b><span>{E(d)}</span></a></li>' for n, u, d in conf.get('tools', []))
+    notice = ''.join(f'<li><a href="{E(x.get("u") or url_path("소개"))}"><em>{E(x.get("d", ""))}</em>{E(x["t"])}</a></li>' for x in (SIDE.get('notice') or [])[:4])
+    menu = ''.join(f'<li><a href="{E(u)}"' + (' class="on"' if u == sec else '') + f'><b>{E(n)}</b></a></li>' for n, u in _gnb_flat() if u != sec)
+    return ('<aside class="pps2 ppsx">'
+            '<div class="ppb ppme"><b>내시간에 회원</b><p>특가 제보 +30P · 댓글 +2P · 출석 +10P</p>'
+            f'<a class="ppk" href="{E(url_path("핫딜"))}">카카오로 시작 · 출석체크</a></div>'
+            + (f'<nav class="ppb" aria-label="{E(conf.get("title", "도구"))}"><div class="ppbh"><h2>🧰 {E(conf.get("title", "쓸만한 도구"))}</h2></div><ul class="pp-menu2 pp-tools">{tools}</ul></nav>' if tools else '')
+            + (f'<div class="ppb ppdeal" data-kw="{E("|".join(conf.get("deal_kw") or []))}" hidden><div class="ppbh"><h2>🔥 오늘 특가</h2><a href="/#toss">전체 ›</a></div><ol class="pp-deal"></ol></div>' if 'deal_kw' in conf else '')
+            + (f'<div class="ppb"><div class="ppbh"><h2>📢 공지</h2></div><ul class="pp-notice">{notice}</ul></div>' if notice else '')
+            + '<div class="ppb ppask"><div class="ppbh"><h2>💬 문의·제보</h2></div><p>틀린 정보, 빠진 가게, 바라는 기능을 알려 주세요.</p>'
+            f'<a href="{E(url_path("정보-수정-삭제-요청"))}">문의하기</a><a href="{E(url_path("핫딜"))}?w=1">특가 제보</a></div>'
+            f'<nav class="ppb" aria-label="다른 메뉴"><div class="ppbh"><h2>다른 메뉴</h2></div><ul class="pp-menu2 pp-other">{menu}</ul></nav>'
+            '</aside>' + (f'<script src="/side.js?v={V("side.js")}" defer></script>' if 'deal_kw' in conf else ''))
+
+def with_side(path, body, noindex):
+    """메인처럼 [본문 | 오른쪽 칸] 두 칸으로. 메인·관리용·이미 오른쪽 칸이 있는 화면은 그대로."""
+    if path == '/' or noindex or 'class="pps2' in body or not gnb_section(path):
+        return body
+    sec = gnb_section(path)
+    th = int(((SIDE.get('sections') or {}).get(sec) or (SIDE.get('sections') or {}).get('*') or {}).get('th', 64))
+    return f'<div class="ppg ppgx" style="--th:{th}px"><div class="ppm">{body}</div>{side_html(path)}</div>'
+
 def page(title, desc, path, body, crumbs=None, jsonld=None, extra_head='', noindex=False, scripts=''):
     canonical = abs_url(path)
+    body = with_side(path, body, noindex)
     ld = ''
     items = list(jsonld or [])
     if crumbs:
