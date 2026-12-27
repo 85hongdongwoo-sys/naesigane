@@ -1073,10 +1073,15 @@ def build_deals(H):
         return f'<section class="card" id="how"><h2>{st[0]}</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p><ol style="margin:8px 0 0;padding-left:22px;line-height:1.6">{li}</ol></section>'
     def tour_html():
         T = _load('data/tour.json', {})
-        regs = [r for r in T.get('regions', []) if r.get('items')]
+        regs = [dict(r, group='국내') for r in T.get('regions', []) if r.get('items')] + [r for r in T.get('world', []) if r.get('items')]
         if not regs:
             return ''
-        tabs = ''.join(f'<a href="#tr-{i}">{E(r["name"])}</a>' for i, r in enumerate(regs))
+        groups = list(dict.fromkeys(r['group'] for r in regs))
+        tiles = ''
+        for g in groups:
+            tl = ''.join(f'<a class="trtile" href="#tr-{i}"><img src="{E(r["items"][0]["th"])}" alt="{E(r["name"])}" loading="lazy" referrerpolicy="no-referrer"><b>{E(r["name"])}</b></a>'
+                         for i, r in enumerate(regs) if r['group'] == g)
+            tiles += f'<h3 class="trk">{E(g)}</h3><div class="trtiles">{tl}</div>'
         secs = ''
         for i, r in enumerate(regs):
             ah = E(aff('agoda', r['agoda']))
@@ -1087,17 +1092,18 @@ def build_deals(H):
                 return ''.join(
                     f'<li><a class="trr" href="{ah}" target="_blank" rel="nofollow sponsored noopener" data-big="{E(it["i"])}" data-go="{E(go)} 보기">'
                     f'<span class="trp"><img src="{E(it["th"])}" alt="{E(it["t"])}" loading="lazy" referrerpolicy="no-referrer"></span>'
-                    f'<span class="trx"><b>{E(it["t"])}</b><em>{E(it["a"])}{pcount(it)}</em></span><span class="trgo">{E(go)}</span>'
+                    f'<span class="trx"><b>{E(it["t"])}</b><em>{E(it["a"])}{pcount(it)}</em>' + (f'<small class="trcr">사진: {E(it["cr"])}</small>' if it.get('cr') else '') + f'</span><span class="trgo">{E(go)}</span>'
                     + (f'<span class="trgal">' + ''.join(f'<img class="trth" data-src="{E(u)}" alt="" referrerpolicy="no-referrer">' for u in it['g'][:8]) + '</span>' if len(it.get('g') or []) > 1 else '')
                     + '</a></li>'
                     for it in lst[:12])
             stay = r.get('stay') or []
             secs += (f'<section class="card trs" id="tr-{i}"><div class="trh"><h2>{E(r["name"])}</h2>'
                      f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a></div>'
-                     f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소")}</ul>'
+                     f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소" if r["group"] == "국내" else "숙소")}</ul>'
                      + (f'<h3 class="trk">묵을 만한 곳 <small>사진을 누르면 크게 보여요</small></h3><ul class="trl">{rows(stay, "숙소 가격")}</ul>' if stay else '')
                      + '</section>')
-        css = ('<style>.trtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding:2px 0}.trtabs a{flex:none;padding:8px 14px;border:1px solid #DADCE6;border-radius:999px;background:#fff;color:#1B1F4B;text-decoration:none;font-size:14px;font-weight:600}'
+        css = ('<style>.trtiles{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x mandatory}.trtile{position:relative;flex:none;width:150px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#E9EAF8;scroll-snap-align:start}.trtile img{width:100%;height:100%;object-fit:cover;display:block}.trtile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,40,.75),rgba(10,20,40,0) 55%)}.trtile b{position:absolute;left:10px;bottom:10px;z-index:1;color:#fff;font-size:16px}.trcr{display:none;font-size:11px;color:#8A8EA8;margin-top:4px;white-space:normal}.trr.big .trcr{display:block}'
+               '.trtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding:2px 0}.trtabs a{flex:none;padding:8px 14px;border:1px solid #DADCE6;border-radius:999px;background:#fff;color:#1B1F4B;text-decoration:none;font-size:14px;font-weight:600}'
                '.trh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.trh h2{margin:0;font-size:19px;white-space:nowrap}.trb{flex:none;display:inline-flex!important;width:auto!important;min-height:0!important;margin:0!important;padding:8px 14px!important;font-size:13.5px!important;background:#0E7C86!important}.trk{margin:14px 0 4px;font-size:15px;color:#1B1F4B}.trk small{font-weight:400;font-size:12px;color:#8A8EA8;margin-left:6px}'
                '.trl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}'
                '.trl li{border-top:1px solid #ECEDF3}.trr{display:flex;align-items:center;gap:12px;padding:10px 2px;text-decoration:none;color:#1B1F4B}'
@@ -1113,9 +1119,9 @@ def build_deals(H):
               'var im=a.querySelector(".trp img");if(im&&a.dataset.big)im.src=a.dataset.big;'
               'a.querySelectorAll(".trth").forEach(function(o,k){if(!o.src)o.src=o.dataset.src;o.classList.toggle("on",k===0)});a.classList.add("big");'
               'a.querySelector(".trgo").textContent=a.dataset.go||"보기";},true);</script>')
-        return (css + '<section class="card"><h2>국내 여행지 사진으로 고르기</h2><p class="sub">한국관광공사 자료로 지역마다 가볼 만한 곳을 모았어요. 사진을 누르면 크게 보이고, 한 번 더 누르면 숙소로 가요.</p>'
-                f'<nav class="trtabs" aria-label="지역 고르기">{tabs}</nav></section>' + secs + js
-                + f'<p class="dl-note">사진·관광지 정보 출처: 한국관광공사 (공공누리) · {E(T.get("date", ""))} 기준</p>')
+        return (css + '<section class="card"><h2>여행지 사진으로 고르기</h2><p class="sub">국내는 한국관광공사, 해외는 위키미디어 공용 사진으로 가볼 만한 곳을 모았어요. 사진을 누르면 크게 보이고, 한 번 더 누르면 숙소로 가요.</p>'
+                f'<nav aria-label="여행지 고르기">{tiles}</nav></section>' + secs + js
+                + f'<p class="dl-note">국내 사진·관광지 정보 출처: 한국관광공사 (공공누리) · 해외 사진: 위키미디어 공용(사진마다 저작자·라이선스 표시) · {E(T.get("date", ""))} 기준</p>')
 
     for X in ABROAD:
         if X.get('custom') or X['slug'] == '아마존':

@@ -1,6 +1,10 @@
 name: 국내 관광지 사진 받기 (한국관광공사, 매주)
 on:
   workflow_dispatch:
+    inputs:
+      world_only:
+        description: '해외 사진만 새로 받기 (1)'
+        default: ''
   schedule:
     - cron: '17 18 * * 0'   # 매주 월요일 새벽 3시 17분 (한국 시간)
 permissions:
@@ -18,6 +22,7 @@ jobs:
         env:
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          WORLD_ONLY: ${{ github.event.inputs.world_only }}
         run: python3 -u tools/tour_fetch.py /tmp/tour.json /tmp/tour_old.json
       - name: data-tour 브랜치에 저장
         run: |

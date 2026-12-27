@@ -42,6 +42,78 @@ def https(u):
     return ('https://' + u[len('http://'):]) if u.startswith('http://') else u
 
 
+WIKI = 'https://en.wikipedia.org/w/api.php'
+
+
+def wiki(params):
+    q = dict(params, format='json', formatversion=2)
+    req = urllib.request.Request(WIKI + '?' + urllib.parse.urlencode(q), headers={'User-Agent': 'naesigane.co.kr travel page (bot@naesigane.co.kr)'})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception as e:
+            print('위키 다시 시도', i + 1, e, flush=True)
+            time.sleep(3 * (i + 1))
+    return {}
+
+
+def strip_html(t):
+    import re
+    return re.sub(r'<[^>]+>', '', t or '').strip()
+
+
+def fetch_world(old):
+    """해외 명소 사진: 영어 위키백과 대표 사진(위키미디어 공용, 자유 이용 사진)과 저작자·라이선스."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from world_spots import WORLD
+    titles = [t for *_, spots in WORLD for _, t in spots]
+    page_img = {}
+    for i in range(0, len(titles), 40):
+        j = wiki({'action': 'query', 'titles': '|'.join(titles[i:i + 40]), 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1})
+        qd = j.get('query') or {}
+        back = {}
+        for n in (qd.get('normalized') or []) + (qd.get('redirects') or []):
+            back[n['to']] = back.get(n['from'], n['from'])
+        for pg in qd.get('pages') or []:
+            if pg.get('pageimage'):
+                src = pg['title']
+                while src in back:
+                    src = back[src]
+                page_img[src] = pg['pageimage']
+                page_img[pg['title']] = pg['pageimage']
+        time.sleep(1)
+    files = sorted(set(page_img.values()))
+    info = {}
+    for i in range(0, len(files), 40):
+        j = wiki({'action': 'query', 'titles': '|'.join('File:' + f for f in files[i:i + 40]), 'prop': 'imageinfo',
+                  'iiprop': 'url|extmetadata', 'iiurlwidth': 900})
+        for pg in (j.get('query') or {}).get('pages') or []:
+            ii = (pg.get('imageinfo') or [{}])[0]
+            md = ii.get('extmetadata') or {}
+            lic = strip_html((md.get('LicenseShortName') or {}).get('value'))
+            if not ii.get('thumburl') or not lic:
+                continue
+            info[pg['title'].split(':', 1)[1].replace(' ', '_')] = {
+                'i': ii['thumburl'], 'cr': (strip_html((md.get('Artist') or {}).get('value'))[:40] + ' / ' + lic + ' · Wikimedia Commons').strip(' /'),
+                'u': ii.get('descriptionurl', '')}
+        time.sleep(1)
+    out = []
+    for grp, city, ag, spots in WORLD:
+        items = []
+        for ko, t in spots:
+            f = page_img.get(t)
+            m = info.get((f or '').replace(' ', '_'))
+            if m:
+                items.append({'t': ko, 'a': city, 'i': m['i'], 'th': m['i'], 'g': [m['i']], 'cr': m['cr'], 'src': m['u']})
+        print(f'{city}: 명소 사진 {len(items)}/{len(spots)}', flush=True)
+        out.append({'group': grp, 'name': city, 'agoda': f'https://www.agoda.com/ko-kr/city/{ag}.html', 'items': items})
+    if sum(len(r['items']) for r in out) < 20 and old:
+        print('해외 사진을 거의 못 받아서 지난 것을 그대로 써요')
+        return old
+    return out
+
+
 def main():
     out_p = sys.argv[1]
     try:
@@ -50,7 +122,7 @@ def main():
         old = {}
     old_by = {r['name']: r for r in old.get('regions', [])}
     regions = []
-    for name, area, sig, must, agoda in REGIONS:
+    for name, area, sig, must, agoda in ([] if os.environ.get('WORLD_ONLY') else REGIONS):
         got = {}
         for key, ctype in (('items', 12), ('stay', 32)):
             rows = []
@@ -88,9 +160,12 @@ def main():
         items = got['items']
         print(f"{name}: 관광지 {len(items)}곳, 숙소 {len(got['stay'])}곳")
         regions.append({'name': name, 'agoda': agoda, 'items': items, 'stay': got['stay']})
+    world = fetch_world(old.get('world') or [])
+    if os.environ.get('WORLD_ONLY'):
+        regions = old.get('regions') or []
     if sum(len(r['items']) for r in regions) < 10:
         print('받은 관광지가 너무 적어서 저장하지 않아요'); sys.exit(1)
-    json.dump({'date': datetime.date.today().isoformat(), 'src': '한국관광공사', 'regions': regions},
+    json.dump({'date': datetime.date.today().isoformat(), 'src': '한국관광공사', 'regions': regions, 'world': world},
               open(out_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 
