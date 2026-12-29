@@ -152,7 +152,7 @@ def km(a, b):
 # ---------------------------------------------------------------- layout
 
 GNB = [('오늘 특가', '/'), ('최저가 비교', '/생필품/'), ('점심·저녁 메뉴', '/메뉴추천/'), ('혼자 고치기', '/고치기/'), ('여행', '/여행/'),
-       ('착한가격 가게', '/착한가격업소/'), ('맛집', '/음식점/'), ('동네 업체', '/우리동네/'),
+       ('착한가격 가게', '/착한가격업소/'), ('맛집', '/음식점/'), ('동네 업체', '/우리동네/'), ('키워드', '/키워드/'),
        ('더보기', [('해외직구', '/아마존/', '아마존·알리 직구'), ('핫딜 게시판', '/핫딜/', '회원이 올린 특가'), ('1000원·공짜', '/공짜/', '선착순 특가·무료 샘플'),
                   ('카테고리별 상품', '/카테고리/', '쿠팡 베스트 순위'), ('얼마 들어?', '/설-차례상-비용/', '차례상 비용 계산'), ('장터', '/장터/', '회원 직거래')])]
 GNB_ALSO = {'/': [], '/생필품/': ['/먹거리/'], '/고치기/': ['/진단/', '/정보/'], '/아마존/': ['/알리/'],
@@ -2538,6 +2538,7 @@ def main():
         if 'noindex' not in h: urls.append(p)
     write('/404', page('페이지를 찾을 수 없어요 | 내시간에', '페이지를 찾을 수 없어요.', '/404/', '<section class="hero"><h1>페이지를 찾을 수 없어요</h1><p class="lead"><a href="/">첫 화면으로 가기</a></p></section>', noindex=True))
     shutil.move(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
+    if os.path.exists(os.path.join(OUT, '키워드', 'index.html')): urls.append('/키워드/')
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{E(abs_url(u))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
