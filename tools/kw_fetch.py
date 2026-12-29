@@ -60,6 +60,8 @@ def main():
                 d['b2b'] = True
             rel.append(d)
         tot = lambda d: (5 if d['pc'] == '< 10' else d['pc']) + (5 if d['mobile'] == '< 10' else d['mobile'])
+        stems = {key[:2]} | {w.replace(' ', '')[:2] for w in (cat[i].get('q') or [])}
+        rel = [d for d in rel if any(st in d['keyword'] for st in stems)]   # 씨앗과 상관없는 말(계산기·뽀로로 등) 빼기
         rel.sort(key=lambda d: -tot(d))
         out.append({'keyword': main_row['relKeyword'], 'category': group,
                     'pc': num(main_row.get('monthlyPcQcCnt')), 'mobile': num(main_row.get('monthlyMobileQcCnt')),

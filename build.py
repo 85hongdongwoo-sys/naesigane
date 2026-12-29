@@ -2404,6 +2404,9 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, 'static'), OUT)
+    _kw = os.path.join(ROOT, 'data', 'keywords', 'keywords.json')
+    if os.path.exists(_kw):
+        shutil.copy(_kw, os.path.join(OUT, '키워드', 'keywords.json'))
     urls = []
     for r in released:
         p, h = region_page(r, by_region[r], set(released), centers)
