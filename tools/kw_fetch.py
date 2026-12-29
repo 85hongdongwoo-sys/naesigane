@@ -12,6 +12,18 @@ def _clean(v):   # 붙여 넣을 때 딸려 온 이름표·공백·줄바꿈을 
 KEY = _clean(os.environ.get('NAVER_AD_API_KEY', ''))
 SEC = _clean(os.environ.get('NAVER_AD_SECRET', ''))
 BASE = 'https://api.searchad.naver.com'
+EXTRA = {
+ '여행': '여행 해외여행 국내여행 제주도여행 일본여행 오사카여행 부산여행 호텔 펜션 항공권 캐리어 여행자보험 렌터카 캠핑',
+ '외식·먹거리': '맛집 배달음식 치킨 피자 떡볶이 점심메뉴 저녁메뉴 밀키트 도시락 김치 과일 귤 사과 딸기 고구마 견과류 홍삼 비타민 유산균 프로틴 커피 녹차 과자 아이스크림 냉동만두 소고기 돼지고기 한우 연어 새우',
+ '생활용품': '세탁세제 락스 수세미 칫솔 바디워시 핸드크림 로션 선크림 마스크 수건 이불 베개 수납함 방향제 제습제 핫팩 전기장판',
+ '가전·디지털': '가습기 공기청정기 청소기 로봇청소기 선풍기 에어컨 정수기 전기밥솥 에어프라이어 커피머신 전자레인지 냉장고 세탁기 건조기 TV 노트북 모니터 이어폰 보조배터리 충전기 휴대폰케이스 태블릿',
+ '집 고치기': '수도꼭지 변기막힘 싱크대막힘 전구교체 형광등 도배 장판 방충망 실리콘 곰팡이제거',
+ '육아': '분유 이유식 유모차 카시트 장난감 아기옷',
+ '반려동물': '사료 고양이모래 강아지간식 배변패드',
+ '패션': '패딩 롱패딩 운동화 가방 양말 내복',
+ '선물·명절': '선물세트 설선물 과일선물세트 차례상',
+ '할인': '최저가 핫딜 특가 쿠폰 무료나눔',
+}
 B2B = re.compile(r'도매|OEM|제조|납품|업체|공장|대량구매|사업자|ODM|주문제작|인쇄')
 
 
@@ -38,6 +50,10 @@ def main():
         print('네이버 검색광고 키가 없어 건너뜀'); return 0
     cat = json.load(open('data/deals/catalog.json', encoding='utf-8'))['items']
     seeds = [(c['name'], c.get('group') or '생필품') for c in cat]
+    have = {n for n, _ in seeds}
+    for g, ws in EXTRA.items():
+        seeds += [(w, g) for w in ws.split() if w not in have]
+    allkw = {}   # 받은 모든 키워드(필터 없이) → 검색창 조회용
     out, seen = [], set()
     for i in range(0, len(seeds), 1):          # 씨앗 하나씩: 연관어를 그 키워드 아래에 묶기 위해
         name, group = seeds[i]
@@ -50,6 +66,10 @@ def main():
             continue
         key = name.replace(' ', '')
         main_row = next((r for r in rows if r.get('relKeyword') == key), rows[0])
+        for r in rows:
+            k = r.get('relKeyword')
+            if k and k not in allkw:
+                allkw[k] = [num(r.get('monthlyPcQcCnt')), num(r.get('monthlyMobileQcCnt')), {'낮음': 0, '중간': 1, '높음': 2}.get(r.get('compIdx'), 2)]
         rel = []
         for r in rows:
             k = r.get('relKeyword')
@@ -60,7 +80,7 @@ def main():
                 d['b2b'] = True
             rel.append(d)
         tot = lambda d: (5 if d['pc'] == '< 10' else d['pc']) + (5 if d['mobile'] == '< 10' else d['mobile'])
-        stems = {key[:2]} | {w.replace(' ', '')[:2] for w in (cat[i].get('q') or [])}
+        stems = {key[:2]} | {w.replace(' ', '')[:2] for w in ((cat[i].get('q') or []) if i < len(cat) else [])}
         rel = [d for d in rel if any(st in d['keyword'] for st in stems)]   # 씨앗과 상관없는 말(계산기·뽀로로 등) 빼기
         rel.sort(key=lambda d: -tot(d))
         out.append({'keyword': main_row['relKeyword'], 'category': group,
@@ -74,6 +94,11 @@ def main():
     json.dump({'updatedAt': datetime.date.today().isoformat(), 'source': '네이버 검색광고 키워드 도구(최근 30일)',
                'keywords': out, 'popular': [d['keyword'] for d in sorted(out, key=lambda d: -t(d))][:20]},
               open('data/keywords/keywords.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    v = lambda a: (5 if a[0] == '< 10' else a[0]) + (5 if a[1] == '< 10' else a[1])
+    big = sorted(((k, a) for k, a in allkw.items() if v(a) >= 30), key=lambda x: -v(x[1]))[:60000]
+    json.dump({'updatedAt': datetime.date.today().isoformat(), 'k': {k: [v(a), 0 if a[0] == '< 10' else a[0], a[2]] for k, a in big}},
+              open('data/keywords/all.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('조회용 키워드', len(big), '개')
     print('저장', len(out), '개 키워드, 연관어', sum(len(d['related']) for d in out), '개')
     print('예:', [(d['keyword'], d['pc'], d['mobile']) for d in out[:5]])
     return 0

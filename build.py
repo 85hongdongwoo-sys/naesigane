@@ -2407,6 +2407,9 @@ def main():
     _kw = os.path.join(ROOT, 'data', 'keywords', 'keywords.json')
     if os.path.exists(_kw):
         shutil.copy(_kw, os.path.join(OUT, '키워드', 'keywords.json'))
+    _ka = os.path.join(ROOT, 'data', 'keywords', 'all.json')
+    if os.path.exists(_ka):
+        shutil.copy(_ka, os.path.join(OUT, '키워드', 'all.json'))
     urls = []
     for r in released:
         p, h = region_page(r, by_region[r], set(released), centers)

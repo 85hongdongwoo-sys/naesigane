@@ -18,5 +18,5 @@ jobs:
       - name: 저장
         run: |
           git config user.name "naesigane-bot"; git config user.email "bot@naesigane.co.kr"
-          git add data/keywords/keywords.json 2>/dev/null || true
+          git add data/keywords/keywords.json data/keywords/all.json 2>/dev/null || true
           git diff --cached --quiet || { git commit -m "키워드 검색량 갱신"; git pull --rebase -q; git push; }

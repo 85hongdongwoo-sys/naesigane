@@ -101,7 +101,20 @@ function load(raw, own) {
   db.popular = (Array.isArray(raw.popular) ? raw.popular : []).map((p) => db.map.get(norm(p?.keyword ?? p))).filter(Boolean);
   return db;
 }
-const find = (q) => DB.map.get(norm(q));
+let ALL = null; // 전체 조회용 키워드(all.json): 이름 → [합계, PC, 경쟁 0·1·2]
+const CL = ['낮음', '중간', '높음'];
+const find = (q) => {
+  const n = norm(q); let k = DB.map.get(n);
+  if (!k && ALL && ALL.has(n)) {
+    const [kw, [t, pc, c]] = ALL.get(n);
+    k = entry({ keyword: kw, category: '검색 키워드', pc, mobile: t - pc, comp: CL[c] });
+    const rel = []; for (const [a, [w, [tt, p2, c2]]] of ALL) { if (a !== n && a.includes(n)) rel.push([w, tt, p2, c2]); if (rel.length > 400) break; }
+    rel.sort((x, y) => y[1] - x[1]);
+    for (const [w, tt, p2, c2] of rel.slice(0, 40)) { const e = entry({ keyword: w, pc: p2, mobile: tt - p2, comp: CL[c2] }, k); if (e) k.related.push(e); }
+    DB.map.set(n, k);
+  }
+  return k;
+};
 const relOf = (k) => (k.related.length || !k.up ? k.related : [k.up, ...k.up.related.filter((r) => r !== k)]);
 const grade = (k) => (k.score == null ? ['none', '확인 전'] : k.score >= 70 ? ['gold', '황금'] : k.score >= 45 ? ['mid', '보통'] : ['full', '포화']);
 const pill = (k) => { const [c, t] = grade(k); return `<span class="pill ${c}">${t}</span>`; };
@@ -226,7 +239,7 @@ const homeRest = () => {
 };
 function missing(q) {
   const n = norm(q), like = [...DB.map.values()].filter((k) => { const a = norm(k.keyword); return a.includes(n) || n.includes(a); }).sort(byVol).slice(0, 8);
-  return `<div class="box"><h2>‘${esc(q)}’ 데이터가 아직 없어요</h2><p class="say">없는 숫자를 지어내지 않고 비워 두었어요. 대신 아래에서 이어서 찾아보세요.</p><div class="acts">${dealBtn(q, 'btn main', '관련 핫딜 보기 ↗')}<a class="btn" href="${esc(naver(q))}" ${ext}>네이버 블로그에서 보기 ↗</a></div>${like.length ? `<p class="sub" style="margin-top:20px">비슷한 키워드</p>${chips(like)}` : ''}</div>`;
+  return `<div class="box"><h2>‘${esc(q)}’ ${ALL ? '데이터가 아직 없어요' : '숫자를 불러오는 중이에요'}</h2><p class="say">${ALL ? '검색이 아주 적은 말이거나 아직 받지 않은 키워드예요. 다루는 키워드는 매일 늘어나요. 아래에서 이어서 찾아보세요.' : '잠시만 기다려 주세요.'}</p><div class="acts">${dealBtn(q, 'btn main', '관련 핫딜 보기 ↗')}<a class="btn" href="${esc(naver(q))}" ${ext}>네이버 블로그에서 보기 ↗</a></div>${like.length ? `<p class="sub" style="margin-top:20px">비슷한 키워드</p>${chips(like)}` : ''}</div>`;
 }
 const status = (link) => `<span class="status">${esc(dataLabel())}${link ? ` · ${link}` : ''}</span>`;
 function results(q) {
@@ -426,6 +439,7 @@ let rs; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = reques
   } catch { /* 파일이 없거나 읽을 수 없으면 예시 데이터 */ }
   DB ||= load(sample(), false);
   footer(); fab(); render();
+  fetch(ROOT + 'all.json').then((r) => (r.ok ? r.json() : null)).then((j) => { ALL = new Map(Object.entries(j?.k || {}).map(([k, v]) => [norm(k), [k, v]])); if (/[?&]q=/.test(location.hash)) render(); }).catch(() => { ALL = new Map(); });
   if (bad) toast('keywords.json 형식을 읽지 못해 예시 데이터를 보여 드려요');
 })();
 })();
