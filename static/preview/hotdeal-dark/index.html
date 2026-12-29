@@ -271,16 +271,17 @@ const nz=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 const SEC={'여행':'여행','음식점':'맛집','착한가격업소':'착한가격 가게','우리동네':'동네 업체','자동차정비':'자동차 정비','병원':'병원','고치기':'혼자 고치기','생필품':'최저가 비교','먹거리':'최저가 비교','메뉴추천':'메뉴 추천','공짜':'1000원·공짜','아마존':'해외직구','알리':'해외직구','핫딜':'핫딜 게시판','카테고리':'카테고리','전문가':'전문가','안내':'안내','정보':'생활 정보'};
 async function load(){if(IDX)return;IDX=[];try{const r=await fetch('/search.json');if(r.ok)IDX=(await r.json()).map(x=>({t:x.t,n:x.n,s:x.s,u:x.u,k:nz(x.n+' '+(x.k||''))}))}catch(e){}
  try{const r=await fetch('/sitemap.xml');if(r.ok){const x=await r.text();SM=[...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{let p;try{p=decodeURIComponent(new URL(m[1]).pathname)}catch(e){p=m[1]}const seg=p.split('/').filter(Boolean);return{t:SEC[seg[0]]||seg[0]||'홈',n:seg.slice(1).join(' › ').replace(/-/g,' ')||seg[0]||'홈',u:p,k:nz(seg.join(' '))}}).filter(x=>x.k)}}catch(e){}}
-function show(q){const z=nz(q);if(!z){qp.hidden=true;return}
- const it=D.items.filter(x=>nz(x.n).includes(z)).slice(0,5),un=D.units.filter(u=>nz(u.k+u.n).includes(z)).slice(0,3),ts=D.toss.filter(x=>nz(x.n).includes(z)).slice(0,3);
- const seen=new Set(),pg=[];for(const a of [IDX||[],SM||[]])for(const x of a){if(pg.length>=12)break;if(x.k.includes(z)&&!seen.has(x.u)){seen.add(x.u);pg.push(x)}}
+function show(q){const z=nz(q);if(!z){qp.hidden=true;return}const tk=String(q).toLowerCase().split(/\s+/).filter(Boolean),hit=k=>tk.every(w=>k.includes(w));
+ const it=D.items.filter(x=>hit(nz(x.n))).slice(0,5),un=D.units.filter(u=>nz(u.k+u.n).includes(z)).slice(0,3),ts=D.toss.filter(x=>nz(x.n).includes(z)).slice(0,3);
+ const seen=new Set(),pg=[];for(const a of [IDX||[],SM||[]])for(const x of a){if(pg.length>=12)break;if(hit(x.k)&&!seen.has(x.u)){seen.add(x.u);pg.push(x)}}
  let h='';
  if(it.length)h+='<h5>핫딜 상품</h5>'+it.map(x=>`<a href="#" data-id="${x.id}"><img src="${esc(x.i)}" alt=""><b>${esc(x.n)}</b><span>${won(x.p)}${x.d>0?' · -'+x.d+'%':''}</span></a>`).join('');
  if(un.length)h+='<h5>1개당 최저가</h5>'+un.map(u=>`<a href="${esc(u.l)}" target="_blank" rel="sponsored noopener"><img src="${esc(u.i)}" alt=""><b>${esc(u.k)} · ${esc(u.n)}</b><span>${esc(u.pl)} ${won(u.up)}</span></a>`).join('');
  if(ts.length)h+='<h5>선착순 특가</h5>'+ts.map(x=>`<a href="${esc(x.l)}" target="_blank" rel="sponsored noopener"><img src="${esc(x.i)}" alt=""><b>${esc(x.n)}</b><span>조회 ${esc(x.v)}</span></a>`).join('');
  if(pg.length)h+='<h5>여행·맛집·업체·정보</h5>'+pg.map(x=>`<a href="${esc(x.u)}"><em class="tg">${esc(x.t)}</em><b>${esc(x.n)}</b><span>${esc(x.s||'')}</span></a>`).join('');
  if(!IDX)h+='<p>여행·업체 목록을 불러오는 중이에요…</p>';
- if(!h)h=`<p>‘${esc(q)}’에 맞는 결과가 아직 없어요. 다른 말로 찾아보세요.</p>`;
+ const TRV=/여행|호텔|숙소|항공|오사카|도쿄|후쿠오카|교토|삿포로|오키나와|방콕|다낭|하노이|나트랑|세부|괌|사이판|대만|타이베이|홍콩|싱가포르|발리|파리|런던|뉴욕|하와이|제주|부산|강릉|경주|여수/;
+ h+='<h5>더 찾아보기</h5>'+(TRV.test(q)?`<a href="/여행/"><em class="tg">여행</em><b>‘${esc(q)}’ 여행·호텔 특가 보기</b><span>아고다·트립닷컴</span></a>`:'')+`<a href="/찾기/?q=${encodeURIComponent(q)}"><em class="tg">전체</em><b>‘${esc(q)}’ 사이트 전체에서 찾기</b></a>`;
  qp.innerHTML=h;qp.hidden=false}
 qi.addEventListener('focus',()=>{load().then(()=>qi.value&&show(qi.value))});
 qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{show(qi.value);load().then(()=>show(qi.value))},120)});
