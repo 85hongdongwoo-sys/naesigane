@@ -86,7 +86,7 @@ function entry(r, up) {
   trend = trend.length > 1 && max ? trend.map((t) => ({ ...t, value: t.value / max * 100 })) : [];
   const comp = vol && docs != null ? docs / vol : null;
   const score = docs == null ? ({ '낮음': 80, '중간': 55, '높음': 30 }[o.comp] ?? null) : vol == null ? null : vol === 0 ? 0 : Math.max(0, Math.min(100, Math.round(75 - 25 * Math.log10(Math.max(comp, 1e-9)))));
-  return { keyword, category: String(o.category || up?.category || '기타'), pc, mobile, vol, docs, comp, score, trend, up,
+  return { keyword, category: String(o.category || up?.category || '기타'), pc, mobile, vol, docs, comp, clab: typeof o.comp === 'string' ? o.comp : null, score, trend, up,
     b2b: typeof o.b2b === 'boolean' ? o.b2b : B2B.test(keyword), tags: Array.isArray(o.tags) ? o.tags.map(String) : [], related: [] };
 }
 function load(raw, own) {
@@ -122,7 +122,7 @@ const cartText = (on, long) => (on ? '✓ 담김' : long ? '+ 비교 바구니�
 function hero(k, H = 'h1') {
   const s = k.score ?? 0, len = Math.PI * 92;
   const peak = k.trend.length ? k.trend.reduce((a, b) => (b.value > a.value ? b : a)) : null;
-  const desc = { gold: '찾는 사람에 비해 글이 적어요. 지금 다루기 좋은 키워드예요.', mid: '수요와 글이 비슷하게 맞물려 있어요. 세부 연관어를 함께 노려 보세요.', full: '이미 글이 많이 쌓여 있어요. 더 구체적인 연관어부터 시작해 보세요.', none: '문서 수나 검색량이 없어 황금지수를 계산하지 않았어요.' }[grade(k)[0]];
+  const desc = { gold: '찾는 사람에 비해 경쟁이 낮아요. 지금 다루기 좋은 키워드예요.', mid: '수요와 경쟁이 비슷하게 맞물려 있어요. 세부 연관어를 함께 노려 보세요.', full: '경쟁이 높은 키워드예요. 더 구체적인 연관어부터 시작해 보세요.', none: '검색량 정보가 없어 황금지수를 계산하지 않았어요.' }[grade(k)[0]];
   const stat = (a, b, c) => `<div class="stat"><span>${a}</span><b>${b}</b><small>${c}</small></div>`;
   return `<div class="box top"><div class="gauge">
   <svg width="220" height="124" viewBox="0 0 220 124" role="img" aria-label="황금지수 ${k.score ?? '확인 전'}"><defs><linearGradient id="gg"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
@@ -131,9 +131,8 @@ function hero(k, H = 'h1') {
   <p>70점 이상 황금 · 45점 이상 보통 · 그 아래 포화</p></div>
   <div><${H}>${esc(k.keyword)}</${H}><p class="desc">${desc}</p><div class="stats">
   ${stat('월간 검색량', fmt(k.vol), k.pc == null && k.mobile == null ? 'PC·모바일 합계' : `PC ${fmt(k.pc)} · 모바일 ${fmt(k.mobile)}`)}
-  ${stat('블로그 문서 수', fmt(k.docs), '지금까지 쌓인 글')}
   ${stat('모바일 비중', k.vol && k.mobile != null ? Math.round(k.mobile / k.vol * 100) + '%' : '-', '월간 검색량 기준')}
-  ${stat('경쟁 강도', k.comp == null ? '-' : k.comp.toFixed(k.comp < 10 ? 2 : 1), '문서 수 ÷ 검색량')}
+  ${stat('경쟁 정도', k.clab ?? (k.comp == null ? '-' : k.comp.toFixed(k.comp < 10 ? 2 : 1)), '네이버 광고 경쟁 기준')}
   ${stat('가장 많이 찾는 달', peak ? mon(peak.month) : '-', '최근 흐름 기준')}
   ${stat('연관 키워드', relOf(k).length + '개', esc(k.category))}
   </div><div class="acts">${dealBtn(k.keyword, 'btn main', '관련 핫딜 보기 ↗')}${cartBtn(k.keyword, 1)}${H === 'h2' ? `<a class="btn" href="${esc(kwUrl(k.keyword))}">상세 페이지</a>` : ''}</div></div></div>`;
@@ -172,7 +171,7 @@ function draw() {
 }
 
 function rows(k) {
-  const v = { vol: (r) => r.vol ?? -1, docs: (r) => r.docs ?? -1, score: (r) => r.score ?? -1 }[S.sort];
+  const v = { vol: (r) => r.vol ?? -1, score: (r) => r.score ?? -1 }[S.sort] || ((r) => r.vol ?? -1);
   return relOf(k).filter((r) => (!S.b2b || !r.b2b) && (!S.gold || r.score >= 70)).sort((a, b) => S.dir * (v(a) - v(b)));
 }
 function relatedInner(k) {
@@ -180,8 +179,8 @@ function relatedInner(k) {
   const th = (c, t) => `<th scope="col" aria-sort="${S.sort === c ? (S.dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-act="sort" data-c="${c}">${t}${arrow(c)}</button></th>`;
   return `<div class="bhead"><div><h2>연관 키워드</h2><p class="sub">전체 ${all}개 중 ${list.length}개를 보고 있어요.</p></div>
   <div class="tools"><label class="check"><input type="checkbox" data-act="b2b" ${S.b2b ? 'checked' : ''}>B2B 연관어 숨기기</label><label class="check"><input type="checkbox" data-act="gold" ${S.gold ? 'checked' : ''}>황금 키워드만 보기</label><button type="button" class="btn" data-act="csv">CSV 내려받기</button></div></div>
-  ${list.length ? `<table class="kt"><thead><tr><th scope="col">키워드</th>${th('vol', '월간 검색량')}${th('docs', '블로그 문서 수')}${th('score', '황금지수')}<th scope="col"><span class="sr">바로 하기</span></th></tr></thead><tbody>
-  ${list.map((r) => `<tr><td><a href="${esc(kwUrl(r.keyword))}">${esc(r.keyword)}</a></td><td data-l="월간 검색량">${fmt(r.vol)}</td><td data-l="블로그 문서 수">${r.docs == null ? '확인 전' : fmt(r.docs)}</td><td data-l="황금지수">${r.score ?? ''}${pill(r)}</td><td>${cartBtn(r.keyword)} ${dealBtn(r.keyword)}</td></tr>`).join('')}</tbody></table>`
+  ${list.length ? `<table class="kt"><thead><tr><th scope="col">키워드</th>${th('vol', '월간 검색량')}${th('score', '황금지수')}<th scope="col"><span class="sr">바로 하기</span></th></tr></thead><tbody>
+  ${list.map((r) => `<tr><td><a href="${esc(kwUrl(r.keyword))}">${esc(r.keyword)}</a></td><td data-l="월간 검색량">${fmt(r.vol)}</td><td data-l="황금지수">${r.score ?? ''}${pill(r)}</td><td>${cartBtn(r.keyword)} ${dealBtn(r.keyword)}</td></tr>`).join('')}</tbody></table>`
     : `<p class="empty">${all ? '조건에 맞는 연관 키워드가 없어요. 위의 필터를 꺼 보세요.' : '이 키워드의 연관어 데이터가 아직 없어요.'}</p>`}`;
 }
 const FORM = [['쉼표', (t) => t.join(', ')], ['띄어쓰기', (t) => t.join(' ')], ['해시태그', (t) => t.map((x) => '#' + x.replace(/\s+/g, '')).join(' ')], ['한 줄씩', (t) => t.join('\n')]];
@@ -199,7 +198,7 @@ const searchForm = (q) => `<div class="panel" role="tabpanel"><label class="chec
   <div class="quick"><span>골라 보기</span>${[...DB.main].filter((k) => k.score != null).sort((a, b) => b.score - a.score).slice(0, 6).map((k) => `<button type="button" class="chip" data-act="pick" data-k="${esc(k.keyword)}">${esc(k.keyword)}</button>`).join('')}</div></div>`;
 const idForm = (label) => `<form class="idbox" data-form="blog"><span>blog.naver.com/</span><input name="id" placeholder="아이디" aria-label="네이버 블로그 아이디" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.blog)}"><button>${label}</button></form>`;
 const topHero = (q) => `<section class="hero"><h1>생필품 <span>황금 키워드</span>를 한눈에</h1>
-  <p class="lead"><b>월간 검색량</b>과 <b>블로그 문서 수</b>를 견줘 <b>황금지수</b>로 보여 드려요. 연관 키워드와 추천 태그, 검색 트렌드를 살펴보고 관련 핫딜까지 바로 찾아보세요.</p>
+  <p class="lead"><b>월간 검색량</b>과 <b>경쟁 정도</b>를 견줘 <b>황금지수</b>로 보여 드려요. 연관 키워드와 추천 태그, 검색 트렌드를 살펴보고 관련 핫딜까지 바로 찾아보세요.</p>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-act="tab" data-t="kw" aria-selected="${S.tab === 'kw'}">키워드 조회</button><button type="button" role="tab" data-act="tab" data-t="blog" aria-selected="${S.tab === 'blog'}">블로그 지수 조회</button></div>
   ${S.tab === 'kw' ? searchForm(q) : `<div class="panel" role="tabpanel">${idForm('조회')}<p class="hint">최근 글이 검색에 얼마나 보이는지 점수와 글 목록으로 정리해 드려요. <a class="link" href="${url('/guide/8')}">점수 읽는 법 →</a></p><p class="note">검색 노출로 어림한 참고 점수이며 네이버의 공식 등급이 아니에요.</p></div>`}</section>`;
 const sideIcon = ['<path d="M8 10h16l-2 24H10zM12 10V5h8v5"/><path d="M13 20h6"/>', '<rect x="4" y="12" width="28" height="20" rx="4"/><path d="M12 12c0-6 12-6 12 0M11 20h14"/>', '<path d="M13 4h10v5l3 5v18a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V14l3-5zM10 20h16"/>'];
@@ -211,7 +210,7 @@ function popular() {
   const list = (S.pop === 'up' ? up : top).slice(0, 10);
   return `<div class="w768"><h2 class="h2 center">인기 검색어</h2><p class="sub center">누르면 바로 분석해 드려요</p>
   <div class="seg"><button type="button" data-act="pop" data-t="top" aria-pressed="${S.pop === 'top'}">많이 찾는<small>월간 검색량</small></button><button type="button" data-act="pop" data-t="up" aria-pressed="${S.pop === 'up'}">뜨는 중<small>지난달 대비</small></button></div>
-  <ol class="rank">${list.map((k, i) => `<li><a href="${esc(url('/?q=' + enc(k.keyword)))}"><i>${i + 1}</i><div><strong>${esc(k.keyword)}</strong><span>${esc(k.category)} · 문서 ${fmt(k.docs)} · 황금지수 ${k.score ?? '확인 전'}</span></div><em>${S.pop === 'up' ? (rise(k) > 0 ? '+' : '') + rise(k) + '%' : '월 ' + fmt(k.vol)}</em></a></li>`).join('') || '<li class="empty">보여 줄 데이터가 없어요.</li>'}</ol>
+  <ol class="rank">${list.map((k, i) => `<li><a href="${esc(url('/?q=' + enc(k.keyword)))}"><i>${i + 1}</i><div><strong>${esc(k.keyword)}</strong><span>${esc(k.category)} · 황금지수 ${k.score ?? '확인 전'}</span></div><em>${S.pop === 'up' ? (rise(k) > 0 ? '+' : '') + rise(k) + '%' : '월 ' + fmt(k.vol)}</em></a></li>`).join('') || '<li class="empty">보여 줄 데이터가 없어요.</li>'}</ol>
   <p class="fine center">${DB.own ? esc(dataLabel()) : '지금 보이는 순위와 숫자는 화면 확인용 예시이며 실제 검색량이 아니에요.'}</p></div>`;
 }
 const icon = { tag: '<path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/>', star: '<path d="m12 4 2.4 5 5.6.7-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/>', down: '<path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/>', bag: '<path d="M5 9h14l-1 11H6zM9 9a3 3 0 0 1 6 0"/>' };
@@ -243,16 +242,16 @@ function detail(q) {
   const crumbs = `<div class="wrap crumbs"><nav aria-label="현재 위치"><a href="${url('/')}">홈</a><span>/</span><a href="${url('/category')}">분야</a>${k ? `<span>/</span><a href="${url('/category')}">${esc(k.category)}</a>` : ''}<span>/</span><span aria-current="page">${esc(k?.keyword ?? q)}</span></nav>${status(`<a class="link" href="${esc(url('/?q=' + enc(q)))}">분석 화면에서 보기</a>`)}</div>`;
   if (!k) return [q, crumbs + `<div class="wrap s1" style="padding-bottom:48px"><h1 class="sr">${esc(q)}</h1>${missing(q)}</div>`];
   const say = [k.vol == null ? '월간 검색량은 아직 확인되지 않았어요.' : `한 달에 약 ${fmt(k.vol)}번 찾는 키워드예요.${k.vol && k.mobile != null ? ` 그중 ${Math.round(k.mobile / k.vol * 100)}%가 휴대폰에서 나왔어요.` : ''}`,
-    k.docs == null ? '블로그 문서 수는 아직 확인되지 않았어요.' : `블로그 글은 약 ${fmt(k.docs)}건이에요.${k.comp ? ` 검색 한 번당 글이 ${k.comp.toFixed(k.comp < 10 ? 2 : 1)}건꼴이라 황금지수는 ${k.score}점, ‘${grade(k)[1]}’ 단계예요.` : ''}`];
+    k.docs == null ? (k.clab ? `네이버 광고 경쟁은 ‘${k.clab}’ 수준이라 황금지수는 ${k.score}점, ‘${grade(k)[1]}’ 단계예요.` : '') : `블로그 글은 약 ${fmt(k.docs)}건이에요.${k.comp ? ` 검색 한 번당 글이 ${k.comp.toFixed(k.comp < 10 ? 2 : 1)}건꼴이라 황금지수는 ${k.score}점, ‘${grade(k)[1]}’ 단계예요.` : ''}`];
   if (k.trend.length) { const v = k.trend.slice(0, partial(k) ? -1 : undefined).map((t) => t.value), gap = Math.max(...v) - Math.min(...v); say.push(gap > 40 ? '철에 따라 찾는 정도가 크게 달라져요. 많이 찾는 달보다 한두 달 먼저 준비해 보세요.' : '한 해 내내 비교적 고르게 찾는 편이에요.'); }
   const near = relOf(k).filter((r) => !S.b2b || !r.b2b).slice(0, 8), same = (cats().get(k.category) || []).filter((x) => x !== k);
   return [k.keyword, `${crumbs}<section class="wrap s1">${hero(k)}</section>
-  <section class="wrap s2" style="padding-bottom:32px"><div class="box"><h2>${esc(k.keyword)} 한눈에 읽기</h2>${say.map((s) => `<p class="say">${s}</p>`).join('')}<p class="fine" style="margin-top:12px">이 페이지의 숫자로 자동 정리한 글이에요. 참고용으로 봐 주세요.</p></div></section>
+  <section class="wrap s2" style="padding-bottom:32px"><div class="box"><h2>${esc(k.keyword)} 한눈에 읽기</h2>${say.filter(Boolean).map((s) => `<p class="say">${s}</p>`).join('')}<p class="fine" style="margin-top:12px">이 페이지의 숫자로 자동 정리한 글이에요. 참고용으로 봐 주세요.</p></div></section>
   ${near.length ? `<section class="line"><div class="wrap"><h2 class="h2">함께 찾는 키워드</h2><p class="sub">‘${esc(k.keyword)}’에서 이어지는 말들이에요.</p>${chips(near)}</div></section>` : ''}
   <section class="wrap s2">${trendBox(k)}</section><section class="wrap s2">${relBox(k)}</section><section class="wrap s2">${tagBox(k)}</section>
   <div class="wrap s2"><a class="out" href="${esc(naver(k.keyword))}" ${ext}><i>글</i><span>네이버 블로그에서 ‘${esc(k.keyword)}’ 글 보기</span>↗</a></div>
   ${same.length ? `<section class="line"><div class="wrap"><h2 class="h2">같은 분야의 다른 키워드</h2><p class="sub">${esc(k.category)} 분야에 있어요.</p>${chips(same)}</div></section>` : ''}
-  <div class="wrap s2" style="padding-bottom:48px"><details class="box" style="padding:16px 20px"><summary style="font-size:13px">숫자를 어떻게 읽나요?</summary><p class="say" style="font-size:13px">검색량과 문서 수는 데이터에 적힌 값 그대로예요. 황금지수와 경쟁 강도는 두 값으로 계산한 추정치이고, 트렌드는 가장 높은 달을 100으로 둔 상대값이에요.</p></details></div>`];
+  <div class="wrap s2" style="padding-bottom:48px"><details class="box" style="padding:16px 20px"><summary style="font-size:13px">숫자를 어떻게 읽나요?</summary><p class="say" style="font-size:13px">검색량과 경쟁 정도는 네이버 검색광고 키워드 도구 값 그대로예요. 황금지수는 경쟁 정도로 매긴 추정치이고, 트렌드는 가장 높은 달을 100으로 둔 상대값이에요.</p></details></div>`];
 }
 const category = () => ['분야별 키워드', `<section><div class="wrap"><h1 class="h2" style="font-size:30px;line-height:36px;font-weight:300">분야별 키워드</h1><p class="sub">${esc(dataLabel())} · 키워드 ${DB.main.length}개</p>${[...cats()].map(([c, l]) => `<h2 class="h2" style="margin-top:32px">${esc(c)}</h2>${chips(l)}`).join('')}</div></section>`];
 
@@ -284,13 +283,13 @@ const blog = () => ['블로그 지수', `<section class="bhero"><h1>내 블로�
 /* ---------- 화면: 가이드 ---------- */
 const FAQ = [['황금지수가 높으면 무조건 좋은가요?', '아니에요. 검색량이 아주 적어도 글이 거의 없으면 점수가 높게 나와요. 월간 검색량을 함께 보세요.'], ['지금 보이는 숫자는 진짜인가요?', '데이터 파일을 넣기 전에는 모두 예시 숫자예요. 결과 위쪽의 표시가 ‘예시 데이터’인지 확인해 주세요.'], ['비교 바구니는 어디에 저장되나요?', '지금 쓰는 브라우저에만 저장돼요. 다른 기기와는 이어지지 않고, 방문 기록을 지우면 함께 사라질 수 있어요.'], ['찾는 키워드가 안 나와요.', '데이터에 없는 키워드는 숫자를 비워 둬요. 그래도 관련 핫딜 버튼은 쓸 수 있어요.'], ['CSV가 엑셀에서 깨지지 않나요?', '한글이 바로 보이도록 저장해요. 파일을 두 번 눌러 열면 돼요.']];
 const GUIDE = [
-  ['황금 키워드가 뭔가요', () => `<p>찾는 사람은 많은데 읽을 글은 아직 적은 키워드를 말해요. 같은 물건이라도 어떤 말로 부르느냐에 따라 경쟁이 크게 달라져요.</p><div class="formula">황금지수 = 75 − 25 × log₁₀(문서 수 ÷ 검색량)<small>0점보다 낮으면 0점, 100점보다 높으면 100점으로 맞춰요.</small></div><h3>세 단계로 나눠 봐요</h3><table class="gt"><thead><tr><th>단계</th><th>점수</th><th>뜻</th></tr></thead><tbody><tr><td><span class="pill gold">황금</span></td><td>70 이상</td><td>글이 적어 먼저 다뤄 볼 만해요</td></tr><tr><td><span class="pill mid">보통</span></td><td>45~69</td><td>세부 키워드와 함께 노려요</td></tr><tr><td><span class="pill full">포화</span></td><td>44 이하</td><td>더 좁은 말부터 시작해요</td></tr></tbody></table><h3>예를 들면</h3><p>한 달에 1,000번 찾는데 글이 1,000건이면 75점이에요. 글이 10배로 늘면 25점이 내려가 50점이 돼요.</p>`],
-  ['검색량과 문서 수 읽기', () => `<h3>검색량은 필요의 크기</h3><p>월간 검색량은 한 달 동안 PC와 휴대폰에서 찾은 횟수예요. 사람들이 얼마나 필요로 하는지를 보여 줘요.</p><h3>문서 수는 경쟁의 크기</h3><p>블로그 문서 수는 지금까지 쌓인 글의 양이에요. 오래된 글도 들어 있어서 요즘의 경쟁과는 조금 다를 수 있어요.</p><div class="quote">숫자 하나만 보지 말고, 둘을 나란히 놓고 보세요.</div><h3>이 숫자로는 알 수 없는 것</h3><ul><li>찾은 사람이 실제로 샀는지는 나오지 않아요.</li><li>먼저 올라온 글이 얼마나 알찬지도 나오지 않아요. 상위 글 몇 개는 직접 읽어 보세요.</li><li>모바일 비중이 높다면 사진과 문단을 휴대폰 화면에 맞춰 짧게 나누는 편이 좋아요.</li></ul>`],
+  ['황금 키워드가 뭔가요', () => `<p>찾는 사람은 많은데 경쟁은 아직 낮은 키워드를 말해요. 같은 물건이라도 어떤 말로 부르느냐에 따라 경쟁이 크게 달라져요.</p><div class="formula">경쟁 낮음 80점 · 중간 55점 · 높음 30점<small>네이버 검색광고 키워드 도구가 알려 주는 경쟁 정도로 매겨요.</small></div><h3>세 단계로 나눠 봐요</h3><table class="gt"><thead><tr><th>단계</th><th>점수</th><th>뜻</th></tr></thead><tbody><tr><td><span class="pill gold">황금</span></td><td>70 이상</td><td>경쟁이 낮아 먼저 다뤄 볼 만해요</td></tr><tr><td><span class="pill mid">보통</span></td><td>45~69</td><td>세부 키워드와 함께 노려요</td></tr><tr><td><span class="pill full">포화</span></td><td>44 이하</td><td>더 좁은 말부터 시작해요</td></tr></tbody></table>`],
+  ['검색량과 경쟁 정도 읽기', () => `<h3>검색량은 필요의 크기</h3><p>월간 검색량은 최근 30일 동안 PC와 휴대폰에서 찾은 횟수예요. 사람들이 얼마나 필요로 하는지를 보여 줘요.</p><h3>경쟁 정도는 붐비는 정도</h3><p>네이버 광고에서 이 키워드를 노리는 곳이 얼마나 많은지를 낮음·중간·높음으로 보여 줘요.</p><div class="quote">숫자 하나만 보지 말고, 둘을 나란히 놓고 보세요.</div><h3>이 숫자로는 알 수 없는 것</h3><ul><li>찾은 사람이 실제로 샀는지는 나오지 않아요.</li><li>먼저 올라온 글이 얼마나 알찬지도 나오지 않아요. 상위 글 몇 개는 직접 읽어 보세요.</li><li>모바일 비중이 높다면 사진과 문단을 휴대폰 화면에 맞춰 짧게 나누는 편이 좋아요.</li></ul>`],
   ['연관 키워드 고르는 법', () => `<h3>좁은 말부터 살펴보세요</h3><p>물건 이름에 용량, 용도, 상황이 붙을수록 사려는 마음이 또렷해져요. 표에서 황금지수로 정렬하면 이런 말을 빨리 찾을 수 있어요.</p><h3>B2B 연관어는 숨겨 두세요</h3><p>도매, 제조, 납품처럼 사업자가 찾는 말은 생필품을 사려는 사람과 목적이 달라요. 필요할 때만 필터를 꺼서 확인하세요.</p><h3>고르는 순서</h3><ul><li>황금 키워드만 보기를 켜서 후보를 줄여요.</li><li>월간 검색량이 너무 적은 말은 빼요.</li><li>내가 실제로 소개할 수 있는 물건인지 마지막으로 확인해요.</li></ul>`],
   ['트렌드로 때 맞추기', () => `<h3>그래프 읽기</h3><p>트렌드 그래프는 가장 많이 찾은 달을 100으로 두고 나머지를 견준 그림이에요. 높이가 같아도 실제 검색 횟수는 키워드마다 달라요.</p><h3>준비하는 때</h3><ul><li>철을 타는 물건은 많이 찾는 달보다 한두 달 먼저 준비해요.</li><li>고르게 찾는 물건은 가격이 내려간 때에 맞춰 소개해요.</li><li>점선은 아직 끝나지 않은 달이라 낮게 보일 수 있어요.</li></ul>`],
   ['태그와 제목에 쓰기', () => `<h3>태그 복사하기</h3><p>추천 태그는 쉼표, 띄어쓰기, 해시태그, 한 줄씩의 네 가지 모양으로 복사할 수 있어요. 올릴 곳에 맞는 모양을 고르세요.</p><h3>제목 다듬기</h3><p>제목에는 가장 중요한 말 하나를 앞에 두고, 직접 확인한 정보를 이어 적어 보세요. 상관없는 태그는 빼는 편이 읽는 사람에게 친절해요.</p><table class="gt"><thead><tr><th>아쉬운 제목</th><th>이렇게 바꿔요</th></tr></thead><tbody><tr><td>세제 추천</td><td>드럼세탁기용 캡슐세제, 석 달 써 본 기록</td></tr><tr><td>물티슈 물티슈 특가</td><td>캡형 물티슈 100매, 장당 가격 비교</td></tr></tbody></table>`],
   ['핫딜과 이어서 보기', () => `<h3>버튼 하나로 이동</h3><p>모든 키워드 옆에는 관련 핫딜 버튼이 있어요. 누르면 내시간에에서 그 키워드로 찾은 결과가 새 창에 열려요.</p><div class="quote">많이 찾는 때와 가격이 내려간 때가 겹치면, 소개하기 가장 좋은 순간이에요.</div><h3>결과가 없을 때</h3><p>연관어가 너무 길면 핫딜이 안 나올 수 있어요. 그럴 때는 ‘세탁세제’처럼 짧은 물건 이름의 핫딜 버튼을 눌러 보세요.</p>`],
-  ['비교 바구니와 CSV', () => `<h3>나란히 견주기</h3><p>담기 버튼을 누르면 오른쪽 아래에 비교 바구니가 생겨요. 최대 20개까지 담아 검색량, 문서 수, 황금지수를 나란히 볼 수 있어요.</p><h3>파일로 남기기</h3><p>CSV 내려받기는 지금 켜 둔 필터와 정렬 그대로 저장해요.</p>`],
+  ['비교 바구니와 CSV', () => `<h3>나란히 견주기</h3><p>담기 버튼을 누르면 오른쪽 아래에 비교 바구니가 생겨요. 최대 20개까지 담아 검색량, 황금지수를 나란히 볼 수 있어요.</p><h3>파일로 남기기</h3><p>CSV 내려받기는 지금 켜 둔 필터와 정렬 그대로 저장해요.</p>`],
   ['블로그 지수 읽는 법', () => `<h3>점수보다 글 목록부터</h3><p>점수보다 먼저 보이지 않는 글이 어떤 글인지 살펴보세요. 한두 개만 빠졌다면 제목을 다듬고, 최근 글이 모두 빠졌다면 블로그 설정부터 확인하세요.</p><h3>점수가 매겨지는 방식</h3><table class="gt"><thead><tr><th>살펴보는 것</th><th>배점</th></tr></thead><tbody><tr><td>검색에 보이는 글의 비율</td><td>70점</td></tr><tr><td>보이는 글의 순위</td><td>20점</td></tr><tr><td>최근 4주 동안 올린 글</td><td>10점</td></tr></tbody></table>`],
   ['내 데이터로 바꾸기', () => `<p>사이트 파일이 있는 폴더에 <code>keywords.json</code> 파일을 넣으면 예시 대신 그 숫자를 읽어요. 파일을 지우면 다시 예시로 돌아가요.</p><pre>${esc(`{
   "updatedAt": "2026-12-30",
@@ -333,13 +332,13 @@ function setBasket(b) {
 function paintBasket() {
   const d = $('#dlg');
   d.innerHTML = `<div class="bhead"><div><h2 class="h2" id="dlgt">비교 바구니</h2><p class="sub">${basket.length}개 담김 · 이 브라우저에만 저장돼요. ${esc(dataLabel())}</p></div><div class="tools">${basket.length ? '<button type="button" class="btn" data-act="bcsv">CSV 내려받기</button><button type="button" class="btn" data-act="clear">모두 비우기</button>' : ''}<button type="button" class="btn main" data-act="close">닫기</button></div></div>
-  ${basket.length ? `<table class="kt"><thead><tr><th scope="col">키워드</th><th scope="col">월간 검색량</th><th scope="col">블로그 문서 수</th><th scope="col">황금지수</th><th scope="col"><span class="sr">바로 하기</span></th></tr></thead><tbody>${basket.map((n) => { const k = find(n) || entry(n); return `<tr><td><a href="${esc(kwUrl(n))}">${esc(n)}</a></td><td data-l="월간 검색량">${fmt(k.vol)}</td><td data-l="블로그 문서 수">${fmt(k.docs)}</td><td data-l="황금지수">${k.score ?? ''}${pill(k)}</td><td><button type="button" class="btn" data-act="out" data-k="${esc(n)}" aria-label="${esc(n)} 빼기">빼기</button> ${dealBtn(n)}</td></tr>`; }).join('')}</tbody></table>` : '<p class="empty">바구니가 비어 있어요. 키워드 옆의 담기 버튼을 눌러 보세요.</p>'}`;
+  ${basket.length ? `<table class="kt"><thead><tr><th scope="col">키워드</th><th scope="col">월간 검색량</th><th scope="col">황금지수</th><th scope="col"><span class="sr">바로 하기</span></th></tr></thead><tbody>${basket.map((n) => { const k = find(n) || entry(n); return `<tr><td><a href="${esc(kwUrl(n))}">${esc(n)}</a></td><td data-l="월간 검색량">${fmt(k.vol)}</td><td data-l="황금지수">${k.score ?? ''}${pill(k)}</td><td><button type="button" class="btn" data-act="out" data-k="${esc(n)}" aria-label="${esc(n)} 빼기">빼기</button> ${dealBtn(n)}</td></tr>`; }).join('')}</tbody></table>` : '<p class="empty">바구니가 비어 있어요. 키워드 옆의 담기 버튼을 눌러 보세요.</p>'}`;
 }
 let toastT;
 function toast(m) { const t = $('#toast'), d = $('#dlg'); (d.open ? d : document.body).append(t); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
 function csv(name, list) {
   const cell = (v) => { let s = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const data = [['키워드', '분야', 'PC 검색량', '모바일 검색량', '월간 검색량', '블로그 문서 수', '경쟁 강도', '황금지수', '단계', 'B2B', '데이터', '관련 핫딜'], ...list.map((k) => [k.keyword, k.category, k.pc, k.mobile, k.vol, k.docs, k.comp == null ? '' : +k.comp.toFixed(3), k.score, grade(k)[1], k.b2b ? '예' : '아니요', dataLabel(), dealUrl(k.keyword)])];
+  const data = [['키워드', '분야', 'PC 검색량', '모바일 검색량', '월간 검색량', '경쟁 정도', '황금지수', '단계', 'B2B', '데이터', '관련 핫딜'], ...list.map((k) => [k.keyword, k.category, k.pc, k.mobile, k.vol, k.clab ?? (k.comp == null ? '' : +k.comp.toFixed(3)), k.score, grade(k)[1], k.b2b ? '예' : '아니요', dataLabel(), dealUrl(k.keyword)])];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + data.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   a.download = name.replace(/[\\/:*?"<>|]/g, '_') + '.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('CSV 파일을 내려받았어요');
 }
