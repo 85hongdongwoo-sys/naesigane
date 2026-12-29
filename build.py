@@ -2407,6 +2407,10 @@ def main():
     _kw = os.path.join(ROOT, 'data', 'keywords', 'keywords.json')
     if os.path.exists(_kw):
         shutil.copy(_kw, os.path.join(OUT, '키워드', 'keywords.json'))
+    try:   # 다크 모드 핫딜 메인 시안 (검색 제외, 메뉴 연결 없음)
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import preview_dark; preview_dark.make(ROOT, OUT, CFG)
+    except Exception as _e:
+        print('preview_dark 실패:', _e)
     _kp = os.path.join(OUT, '키워드', 'index.html')
     if os.path.exists(_kp):   # 키워드 도구도 내시간에 머리글·메뉴를 그대로 (다른 창으로 넘어간 느낌 없게)
         _h = page('키워드', '', '/키워드/', '')
