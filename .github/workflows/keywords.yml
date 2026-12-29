@@ -1,0 +1,23 @@
+name: 키워드 검색량 받기 (네이버 검색광고, 매일 새벽 4시)
+on:
+  schedule:
+    - cron: '7 19 * * *'   # 한국 시간 04:07
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 검색량 받기
+        env:
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+        run: python3 tools/kw_fetch.py
+      - name: 저장
+        run: |
+          git config user.name "naesigane-bot"; git config user.email "bot@naesigane.co.kr"
+          git add data/keywords/keywords.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "키워드 검색량 갱신"; git pull --rebase -q; git push; }
