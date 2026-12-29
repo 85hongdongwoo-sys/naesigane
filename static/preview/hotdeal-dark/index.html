@@ -244,7 +244,7 @@ function head(){const lows=D.items.filter(isLow).length,drops=D.items.filter(x=>
  document.getElementById('units').innerHTML=D.units.slice(0,8).map((u,i)=>`<a href="${esc(u.l)}" target="_blank" rel="sponsored noopener"><i>${i+1}</i><img loading="lazy" src="${esc(u.i)}" alt=""><div><strong>${esc(u.k)} · ${esc(u.n)}</strong><span>${esc(u.pl)} <b>${won(u.up)}</b> · ${won(u.p)}</span></div></a>`).join('');
  document.getElementById('toss').innerHTML=D.toss.slice(0,6).map((t,i)=>`<a href="${esc(t.l)}" target="_blank" rel="sponsored noopener"><i>${i+1}</i><img loading="lazy" src="${esc(t.i)}" alt=""><div><strong>${esc(t.n)}</strong><span>조회 ${esc(t.v)} · 선착순</span></div></a>`).join('');
 }
-function chart(h){if(!h||h.length<2)return'<p style="color:var(--mute);font-size:13px">가격 기록이 아직 2일 미만이에요.</p>';const W=500,H=150,v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,X=i=>20+i/(v.length-1)*(W-40),Y=y=>H-24-(y-mn)/r*(H-50);
+function chart(h){if(!h||h.length<2)return'<p style="color:var(--mute);font-size:13px">날짜별 가격 기록을 쌓는 중이에요. 며칠 뒤부터 그래프로 보여요.</p>';const W=500,H=150,v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,X=i=>20+i/(v.length-1)*(W-40),Y=y=>H-24-(y-mn)/r*(H-50);
  const pts=v.map((y,i)=>`${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');const li=v.lastIndexOf(mn);
  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="가격 기록 그래프"><line x1="20" x2="${W-20}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="#2f3767" stroke-dasharray="3 4"/><polyline points="${pts}" fill="none" stroke="#8a93ff" stroke-width="2"/>${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${i===v.length-1?4:2}" fill="${i===v.length-1?'#ff8fa3':'#8a93ff'}"/>`).join('')}<text x="20" y="${H-6}" fill="#8189b6" font-size="11">${h[0][0].slice(5)}</text><text x="${W-20}" y="${H-6}" fill="#8189b6" font-size="11" text-anchor="end">${h[h.length-1][0].slice(5)}</text><text x="${X(li)}" y="${Y(mn)-8}" fill="#5fd4c4" font-size="11" text-anchor="middle">최저 ${won(mn)}</text></svg>`}
 function openD(id){const x=D.items.find(i=>i.id===id);if(!x)return;const v=(x.h||[]).map(a=>a[1]),mx=v.length?Math.max(...v):x.p,mn=v.length?Math.min(...v):x.p;
@@ -256,7 +256,7 @@ function openD(id){const x=D.items.find(i=>i.id===id);if(!x)return;const v=(x.h|
  <div class="big"><img src="${esc(x.i)}" alt="${esc(x.n)}"></div><h2>${esc(x.n)}</h2>
  <div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s><em>-${x.d}%</em>`:''}</div>
  <div class="buy"><a href="${esc(x.l)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a><a class="s" href="#" onclick="return false">🔔 알림</a><a class="s" href="https://open.kakao.com/o/grwpTR0i" target="_blank" rel="noopener">공유</a></div>
- <div class="facts"><div><span>지금 가격</span><b>${won(x.p)}</b></div><div><span>기록 중 최고</span><b>${won(mx)}</b></div><div><span>기록 중 최저</span><b>${won(mn)}</b></div></div>
+ <div class="facts"><div><span>지금 가격</span><b>${won(x.p)}</b></div><div><span>평소 가격</span><b>${x.u?won(x.u):'-'}</b></div><div><span>기록 중 최저</span><b>${won(x.lo??mn)}</b></div></div>
  <div class="chart"><h4>가격 기록<small>최근 ${v.length}일</small></h4>${chart(x.h)}</div>
  <div class="say">${say.map(s=>`<p>${s}</p>`).join('')}</div>
  ${rel.length?`<h4 style="font-weight:500;margin-top:20px">같은 분야 다른 특가</h4><div class="rel">${rel.map(card).join('')}</div>`:''}
