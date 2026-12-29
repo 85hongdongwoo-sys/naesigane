@@ -6,8 +6,11 @@
 import base64, hashlib, hmac, json, os, sys, time, urllib.parse, urllib.request, datetime, re
 
 CID = '3903952'   # 광고 계정 번호(비밀값 아님)
-KEY = os.environ.get('NAVER_AD_API_KEY', '').strip()
-SEC = os.environ.get('NAVER_AD_SECRET', '').strip()
+def _clean(v):   # 붙여 넣을 때 딸려 온 이름표·공백·줄바꿈을 떼고 키 글자만 남김
+    toks = re.findall(r'[A-Za-z0-9+/=_-]{16,}', v or '')
+    return max(toks, key=len) if toks else ''
+KEY = _clean(os.environ.get('NAVER_AD_API_KEY', ''))
+SEC = _clean(os.environ.get('NAVER_AD_SECRET', ''))
 BASE = 'https://api.searchad.naver.com'
 B2B = re.compile(r'도매|OEM|제조|납품|업체|공장|대량구매|사업자|ODM|주문제작|인쇄')
 
@@ -30,6 +33,7 @@ def num(v):
 
 
 def main():
+    print('키 길이 확인:', len(KEY), len(SEC))
     if not (CID and KEY and SEC):
         print('네이버 검색광고 키가 없어 건너뜀'); return 0
     cat = json.load(open('data/deals/catalog.json', encoding='utf-8'))['items']
