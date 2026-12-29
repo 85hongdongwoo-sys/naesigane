@@ -378,7 +378,7 @@ function render(keep) {
   for (const a of document.querySelectorAll('.kwh nav a')) a.dataset.go === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   draw();
   if (keep) return;
-  if (q && !p[0]) { const f = $('#app form') || $('#result'); if (f && f.getBoundingClientRect().top < 0 || (f && f.getBoundingClientRect().top > innerHeight * 0.5)) scrollTo({ top: scrollY + f.getBoundingClientRect().top - 72 }); return; } // 검색해도 화면을 넘기지 않고 검색창 바로 아래에 결과
+  if (q && !p[0]) { const f = $('#app form') || $('#result'); if (f && f.getBoundingClientRect().top < (document.querySelector('header.top')?.offsetHeight || 0) || (f && f.getBoundingClientRect().top > innerHeight * 0.5)) scrollTo({ top: scrollY + f.getBoundingClientRect().top - ((document.querySelector('header.top')?.offsetHeight || 0) + 16) }); return; } // 검색해도 화면을 넘기지 않고 검색창 바로 아래에 결과
   const to = p[0] === 'guide' && p[1] ? $('#g' + parseInt(p[1], 10)) : null;
   if (to) to.scrollIntoView(); else scrollTo(0, 0);
 }
