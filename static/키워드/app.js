@@ -231,7 +231,7 @@ const feat = (i, t, p) => `<article class="feat"><span><svg width="20" height="2
 const homeRest = () => {
   const byCat = [...cats()];
   return `<section id="pop">${popular()}</section>
-  <section class="line"><div class="wrap"><h2 class="h2">자주 찾는 생필품</h2><p class="sub">누르면 키워드별 상세 페이지로 이동해요.</p>${chips(DB.main.slice(0, 40))}</div></section>
+  <section class="line"><div class="wrap"><h2 class="h2">자주 찾는 생필품</h2><p class="sub">누르면 이 화면에서 바로 분석해요.</p>${chips(DB.main.slice(0, 40))}</div></section>
   <section class="line"><div class="wrap"><h2 class="h2">분야별로 찾기</h2><p class="sub">분야마다 황금지수가 높은 키워드를 먼저 골랐어요.</p><ul class="chips">${byCat.flatMap(([, l]) => [...l].sort((a, b) => (b.score ?? -1) - (a.score ?? -1)).slice(0, 4)).map((k) => chip(k.keyword)).join('')}<li><a class="chip" href="${url('/category')}">분야 전체 보기 →</a></li></ul></div></section>
   <section><div class="wrap"><h2 class="h2 center">찾고, 고르고, 핫딜까지 이어서</h2><div class="feats">
   ${feat('tag', '추천 태그', '연관어로 만든 태그를 네 가지 모양으로 한 번에 복사해요.')}${feat('star', '황금 키워드만 보기', '찾는 사람은 많고 글은 적은 키워드만 남겨서 볼 수 있어요.')}${feat('down', 'CSV 내려받기', '화면에 보이는 목록을 그대로 저장해 엑셀에서 열어요.')}${feat('bag', '비교 바구니', '관심 키워드를 담아 나란히 비교해요. 이 브라우저에만 저장돼요.')}</div></div></section>
