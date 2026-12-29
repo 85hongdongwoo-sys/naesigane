@@ -10,7 +10,7 @@ const enc = encodeURIComponent;
 const norm = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, '').toLowerCase();
 const fmt = (n) => (n == null ? '-' : Math.round(n).toLocaleString('ko-KR'));
 const url = (p) => ROOT + '#' + p;
-const kwUrl = (k) => url('/keyword/' + enc(k));
+const kwUrl = (k) => url('/?q=' + enc(k)); // 같은 화면에서 결과만 바꿈
 const dealUrl = (k) => DEAL + '?q=' + enc(k);
 const naver = (k) => 'https://search.naver.com/search.naver?ssc=tab.blog.all&query=' + enc(k);
 const ext = 'target="_blank" rel="noopener"';
@@ -148,7 +148,7 @@ function hero(k, H = 'h1') {
   ${stat('경쟁 정도', k.clab ?? (k.comp == null ? '-' : k.comp.toFixed(k.comp < 10 ? 2 : 1)), '네이버 광고 경쟁 기준')}
   ${stat('가장 많이 찾는 달', peak ? mon(peak.month) : '-', '최근 흐름 기준')}
   ${stat('연관 키워드', relOf(k).length + '개', esc(k.category))}
-  </div><div class="acts">${dealBtn(k.keyword, 'btn main', '관련 핫딜 보기 ↗')}${cartBtn(k.keyword, 1)}${H === 'h2' ? `<a class="btn" href="${esc(kwUrl(k.keyword))}">상세 페이지</a>` : ''}</div></div></div>`;
+  </div><div class="acts">${dealBtn(k.keyword, 'btn main', '관련 핫딜 보기 ↗')}${cartBtn(k.keyword, 1)}</div></div></div>`;
 }
 
 function trendBox(k) {
@@ -378,7 +378,8 @@ function render(keep) {
   for (const a of document.querySelectorAll('header nav a')) a.dataset.go === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   draw();
   if (keep) return;
-  const to = p[0] === 'guide' && p[1] ? $('#g' + parseInt(p[1], 10)) : q ? $('#result') : null;
+  if (q && !p[0]) { const f = $('#app form') || $('#result'); if (f && f.getBoundingClientRect().top < 0 || (f && f.getBoundingClientRect().top > innerHeight * 0.5)) scrollTo({ top: scrollY + f.getBoundingClientRect().top - 72 }); return; } // 검색해도 화면을 넘기지 않고 검색창 바로 아래에 결과
+  const to = p[0] === 'guide' && p[1] ? $('#g' + parseInt(p[1], 10)) : null;
   if (to) to.scrollIntoView(); else scrollTo(0, 0);
 }
 function go(p) { const h = url(p); if (ROOT || location.hash !== '#' + p) location.href = h; else render(); }
