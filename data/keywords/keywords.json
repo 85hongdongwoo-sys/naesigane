@@ -1,0 +1,6923 @@
+{
+ "updatedAt": "2026-12-29",
+ "source": "네이버 검색광고 키워드 도구(최근 30일)",
+ "keywords": [
+  {
+   "keyword": "생수",
+   "category": "먹거리",
+   "pc": 14200,
+   "mobile": 43400,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "계산기",
+     "pc": 399900,
+     "mobile": 720200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뽀로로",
+     "pc": 13700,
+     "mobile": 62800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "목도리",
+     "pc": 10100,
+     "mobile": 53000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼다수",
+     "pc": 7980,
+     "mobile": 36300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "디퓨저",
+     "pc": 11600,
+     "mobile": 32000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼다수2L",
+     "pc": 3730,
+     "mobile": 27100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벽시계",
+     "pc": 6650,
+     "mobile": 23700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아몬드브리즈",
+     "pc": 4140,
+     "mobile": 22400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숙취해소제",
+     "pc": 3200,
+     "mobile": 21900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아날로그시계",
+     "pc": 3510,
+     "mobile": 18500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생수2L",
+     "pc": 3560,
+     "mobile": 17400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "나랑드사이다",
+     "pc": 3120,
+     "mobile": 14800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보리차",
+     "pc": 3050,
+     "mobile": 13200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼다수500ML",
+     "pc": 2280,
+     "mobile": 12100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "단백질바",
+     "pc": 3500,
+     "mobile": 10700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콜드브루",
+     "pc": 1620,
+     "mobile": 10800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생수500",
+     "pc": 2200,
+     "mobile": 9660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "핫식스",
+     "pc": 1520,
+     "mobile": 9460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바리스타룰스",
+     "pc": 1260,
+     "mobile": 9610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛밤",
+     "pc": 2030,
+     "mobile": 8840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에너지바",
+     "pc": 1880,
+     "mobile": 8690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "물병",
+     "pc": 1500,
+     "mobile": 9010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "음료수",
+     "pc": 1750,
+     "mobile": 6340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "둥굴레차",
+     "pc": 2210,
+     "mobile": 5250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전해질",
+     "pc": 1280,
+     "mobile": 5860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미에로화이바",
+     "pc": 1500,
+     "mobile": 5260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이온음료",
+     "pc": 1540,
+     "mobile": 5180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차단봉",
+     "pc": 2330,
+     "mobile": 4150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "루이보스",
+     "pc": 1090,
+     "mobile": 5300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물500ML",
+     "pc": 990,
+     "mobile": 5100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쿨토시",
+     "pc": 3270,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "델몬트오렌지주스",
+     "pc": 410,
+     "mobile": 5580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스프라이트",
+     "pc": 930,
+     "mobile": 4910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥콜",
+     "pc": 930,
+     "mobile": 4650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주삼다수",
+     "pc": 1110,
+     "mobile": 4460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "헛개차",
+     "pc": 1140,
+     "mobile": 4320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "WATER",
+     "pc": 830,
+     "mobile": 4360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물2L",
+     "pc": 480,
+     "mobile": 4600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생수500ML",
+     "pc": 1280,
+     "mobile": 3780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전해질음료",
+     "pc": 570,
+     "mobile": 4300,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "탄산수",
+   "category": "먹거리",
+   "pc": 5550,
+   "mobile": 27400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "빅토리아탄산수",
+     "pc": 1720,
+     "mobile": 13700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "음료수",
+     "pc": 1750,
+     "mobile": 6340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에너지드링크",
+     "pc": 1260,
+     "mobile": 6260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이온음료",
+     "pc": 1540,
+     "mobile": 5180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갈아만든배",
+     "pc": 720,
+     "mobile": 4410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "웰컴드링크",
+     "pc": 710,
+     "mobile": 4290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자몽허니블랙티",
+     "pc": 720,
+     "mobile": 4270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전해질음료",
+     "pc": 570,
+     "mobile": 4300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "코카콜라500ML",
+     "pc": 560,
+     "mobile": 3470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탄산음료",
+     "pc": 710,
+     "mobile": 2970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청량음료",
+     "pc": 390,
+     "mobile": 3040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "먹는콜라겐",
+     "pc": 1210,
+     "mobile": 1990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "피지워터",
+     "pc": 710,
+     "mobile": 2460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제로음료",
+     "pc": 660,
+     "mobile": 2380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "코카콜라제로제로",
+     "pc": 450,
+     "mobile": 2460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "레쓰비캔커피",
+     "pc": 430,
+     "mobile": 2300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에너지음료",
+     "pc": 430,
+     "mobile": 1970,
+     "comp": "중간"
+    },
+    {
+     "keyword": "포카리스웨트500",
+     "pc": 320,
+     "mobile": 1940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포카리",
+     "pc": 430,
+     "mobile": 1750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "데미소다",
+     "pc": 330,
+     "mobile": 1740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탄산수효능",
+     "pc": 160,
+     "mobile": 1870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자허블",
+     "pc": 320,
+     "mobile": 1710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스파클링",
+     "pc": 370,
+     "mobile": 1650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "허니자몽블랙티",
+     "pc": 270,
+     "mobile": 1750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "썬키스트",
+     "pc": 300,
+     "mobile": 1660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탄산",
+     "pc": 250,
+     "mobile": 1600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캔음료",
+     "pc": 570,
+     "mobile": 1260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스프라이트제로",
+     "pc": 280,
+     "mobile": 1350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트음료",
+     "pc": 220,
+     "mobile": 1170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "논알콜샴페인",
+     "pc": 230,
+     "mobile": 1090,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크랜베리주스",
+     "pc": 180,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥콜제로",
+     "pc": 240,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카페인음료",
+     "pc": 150,
+     "mobile": 980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자몽주스",
+     "pc": 130,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "음료수종류",
+     "pc": 160,
+     "mobile": 940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈증해소음료",
+     "pc": 40,
+     "mobile": 1030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "병음료",
+     "pc": 540,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제로탄산음료",
+     "pc": 170,
+     "mobile": 870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탄산수추천",
+     "pc": 150,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이온더핏제로",
+     "pc": 160,
+     "mobile": 850,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "라면",
+   "category": "먹거리",
+   "pc": 9790,
+   "mobile": 36000,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "컵라면",
+     "pc": 7480,
+     "mobile": 19700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불닭볶음탕면",
+     "pc": 1480,
+     "mobile": 13500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "열라면",
+     "pc": 1530,
+     "mobile": 8580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "진라면",
+     "pc": 2530,
+     "mobile": 7300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크림진짬뽕",
+     "pc": 990,
+     "mobile": 8340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "과자종류",
+     "pc": 1060,
+     "mobile": 6870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스낵면",
+     "pc": 1200,
+     "mobile": 6240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참깨라면",
+     "pc": 1090,
+     "mobile": 5900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진라면매운맛",
+     "pc": 820,
+     "mobile": 5710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라면땅",
+     "pc": 750,
+     "mobile": 5330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "풀무원떡볶이",
+     "pc": 590,
+     "mobile": 4710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스트라이킹",
+     "pc": 1350,
+     "mobile": 3920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스키틀즈",
+     "pc": 840,
+     "mobile": 4400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜슐랭",
+     "pc": 740,
+     "mobile": 4210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오동통면",
+     "pc": 680,
+     "mobile": 4110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진라면순한맛",
+     "pc": 700,
+     "mobile": 4020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운음식추천",
+     "pc": 490,
+     "mobile": 4220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "컵라면추천",
+     "pc": 840,
+     "mobile": 3610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운음식",
+     "pc": 650,
+     "mobile": 3580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는라면",
+     "pc": 650,
+     "mobile": 3490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "중국간식",
+     "pc": 420,
+     "mobile": 3500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "해물라면",
+     "pc": 370,
+     "mobile": 3210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "트레일믹스",
+     "pc": 420,
+     "mobile": 3070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뚜기라면",
+     "pc": 630,
+     "mobile": 2850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "통조림",
+     "pc": 760,
+     "mobile": 2630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불닭볶음면레시피",
+     "pc": 380,
+     "mobile": 2990,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뭐먹지",
+     "pc": 680,
+     "mobile": 2660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편의점과자",
+     "pc": 370,
+     "mobile": 2880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜짜로니",
+     "pc": 490,
+     "mobile": 2710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "컵라면종류",
+     "pc": 630,
+     "mobile": 2500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "중국과자",
+     "pc": 380,
+     "mobile": 2670,
+     "comp": "중간"
+    },
+    {
+     "keyword": "라면순위",
+     "pc": 390,
+     "mobile": 2320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곤약면",
+     "pc": 410,
+     "mobile": 2270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신라면컵라면",
+     "pc": 430,
+     "mobile": 2180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량간식",
+     "pc": 630,
+     "mobile": 1960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오리온과자",
+     "pc": 920,
+     "mobile": 1640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소주안주추천",
+     "pc": 330,
+     "mobile": 2110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "봉지라면",
+     "pc": 560,
+     "mobile": 1830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모리나가",
+     "pc": 320,
+     "mobile": 2070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운라면",
+     "pc": 380,
+     "mobile": 1920,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "컵라면",
+   "category": "먹거리",
+   "pc": 7480,
+   "mobile": 19700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "참치김치찌개",
+     "pc": 1970,
+     "mobile": 42800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신라면",
+     "pc": 7350,
+     "mobile": 36300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭곰탕",
+     "pc": 2970,
+     "mobile": 32500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "시금치된장국",
+     "pc": 1180,
+     "mobile": 28700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜파게티",
+     "pc": 3310,
+     "mobile": 23500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "떡국",
+     "pc": 3220,
+     "mobile": 18900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼양라면",
+     "pc": 2690,
+     "mobile": 15000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "안성탕면",
+     "pc": 2390,
+     "mobile": 13100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔국수",
+     "pc": 1000,
+     "mobile": 11200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "프레첼",
+     "pc": 1480,
+     "mobile": 9440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청국장찌개",
+     "pc": 640,
+     "mobile": 9990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭개장",
+     "pc": 1370,
+     "mobile": 9190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "까르보불닭볶음면",
+     "pc": 850,
+     "mobile": 8520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불닭",
+     "pc": 1260,
+     "mobile": 7800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신라면건면",
+     "pc": 1240,
+     "mobile": 6580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기국밥",
+     "pc": 590,
+     "mobile": 6920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이제스티브",
+     "pc": 880,
+     "mobile": 5660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한남북엇국",
+     "pc": 920,
+     "mobile": 5200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "라면땅",
+     "pc": 750,
+     "mobile": 5330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "츄파츕스",
+     "pc": 730,
+     "mobile": 4850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팔도비빔면",
+     "pc": 840,
+     "mobile": 4470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스트라이킹",
+     "pc": 1350,
+     "mobile": 3920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스키틀즈",
+     "pc": 840,
+     "mobile": 4400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "까르보불닭",
+     "pc": 630,
+     "mobile": 4470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치사발면",
+     "pc": 840,
+     "mobile": 3880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진라면순한맛",
+     "pc": 700,
+     "mobile": 4020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "사천짜파게티",
+     "pc": 680,
+     "mobile": 4000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "근로자의날",
+     "pc": 1900,
+     "mobile": 2740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식품",
+     "pc": 3120,
+     "mobile": 1430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "컵라면추천",
+     "pc": 840,
+     "mobile": 3610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본사탕",
+     "pc": 570,
+     "mobile": 3850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비빔면",
+     "pc": 700,
+     "mobile": 3700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는라면",
+     "pc": 650,
+     "mobile": 3490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신라면블랙",
+     "pc": 670,
+     "mobile": 3230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "납작당면",
+     "pc": 380,
+     "mobile": 3490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "과자추천",
+     "pc": 760,
+     "mobile": 3060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "해물라면",
+     "pc": 370,
+     "mobile": 3210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "트레일믹스",
+     "pc": 420,
+     "mobile": 3070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "통조림",
+     "pc": 760,
+     "mobile": 2630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불닭볶음면레시피",
+     "pc": 380,
+     "mobile": 2990,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "즉석밥",
+   "category": "먹거리",
+   "pc": 2380,
+   "mobile": 6300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "동지",
+     "pc": 307500,
+     "mobile": 1608500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "동지팥죽",
+     "pc": 11800,
+     "mobile": 96000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반",
+     "pc": 14600,
+     "mobile": 55800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점심메뉴추천",
+     "pc": 6210,
+     "mobile": 25600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치아씨드",
+     "pc": 2730,
+     "mobile": 23300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보리밥",
+     "pc": 1300,
+     "mobile": 18800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반210G",
+     "pc": 3410,
+     "mobile": 16600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "현미",
+     "pc": 3180,
+     "mobile": 13900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "파로효능",
+     "pc": 590,
+     "mobile": 12900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "호박죽",
+     "pc": 910,
+     "mobile": 11600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "현미쌀",
+     "pc": 3680,
+     "mobile": 7720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햇반작은공기",
+     "pc": 1350,
+     "mobile": 9310,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뚜기밥",
+     "pc": 1920,
+     "mobile": 8330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곤약밥",
+     "pc": 1890,
+     "mobile": 8140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고추",
+     "pc": 930,
+     "mobile": 8940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햇반210G36개",
+     "pc": 2580,
+     "mobile": 6850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "단호박죽",
+     "pc": 590,
+     "mobile": 8610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잡곡",
+     "pc": 2150,
+     "mobile": 6160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "늙은호박죽",
+     "pc": 350,
+     "mobile": 7920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현미밥",
+     "pc": 1330,
+     "mobile": 6690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홍국쌀",
+     "pc": 550,
+     "mobile": 7340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "파로쌀",
+     "pc": 460,
+     "mobile": 6860,
+     "comp": "중간"
+    },
+    {
+     "keyword": "양조간장",
+     "pc": 660,
+     "mobile": 6310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진간장",
+     "pc": 840,
+     "mobile": 5370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "렌틸콩효능",
+     "pc": 370,
+     "mobile": 5690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "혼합잡곡",
+     "pc": 610,
+     "mobile": 4940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스키피땅콩버터",
+     "pc": 670,
+     "mobile": 4830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "팥죽끓이는법",
+     "pc": 290,
+     "mobile": 4690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반큰공기",
+     "pc": 610,
+     "mobile": 4050,
+     "comp": "중간"
+    },
+    {
+     "keyword": "춘권피",
+     "pc": 370,
+     "mobile": 4280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "채소",
+     "pc": 890,
+     "mobile": 3640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "흑미",
+     "pc": 630,
+     "mobile": 3870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛소금",
+     "pc": 700,
+     "mobile": 3770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "좁쌀",
+     "pc": 680,
+     "mobile": 3730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "녹두죽",
+     "pc": 230,
+     "mobile": 4080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잡곡밥",
+     "pc": 760,
+     "mobile": 3320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타락죽",
+     "pc": 360,
+     "mobile": 3680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치아시드",
+     "pc": 530,
+     "mobile": 3500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뚜기햇반",
+     "pc": 630,
+     "mobile": 3210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미소된장",
+     "pc": 470,
+     "mobile": 3360,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "참치캔",
+   "category": "먹거리",
+   "pc": 3120,
+   "mobile": 18000,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "고추참치",
+     "pc": 1140,
+     "mobile": 6350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "야채참치",
+     "pc": 210,
+     "mobile": 1040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치통조림",
+     "pc": 220,
+     "mobile": 1030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캔참치",
+     "pc": 190,
+     "mobile": 950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "퍼시피카튜나",
+     "pc": 60,
+     "mobile": 520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고급참치캔",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "통조림햄",
+   "category": "먹거리",
+   "pc": 70,
+   "mobile": 320,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "스팸",
+     "pc": 5090,
+     "mobile": 25100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸200G",
+     "pc": 1550,
+     "mobile": 7350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸선물세트",
+     "pc": 630,
+     "mobile": 1360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "목우촌햄",
+     "pc": 260,
+     "mobile": 1710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸8호",
+     "pc": 450,
+     "mobile": 1200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸12호",
+     "pc": 210,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살스팸",
+     "pc": 130,
+     "mobile": 680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스팸세트",
+     "pc": 280,
+     "mobile": 530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살햄",
+     "pc": 110,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸6호",
+     "pc": 180,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸3호",
+     "pc": 100,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸1호",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스팸선물세트8호",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캔햄",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄선물세트",
+     "pc": 30,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄세트",
+     "pc": 20,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하림선물세트",
+     "pc": 20,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스팸1호선물세트",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팸6호선물세트",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "우유",
+   "category": "먹거리",
+   "pc": 4350,
+   "mobile": 17200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "그릭요거트",
+     "pc": 9570,
+     "mobile": 55500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "식자재마트",
+     "pc": 2910,
+     "mobile": 39100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸균우유",
+     "pc": 6060,
+     "mobile": 24200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "분유",
+     "pc": 3080,
+     "mobile": 12900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유당불내증",
+     "pc": 2200,
+     "mobile": 13600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "요구르트",
+     "pc": 4430,
+     "mobile": 7170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "성이시돌목장",
+     "pc": 1190,
+     "mobile": 9030,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주성이시돌목장",
+     "pc": 830,
+     "mobile": 7170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "락토프리우유",
+     "pc": 1000,
+     "mobile": 6970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탈지분유",
+     "pc": 1420,
+     "mobile": 6140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마스카포네치즈",
+     "pc": 800,
+     "mobile": 4540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전지분유",
+     "pc": 990,
+     "mobile": 4230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에쉬레버터",
+     "pc": 520,
+     "mobile": 4590,
+     "comp": "중간"
+    },
+    {
+     "keyword": "브라타치즈",
+     "pc": 340,
+     "mobile": 3910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농우유",
+     "pc": 450,
+     "mobile": 3780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸균우유1000ML",
+     "pc": 650,
+     "mobile": 3300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건국우유",
+     "pc": 560,
+     "mobile": 3270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "저지방우유",
+     "pc": 400,
+     "mobile": 2300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돌아기우유",
+     "pc": 170,
+     "mobile": 2480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "페타치즈",
+     "pc": 320,
+     "mobile": 2240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "멸균우유유통기한",
+     "pc": 370,
+     "mobile": 2150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비락우유",
+     "pc": 360,
+     "mobile": 2110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신생아분유추천",
+     "pc": 320,
+     "mobile": 2130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "노발락",
+     "pc": 290,
+     "mobile": 1870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우유배달",
+     "pc": 280,
+     "mobile": 1810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "설사분유",
+     "pc": 150,
+     "mobile": 1480,
+     "comp": "중간"
+    },
+    {
+     "keyword": "범산목장우유",
+     "pc": 100,
+     "mobile": 1520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는우유GT",
+     "pc": 210,
+     "mobile": 1390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아기우유",
+     "pc": 120,
+     "mobile": 1440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캉탕버터",
+     "pc": 320,
+     "mobile": 1080,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "남양우유",
+     "pc": 250,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "성이시돌",
+     "pc": 140,
+     "mobile": 1140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "요즘요거트",
+     "pc": 230,
+     "mobile": 960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "서울우유배달",
+     "pc": 130,
+     "mobile": 1010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아인슈타인우유",
+     "pc": 140,
+     "mobile": 1000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우유정기배송",
+     "pc": 110,
+     "mobile": 940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소화잘되는분유",
+     "pc": 150,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "파스퇴르유기농우유",
+     "pc": 80,
+     "mobile": 920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건국두유",
+     "pc": 160,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비락올바른우유",
+     "pc": 120,
+     "mobile": 840,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "두유",
+   "category": "먹거리",
+   "pc": 7550,
+   "mobile": 41800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "두유제조기",
+     "pc": 4860,
+     "mobile": 34900,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "당뇨에좋은음식",
+     "pc": 3020,
+     "mobile": 35200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곡물도감",
+     "pc": 3880,
+     "mobile": 28100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "서리태",
+     "pc": 3990,
+     "mobile": 26500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태가격",
+     "pc": 1040,
+     "mobile": 27400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차",
+     "pc": 4220,
+     "mobile": 21800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "단백질음료",
+     "pc": 4260,
+     "mobile": 15400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "검은콩두유",
+     "pc": 2840,
+     "mobile": 14300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "공복혈당",
+     "pc": 2670,
+     "mobile": 13800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아침식사",
+     "pc": 650,
+     "mobile": 14100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "검은콩차",
+     "pc": 1130,
+     "mobile": 13300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태콩물두유",
+     "pc": 1190,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비빔국수",
+     "pc": 1000,
+     "mobile": 11200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼육두유",
+     "pc": 1630,
+     "mobile": 9940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쌀과자",
+     "pc": 2700,
+     "mobile": 7810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무가당두유",
+     "pc": 1660,
+     "mobile": 8810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여주효능",
+     "pc": 730,
+     "mobile": 9430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미숫가루",
+     "pc": 1480,
+     "mobile": 8010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "퀴노아",
+     "pc": 1000,
+     "mobile": 8150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여주환",
+     "pc": 1470,
+     "mobile": 6730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태효능",
+     "pc": 650,
+     "mobile": 7530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지방간에좋은음식",
+     "pc": 570,
+     "mobile": 7550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "검은콩",
+     "pc": 940,
+     "mobile": 6020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태가루",
+     "pc": 780,
+     "mobile": 6160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태콩",
+     "pc": 700,
+     "mobile": 5780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "연세두유",
+     "pc": 950,
+     "mobile": 4820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "검은콩효능",
+     "pc": 420,
+     "mobile": 5300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오트밀크",
+     "pc": 910,
+     "mobile": 4730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "당뇨관리",
+     "pc": 840,
+     "mobile": 4590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "메주콩",
+     "pc": 520,
+     "mobile": 4560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "선식",
+     "pc": 950,
+     "mobile": 4090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여주즙",
+     "pc": 2260,
+     "mobile": 2740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대두",
+     "pc": 890,
+     "mobile": 3960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고단백두유",
+     "pc": 710,
+     "mobile": 3920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태두유",
+     "pc": 740,
+     "mobile": 3880,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아몬드우유",
+     "pc": 550,
+     "mobile": 3860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "암환자영양식",
+     "pc": 410,
+     "mobile": 3860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아침간편식",
+     "pc": 600,
+     "mobile": 3560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "프로틴음료",
+     "pc": 920,
+     "mobile": 3200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보식",
+     "pc": 730,
+     "mobile": 3370,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "계란",
+   "category": "먹거리",
+   "pc": 5270,
+   "mobile": 27300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "닭갈비",
+     "pc": 6920,
+     "mobile": 98300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쌀10KG",
+     "pc": 8630,
+     "mobile": 49000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쌀20KG",
+     "pc": 8010,
+     "mobile": 43000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "계란찜",
+     "pc": 2100,
+     "mobile": 43700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부탄가스",
+     "pc": 6430,
+     "mobile": 27900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "구운계란",
+     "pc": 6340,
+     "mobile": 26600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸균우유",
+     "pc": 6060,
+     "mobile": 24200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바스크치즈케이크",
+     "pc": 2850,
+     "mobile": 23800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모짜렐라치즈",
+     "pc": 3260,
+     "mobile": 21900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "표고버섯",
+     "pc": 2730,
+     "mobile": 21300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피원두",
+     "pc": 7350,
+     "mobile": 16600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생강",
+     "pc": 2850,
+     "mobile": 19600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동블루베리",
+     "pc": 3000,
+     "mobile": 18700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생수2L",
+     "pc": 3560,
+     "mobile": 17400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치킨스톡",
+     "pc": 2270,
+     "mobile": 18000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "핸드타올",
+     "pc": 5100,
+     "mobile": 12800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "난각번호1번",
+     "pc": 1480,
+     "mobile": 15700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콤부차",
+     "pc": 3880,
+     "mobile": 12700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "도넛",
+     "pc": 1620,
+     "mobile": 14500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "옥수수",
+     "pc": 3460,
+     "mobile": 12400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "앵커버터",
+     "pc": 3370,
+     "mobile": 12400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "복숭아",
+     "pc": 1710,
+     "mobile": 12400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동새우",
+     "pc": 2680,
+     "mobile": 9790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아이엠에그",
+     "pc": 1640,
+     "mobile": 10500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생수500",
+     "pc": 2200,
+     "mobile": 9660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "요구르트",
+     "pc": 4430,
+     "mobile": 7170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부활절",
+     "pc": 1580,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식용유",
+     "pc": 1890,
+     "mobile": 9460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "농수산물시장",
+     "pc": 640,
+     "mobile": 10500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "먹태",
+     "pc": 1410,
+     "mobile": 9570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "프레첼",
+     "pc": 1480,
+     "mobile": 9440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빙수",
+     "pc": 380,
+     "mobile": 9880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "알배추",
+     "pc": 1320,
+     "mobile": 8770,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사세버팔로윙",
+     "pc": 1510,
+     "mobile": 8570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고추",
+     "pc": 930,
+     "mobile": 8940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유정란",
+     "pc": 1150,
+     "mobile": 8640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치즈종류",
+     "pc": 950,
+     "mobile": 8090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "드립백커피",
+     "pc": 1940,
+     "mobile": 6970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "강황",
+     "pc": 1140,
+     "mobile": 7740,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "쌀",
+   "category": "먹거리",
+   "pc": 5770,
+   "mobile": 27500,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "쌀10KG",
+     "pc": 8630,
+     "mobile": 49000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쌀20KG",
+     "pc": 8010,
+     "mobile": 43000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "땅콩버터",
+     "pc": 6080,
+     "mobile": 44100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부탄가스",
+     "pc": 6430,
+     "mobile": 27900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란",
+     "pc": 5270,
+     "mobile": 27300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수향미10KG",
+     "pc": 3000,
+     "mobile": 28000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "서리태",
+     "pc": 3990,
+     "mobile": 26500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸균우유",
+     "pc": 6060,
+     "mobile": 24200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "팥효능",
+     "pc": 1160,
+     "mobile": 28700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서리태가격",
+     "pc": 1040,
+     "mobile": 27400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바스크치즈케이크",
+     "pc": 2850,
+     "mobile": 23800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "표고버섯",
+     "pc": 2730,
+     "mobile": 21300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피원두",
+     "pc": 7350,
+     "mobile": 16600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생강",
+     "pc": 2850,
+     "mobile": 19600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생수2L",
+     "pc": 3560,
+     "mobile": 17400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "찹쌀",
+     "pc": 2870,
+     "mobile": 17600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보리밥",
+     "pc": 1300,
+     "mobile": 18800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "귀리",
+     "pc": 3290,
+     "mobile": 15200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현미",
+     "pc": 3180,
+     "mobile": 13900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콤부차",
+     "pc": 3880,
+     "mobile": 12700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "도넛",
+     "pc": 1620,
+     "mobile": 14500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카무트",
+     "pc": 2680,
+     "mobile": 11800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "복숭아",
+     "pc": 1710,
+     "mobile": 12400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "깻잎",
+     "pc": 1540,
+     "mobile": 12200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "렌틸콩",
+     "pc": 1650,
+     "mobile": 11400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "귀리효능",
+     "pc": 810,
+     "mobile": 12200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동새우",
+     "pc": 2680,
+     "mobile": 9790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "백진주쌀",
+     "pc": 1880,
+     "mobile": 10400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생수500",
+     "pc": 2200,
+     "mobile": 9660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "요구르트",
+     "pc": 4430,
+     "mobile": 7170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현미쌀",
+     "pc": 3680,
+     "mobile": 7720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식용유",
+     "pc": 1890,
+     "mobile": 9460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "먹태",
+     "pc": 1410,
+     "mobile": 9570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "프레첼",
+     "pc": 1480,
+     "mobile": 9440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "호박씨",
+     "pc": 1460,
+     "mobile": 9330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "들깨",
+     "pc": 1130,
+     "mobile": 9470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햅쌀",
+     "pc": 3270,
+     "mobile": 7090,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빙수",
+     "pc": 380,
+     "mobile": 9880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "알배추",
+     "pc": 1320,
+     "mobile": 8770,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "삼겹살",
+   "category": "먹거리",
+   "pc": 12600,
+   "mobile": 117900,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "주변맛집",
+     "pc": 6380,
+     "mobile": 200600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈까스",
+     "pc": 10600,
+     "mobile": 109100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발",
+     "pc": 6900,
+     "mobile": 84100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "저녁메뉴추천",
+     "pc": 14800,
+     "mobile": 70800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비",
+     "pc": 5210,
+     "mobile": 78200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기",
+     "pc": 8550,
+     "mobile": 63300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장",
+     "pc": 7790,
+     "mobile": 61600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우",
+     "pc": 8750,
+     "mobile": 45900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "송도맛집",
+     "pc": 7380,
+     "mobile": 46600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "공주맛집",
+     "pc": 5400,
+     "mobile": 44400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보쌈",
+     "pc": 3890,
+     "mobile": 44800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비찜",
+     "pc": 3050,
+     "mobile": 37300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜",
+     "pc": 3150,
+     "mobile": 36700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갈비",
+     "pc": 2980,
+     "mobile": 35600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼겹살맛집",
+     "pc": 1600,
+     "mobile": 35800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제육볶음",
+     "pc": 3360,
+     "mobile": 32700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돈가스",
+     "pc": 2410,
+     "mobile": 28400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "환갑",
+     "pc": 5130,
+     "mobile": 24800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한식",
+     "pc": 2600,
+     "mobile": 27300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "공주가볼만한곳",
+     "pc": 3210,
+     "mobile": 26600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육",
+     "pc": 3030,
+     "mobile": 26000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기맛집",
+     "pc": 1450,
+     "mobile": 26300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지",
+     "pc": 3280,
+     "mobile": 22200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스테이크",
+     "pc": 2120,
+     "mobile": 23000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오송맛집",
+     "pc": 3680,
+     "mobile": 21100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우삼겹",
+     "pc": 2960,
+     "mobile": 21100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈까스맛집",
+     "pc": 1060,
+     "mobile": 22800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "등갈비",
+     "pc": 2960,
+     "mobile": 19600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홍천맛집",
+     "pc": 2140,
+     "mobile": 18200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대전은행동맛집",
+     "pc": 1740,
+     "mobile": 18500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "떡국떡",
+     "pc": 2750,
+     "mobile": 17400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차돌박이",
+     "pc": 2310,
+     "mobile": 17400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우선물세트",
+     "pc": 4640,
+     "mobile": 14800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "두부",
+     "pc": 3500,
+     "mobile": 15300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈매기살",
+     "pc": 2050,
+     "mobile": 16700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵",
+     "pc": 4020,
+     "mobile": 14700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가브리살",
+     "pc": 2960,
+     "mobile": 15200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오늘저녁메뉴추천",
+     "pc": 3550,
+     "mobile": 14400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉삼",
+     "pc": 1340,
+     "mobile": 15900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "통닭",
+     "pc": 870,
+     "mobile": 16300,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "닭가슴살",
+   "category": "먹거리",
+   "pc": 26100,
+   "mobile": 96400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "치킨",
+     "pc": 11900,
+     "mobile": 148000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "저녁메뉴추천",
+     "pc": 14800,
+     "mobile": 70800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트식단",
+     "pc": 9930,
+     "mobile": 29200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "랭킹닭컴",
+     "pc": 8850,
+     "mobile": 24700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살요리",
+     "pc": 1940,
+     "mobile": 15400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "볶음밥",
+     "pc": 1880,
+     "mobile": 13700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란볶음밥",
+     "pc": 890,
+     "mobile": 13700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트음식",
+     "pc": 2350,
+     "mobile": 11800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트도시락",
+     "pc": 3550,
+     "mobile": 9530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살볶음밥",
+     "pc": 1890,
+     "mobile": 8920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "누룽지백숙",
+     "pc": 580,
+     "mobile": 9210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동도시락",
+     "pc": 2630,
+     "mobile": 6040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실온닭가슴살",
+     "pc": 1230,
+     "mobile": 7060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한끼통살닭가슴살",
+     "pc": 940,
+     "mobile": 7320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동닭가슴살",
+     "pc": 1240,
+     "mobile": 6330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭안심",
+     "pc": 920,
+     "mobile": 5080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭목살",
+     "pc": 920,
+     "mobile": 4890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미트리닭가슴살",
+     "pc": 620,
+     "mobile": 5120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꿩",
+     "pc": 530,
+     "mobile": 5210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭똥집",
+     "pc": 540,
+     "mobile": 5190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살삶는법",
+     "pc": 230,
+     "mobile": 5440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순살치킨",
+     "pc": 780,
+     "mobile": 4870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "장각",
+     "pc": 930,
+     "mobile": 4500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살스테이크",
+     "pc": 770,
+     "mobile": 3950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭날개",
+     "pc": 380,
+     "mobile": 4230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭정육",
+     "pc": 1050,
+     "mobile": 3480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살소시지",
+     "pc": 3200,
+     "mobile": 1240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살소세지",
+     "pc": 850,
+     "mobile": 3530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생닭가슴살",
+     "pc": 680,
+     "mobile": 3520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동볶음밥",
+     "pc": 1430,
+     "mobile": 2770,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생닭",
+     "pc": 620,
+     "mobile": 3530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브라질닭",
+     "pc": 410,
+     "mobile": 3680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "단백질도시락",
+     "pc": 880,
+     "mobile": 3110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수비드닭가슴살",
+     "pc": 630,
+     "mobile": 3330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꿩고기",
+     "pc": 520,
+     "mobile": 3030,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살추천",
+     "pc": 800,
+     "mobile": 2630,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭다리살정육",
+     "pc": 650,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살칩",
+     "pc": 630,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭고기",
+     "pc": 1300,
+     "mobile": 2070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭근위",
+     "pc": 400,
+     "mobile": 2850,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "커피믹스",
+   "category": "먹거리",
+   "pc": 5700,
+   "mobile": 11600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "맥심모카골드",
+     "pc": 11000,
+     "mobile": 49100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바샤커피",
+     "pc": 7130,
+     "mobile": 35800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맥심화이트골드",
+     "pc": 4930,
+     "mobile": 17000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심",
+     "pc": 4710,
+     "mobile": 15700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카누아메리카노",
+     "pc": 3030,
+     "mobile": 15700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심커피믹스",
+     "pc": 4150,
+     "mobile": 14400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가르시니아",
+     "pc": 1890,
+     "mobile": 13000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맥심커피",
+     "pc": 3780,
+     "mobile": 10300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심슈프림골드",
+     "pc": 2150,
+     "mobile": 10500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테비아커피믹스",
+     "pc": 1840,
+     "mobile": 8770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심모카골드400",
+     "pc": 3190,
+     "mobile": 6890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심믹스커피",
+     "pc": 1530,
+     "mobile": 7060,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맥심모카골드마일드",
+     "pc": 1430,
+     "mobile": 6450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라떼",
+     "pc": 1010,
+     "mobile": 6380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "레모네이드",
+     "pc": 690,
+     "mobile": 6220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카누미니마일드",
+     "pc": 2060,
+     "mobile": 4790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돌체라떼",
+     "pc": 720,
+     "mobile": 6060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이디야커피믹스",
+     "pc": 1120,
+     "mobile": 5340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "네스카페",
+     "pc": 1430,
+     "mobile": 4240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "단백질커피",
+     "pc": 500,
+     "mobile": 5020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "디카페인카페인함량",
+     "pc": 710,
+     "mobile": 4590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카누라떼",
+     "pc": 970,
+     "mobile": 3530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카누다크로스트",
+     "pc": 810,
+     "mobile": 3600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "네스카페수프리모",
+     "pc": 500,
+     "mobile": 3600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "헤이즐넛커피",
+     "pc": 510,
+     "mobile": 3550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카라멜마끼야또",
+     "pc": 380,
+     "mobile": 3520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편의점커피",
+     "pc": 420,
+     "mobile": 2970,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카누더블샷라떼",
+     "pc": 590,
+     "mobile": 2520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "슈프림골드",
+     "pc": 1220,
+     "mobile": 1850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카누마일드로스트",
+     "pc": 570,
+     "mobile": 2140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심모카골드210",
+     "pc": 680,
+     "mobile": 2030,
+     "comp": "중간"
+    },
+    {
+     "keyword": "커피스틱",
+     "pc": 780,
+     "mobile": 1880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "트와이닝",
+     "pc": 660,
+     "mobile": 1950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "단백질커피믹스",
+     "pc": 130,
+     "mobile": 2460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카누디카페인미니",
+     "pc": 510,
+     "mobile": 2040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥스웰",
+     "pc": 510,
+     "mobile": 1890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "디카페인커피믹스",
+     "pc": 450,
+     "mobile": 1950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카누미니",
+     "pc": 750,
+     "mobile": 1640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맥심모카골드180",
+     "pc": 400,
+     "mobile": 1760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트커피",
+     "pc": 280,
+     "mobile": 1770,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "캡슐커피",
+   "category": "먹거리",
+   "pc": 4340,
+   "mobile": 13300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "커피머신",
+     "pc": 17100,
+     "mobile": 81000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "네스프레소캡슐",
+     "pc": 12400,
+     "mobile": 54700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캡슐커피머신",
+     "pc": 4870,
+     "mobile": 26400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피원두",
+     "pc": 7350,
+     "mobile": 16600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원두커피",
+     "pc": 5140,
+     "mobile": 11300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "콜드브루",
+     "pc": 1620,
+     "mobile": 10800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피메이커",
+     "pc": 2300,
+     "mobile": 9340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스타벅스커피",
+     "pc": 1630,
+     "mobile": 9860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아라비카커피",
+     "pc": 760,
+     "mobile": 9900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자동커피머신",
+     "pc": 2480,
+     "mobile": 8100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에스프레소머신",
+     "pc": 2670,
+     "mobile": 7710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "선물세트",
+     "pc": 4050,
+     "mobile": 6280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아메리카노",
+     "pc": 1580,
+     "mobile": 8560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마니또선물",
+     "pc": 1590,
+     "mobile": 8330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스타벅스캡슐",
+     "pc": 2400,
+     "mobile": 7480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "더치커피",
+     "pc": 1180,
+     "mobile": 8510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에스프레소",
+     "pc": 1290,
+     "mobile": 7580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스타벅스캡슐커피",
+     "pc": 1850,
+     "mobile": 6560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피캡슐",
+     "pc": 2010,
+     "mobile": 5760,
+     "comp": "중간"
+    },
+    {
+     "keyword": "라떼",
+     "pc": 1010,
+     "mobile": 6380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포션커피",
+     "pc": 1280,
+     "mobile": 6030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피머신기",
+     "pc": 1700,
+     "mobile": 5150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피머신렌탈",
+     "pc": 3850,
+     "mobile": 2560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동커피머신",
+     "pc": 1540,
+     "mobile": 4700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "원두커피머신",
+     "pc": 1670,
+     "mobile": 4160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바닐라라떼",
+     "pc": 700,
+     "mobile": 4930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피종류",
+     "pc": 530,
+     "mobile": 5020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "24시무인카페",
+     "pc": 140,
+     "mobile": 5380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "만원선물",
+     "pc": 840,
+     "mobile": 4230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커피자판기",
+     "pc": 2030,
+     "mobile": 2910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "핸드드립세트",
+     "pc": 810,
+     "mobile": 4020,
+     "comp": "중간"
+    },
+    {
+     "keyword": "COFFEE",
+     "pc": 750,
+     "mobile": 4000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "핸드드립커피",
+     "pc": 620,
+     "mobile": 3570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "헤이즐넛커피",
+     "pc": 510,
+     "mobile": 3550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자판기",
+     "pc": 1230,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "추석선물세트",
+     "pc": 3090,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편의점커피",
+     "pc": 420,
+     "mobile": 2970,
+     "comp": "중간"
+    },
+    {
+     "keyword": "네스프레소호환캡슐",
+     "pc": 830,
+     "mobile": 2500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콜드브루원액",
+     "pc": 400,
+     "mobile": 2740,
+     "comp": "중간"
+    },
+    {
+     "keyword": "네스프레소스타벅스캡슐",
+     "pc": 620,
+     "mobile": 2350,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "물티슈",
+   "category": "생활용품",
+   "pc": 22400,
+   "mobile": 52000,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "차량용방향제",
+     "pc": 15800,
+     "mobile": 60800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크로스백",
+     "pc": 7360,
+     "mobile": 38400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지",
+     "pc": 5800,
+     "mobile": 23100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닥터지",
+     "pc": 6140,
+     "mobile": 22500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "휴지",
+     "pc": 7810,
+     "mobile": 19500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "딸기제철",
+     "pc": 3170,
+     "mobile": 24000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "각티슈",
+     "pc": 5460,
+     "mobile": 13100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비닐봉투",
+     "pc": 4590,
+     "mobile": 12700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "설향딸기",
+     "pc": 2840,
+     "mobile": 13100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장지",
+     "pc": 3730,
+     "mobile": 11400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여행용크로스백",
+     "pc": 2580,
+     "mobile": 11400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니크로스백",
+     "pc": 2210,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기물티슈",
+     "pc": 3250,
+     "mobile": 8480,
+     "comp": "중간"
+    },
+    {
+     "keyword": "방한슬리퍼",
+     "pc": 2070,
+     "mobile": 9520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스타벅스딸기라떼",
+     "pc": 830,
+     "mobile": 8580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소독티슈",
+     "pc": 1330,
+     "mobile": 7510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "와인오프너",
+     "pc": 1160,
+     "mobile": 6280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "논산딸기",
+     "pc": 940,
+     "mobile": 5730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냅킨",
+     "pc": 1410,
+     "mobile": 5090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스트레칭",
+     "pc": 1230,
+     "mobile": 5090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "딸기가격",
+     "pc": 980,
+     "mobile": 5230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "메가커피딸기라떼",
+     "pc": 590,
+     "mobile": 5590,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전기찜질기",
+     "pc": 490,
+     "mobile": 5460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식판",
+     "pc": 1230,
+     "mobile": 4460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "황토찜질팩",
+     "pc": 670,
+     "mobile": 4950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "판촉물제작",
+     "pc": 2240,
+     "mobile": 3230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곽티슈",
+     "pc": 2160,
+     "mobile": 3250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비데물티슈",
+     "pc": 690,
+     "mobile": 4580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뽑아쓰는키친타올",
+     "pc": 960,
+     "mobile": 4250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "딸기1KG",
+     "pc": 2010,
+     "mobile": 3130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량물티슈",
+     "pc": 1410,
+     "mobile": 3400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "여행크로스백",
+     "pc": 660,
+     "mobile": 4040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청소포",
+     "pc": 1390,
+     "mobile": 3100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "키친타월",
+     "pc": 1380,
+     "mobile": 2970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장실휴지걸이",
+     "pc": 770,
+     "mobile": 3540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "휴지케이스",
+     "pc": 750,
+     "mobile": 3250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물티슈20팩",
+     "pc": 630,
+     "mobile": 3300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세정티슈",
+     "pc": 690,
+     "mobile": 3190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "건티슈",
+     "pc": 1170,
+     "mobile": 2580,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "두루마리화장지",
+   "category": "생활용품",
+   "pc": 380,
+   "mobile": 1040,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "물티슈",
+     "pc": 22400,
+     "mobile": 52000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지",
+     "pc": 5800,
+     "mobile": 23100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "휴지",
+     "pc": 7810,
+     "mobile": 19500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "두루마리휴지",
+     "pc": 6760,
+     "mobile": 19100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "각티슈",
+     "pc": 5460,
+     "mobile": 13100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "휴지30롤",
+     "pc": 1780,
+     "mobile": 7450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지30롤",
+     "pc": 1080,
+     "mobile": 7230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "와인오프너",
+     "pc": 1160,
+     "mobile": 6280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "점보롤",
+     "pc": 2120,
+     "mobile": 4520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냅킨",
+     "pc": 1410,
+     "mobile": 5090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곽티슈",
+     "pc": 2160,
+     "mobile": 3250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뽑아쓰는키친타올",
+     "pc": 960,
+     "mobile": 4250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크리스마스휴지",
+     "pc": 460,
+     "mobile": 4490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대나무휴지",
+     "pc": 500,
+     "mobile": 3550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점보롤휴지",
+     "pc": 1650,
+     "mobile": 2280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롤휴지",
+     "pc": 1100,
+     "mobile": 2570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미용티슈",
+     "pc": 700,
+     "mobile": 2660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "티슈",
+     "pc": 670,
+     "mobile": 2480,
+     "comp": "중간"
+    },
+    {
+     "keyword": "홈매트",
+     "pc": 560,
+     "mobile": 2520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "페이퍼타올",
+     "pc": 860,
+     "mobile": 2030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크리넥스키친타올",
+     "pc": 290,
+     "mobile": 2600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점보롤화장지",
+     "pc": 1280,
+     "mobile": 1540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갑티슈",
+     "pc": 840,
+     "mobile": 1680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니각티슈",
+     "pc": 690,
+     "mobile": 1740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "핸드타올5000매",
+     "pc": 770,
+     "mobile": 1470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "남성모자",
+     "pc": 310,
+     "mobile": 1830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크리스마스냅킨",
+     "pc": 310,
+     "mobile": 1760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지추천",
+     "pc": 250,
+     "mobile": 1760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롤화장지",
+     "pc": 640,
+     "mobile": 1260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "착한화장지",
+     "pc": 320,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "핸드타올디스펜서",
+     "pc": 720,
+     "mobile": 1010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "주방핸드타올",
+     "pc": 260,
+     "mobile": 1420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대나무화장지",
+     "pc": 220,
+     "mobile": 1390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "3겹화장지",
+     "pc": 680,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "두루마리휴지추천",
+     "pc": 180,
+     "mobile": 1250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모나리자각티슈",
+     "pc": 270,
+     "mobile": 1160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장실휴지",
+     "pc": 330,
+     "mobile": 1060,
+     "comp": "중간"
+    },
+    {
+     "keyword": "칵테일냅킨",
+     "pc": 220,
+     "mobile": 1150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점보롤300M",
+     "pc": 940,
+     "mobile": 310,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "키친타월",
+   "category": "생활용품",
+   "pc": 1380,
+   "mobile": 2970,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "휴지",
+     "pc": 7810,
+     "mobile": 19500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "행주",
+     "pc": 2820,
+     "mobile": 10800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "걸레",
+     "pc": 1360,
+     "mobile": 5540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뽑아쓰는키친타올",
+     "pc": 960,
+     "mobile": 4250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대용량물티슈",
+     "pc": 1410,
+     "mobile": 3400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청소포",
+     "pc": 1390,
+     "mobile": 3100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비치타월",
+     "pc": 3180,
+     "mobile": 1180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빨아쓰는행주",
+     "pc": 530,
+     "mobile": 3650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대나무휴지",
+     "pc": 500,
+     "mobile": 3550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타월",
+     "pc": 880,
+     "mobile": 3070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건티슈",
+     "pc": 1170,
+     "mobile": 2580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미트페이퍼",
+     "pc": 570,
+     "mobile": 1910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일회용행주",
+     "pc": 400,
+     "mobile": 2030,
+     "comp": "중간"
+    },
+    {
+     "keyword": "걸래",
+     "pc": 390,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대나무키친타올",
+     "pc": 690,
+     "mobile": 870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아크릴수세미",
+     "pc": 270,
+     "mobile": 1000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "주방행주",
+     "pc": 190,
+     "mobile": 920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뜯어쓰는행주",
+     "pc": 130,
+     "mobile": 970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "셀룰로오스행주",
+     "pc": 150,
+     "mobile": 910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "빨아쓰는키친타올",
+     "pc": 130,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "면행주",
+     "pc": 190,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스웨덴행주",
+     "pc": 60,
+     "mobile": 620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청소용물티슈",
+     "pc": 170,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "망사수세미",
+     "pc": 120,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스펀지수세미",
+     "pc": 170,
+     "mobile": 460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "정전기포",
+     "pc": 130,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주방티슈",
+     "pc": 100,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실리콘수세미",
+     "pc": 90,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치해동지",
+     "pc": 80,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "친환경키친타올",
+     "pc": 340,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "주방물티슈",
+     "pc": 60,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "롤행주",
+     "pc": 40,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "1회용행주",
+     "pc": 60,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "행주물티슈",
+     "pc": 30,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부직포청소포",
+     "pc": 50,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청소부직포",
+     "pc": 50,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "호텔타월",
+     "pc": 80,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "정전기청소포대형",
+     "pc": 70,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일회용걸레",
+     "pc": 50,
+     "mobile": 150,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "각티슈",
+   "category": "생활용품",
+   "pc": 5460,
+   "mobile": 13100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "물티슈",
+     "pc": 22400,
+     "mobile": 52000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제",
+     "pc": 8040,
+     "mobile": 46300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "요가매트",
+     "pc": 10800,
+     "mobile": 42400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지",
+     "pc": 5800,
+     "mobile": 23100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닥터지",
+     "pc": 6140,
+     "mobile": 22500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "휴지",
+     "pc": 7810,
+     "mobile": 19500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "키친타올",
+     "pc": 4720,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "두루마리휴지",
+     "pc": 6760,
+     "mobile": 19100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장품파우치",
+     "pc": 3380,
+     "mobile": 16300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주차번호판",
+     "pc": 4190,
+     "mobile": 12200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미니크로스백",
+     "pc": 2210,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여행용파우치",
+     "pc": 2460,
+     "mobile": 8860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바베큐그릴",
+     "pc": 2550,
+     "mobile": 8470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "휴지30롤",
+     "pc": 1780,
+     "mobile": 7450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장지30롤",
+     "pc": 1080,
+     "mobile": 7230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "명화",
+     "pc": 1680,
+     "mobile": 5850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점보롤",
+     "pc": 2120,
+     "mobile": 4520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스트레칭",
+     "pc": 1230,
+     "mobile": 5090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모네그림",
+     "pc": 640,
+     "mobile": 5500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "게임용마우스",
+     "pc": 1470,
+     "mobile": 4220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식판",
+     "pc": 1230,
+     "mobile": 4460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "도장집",
+     "pc": 870,
+     "mobile": 4710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "핸드폰가방",
+     "pc": 660,
+     "mobile": 4830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곽티슈",
+     "pc": 2160,
+     "mobile": 3250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비데물티슈",
+     "pc": 690,
+     "mobile": 4580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뽑아쓰는키친타올",
+     "pc": 960,
+     "mobile": 4250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차전화번호판",
+     "pc": 750,
+     "mobile": 4230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차량번호판",
+     "pc": 870,
+     "mobile": 4090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크리스마스휴지",
+     "pc": 460,
+     "mobile": 4490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대용량물티슈",
+     "pc": 1410,
+     "mobile": 3400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보온죽통",
+     "pc": 570,
+     "mobile": 3710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대나무휴지",
+     "pc": 500,
+     "mobile": 3550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물티슈20팩",
+     "pc": 630,
+     "mobile": 3300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "점보롤휴지",
+     "pc": 1650,
+     "mobile": 2280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차량주차번호판",
+     "pc": 490,
+     "mobile": 3270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건티슈",
+     "pc": 1170,
+     "mobile": 2580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롤휴지",
+     "pc": 1100,
+     "mobile": 2570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용물티슈",
+     "pc": 880,
+     "mobile": 2660,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미용티슈",
+     "pc": 700,
+     "mobile": 2660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고학년책가방",
+     "pc": 880,
+     "mobile": 2390,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "액체세탁세제",
+   "category": "생활용품",
+   "pc": 300,
+   "mobile": 2340,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "세탁세제",
+     "pc": 8040,
+     "mobile": 46300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캡슐세제",
+     "pc": 4980,
+     "mobile": 22300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "중성세제",
+     "pc": 2320,
+     "mobile": 17600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "세제",
+     "pc": 4310,
+     "mobile": 12800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "드라이클리닝",
+     "pc": 700,
+     "mobile": 10300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "중성세제종류",
+     "pc": 670,
+     "mobile": 7950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "울샴푸",
+     "pc": 1110,
+     "mobile": 7200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제순위",
+     "pc": 920,
+     "mobile": 7070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "액체세제",
+     "pc": 730,
+     "mobile": 5230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "니트세탁",
+     "pc": 480,
+     "mobile": 5180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홈드라이세제",
+     "pc": 350,
+     "mobile": 5080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "패딩세제",
+     "pc": 460,
+     "mobile": 4340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기세탁세제",
+     "pc": 1230,
+     "mobile": 3390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "드럼세탁기세제",
+     "pc": 860,
+     "mobile": 3400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제추천",
+     "pc": 530,
+     "mobile": 3540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "드라이클리닝가격",
+     "pc": 320,
+     "mobile": 3310,
+     "comp": "중간"
+    },
+    {
+     "keyword": "플레인팟",
+     "pc": 410,
+     "mobile": 3190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빨래세제",
+     "pc": 290,
+     "mobile": 3230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량세탁세제",
+     "pc": 1090,
+     "mobile": 2390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "세재",
+     "pc": 640,
+     "mobile": 2790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "젖병세정제",
+     "pc": 860,
+     "mobile": 2080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "울세제",
+     "pc": 350,
+     "mobile": 2200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제캡슐",
+     "pc": 260,
+     "mobile": 2070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "호호에미",
+     "pc": 330,
+     "mobile": 1960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "가루세제",
+     "pc": 480,
+     "mobile": 1300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실내건조세탁세제",
+     "pc": 230,
+     "mobile": 1540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실내건조섬유유연제",
+     "pc": 160,
+     "mobile": 1490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "속옷세제",
+     "pc": 120,
+     "mobile": 1400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기캡슐세제",
+     "pc": 800,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "친환경주방세제",
+     "pc": 670,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캡슐세제순위",
+     "pc": 170,
+     "mobile": 1220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주방세제리필",
+     "pc": 250,
+     "mobile": 1080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "드라이클리닝세제",
+     "pc": 140,
+     "mobile": 1160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "드라이세제",
+     "pc": 130,
+     "mobile": 1150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비트액체세제",
+     "pc": 130,
+     "mobile": 1030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "과일세정제",
+     "pc": 140,
+     "mobile": 1010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "세탁세제대용량",
+     "pc": 830,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캡술세제",
+     "pc": 40,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "시트세제",
+     "pc": 210,
+     "mobile": 860,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빨래냄새제거",
+     "pc": 110,
+     "mobile": 920,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "섬유유연제",
+   "category": "생활용품",
+   "pc": 6380,
+   "mobile": 32800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "중성세제",
+     "pc": 2320,
+     "mobile": 17600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스너글섬유유연제",
+     "pc": 1900,
+     "mobile": 10400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냄새",
+     "pc": 2290,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "빨래",
+     "pc": 1530,
+     "mobile": 10500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "향기부스터",
+     "pc": 1730,
+     "mobile": 9620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아로퓸",
+     "pc": 960,
+     "mobile": 7870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다우니세탁세제",
+     "pc": 1340,
+     "mobile": 7010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "섬유유연제추천",
+     "pc": 840,
+     "mobile": 6170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "패딩세탁",
+     "pc": 710,
+     "mobile": 5560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "액체세제",
+     "pc": 730,
+     "mobile": 5230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "커클랜드캡슐세제",
+     "pc": 720,
+     "mobile": 4470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오리털패딩세탁",
+     "pc": 220,
+     "mobile": 4680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아로퓸향기부스터",
+     "pc": 440,
+     "mobile": 4420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "패딩세제",
+     "pc": 460,
+     "mobile": 4340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "드럼세탁기세제",
+     "pc": 860,
+     "mobile": 3400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제추천",
+     "pc": 530,
+     "mobile": 3540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아기섬유유연제",
+     "pc": 950,
+     "mobile": 2690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빨래세제",
+     "pc": 290,
+     "mobile": 3230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량세탁세제",
+     "pc": 1090,
+     "mobile": 2390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "빨래쉰내제거",
+     "pc": 240,
+     "mobile": 2840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비누향향수",
+     "pc": 420,
+     "mobile": 2590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세탁세제캡슐",
+     "pc": 260,
+     "mobile": 2070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스타일러시트",
+     "pc": 330,
+     "mobile": 1870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생활용품",
+     "pc": 660,
+     "mobile": 1440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "구스이불세탁",
+     "pc": 160,
+     "mobile": 1870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "블랑101섬유유연제",
+     "pc": 120,
+     "mobile": 1850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "커클랜드섬유유연제",
+     "pc": 150,
+     "mobile": 1700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "버넬섬유유연제",
+     "pc": 150,
+     "mobile": 1700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고농축섬유유연제",
+     "pc": 660,
+     "mobile": 1120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "실내건조세탁세제",
+     "pc": 230,
+     "mobile": 1540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실내건조섬유유연제",
+     "pc": 160,
+     "mobile": 1490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다우니세제",
+     "pc": 230,
+     "mobile": 1410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "속옷세제",
+     "pc": 120,
+     "mobile": 1400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기캡슐세제",
+     "pc": 800,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "친환경주방세제",
+     "pc": 670,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "향기좋은섬유유연제",
+     "pc": 480,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "섬유",
+     "pc": 350,
+     "mobile": 920,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "아로퓸캡슐세제",
+     "pc": 120,
+     "mobile": 1140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "섬유탈취제추천",
+     "pc": 200,
+     "mobile": 1000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이불세탁",
+     "pc": 150,
+     "mobile": 1030,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "주방세제",
+   "category": "생활용품",
+   "pc": 7390,
+   "mobile": 21600,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "세탁세제",
+     "pc": 8040,
+     "mobile": 46300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "설거지",
+     "pc": 4960,
+     "mobile": 27200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브로콜리세척",
+     "pc": 1100,
+     "mobile": 26700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "테팔후라이팬",
+     "pc": 3590,
+     "mobile": 23900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수세미",
+     "pc": 4070,
+     "mobile": 17200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "퍼실세탁세제",
+     "pc": 2250,
+     "mobile": 18100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "중성세제",
+     "pc": 2320,
+     "mobile": 17600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "탄냄비닦는법",
+     "pc": 610,
+     "mobile": 18300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐봉투",
+     "pc": 4590,
+     "mobile": 12700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세제",
+     "pc": 4310,
+     "mobile": 12800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "접시",
+     "pc": 3090,
+     "mobile": 14000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "애경산업",
+     "pc": 3770,
+     "mobile": 13200,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "그릇세트",
+     "pc": 2660,
+     "mobile": 9970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스너글섬유유연제",
+     "pc": 1900,
+     "mobile": 10400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스텐연마제제거",
+     "pc": 700,
+     "mobile": 11100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "드라이클리닝",
+     "pc": 700,
+     "mobile": 10300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "피죤섬유유연제",
+     "pc": 1380,
+     "mobile": 8680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "중성세제종류",
+     "pc": 670,
+     "mobile": 7950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "샤프란",
+     "pc": 1260,
+     "mobile": 7180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "와인오프너",
+     "pc": 1160,
+     "mobile": 6280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전자레인지청소",
+     "pc": 430,
+     "mobile": 6500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "설거지비누",
+     "pc": 1070,
+     "mobile": 5600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "베이킹파우더",
+     "pc": 750,
+     "mobile": 5620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "앞접시",
+     "pc": 830,
+     "mobile": 5530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "패딩세탁",
+     "pc": 710,
+     "mobile": 5560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "옷기름얼룩제거",
+     "pc": 310,
+     "mobile": 5950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "프릴주방세제",
+     "pc": 630,
+     "mobile": 5590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "젖병세제",
+     "pc": 400,
+     "mobile": 5800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "액체세제",
+     "pc": 730,
+     "mobile": 5230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "니트세탁",
+     "pc": 480,
+     "mobile": 5180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홈드라이세제",
+     "pc": 350,
+     "mobile": 5080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카포드캡슐세제",
+     "pc": 460,
+     "mobile": 4920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유리밀폐용기",
+     "pc": 1210,
+     "mobile": 3800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "패딩세제",
+     "pc": 460,
+     "mobile": 4340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기세탁세제",
+     "pc": 1230,
+     "mobile": 3390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "종이호일",
+     "pc": 820,
+     "mobile": 3680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "옷기름때제거",
+     "pc": 210,
+     "mobile": 4160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "드럼세탁기세제",
+     "pc": 860,
+     "mobile": 3400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "은나노스텝",
+     "pc": 310,
+     "mobile": 3910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전자렌지청소",
+     "pc": 170,
+     "mobile": 3990,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "샴푸",
+   "category": "생활용품",
+   "pc": 10800,
+   "mobile": 63000,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "바디로션",
+     "pc": 11800,
+     "mobile": 52100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "탈모샴푸",
+     "pc": 6970,
+     "mobile": 24100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "샴푸추천",
+     "pc": 4990,
+     "mobile": 18700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "약산성샴푸",
+     "pc": 2120,
+     "mobile": 7010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맥주효모샴푸",
+     "pc": 1820,
+     "mobile": 7150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미용실샴푸",
+     "pc": 1290,
+     "mobile": 7090,
+     "comp": "중간"
+    },
+    {
+     "keyword": "홍현희샴푸",
+     "pc": 560,
+     "mobile": 5720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바디로션추천",
+     "pc": 980,
+     "mobile": 5200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "탈모샴푸추천",
+     "pc": 1570,
+     "mobile": 4550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "두피샴푸",
+     "pc": 1450,
+     "mobile": 3990,
+     "comp": "중간"
+    },
+    {
+     "keyword": "탈모샴푸1위",
+     "pc": 990,
+     "mobile": 3440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바이브랩샴푸",
+     "pc": 410,
+     "mobile": 3990,
+     "comp": "중간"
+    },
+    {
+     "keyword": "단백질샴푸",
+     "pc": 570,
+     "mobile": 3360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "샴푸할인",
+     "pc": 780,
+     "mobile": 2940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지성샴푸",
+     "pc": 1030,
+     "mobile": 2460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "SCALP",
+     "pc": 900,
+     "mobile": 2490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탈모삼푸",
+     "pc": 280,
+     "mobile": 2740,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대용량샴푸",
+     "pc": 1200,
+     "mobile": 1640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스칼프샴푸",
+     "pc": 300,
+     "mobile": 2350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "정수리냄새",
+     "pc": 250,
+     "mobile": 2360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지성두피샴푸",
+     "pc": 1010,
+     "mobile": 1550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "머리카락굵어지는법",
+     "pc": 310,
+     "mobile": 2220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올리브영샴푸",
+     "pc": 460,
+     "mobile": 2000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "샴프",
+     "pc": 350,
+     "mobile": 1870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올리브영샴푸추천",
+     "pc": 270,
+     "mobile": 1940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼푸",
+     "pc": 190,
+     "mobile": 1940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천연샴푸",
+     "pc": 880,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "컬러샴푸",
+     "pc": 190,
+     "mobile": 1610,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맥주효모효능",
+     "pc": 200,
+     "mobile": 1560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "볼륨샴푸",
+     "pc": 260,
+     "mobile": 1410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "퍼퓸샴푸",
+     "pc": 750,
+     "mobile": 890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "남자샴푸",
+     "pc": 670,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "설선물",
+     "pc": 560,
+     "mobile": 1040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "산성샴푸",
+     "pc": 230,
+     "mobile": 1350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "정수리냄새샴푸",
+     "pc": 240,
+     "mobile": 1280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "향기좋은샴푸",
+     "pc": 670,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바이브랩초록샴푸",
+     "pc": 90,
+     "mobile": 1380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미용실샴푸추천",
+     "pc": 230,
+     "mobile": 1230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올리브영탈모샴푸",
+     "pc": 210,
+     "mobile": 1230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지성샴푸추천",
+     "pc": 200,
+     "mobile": 1170,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "치약",
+   "category": "생활용품",
+   "pc": 10000,
+   "mobile": 55000,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "콜게이트치약",
+     "pc": 5630,
+     "mobile": 53300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칫솔",
+     "pc": 7190,
+     "mobile": 37600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편도결석",
+     "pc": 2910,
+     "mobile": 38100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치아미백",
+     "pc": 11400,
+     "mobile": 24000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "구내염",
+     "pc": 3740,
+     "mobile": 31300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편도결석빼는법",
+     "pc": 1620,
+     "mobile": 22000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엘지생활건강",
+     "pc": 3000,
+     "mobile": 16000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잇몸염증",
+     "pc": 1410,
+     "mobile": 16300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "암웨이치약",
+     "pc": 2700,
+     "mobile": 14200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치약추천",
+     "pc": 1850,
+     "mobile": 13100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미백치약",
+     "pc": 2980,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "잇몸내려앉음",
+     "pc": 1240,
+     "mobile": 12900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잇몸영양제",
+     "pc": 1510,
+     "mobile": 11600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "잇몸부음",
+     "pc": 860,
+     "mobile": 11200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불소치약",
+     "pc": 2330,
+     "mobile": 9610,
+     "comp": "중간"
+    },
+    {
+     "keyword": "구내염빨리낫는법",
+     "pc": 1350,
+     "mobile": 10300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고불소치약",
+     "pc": 1690,
+     "mobile": 9530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잇치치약",
+     "pc": 790,
+     "mobile": 9620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "애터미치약",
+     "pc": 910,
+     "mobile": 8530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칫솔추천",
+     "pc": 1470,
+     "mobile": 7940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "파로돈탁스치약",
+     "pc": 770,
+     "mobile": 8270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마비스치약",
+     "pc": 1500,
+     "mobile": 7110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "입냄새원인",
+     "pc": 580,
+     "mobile": 7970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편도결석원인",
+     "pc": 550,
+     "mobile": 7840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잇몸치약",
+     "pc": 1800,
+     "mobile": 5960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화이트랩스치아미백",
+     "pc": 250,
+     "mobile": 7440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "2080치약",
+     "pc": 860,
+     "mobile": 6540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "히말라야핑크솔트",
+     "pc": 1450,
+     "mobile": 5580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고체치약",
+     "pc": 980,
+     "mobile": 5740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "페리오치약",
+     "pc": 960,
+     "mobile": 5350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어린이치약",
+     "pc": 1430,
+     "mobile": 4810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이사선물",
+     "pc": 990,
+     "mobile": 5140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "혀갈라짐",
+     "pc": 360,
+     "mobile": 5730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "입냄새제거제",
+     "pc": 640,
+     "mobile": 5160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "시린이치약",
+     "pc": 820,
+     "mobile": 4950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "입안헐었을때",
+     "pc": 380,
+     "mobile": 5100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잇몸통증",
+     "pc": 430,
+     "mobile": 4870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본치약",
+     "pc": 470,
+     "mobile": 4550,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치석제거",
+     "pc": 680,
+     "mobile": 4300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "코뿔소치약",
+     "pc": 260,
+     "mobile": 4580,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "기저귀",
+   "category": "육아",
+   "pc": 6050,
+   "mobile": 25100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "아기수영복",
+     "pc": 1550,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천기저귀",
+     "pc": 670,
+     "mobile": 6300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신생아기저귀",
+     "pc": 730,
+     "mobile": 4520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "나비잠기저귀",
+     "pc": 290,
+     "mobile": 4710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "페넬로페기저귀",
+     "pc": 190,
+     "mobile": 3990,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스와들미",
+     "pc": 240,
+     "mobile": 3630,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기저귀2단계",
+     "pc": 1100,
+     "mobile": 2060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배변훈련팬티",
+     "pc": 400,
+     "mobile": 2440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "귀저기",
+     "pc": 480,
+     "mobile": 2290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀1단계",
+     "pc": 850,
+     "mobile": 1820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밤기저귀",
+     "pc": 570,
+     "mobile": 2010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀체험팩",
+     "pc": 130,
+     "mobile": 1930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팬티기저귀",
+     "pc": 810,
+     "mobile": 1200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기기저귀",
+     "pc": 340,
+     "mobile": 1660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "방수기저귀",
+     "pc": 190,
+     "mobile": 1640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀추천",
+     "pc": 240,
+     "mobile": 1380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기저귀샘플",
+     "pc": 150,
+     "mobile": 1430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀3단계",
+     "pc": 580,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팬티형기저귀",
+     "pc": 140,
+     "mobile": 1050,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기저귀4단계",
+     "pc": 470,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기천기저귀",
+     "pc": 80,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신생아천기저귀",
+     "pc": 110,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일자형기저귀",
+     "pc": 100,
+     "mobile": 840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀크림",
+     "pc": 120,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀핫딜",
+     "pc": 230,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밤기저귀추천",
+     "pc": 50,
+     "mobile": 850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신생아기저귀추천",
+     "pc": 80,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "안심팬티",
+     "pc": 70,
+     "mobile": 700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "나비잠스와들업",
+     "pc": 140,
+     "mobile": 630,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아기기저귀추천",
+     "pc": 60,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "천귀저기",
+     "pc": 80,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "네띠기저귀",
+     "pc": 40,
+     "mobile": 560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아기방수기저귀",
+     "pc": 40,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국산기저귀",
+     "pc": 20,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "통잠기저귀",
+     "pc": 20,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기저귀브랜드",
+     "pc": 70,
+     "mobile": 410,
+     "comp": "중간"
+    },
+    {
+     "keyword": "천기저귀속싸개",
+     "pc": 30,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "국내생산기저귀",
+     "pc": 20,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숲기저귀",
+     "pc": 20,
+     "mobile": 300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1단계기저귀",
+     "pc": 20,
+     "mobile": 290,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "생리대",
+   "category": "생활용품",
+   "pc": 4070,
+   "mobile": 24900,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "여성청결제",
+     "pc": 2790,
+     "mobile": 26700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "여성팬티",
+     "pc": 2410,
+     "mobile": 23700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "여성질유산균",
+     "pc": 900,
+     "mobile": 14300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라엘생리대",
+     "pc": 890,
+     "mobile": 11900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라이너",
+     "pc": 2780,
+     "mobile": 8840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생리팬티",
+     "pc": 1100,
+     "mobile": 10100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팬티라이너",
+     "pc": 980,
+     "mobile": 10000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "입는오버나이트",
+     "pc": 1430,
+     "mobile": 8350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생리",
+     "pc": 660,
+     "mobile": 7220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "줄기세포",
+     "pc": 1210,
+     "mobile": 5430,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "입는생리대",
+     "pc": 540,
+     "mobile": 5690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "요실금팬티",
+     "pc": 860,
+     "mobile": 5290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "성인용기저귀",
+     "pc": 1130,
+     "mobile": 4660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크리노산",
+     "pc": 590,
+     "mobile": 4780,
+     "comp": "중간"
+    },
+    {
+     "keyword": "여성용품",
+     "pc": 70,
+     "mobile": 5090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "위생팬티",
+     "pc": 1170,
+     "mobile": 3660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여성질세정제",
+     "pc": 170,
+     "mobile": 4040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생리대추천",
+     "pc": 390,
+     "mobile": 3660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여성요실금팬티",
+     "pc": 230,
+     "mobile": 3710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "질가려움",
+     "pc": 160,
+     "mobile": 3420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "질분비물",
+     "pc": 130,
+     "mobile": 3420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "성인기저귀",
+     "pc": 570,
+     "mobile": 2930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "질세정제",
+     "pc": 310,
+     "mobile": 3060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하얀하얀생리대",
+     "pc": 150,
+     "mobile": 3190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "변실금",
+     "pc": 500,
+     "mobile": 2810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "면생리대",
+     "pc": 390,
+     "mobile": 2850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "금비기저귀",
+     "pc": 430,
+     "mobile": 2690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오버나이트생리대",
+     "pc": 200,
+     "mobile": 2570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농생리대",
+     "pc": 660,
+     "mobile": 2020,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뿌리는질유산균",
+     "pc": 170,
+     "mobile": 2460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오버나이트",
+     "pc": 280,
+     "mobile": 2250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팬티형생리대",
+     "pc": 220,
+     "mobile": 2250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이너",
+     "pc": 290,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생리대대형",
+     "pc": 190,
+     "mobile": 2200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초등고학년선물",
+     "pc": 230,
+     "mobile": 2150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생리대중형",
+     "pc": 260,
+     "mobile": 2020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여성청결제추천",
+     "pc": 410,
+     "mobile": 1860,
+     "comp": "중간"
+    },
+    {
+     "keyword": "디펜드기저귀",
+     "pc": 200,
+     "mobile": 1880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "산모패드",
+     "pc": 340,
+     "mobile": 1650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순수한면생리대",
+     "pc": 140,
+     "mobile": 1760,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "지퍼백",
+   "category": "주방",
+   "pc": 5090,
+   "mobile": 14600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "니트릴장갑",
+     "pc": 4920,
+     "mobile": 16100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장품파우치",
+     "pc": 3380,
+     "mobile": 16300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "실리콘지퍼백",
+     "pc": 1860,
+     "mobile": 6210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이불압축팩",
+     "pc": 1010,
+     "mobile": 5100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐",
+     "pc": 1910,
+     "mobile": 4200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "방수파우치",
+     "pc": 1300,
+     "mobile": 3100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "슬라이드지퍼백",
+     "pc": 780,
+     "mobile": 2730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "손가락장갑",
+     "pc": 690,
+     "mobile": 2670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원두보관용기",
+     "pc": 550,
+     "mobile": 2660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "투명파우치",
+     "pc": 570,
+     "mobile": 2410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "위생장갑",
+     "pc": 730,
+     "mobile": 2090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐장갑",
+     "pc": 480,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스파우트파우치",
+     "pc": 770,
+     "mobile": 1680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장봉투",
+     "pc": 770,
+     "mobile": 1650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지퍼팩",
+     "pc": 670,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비닐백",
+     "pc": 480,
+     "mobile": 1720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이불가방",
+     "pc": 330,
+     "mobile": 1610,
+     "comp": "중간"
+    },
+    {
+     "keyword": "은박보냉팩",
+     "pc": 350,
+     "mobile": 1450,
+     "comp": "중간"
+    },
+    {
+     "keyword": "PVC파우치",
+     "pc": 400,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "PVC지퍼백",
+     "pc": 550,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일회용비닐장갑",
+     "pc": 290,
+     "mobile": 1210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롤팩",
+     "pc": 220,
+     "mobile": 1260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보온팩",
+     "pc": 310,
+     "mobile": 1120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일회용장갑",
+     "pc": 300,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "복주머니만들기",
+     "pc": 410,
+     "mobile": 870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "위생롤백",
+     "pc": 150,
+     "mobile": 1050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니지퍼백",
+     "pc": 320,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "위생팩",
+     "pc": 170,
+     "mobile": 850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지퍼슬라이더",
+     "pc": 250,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "선물봉투",
+     "pc": 250,
+     "mobile": 740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소형지퍼백",
+     "pc": 390,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "손잡이지퍼백",
+     "pc": 250,
+     "mobile": 720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지퍼락지퍼백",
+     "pc": 110,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일회용보냉백",
+     "pc": 240,
+     "mobile": 670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지퍼백대형",
+     "pc": 260,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대형지퍼백",
+     "pc": 310,
+     "mobile": 580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "PVC가방",
+     "pc": 180,
+     "mobile": 620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "투명지퍼백",
+     "pc": 180,
+     "mobile": 600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "OPP봉투인쇄",
+     "pc": 640,
+     "mobile": 110,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "아기지퍼백",
+     "pc": 100,
+     "mobile": 620,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "비닐쓰레기봉투",
+   "category": "주방",
+   "pc": "< 10",
+   "mobile": 20,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "비닐봉투",
+     "pc": 4590,
+     "mobile": 12700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쓰레기봉투",
+     "pc": 2460,
+     "mobile": 8380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쓰레기봉투가격",
+     "pc": 550,
+     "mobile": 5540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "재활용비닐봉투",
+     "pc": 770,
+     "mobile": 3750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐쇼핑백",
+     "pc": 680,
+     "mobile": 1770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장봉투",
+     "pc": 770,
+     "mobile": 1650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "분리수거비닐봉투",
+     "pc": 370,
+     "mobile": 1850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장비닐",
+     "pc": 780,
+     "mobile": 1430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "봉투제작",
+     "pc": 1270,
+     "mobile": 800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대형비닐봉투",
+     "pc": 600,
+     "mobile": 1340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "재활용봉투",
+     "pc": 520,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배달봉투",
+     "pc": 240,
+     "mobile": 1310,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쓰레기봉투100리터",
+     "pc": 240,
+     "mobile": 1300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "손잡이비닐봉투",
+     "pc": 320,
+     "mobile": 1020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "100리터쓰레기봉투",
+     "pc": 150,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐봉투제작",
+     "pc": 620,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배접봉투",
+     "pc": 370,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일반쓰레기봉투",
+     "pc": 130,
+     "mobile": 980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "분리수거봉투",
+     "pc": 270,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "100L쓰레기봉투",
+     "pc": 190,
+     "mobile": 680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐봉투100리터",
+     "pc": 500,
+     "mobile": 270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대형쓰레기봉투",
+     "pc": 80,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배달비닐봉투",
+     "pc": 400,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "50리터쓰레기봉투",
+     "pc": 110,
+     "mobile": 610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐봉투인쇄",
+     "pc": 460,
+     "mobile": 210,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "쓰레기봉투50리터",
+     "pc": 120,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐제작",
+     "pc": 340,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쓰레기봉투크기",
+     "pc": 60,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐봉투특대",
+     "pc": 350,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐쇼핑백제작",
+     "pc": 300,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "재활용쓰레기봉투",
+     "pc": 80,
+     "mobile": 300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "분리수거비닐",
+     "pc": 90,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비닐인쇄",
+     "pc": 240,
+     "mobile": 120,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "폐기물쓰레기봉투",
+     "pc": 50,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쓰레기봉투50L",
+     "pc": 70,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배접쓰레기봉투",
+     "pc": 120,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "투명비닐포장지",
+     "pc": 50,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "종량제봉투100리터",
+     "pc": 50,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량비닐봉투",
+     "pc": 60,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쓰레기비닐봉투",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "건전지",
+   "category": "생활용품",
+   "pc": 5600,
+   "mobile": 28700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "물티슈",
+     "pc": 22400,
+     "mobile": 52000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "AA건전지",
+     "pc": 5420,
+     "mobile": 13800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "AAA건전지",
+     "pc": 3030,
+     "mobile": 6740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "건전지AA",
+     "pc": 1820,
+     "mobile": 5640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에너자이저",
+     "pc": 840,
+     "mobile": 3860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "알카라인건전지",
+     "pc": 480,
+     "mobile": 2810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "리튬이온배터리",
+     "pc": 880,
+     "mobile": 2300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에너자이저건전지",
+     "pc": 510,
+     "mobile": 2070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "건전지AAA",
+     "pc": 580,
+     "mobile": 1650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "D형건전지",
+     "pc": 630,
+     "mobile": 1520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "21700배터리",
+     "pc": 600,
+     "mobile": 1490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건전지충전기",
+     "pc": 530,
+     "mobile": 1460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아트라스",
+     "pc": 460,
+     "mobile": 1470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "롤화장지",
+     "pc": 640,
+     "mobile": 1260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "망간건전지",
+     "pc": 300,
+     "mobile": 1490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다목적가위",
+     "pc": 700,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "듀라셀건전지",
+     "pc": 320,
+     "mobile": 1260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "듀라셀",
+     "pc": 470,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벡셀",
+     "pc": 630,
+     "mobile": 730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "절단석",
+     "pc": 580,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "리튬건전지",
+     "pc": 340,
+     "mobile": 910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이슨배터리",
+     "pc": 210,
+     "mobile": 1000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "AAAA건전지",
+     "pc": 370,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "축전지",
+     "pc": 400,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "리튬폴리머배터리",
+     "pc": 390,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "충전용건전지",
+     "pc": 230,
+     "mobile": 780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "로켓트밧데리",
+     "pc": 160,
+     "mobile": 830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수은건전지",
+     "pc": 260,
+     "mobile": 700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아트라스배터리",
+     "pc": 230,
+     "mobile": 710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "알카라인",
+     "pc": 360,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "태양광보조배터리",
+     "pc": 170,
+     "mobile": 690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "로케트",
+     "pc": 180,
+     "mobile": 570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "2032건전지",
+     "pc": 210,
+     "mobile": 530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에너자이저AA",
+     "pc": 180,
+     "mobile": 470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에네루프",
+     "pc": 270,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에너자이저맥스플러스",
+     "pc": 130,
+     "mobile": 490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수은전지",
+     "pc": 180,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "AA배터리",
+     "pc": 220,
+     "mobile": 300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "CR2",
+     "pc": 170,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에너자이저맥스",
+     "pc": 120,
+     "mobile": 360,
+     "comp": "중간"
+    }
+   ]
+  }
+ ],
+ "popular": [
+  "삼겹살",
+  "닭가슴살",
+  "물티슈",
+  "샴푸",
+  "치약",
+  "생수",
+  "두유",
+  "라면",
+  "섬유유연제",
+  "건전지",
+  "쌀",
+  "탄산수",
+  "계란",
+  "기저귀",
+  "주방세제",
+  "생리대",
+  "컵라면",
+  "우유",
+  "참치캔",
+  "지퍼백"
+ ]
+}
