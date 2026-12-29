@@ -332,7 +332,7 @@ const guide = () => ['가이드', `<div class="ghero"><div class="wrap"><div cla
 
 /* ---------- 바닥글·바구니 ---------- */
 function footer() {
-  $('#foot').innerHTML = `<div class="wrap"><div class="ft">${$('header .logo').outerHTML.replaceAll('lg', 'lf').replaceAll('width="32" height="32" viewBox', 'width="26" height="26" viewBox')}<nav aria-label="바닥글 메뉴"><a href="${url('/guide/10')}">자주 묻는 질문</a><a href="${url('/blog')}">블로그 지수</a><a href="${url('/guide')}">가이드</a><a href="${DEAL}" ${ext}>내시간에 핫딜 ↗</a></nav></div>
+  $('#foot').innerHTML = `<div class="wrap"><div class="ft">${$('.kwh .kwlogo').outerHTML.replaceAll('lg', 'lf').replaceAll('width="32" height="32" viewBox', 'width="26" height="26" viewBox')}<nav aria-label="바닥글 메뉴"><a href="${url('/guide/10')}">자주 묻는 질문</a><a href="${url('/blog')}">블로그 지수</a><a href="${url('/guide')}">가이드</a><a href="${DEAL}" ${ext}>내시간에 핫딜 ↗</a></nav></div>
   <div class="catbox"><nav class="cats" aria-label="분야별 키워드"><span>분야별 키워드</span>${[...cats().values()].map((l) => `<a href="${esc(kwUrl(l[0].keyword))}">${esc(l[0].keyword)}</a>`).join('')}<a class="link" href="${url('/category')}">전체 보기 →</a></nav></div>
   <p class="src">${DB.own ? `데이터: ${esc(DB.source || '직접 넣은 데이터')}${DB.date ? ' · ' + esc(DB.date) + ' 기준' : ''}` : '데이터: 화면 확인용 예시 (실제 검색량이 아니에요)'}</p>
   <p>황금지수와 블로그 지수는 추정값이며 네이버의 공식 지표가 아니에요. 네이버와 제휴하거나 네이버가 운영하는 서비스가 아니에요. 확인되지 않은 값은 ‘확인 전’으로 표시해요.</p><p>© 2026 내시간에</p></div>`;
@@ -375,7 +375,7 @@ function render(keep) {
   if ($('#dlg').open && !keep) $('#dlg').close();
   $('#app').innerHTML = v[1]; $('#app').className = p[0] === 'blog' || p[0] === 'guide' ? 'p-' + p[0] : '';
   document.title = (v[0] || (q ? q + ' 분석' : '생필품 키워드 분석')) + ' | 내시간에 키워드';
-  for (const a of document.querySelectorAll('header nav a')) a.dataset.go === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const a of document.querySelectorAll('.kwh nav a')) a.dataset.go === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   draw();
   if (keep) return;
   if (q && !p[0]) { const f = $('#app form') || $('#result'); if (f && f.getBoundingClientRect().top < 0 || (f && f.getBoundingClientRect().top > innerHeight * 0.5)) scrollTo({ top: scrollY + f.getBoundingClientRect().top - 72 }); return; } // 검색해도 화면을 넘기지 않고 검색창 바로 아래에 결과

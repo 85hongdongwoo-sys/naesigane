@@ -2407,6 +2407,13 @@ def main():
     _kw = os.path.join(ROOT, 'data', 'keywords', 'keywords.json')
     if os.path.exists(_kw):
         shutil.copy(_kw, os.path.join(OUT, '키워드', 'keywords.json'))
+    _kp = os.path.join(OUT, '키워드', 'index.html')
+    if os.path.exists(_kp):   # 키워드 도구도 내시간에 머리글·메뉴를 그대로 (다른 창으로 넘어간 느낌 없게)
+        _h = page('키워드', '', '/키워드/', '')
+        _top = _h[_h.index('<div class="pp-util">'):_h.index('</header>') + 9]
+        _head = f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"><link rel="stylesheet" href="/s.css?v={V("s.css")}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+        _k = open(_kp, encoding='utf-8').read().replace('<!--SITE_HEAD-->', _head, 1).replace('<!--SITE_TOP-->', _top, 1)
+        open(_kp, 'w', encoding='utf-8').write(_k)
     _ka = os.path.join(ROOT, 'data', 'keywords', 'all.json')
     if os.path.exists(_ka):
         shutil.copy(_ka, os.path.join(OUT, '키워드', 'all.json'))
