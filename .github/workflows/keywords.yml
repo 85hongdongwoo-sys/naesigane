@@ -12,7 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: 검색량 받기
         env:
-          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
           NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
           NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
         run: python3 tools/kw_fetch.py

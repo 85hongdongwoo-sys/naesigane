@@ -1,11 +1,11 @@
 """네이버 검색광고 키워드 도구로 생필품 키워드 월간 검색량을 받아 data/keywords/keywords.json 에 저장.
 
-필요한 GitHub 비밀: NAVER_AD_CUSTOMER_ID, NAVER_AD_API_KEY, NAVER_AD_SECRET
+필요한 GitHub 비밀: NAVER_AD_API_KEY, NAVER_AD_SECRET (계정 번호 3903952는 코드에 적음)
 하루 한 번 돌리면 충분합니다(키워드 도구는 최근 30일 합계를 줍니다).
 """
 import base64, hashlib, hmac, json, os, sys, time, urllib.parse, urllib.request, datetime, re
 
-CID = os.environ.get('NAVER_AD_CUSTOMER_ID', '').strip()
+CID = '3903952'   # 광고 계정 번호(비밀값 아님)
 KEY = os.environ.get('NAVER_AD_API_KEY', '').strip()
 SEC = os.environ.get('NAVER_AD_SECRET', '').strip()
 BASE = 'https://api.searchad.naver.com'
