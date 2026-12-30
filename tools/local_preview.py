@@ -19,16 +19,16 @@ CSS = """
 .fd{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;margin-top:14px;background:rgba(17,21,42,.92);border:1px solid #3b44a0;border-radius:16px;padding:10px}
 .fd label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mute);gap:2px}.fd select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;padding:0 10px}
 .fd button{height:44px;align-self:end;padding:0 22px;border-radius:10px;background:#2f3790;border:1px solid #4a54c0;font-size:16px}
-.ur{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.uc{background:linear-gradient(160deg,#2a1f3a,#1b1633);border:1px solid #4a3866;border-radius:16px;padding:14px 12px;text-align:center}
+.ur{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.uc{background:linear-gradient(160deg,#2a1f3a,#1b1633);border:1px solid #4a3866;border-radius:16px;padding:14px 12px;text-align:center}
 .uc i{font-style:normal;font-size:30px;display:block}.uc b{display:block;font-size:16.5px;font-weight:500;margin-top:6px;word-break:keep-all}.uc span{font-size:13.5px;color:var(--sub);display:block;word-break:keep-all}.uc small{display:block;margin-top:6px;font-size:12.5px;color:#ffc9a8}
 .gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.gc a{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .gc i{font-style:normal;font-size:24px;width:30px;text-align:center}.gc b{font-size:16px;font-weight:500;display:block}.gc small{font-size:13px;color:var(--mute)}
-.sd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sd a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.sd b{display:block;font-size:17px;font-weight:500}.sd small{color:var(--mute);font-size:13px}
+.sd{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.sd a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.sd b{display:block;font-size:17px;font-weight:500}.sd small{color:var(--mute);font-size:13px}
 .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tl a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.tl b{display:block;font-size:16.5px;font-weight:500}.tl span{font-size:14.5px;color:var(--sub)}
 .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stp b{display:block;font-size:16px;font-weight:500;margin-bottom:4px}.stp p{font-size:14.5px;color:var(--sub)}
 .rs{scroll-margin-top:170px}
-@media(max-width:860px){.ur{grid-template-columns:repeat(4,minmax(0,1fr))}.sd{grid-template-columns:repeat(4,minmax(0,1fr))}.tl,.stp{grid-template-columns:repeat(2,minmax(0,1fr))}.fd{grid-template-columns:1fr 1fr}.fd label:first-child{grid-column:span 2}.fd button{grid-column:span 2}}
-@media(max-width:600px){.ur{grid-template-columns:repeat(2,minmax(0,1fr))}.sd{grid-template-columns:repeat(3,minmax(0,1fr))}.tl,.stp{grid-template-columns:1fr}}
+@media(max-width:860px){.tl,.stp{grid-template-columns:repeat(2,minmax(0,1fr))}.fd{grid-template-columns:1fr 1fr}.fd label:first-child{grid-column:span 2}.fd button{grid-column:span 2}}
+@media(max-width:600px){.ur{grid-template-columns:repeat(2,minmax(0,1fr))}.tl,.stp{grid-template-columns:1fr}}
 """
 
 def build(ROOT, OUT, write, path, kwA):

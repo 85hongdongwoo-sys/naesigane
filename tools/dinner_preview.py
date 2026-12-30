@@ -47,10 +47,10 @@ CSS = """
 .pk h3{font-size:21px;font-weight:500;text-align:center}.pk p{text-align:center;color:var(--sub);font-size:15px}.pk .mt{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pk .mt em,.mc2 .mt em{font-style:normal;font-size:13px;padding:3px 9px;border-radius:7px;background:#232a5c;color:#dfe2ff}.pk .mt em.c,.mc2 .mt em.c{background:var(--lows);color:var(--low)}
 .pk a.go{margin-top:auto;text-align:center;padding:10px;border-radius:12px;background:#2f3790;margin-top:14px;font-size:15px}
-.ml{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .mc2{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .mc2 img{width:60px;height:60px}.mc2 b{font-size:16.5px;font-weight:500;display:block}.mc2 span.w{font-size:14px;color:var(--sub);display:block}.mc2 .mt{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wk a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.wk a.td{border-color:#6b75ff;background:#1e2552}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.wk a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.wk a.td{border-color:#6b75ff;background:#1e2552}
 .wk small{display:block;color:var(--mute);font-size:13px}.wk img{width:44px;height:44px;margin:6px auto}.wk b{font-size:15px;font-weight:500;display:block;word-break:keep-all}
 .ss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ss div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.ss b{font-size:16px;font-weight:500;display:block}.ss span{font-size:14px;color:var(--sub)}
 @media(max-width:860px){.dh2,.ml{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-template-columns:repeat(4,minmax(0,1fr))}.ss{grid-template-columns:repeat(2,minmax(0,1fr))}}
