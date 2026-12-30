@@ -123,13 +123,9 @@ def run_car(ROOT, OUT):
         if b and ph.get(b):
             used.append(b)
             t = t.replace('<span style="font-size:52px">📦</span>', f'<img class="car" src="{E(ph[b]["i"])}" alt="{E(nm.group(1))}에 맞는 차" loading="lazy" referrerpolicy="no-referrer">', 1)
-            t = t.replace('<div class="pr">', '<span class="fitc">사진은 맞는 차종 (상품 사진은 아마존에서)</span><div class="pr">', 1)
         return t
     s = re.sub(r'<a class="dt"[^>]*>.*?</a>', tile, s, flags=re.S)
-    # 브랜드 칸에도 차 사진
-    for b in V_CAR:
-        if ph.get(b):
-            s = s.replace(f'<b>{b}</b><i></i>', f'<b>{b}</b><img class="brc" src="{E(ph[b]["i"])}" alt="{b}" loading="lazy" referrerpolicy="no-referrer">', 1)
+    s = s.replace('면세 상품부터 보여 드려요.</p>', '면세 상품부터 보여 드려요. 사진은 그 부품이 맞는 차예요 (상품 사진은 아마존에서 확인).</p>', 1)
     # 브랜드별 정비·교체 영상 (탭)
     tabs = ''.join(f'<button type="button" data-b="{b}"{" class=\"on\"" if i == 0 else ""}>{b}</button>' for i, b in enumerate(V_CAR))
     groups = ''.join(f'<div class="cvg" data-b="{b}"{"" if i == 0 else " hidden"}>' + pdk.video_cards(vs, b) + '</div>' for i, (b, vs) in enumerate(V_CAR.items()))
