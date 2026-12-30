@@ -78,8 +78,10 @@ CSS = """
 .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.kt{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
 .kt .im{width:64px;height:64px;border-radius:10px;background:#fff;overflow:hidden}.kt img{width:100%;height:100%;object-fit:contain;padding:4px}.kt b{font-size:16px;font-weight:500;display:block}.kt span{font-size:14px;color:var(--sub);display:block}.kt em{font-style:normal;font-size:14px;color:#fff}
 .tax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tax div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.tax b{display:block;font-size:16px;font-weight:500;margin-bottom:4px}.tax p{font-size:15px;color:var(--sub)}
+@media(max-width:600px){.sp,.ar2{grid-template-columns:1fr}}
+.rs{scroll-margin-top:170px}
 .lb{position:fixed;inset:0;z-index:99;background:rgba(5,7,16,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}.lb.on{display:flex}.lb img{max-width:min(1000px,100%);max-height:78vh;border-radius:12px}.lb p{margin-top:10px;color:#eef0ff;text-align:center}.lb button{position:absolute;top:14px;right:16px;font-size:30px;color:#fff}
-@media(max-width:860px){.sp,.ar2,.tax{grid-template-columns:1fr}.wx{grid-template-columns:repeat(6,minmax(0,1fr))}.wxt{grid-template-columns:1fr}.th{min-height:300px}}
+@media(max-width:860px){.sp,.ar2{grid-template-columns:repeat(2,minmax(0,1fr))}.tax{grid-template-columns:1fr}.wx{grid-template-columns:repeat(6,minmax(0,1fr))}.wxt{grid-template-columns:1fr}.th{min-height:300px}}
 """
 
 
@@ -128,7 +130,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga=''):
     kit = ''
     for q, nm, why in C['kit']:
         qz = nz(q)
-        m = [x for x in products if qz in nz(x['n']) and pdk._headnoun(x['n'], qz)]
+        m = [x for x in products if qz in nz(x['n']) and (pdk._headnoun(x['n'], qz) or q == '돼지코')]
         x = min(m, key=lambda y: y['p']) if m else None
         if x:
             kit += f'<a class="kt" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener"><span class="im"><img loading="lazy" src="{E(x["i"])}" alt="" referrerpolicy="no-referrer"></span><span><b>{E(nm)}</b><span>{E(why)}</span><em>쿠팡 {x["p"]:,}원부터</em></span></a>'
