@@ -536,12 +536,12 @@ RECO_CSS = """
 .mini{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.mini .im{background:#fff;border-radius:10px;width:56px;height:56px;overflow:hidden}.mini img{width:100%;height:100%;object-fit:contain;padding:3px}
 .mini span{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mini b{font-size:15px;font-weight:500;color:#fff}
 .brs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.br{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}
-.br .im{background:#fff;border-radius:10px;width:52px;height:52px;overflow:hidden}.br img{width:100%;height:100%;object-fit:contain;padding:3px}.br b{display:block;font-size:16px;font-weight:500}.br span{font-size:13.5px;color:var(--mute)}
+.br .im{background:#fff;border-radius:10px;width:52px;height:52px;overflow:hidden}.br img{width:100%;height:100%;object-fit:contain;padding:3px}.br b{display:block;font-size:16px;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}.br span{font-size:13.5px;color:var(--mute)}
 .hist svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}.hist text{fill:#c0c7ec;font-size:12px}
 .kw2{display:flex;flex-wrap:wrap;gap:8px}.kw2 a{padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14.5px}.kw2 a small{color:var(--mute);margin-left:6px}
 .gd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.gd h3{font-size:18px;font-weight:500;margin:16px 0 6px}.gd h3:first-child{margin-top:0}.gd p,.gd li{color:var(--sub);font-size:16px}.gd ul{padding-left:18px}
 @media(max-width:860px){.rh{grid-template-columns:1fr}.col{height:230px}.rk,.bands{grid-template-columns:1fr}.brs{grid-template-columns:repeat(2,minmax(0,1fr))}.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{top:104px}}
-@media(max-width:600px){.toc{top:62px}.rc{grid-template-columns:104px 1fr}.qt th{width:42%}}
+@media(max-width:600px){.brs{grid-template-columns:1fr}.toc{top:62px}.rc{grid-template-columns:104px 1fr}.qt th{width:42%}}
 """
 
 
@@ -684,7 +684,7 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
             (f'{core} 가격이 내리면 알 수 있어요?', '상품의 가격 기록 페이지에서 날짜별 값과 할인 주기를 볼 수 있어요. 내시간에 카톡방에서는 크게 내린 생활용품을 하루 세 번 알려 드려요.')]
         brand_html = ''.join(f'<a class="br" href="{E(min(v, key=lambda y: y["p"])["url"])}"><span class="im">{img(min(v, key=lambda y: y["p"]))}</span><span><b>{E(b)}</b><span>{len(v)}개 · {_won(min(y["p"] for y in v))}부터</span></span></a>' for b, v in brands)
         others = [c for c, _ in plan if c != core][:0] or [c for c, h in plan if c != core and any(x['cat'] == cat for x in h)][:14]
-        body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/키워드/">추천</a> › <span>{E(core)}</span></nav>'
+        body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="{E(url_path('추천'))}">품목별 추천</a> › <span>{E(core)}</span></nav>'
                 f'<section class="rh"><div><h1>{E(core)} 추천 순위<br>쿠팡 최저가 비교 ({dt.month}월)</h1>'
                 f'<p class="l">{E(when)} 기준 쿠팡 {E(core)} {len(hit)}개의 가격을 매일 기록해, 평소보다 싼 상품부터 세웠어요. 광고 순위가 아니라 가격 기록으로 고른 추천이에요.</p>'
                 f'<div class="kp4"><div><b>{_won(pmin)}</b><span>가장 낮은 가격</span></div><div><b>{len(hit)}개</b><span>비교한 상품</span></div><div><b>{len(lows)}개</b><span>지금 기록 중 최저가</span></div><div><b>{rv[0]:,}</b><span>\'{E(core)}추천\' 월 검색</span></div></div></div>'
