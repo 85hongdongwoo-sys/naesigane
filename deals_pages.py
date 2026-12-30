@@ -1203,7 +1203,7 @@ def build_deals(H):
                 f'<div class="sq"><span class="bd{"" if free else " blue"}">{"🇰🇷 한국 면세" if free else "🇰🇷 FTA 관세 0%"}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
                 f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
-                f'<span class="cd" style="color:#5D6283">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
+                f'<span class="cdn" style="display:block;font-size:12px;color:#bdbdcf">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
     def mkhow(st):
         li = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Pretendard Variable\',\'Pretendard\',\'Noto Sans KR\',system-ui,sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st)
         return (f'<section class="card" id="how"><h2>아마존 상품 사는 순서</h2><p class="sub">처음 직구해도 이 순서대로 하면 돼요.</p>'

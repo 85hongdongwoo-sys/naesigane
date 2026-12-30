@@ -46,3 +46,9 @@ for _k in ('t:입주청소', 't:유리-파손', 't:동물병원', 't:누수-탐�
     PHOTOS.pop(_k, None)
 for _k in ('m:어묵탕', 'm:라면', 'm:볶음우동', 'm:유부초밥', 'm:사케동', 'm:참치마요덮밥', 'm:계란볶음밥'):   # 다른 음식 사진이 와서 뺌
     PHOTOS.pop(_k, None)
+
+# 미국차 (브랜드 칸·차종 칸) — 차 실물 사진
+PHOTOS.update({
+ 'c:포드': 'Ford Explorer', 'c:링컨': 'Lincoln Aviator', 'c:지프': 'Jeep Wrangler', 'c:쉐보레': 'Chevrolet Tahoe',
+ 'c:캐딜락': 'Cadillac Escalade', 'c:GMC': 'GMC Sierra', 'c:테슬라': 'Tesla Model Y',
+})
