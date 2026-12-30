@@ -7,11 +7,12 @@
 <title>오늘 핫딜·생필품 최저가 - 쿠팡 가격 기록으로 진짜 싼 것만 | 내시간에</title>
 <meta name="description" content="쿠팡 상품 가격을 매일 기록해 평소보다 내린 핫딜, 최근 최저가, 1개당 최저가를 한곳에 모았어요. 선착순 특가, 해외직구, 호텔 특가, 회원 핫딜 게시판까지 함께 보세요.">
 <meta name="theme-color" content="#0c0f1f">
+<meta name="color-scheme" content="dark only">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="./data.json?v={{V}}" as="fetch" crossorigin>
 <style>
-:root{color-scheme:dark;--bg:#0c0f1f;--bg2:#11152a;--card:#171c35;--card2:#1e2445;--line:#283057;--ink:#e9ebfb;--sub:#cdd2f2;--mute:#a3abd6;--acc:#8a93ff;--accs:#262d60;--price:#ff8fa3;--low:#5fd4c4;--lows:#163a3c;--r:14px}
+:root{color-scheme:dark;--bg:#0c0f1f;--bg2:#11152a;--card:#171c35;--card2:#1e2445;--line:#323b6e;--ink:#f6f7ff;--sub:#e3e7fc;--mute:#c0c7ec;--acc:#8a93ff;--accs:#262d60;--price:#ff8fa3;--low:#5fd4c4;--lows:#163a3c;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--bg);scroll-padding-top:130px}
 body{font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-weight:400;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -61,19 +62,19 @@ aside.l{position:sticky;top:132px;align-self:start;max-height:calc(100vh - 150px
 
 <style>
 .sum{background:linear-gradient(90deg,#141838 0%,rgba(20,24,56,.94) 46%,rgba(20,24,56,.55) 75%,rgba(20,24,56,.25)),url(/img/scene/hero.webp) right center/cover no-repeat;border:1px solid #33397a;border-radius:var(--r);padding:26px 24px;min-height:200px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.sum h1{font-size:26px;font-weight:500;line-height:1.3}.sum p{color:var(--sub);margin-top:6px;font-size:15px}
+.sum h1{font-size:26px;font-weight:500;line-height:1.3}.sum p{color:#eef0ff;margin-top:6px;font-size:15.5px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .kpis{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}.kpi span{white-space:nowrap}.kpi{background:rgba(10,12,30,.72);backdrop-filter:blur(4px);border:1px solid #363d7d;border-radius:12px;padding:10px 14px;min-width:104px}
-.kpi b{display:block;font-size:22px;font-weight:500}.kpi span{font-size:13px;color:var(--sub)}
+.kpi b{display:block;font-size:22px;font-weight:500}.kpi span{font-size:13.5px;color:#e6e9ff}
 .best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .bc{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer}
 .bc:hover{border-color:#47509a}.bc .pi{width:96px;height:96px;flex:none;background:#fff;border-radius:10px;overflow:hidden}.bc .pi img{width:100%;height:100%;object-fit:contain}
 .bc .rk{font-size:13px;color:var(--acc)}.bc h3{font-size:15px;font-weight:400;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .viz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:14px}
-.vz{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.vz h2{font-size:17px;font-weight:500;margin-bottom:4px}.vz p{font-size:13.5px;color:var(--mute);margin-bottom:12px}
-.hb{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin:6px 0;cursor:pointer;color:var(--sub)}.hb:hover{color:#fff}
-.hb i{height:12px;border-radius:6px;background:linear-gradient(90deg,#5b67ff,#a585ff);display:block}.hb em{font-style:normal;text-align:right;color:var(--ink)}
+.vz{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.vz h2{font-size:17px;font-weight:500;margin-bottom:4px}.vz p{font-size:14.5px;color:var(--sub);margin-bottom:12px}
+.hb{display:grid;grid-template-columns:92px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px;margin:8px 0;cursor:pointer;color:var(--ink)}.hb:hover{color:#fff}
+.hb i{height:14px;border-radius:7px;background:linear-gradient(90deg,#7f8bff,#c3a2ff);display:block;box-shadow:0 0 10px rgba(150,140,255,.35)}.hb em{font-style:normal;text-align:right;color:var(--ink)}
 .um{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.um a{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
-.um b{font-weight:500;font-size:14px}.um small{display:block;color:var(--mute);font-size:12.5px}.um .v{font-size:15px;color:var(--low)}.um svg{width:100%;height:40px;margin-top:4px}
+.um b{font-weight:500;font-size:14px}.um small{display:block;color:var(--mute);font-size:12.5px}.um .v{font-size:15.5px;color:#7ff2e2}.um svg{width:100%;height:40px;margin-top:4px}
 @media(max-width:1100px){.viz{grid-template-columns:1fr}}
 .bar{display:flex;align-items:center;gap:8px;margin:20px 0 12px;flex-wrap:wrap}
 .tabs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -223,7 +224,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const isLow=x=>x.lo!=null&&x.p<=x.lo&&x.days>=5;
 const COL=['#8a93ff','#5fd4c4','#ff8fa3','#b39bff','#7fc4ff','#f0b37a','#9be38a','#ff9ad6'];
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
-function spark(h,w=64,hh=18){if(!h||h.length<2)return'';const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(hh-2-(y-mn)/r*(hh-4)).toFixed(1)}`).join(' ');return`<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#8a93ff" stroke-width="1.5" stroke-linejoin="round"/></svg>`}
+function spark(h,w=64,hh=18){if(!h||h.length<2)return'';const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(hh-2-(y-mn)/r*(hh-4)).toFixed(1)}`).join(' ');return`<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#aab1ff" stroke-width="2" stroke-linejoin="round"/></svg>`}
 function card(x){const b=[];if(isLow(x))b.push(`<span class="bg lo">최근 ${x.days}일 최저</span>`);if(x.d>0)b.push(`<span class="bg off">-${x.d}%</span>`);
  return`<article class="cd" data-id="${esc(x.id)}" tabindex="0"><div class="ph"><img loading="lazy" src="${esc(x.i)}" alt="${esc(x.n)}"><div class="bdg">${b.join('')}</div></div><div class="ct"><h3 class="nm">${esc(x.n)}</h3><div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s>`:''}</div><div class="mt"><span>${x.r?'로켓배송':'쿠팡'}</span><span>· ${esc(x.c)}</span><span class="sp">${spark(x.h)}</span></div></div></article>`}
 function pool(){let a=D.items.slice();if(S.cat)a=a.filter(x=>x.c===S.cat);
@@ -256,10 +257,10 @@ function viz(){const cnt={};D.items.forEach(x=>{if(x.d>0)cnt[x.c]=(cnt[x.c]||0)+
  $('vbar').innerHTML=rows.map(([c,n])=>`<div class="hb" data-cat="${esc(c)}" role="button" tabindex="0"><span>${esc(c)}</span><i style="width:${Math.max(6,n/mx*100)}%"></i><em>${n}개</em></div>`).join('')||'<p>오늘은 내린 상품이 없어요.</p>';
  const pick=['생수','라면','즉석밥','두루마리화장지','물티슈','액체세탁세제','기저귀','우유','계란','쌀'];const us=pick.map(k=>D.units.find(u=>u.k===k)).filter(u=>u&&u.ser&&u.ser.length>1).slice(0,6);
  $('vunit').innerHTML=us.map(u=>{const v=u.ser.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,w=200,h=40,pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-4-(y-mn)/r*(h-8)).toFixed(1)}`).join(' '),last=v[v.length-1],first=v[0],ch=first?Math.round((last/first-1)*100):0;
-  return`<a href="/생필품/"><b>${esc(u.k)}</b> <span class="v">${esc(u.pl)} ${won(last)}</span><small>${u.ser.length}일 전보다 ${ch===0?'변화 없음':(ch>0?'+':'')+ch+'%'}</small><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${ch>0?'#ff8fa3':'#5fd4c4'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></a>`}).join('')||'<p>가격 기록을 쌓는 중이에요.</p>'}
+  return`<a href="/생필품/"><b>${esc(u.k)}</b> <span class="v">${esc(u.pl)} ${won(last)}</span><small>${u.ser.length}일 전보다 ${ch===0?'변화 없음':(ch>0?'+':'')+ch+'%'}</small><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${ch>0?'#ffa3b6':'#6ff0de'}" stroke-width="2.6" vector-effect="non-scaling-stroke"/></svg></a>`}).join('')||'<p>가격 기록을 쌓는 중이에요.</p>'}
 function chart(h){if(!h||h.length<2)return'<p style="color:var(--mute);font-size:13px">날짜별 가격 기록을 쌓는 중이에요. 며칠 뒤부터 그래프로 보여요.</p>';const W=500,H=160,v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,X=i=>24+i/(v.length-1)*(W-48),Y=y=>H-26-(y-mn)/r*(H-56);
  const pts=v.map((y,i)=>`${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' '),li=v.lastIndexOf(mn);
- return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="날짜별 가격 그래프"><line x1="24" x2="${W-24}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="#34407a" stroke-dasharray="3 4"/><polyline points="${pts}" fill="none" stroke="#8a93ff" stroke-width="2"/>${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${i===v.length-1?4.5:2}" fill="${i===v.length-1?'#ff8fa3':'#8a93ff'}"/>`).join('')}<text x="24" y="${H-6}" fill="#8189b6" font-size="12">${esc(h[0][0].slice(5))}</text><text x="${W-24}" y="${H-6}" fill="#8189b6" font-size="12" text-anchor="end">${esc(h[h.length-1][0].slice(5))}</text><text x="${Math.min(Math.max(X(li),60),W-60)}" y="${Y(mn)-9}" fill="#5fd4c4" font-size="12" text-anchor="middle">최저 ${won(mn)}</text><text x="24" y="14" fill="#8189b6" font-size="12">최고 ${won(mx)}</text></svg>`}
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="날짜별 가격 그래프"><line x1="24" x2="${W-24}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="#5fd4c4" stroke-dasharray="3 4"/><polyline points="${pts}" fill="none" stroke="#aab1ff" stroke-width="2.6"/>${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${i===v.length-1?4.5:2}" fill="${i===v.length-1?'#ff9fb1':'#aab1ff'}"/>`).join('')}<text x="24" y="${H-6}" fill="#c8cdf0" font-size="12">${esc(h[0][0].slice(5))}</text><text x="${W-24}" y="${H-6}" fill="#c8cdf0" font-size="12" text-anchor="end">${esc(h[h.length-1][0].slice(5))}</text><text x="${Math.min(Math.max(X(li),60),W-60)}" y="${Y(mn)-9}" fill="#5fd4c4" font-size="12" text-anchor="middle">최저 ${won(mn)}</text><text x="24" y="14" fill="#c8cdf0" font-size="12">최고 ${won(mx)}</text></svg>`}
 function openD(id,push=true){const x=D.items.find(i=>i.id===id);if(!x)return;const v=(x.h||[]).map(a=>a[1]),mn=v.length?Math.min(...v):x.p,lo=x.lo??mn;
  const rel=D.items.filter(i=>i.c===x.c&&i.id!==x.id&&(i.d>0||isLow(i))).slice(0,6);
  const say=[];if(x.u&&x.u>x.p)say.push(`평소에는 ${won(x.u)} 안팎이던 상품이 지금 ${won(x.p)}로 ${won(x.u-x.p)}(${x.d}%) 내려 있어요.`);
@@ -295,13 +296,14 @@ const qi=$('qi'),qp=$('qp');let IDX=null,SM=null,tm;
 const nz=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 const SEC={'여행':'여행','음식점':'맛집','착한가격업소':'착한가격 가게','우리동네':'동네 업체','자동차정비':'자동차 정비','병원':'병원','고치기':'혼자 고치기','생필품':'최저가 비교','먹거리':'최저가 비교','메뉴추천':'메뉴 추천','공짜':'1000원·공짜','아마존':'해외직구','알리':'해외직구','핫딜':'핫딜 게시판','카테고리':'카테고리','전문가':'전문가','안내':'안내','정보':'생활 정보','아파트':'아파트','진단':'진단','키워드':'키워드'};
 const TRV=/여행|호텔|숙소|항공|오사카|도쿄|후쿠오카|교토|삿포로|오키나와|방콕|다낭|하노이|나트랑|세부|괌|사이판|대만|타이베이|홍콩|싱가포르|발리|파리|런던|뉴욕|하와이|제주|부산|강릉|경주|여수|속초/;
-async function loadIdx(){if(IDX)return;IDX=[];try{const r=await fetch('/search.json');if(r.ok)IDX=(await r.json()).map(x=>({t:x.t,n:x.n,s:x.s,u:x.u,k:(x.n+' '+(x.k||'')).toLowerCase()}))}catch(e){}
+let NH=null;async function loadIdx(){if(IDX)return;IDX=[];try{const r=await fetch('/nh-index/');if(r.ok)NH=(await r.json()).map(x=>({n:x[0],u:x[1],p:x[2],k:String(x[0]).toLowerCase()}))}catch(e){}try{const r=await fetch('/search.json');if(r.ok)IDX=(await r.json()).map(x=>({t:x.t,n:x.n,s:x.s,u:x.u,k:(x.n+' '+(x.k||'')).toLowerCase()}))}catch(e){}
  try{const r=await fetch('/sitemap.xml');if(r.ok){const x=await r.text();SM=[...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{let p;try{p=decodeURIComponent(new URL(m[1]).pathname)}catch(e){p=m[1]}const s=p.split('/').filter(Boolean);return{t:SEC[s[0]]||s[0]||'홈',n:s.slice(1).join(' › ').replace(/-/g,' ')||s[0]||'홈',u:p,k:s.join(' ').replace(/-/g,' ').toLowerCase()}})}}catch(e){}}
 function show(q){q=q.trim();if(!q){qp.hidden=true;return}const tk=q.toLowerCase().split(/\s+/).filter(Boolean),hit=k=>tk.every(w=>k.includes(w));
  const it=D?D.items.filter(x=>hit(x.n.toLowerCase())).sort((a,b)=>b.d-a.d).slice(0,5):[],un=D?D.units.filter(u=>hit((u.k+' '+u.n).toLowerCase())).slice(0,3):[],ts=D?D.toss.filter(x=>hit(x.n.toLowerCase())).slice(0,3):[];
  const seen=new Set(),pg=[];for(const a of[IDX||[],SM||[]])for(const x of a){if(pg.length>=12)break;if(hit(x.k)&&!seen.has(x.u)){seen.add(x.u);pg.push(x)}}
  let h='';
  if(it.length)h+='<h5>핫딜 상품</h5>'+it.map(x=>`<a href="#d-${esc(x.id)}" data-q="${esc(x.id)}"><img src="${esc(x.i)}" alt=""><b>${esc(x.n)}</b><span>${won(x.p)}${x.d>0?' · -'+x.d+'%':''}</span></a>`).join('');
+ const nh=(NH||[]).filter(x=>x.p&&hit(x.k)&&!it.some(y=>y.n===x.n)).slice(0,6);if(nh.length)h+='<h5>상품 가격 기록</h5>'+nh.map(x=>`<a href="${esc(x.u)}"><em class="tg">가격 기록</em><b>${esc(x.n)}</b><span>${won(x.p)}</span></a>`).join('');
  if(un.length)h+='<h5>1개당 최저가</h5>'+un.map(u=>`<a href="${esc(u.l)}" target="_blank" rel="sponsored noopener"><img src="${esc(u.i)}" alt=""><b>${esc(u.k)} · ${esc(u.n)}</b><span>${esc(u.pl)} ${won(u.up)}</span></a>`).join('');
  if(ts.length)h+='<h5>선착순 특가</h5>'+ts.map(x=>`<a href="${esc(x.l)}" target="_blank" rel="sponsored noopener"><img src="${esc(x.i)}" alt=""><b>${esc(x.n)}</b><span>조회 ${esc(x.v)}</span></a>`).join('');
  if(pg.length)h+='<h5>여행·맛집·업체·정보</h5>'+pg.map(x=>`<a href="${esc(x.u)}"><em class="tg">${esc(x.t)}</em><b>${esc(x.n)}</b><span>${esc(x.s||'')}</span></a>`).join('');
