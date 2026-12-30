@@ -52,3 +52,6 @@ PHOTOS.update({
  'c:포드': 'Ford Explorer', 'c:링컨': 'Lincoln Aviator', 'c:지프': 'Jeep Wrangler', 'c:쉐보레': 'Chevrolet Tahoe',
  'c:캐딜락': 'Cadillac Escalade', 'c:GMC': 'GMC Sierra', 'c:테슬라': 'Tesla Model Y',
 })
+
+# 해외직구 브랜드 — 상품 실물 사진
+PHOTOS.update({'b:어그': 'Ugg boots'})
