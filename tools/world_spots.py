@@ -1,6 +1,6 @@
 """해외 여행지 목록 — (그룹, 도시 이름, 아고다 도시 주소 조각, [(명소 한국어 이름, 영어 위키백과 제목)])"""
 WORLD = [
- ('일본', '오사카', 'osaka-jp', [('오사카성', 'Osaka Castle'), ('도톤보리', 'Dōtonbori'), ('유니버설 스튜디오 재팬', 'Universal Studios Japan'), ('우메다 스카이 빌딩', 'Umeda Sky Building')]),
+ ('일본', '오사카', 'osaka-jp', [('오사카성', 'Osaka Castle'), ('도톤보리', 'Dōtonbori'), ('유니버설 스튜디오 재팬', 'Universal Studios Japan'), ('우메다 스카이 빌딩', 'Umeda Sky Building'), ('츠텐카쿠·신세카이', 'Tsūtenkaku'), ('구로몬 시장', 'Kuromon Market'), ('신사이바시스지', 'Shinsaibashi-suji'), ('가이유칸 수족관', 'Osaka Aquarium Kaiyukan'), ('아베노 하루카스', 'Abeno Harukas'), ('시텐노지', 'Shitennō-ji'), ('스미요시 타이샤', 'Sumiyoshi-taisha'), ('나카노시마', 'Nakanoshima (Osaka)'), ('덴포잔 대관람차', 'Tempozan Ferris Wheel'), ('오사카 주택박물관', 'Osaka Museum of Housing and Living'), ('덴덴타운', 'Den Den Town'), ('스파월드', 'Spa World'), ('교토 후시미 이나리', 'Fushimi Inari-taisha'), ('나라 공원', 'Nara Park'), ('고베 하버랜드', 'Harborland')]),
  ('일본', '도쿄', 'tokyo-jp', [('센소지', 'Sensō-ji'), ('도쿄 스카이트리', 'Tokyo Skytree'), ('시부야 스크램블 교차로', 'Shibuya Crossing'), ('메이지 신궁', 'Meiji Shrine')]),
  ('일본', '후쿠오카', 'fukuoka-jp', [('다자이후 덴만구', 'Dazaifu Tenman-gū'), ('후쿠오카 타워', 'Fukuoka Tower'), ('오호리 공원', 'Ōhori Park'), ('캐널시티 하카타', 'Canal City Hakata')]),
  ('일본', '교토', 'kyoto-jp', [('후시미 이나리 신사', 'Fushimi Inari-taisha'), ('금각사', 'Kinkaku-ji'), ('기요미즈데라', 'Kiyomizu-dera'), ('아라시야마', 'Arashiyama')]),
