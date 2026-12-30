@@ -907,3 +907,47 @@ def scene_photos(ROOT, html_):
         c = credits_html(used).replace('<details class="pcr">', '<details class="pcr" style="max-width:1320px;margin:10px auto;padding:0 20px;font-size:13px;color:#bdbdcf">')
         html_ = html_.replace('</footer>', c + '</footer>', 1) if '</footer>' in html_ else html_.replace('</body>', c + '</body>', 1)
     return html_
+
+
+# ---------------------------------------------------------------- 여행 영상 (유튜브 퍼가기, data/travel_videos.json)
+_TV = None
+
+
+def travel_videos(ROOT, name):
+    global _TV
+    if _TV is None:
+        try:
+            _TV = json.load(open(os.path.join(ROOT, 'data', 'travel_videos.json'), encoding='utf-8')).get('v') or {}
+        except Exception:
+            _TV = {}
+    return _TV.get(name) or []
+
+
+def _views(n):
+    return f'{n / 10000:.0f}만회' if n >= 10000 else f'{n:,}회'
+
+
+VIDEO_CSS = (".ytv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}"
+             ".ytc{display:block;text-align:left;background:var(--card,#1c1c26);border:1px solid var(--line,#33333f);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit}"
+             ".ytc .th{position:relative;aspect-ratio:16/9;background:#000}.ytc .th img{width:100%;height:100%;object-fit:cover;display:block}"
+             ".ytc .th:after{content:'';position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(0,0,0,.65) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E\") center/22px no-repeat}"
+             ".ytc .th em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.8);color:#fff;padding:1px 6px;border-radius:5px}"
+             ".ytc .tx{padding:10px 12px 12px}.ytc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#f6f6fa)}"
+             ".ytc small{display:block;margin-top:4px;font-size:13px;color:var(--mute,#bdbdcf)}"
+             "#ytm{position:fixed;inset:0;z-index:120;background:rgba(6,6,10,.9);display:none;align-items:center;justify-content:center;padding:16px}#ytm.on{display:flex}"
+             "#ytm .bx2{width:min(960px,100%)}#ytm .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}#ytm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
+             "#ytm p{color:#e6e6f0;margin-top:10px;font-size:14.5px}#ytm p a{color:#bdbdcf;text-decoration:underline}#ytm button.x{position:absolute;top:12px;right:16px;font-size:30px;color:#fff;background:none;border:0;cursor:pointer}")
+VIDEO_JS = ('<div id="ytm" role="dialog" aria-label="영상 보기"><button class="x" aria-label="닫기">×</button><div class="bx2"><div class="fr"></div><p></p></div></div>'
+            '<script>(function(){var m=document.getElementById("ytm");if(!m||m.dataset.ok)return;m.dataset.ok=1;var fr=m.querySelector(".fr"),cp=m.querySelector("p");'
+            'function close(){m.classList.remove("on");fr.innerHTML=""}'
+            'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-yt]");if(b){e.preventDefault();e.stopPropagation();'
+            'fr.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/\'+b.dataset.yt+\'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe>\';'
+            'cp.innerHTML=(b.dataset.ytt||"")+\' · <a href="https://www.youtube.com/watch?v=\'+b.dataset.yt+\'" target="_blank" rel="noopener">유튜브에서 보기</a>\';m.classList.add("on");return}'
+            'if(m.classList.contains("on")&&(e.target===m||e.target.closest(".x")))close()},true);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>')
+
+
+def video_cards(vs):
+    """[[id, 제목, 조회수, 채널, 길이], ...] → 카드 (누르면 우리 페이지 안에서 재생)"""
+    return '<div class="ytv">' + ''.join(
+        f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt=""><em>{E(v[4])}</em></span>'
+        f'<span class="tx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_views(v[2])}</small></span></button>' for v in vs) + '</div>'

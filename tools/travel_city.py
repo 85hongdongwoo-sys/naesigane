@@ -100,7 +100,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
     tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read()
     import importlib.util as _u
     sp_ = _u.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py')); pdk = _u.module_from_spec(sp_); sp_.loader.exec_module(pdk)
-    tpl = tpl.replace('</style>', pdk.RECO_CSS + CSS + '</style>', 1)
+    tpl = tpl.replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + '</style>', 1)
     ms, me = tpl.find('<main'), tpl.find('</main>') + 7
     hero = ph.get('도톤보리') if cname == '오사카' else next((ph[t] for t in C['spots'] if t in ph), None)
     mon = int(date[5:7])
@@ -163,6 +163,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             + f'<section class="rs" id="w"><h2>{E(C["name"])} 월별 날씨와 옷차림</h2><p class="s">일본 기상청 {E(C["name"])} 평년값(1991~2020)의 낮 최고·밤 최저 기온과 한 달 강수량이에요. 이번 달은 테두리로 표시했어요.</p><div class="wx">{wx}</div><div class="wxt">{wxt}</div></section>'
             + f'<section class="rs" id="s"><h2>{E(C["name"])} 가볼만한 곳</h2><p class="s">사진을 누르면 크게 볼 수 있어요. 머무는 시간과 가장 가까운 역을 같이 적었어요.</p><div class="sp">{spots}</div></section>'
             + f'<section class="rs" id="a"><h2>{E(C["name"])} 숙소, 어느 지역에 잡을까?</h2><p class="s">아고다처럼 지역마다 좋은 점과 아쉬운 점을 나눴어요. 버튼을 누르면 아고다 숙소 목록이 새 탭으로 열려요.</p><div class="ar2">{areas}</div></section>'
+            + ((f'<section class="rs" id="v"><h2>{E(C["name"])} 여행 영상</h2><p class="s">조회수 20만 회가 넘는 한국어 {E(C["name"])} 여행 영상이에요. 누르면 이 페이지에서 바로 재생돼요.</p>' + pdk.video_cards(pdk.travel_videos(ROOT, C['name'])) + '</section>') if pdk.travel_videos(ROOT, C['name']) else '')
             + f'<section class="rs" id="p"><h2>{E(C["name"])} 추천 일정</h2><p class="s">\'{E(C["name"])} 3박 4일 일정\'(월 {vol(C["name"] + "3박4일일정"):,}번), \'{E(C["name"])} 2박 3일 일정\'(월 {vol(C["name"] + "2박3일일정"):,}번)으로 많이 찾아요.</p><div class="pt" role="tablist">{tabs}</div>{plans}</section>'
             + (f'<section class="rs" id="n"><h2>{E(C["name"])}에서 당일치기</h2><div class="ar2">{near}</div></section>' if near else '')
             + f'<section class="rs" id="k"><h2>{E(C["name"])} 여행 준비물</h2><p class="s">쿠팡에서 매일 가격을 확인해요. 누르면 쿠팡 상품 화면이 새 탭으로 열려요.</p><div class="kit">{kit}</div></section>'
@@ -170,7 +171,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             + f'<section class="rs"><h2>사람들이 많이 찾는 {E(C["name"])} 검색어</h2><p class="s">네이버 한 달 검색 수예요.</p><div class="kw2">{chips}</div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
             + '<p class="disc">숙소 링크는 아고다로 연결돼요. 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 날씨는 일본 기상청 평년값이고, 교통·입국·면세 정보는 바뀔 수 있으니 출발 전에 확인하세요.</p></main>'
-            '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'
+            + pdk.VIDEO_JS + '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'
             '<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img"),cp=lb.querySelector("p");document.querySelectorAll(".sc button.ph").forEach(function(b){b.addEventListener("click",function(){im.src=b.dataset.src;cp.textContent=b.dataset.cap;lb.classList.add("on")})});lb.addEventListener("click",function(e){if(e.target!==im)lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});'
             'var tb=document.querySelectorAll(".pt button"),pl=document.querySelectorAll(".pl");tb.forEach(function(b){b.addEventListener("click",function(){tb.forEach(function(x){x.classList.toggle("on",x===b)});pl.forEach(function(p){p.hidden=p.dataset.p!==b.dataset.p})})})})();</script>')
     head = head or ('<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="hl-index" content="1">')
