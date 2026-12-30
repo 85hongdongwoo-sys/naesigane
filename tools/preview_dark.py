@@ -871,6 +871,9 @@ def photo(ROOT, key):
     if _PH is None:
         try:
             _PH = json.load(open(os.path.join(ROOT, 'data', 'tour.json'), encoding='utf-8')).get('photos') or {}
+            import importlib.util as _u
+            _s = _u.spec_from_file_location('plist', os.path.join(ROOT, 'tools', 'photo_list.py')); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m)
+            _PH = {k: v for k, v in _PH.items() if _m.PHOTOS.get(k) and v.get('t', _m.PHOTOS[k]) == _m.PHOTOS[k]}
         except Exception:
             _PH = {}
     return _PH.get(key)

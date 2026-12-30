@@ -46,6 +46,27 @@ def img(e):
     return f'/menu/img/{cps(e)}.webp'
 
 
+_MPH = None
+
+
+def mphoto(m):
+    """메뉴 실물 사진 (위키미디어 공용) — 없으면 None"""
+    global _MPH
+    if _MPH is None:
+        try:
+            import importlib.util as _u
+            _s = _u.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py')); _p = _u.module_from_spec(_s); _s.loader.exec_module(_p)
+            _MPH = _p
+        except Exception:
+            _MPH = False
+    return _MPH.photo(ROOT, 'm:' + m['id']) if _MPH else None
+
+
+def mimg(m):
+    p = mphoto(m)
+    return p['i'] if p else img(m['e'])
+
+
 def load_live():
     p = os.path.join(ROOT, 'data', 'deals', 'live', 'hist.json')
     try:
@@ -287,7 +308,7 @@ def build_menus(H):
         if m.get('gp'): b += ' ' + badge(f"착한가격 {won(m['gp']['min'])}~", 'bdg-b')
         tag = 'a' if link else 'button'
         href = f' href="{E(m["url"])}"' if link else ''
-        return (f'<{tag} class="mc{" on" if on else ""}" data-id="{E(m["id"])}"{href}><img src="{img(m["e"])}" alt="" width="72" height="72" loading="lazy">'
+        return (f'<{tag} class="mc{" on" if on else ""}" data-id="{E(m["id"])}"{href}><img src="{E(mimg(m))}" alt="{E(m["n"])}" width="72" height="72" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:12px">'
                 f'<span><b>{E(m["n"])}</b><span class="why">{E(m["why"])}</span>{b}</span></{tag}>')
 
     def shop_html(m):
@@ -375,7 +396,7 @@ def build_menus(H):
     def detail(m, tab):
         T = [('home', '집밥'), ('deli', '특가·포장'), ('out', '나가서')]
         ix = [t for t, _ in T].index(tab)
-        h = (f'<div class="dh"><img src="{img(m["e"])}" alt="" width="56" height="56"><div><h2>{E(m["n"])}</h2><p class="sub">{E(m["why"])}</p></div></div>'
+        h = (f'<div class="dh"><img src="{E(mimg(m))}" alt="{E(m["n"])}" width="56" height="56" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:10px"><div><h2>{E(m["n"])}</h2><p class="sub">{E(m["why"])}</p></div></div>'
              f'<div class="{SEG}" id="tabs" style="--segment-count:3;--segment-index:{ix};margin:14px 0 4px"><div class="seed-segmented-control__indicator"></div>'
              + ''.join(f'<button class="seed-segmented-control__item" data-t="{t}"{" data-checked" if t == tab else ""}>{l}</button>' for t, l in T) + '</div>')
         h += {'home': shop_html, 'deli': deal_html, 'out': out_html}[tab](m)
@@ -446,7 +467,8 @@ def build_menus(H):
     # 메뉴별 쪽 (검색: '김치찌개 재료', '김치찌개 2인분 재료비')
     for m in menus:
         rel = [BYID[x['id']] for x in pick([y for y in menus if y['id'] != m['id']], {'meal': m['meal'][0], 'how': m['how'][0]}, 6, m['id'])]
-        body = (f'<div class="mn"><section class="hero" style="padding-bottom:0"><div class="dh"><img src="{img(m["e"])}" alt="" width="56" height="56">'
+        _mp = mphoto(m)
+        body = ((f'<figure style="margin:0 0 14px;border-radius:18px;overflow:hidden;position:relative"><img src="{E(_mp["i"])}" alt="{E(m["n"])}" referrerpolicy="no-referrer" style="width:100%;height:300px;object-fit:cover;display:block"><figcaption style="position:absolute;right:10px;bottom:8px;font-size:11.5px;background:rgba(0,0,0,.55);color:#e6e6f0;padding:2px 8px;border-radius:6px"><a href="{E(_mp.get("u") or _mp["i"])}" target="_blank" rel="noopener">사진 {E(_mp["cr"])}</a></figcaption></figure>' if _mp else '') + f'<div class="mn"><section class="hero" style="padding-bottom:0"><div class="dh"><img src="{img(m["e"])}" alt="" width="56" height="56">'
                 f'<div><h1 style="margin:0">{E(m["n"])} {"재료·장보기" if m["steps"] else "추천"}</h1><p class="sub">{E(m["why"])}</p></div></div>'
                 f'<div class="row" style="margin:10px 0 2px">{badge(date_s + " 가격")}{badge(m["sv"]) if m["steps"] else ""}{badge(str(m["t"]) + "분") if m["t"] else ""}</div>'
                 f'<p class="ad">{E(AD_NOTE)}</p></section>'
