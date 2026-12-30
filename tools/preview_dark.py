@@ -201,13 +201,13 @@ def make_products(ROOT, OUT, D, HI, data, picks):
         if days < 5:
             vcls, vt, vx = '', '가격 기록을 쌓는 중이에요', f'아직 {days}일만 기록했어요. 닷새가 넘으면 평소 가격과 비교해 판단해 드려요.'
         elif p <= lo:
-            vcls, vt, vx = 'g', '✔ 지금 사기 좋아요', f'기록한 {days}일 가운데 지금 값이 가장 낮아요.' + (f' 평소({_won(mid)})보다 {_won(mid - p)} 싸요.' if mid > p else '')
+            vcls, vt, vx = 'g', '✔ 지금 사기 좋아요', (f'같은 옵션 값대로 확인한 {len(same)}번 가운데 지금 값이 가장 낮아요.' if mix else f'기록한 {days}일 가운데 지금 값이 가장 낮아요.') + (f' 평소({_won(mid)})보다 {_won(mid - p)} 싸요.' if mid > p else '')
         elif x['d'] >= 10:
             vcls, vt, vx = 'g', f'✔ 평소보다 {x["d"]}% 싸요', f'평소 {_won(x["u"])} 안팎인데 지금 {_won(p)}이에요. 기록 최저 {_won(lo)}({md(lo_d)})보다는 {_won(p - lo)} 높아요.'
         elif p > mid * 1.05:
             vcls, vt, vx = 'w', '⏳ 조금 기다려 보세요', f'평소({_won(mid)})보다 {round((p / mid - 1) * 100)}% 비싸요. {md(lo_d)}에는 {_won(lo)}였어요.'
         else:
-            vcls, vt, vx = '', '평소 가격이에요', f'기록한 {days}일 동안의 보통 값({_won(mid)})과 비슷해요. 급하지 않다면 값이 내릴 때 사도 돼요.'
+            vcls, vt, vx = '', '평소 가격이에요', f'{"같은 옵션 값대로 확인한 " + str(len(same)) + "번" if mix else "기록한 " + str(days) + "일"} 동안의 보통 값({_won(mid)})과 비슷해요. 급하지 않다면 값이 내릴 때 사도 돼요.'
         pos = 50 if hi == lo else max(0, min(100, (p - lo) / (hi - lo) * 100))
         chips = ''.join(f'<span>{E(c)}</span>' for c in [x['c'], '로켓배송' if x['r'] else '판매자 배송', f'가격 기록 {days}일'] if c)
         was = (f'<s>{_won(x["u"])}</s><em>-{x["d"]}%</em>' if x.get('u') and x['d'] > 0 else '')
