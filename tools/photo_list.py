@@ -25,3 +25,12 @@ PHOTOS = {
  's:direct': 'Parcel (package)', 's:market': 'Namdaemun Market', 's:free': 'Gift', 's:seollal': 'Korean New Year', 's:deal': 'Shopping',
  's:dinner': 'Korean table d\'hôte', 's:travel': 'Dōtonbori',
 }
+# 문서 대표 사진이 엉뚱한 것은 위키미디어 공용 '파일 검색'으로 (q:검색어)
+PHOTOS.update({
+ 't:보일러-고장': 'q:wall mounted gas boiler', 't:수도-동파': 'q:frozen water pipe', 't:열쇠-도어락': 'q:digital door lock', 't:누수-탐지': 'q:water leak ceiling stain',
+ 't:전기-고장': 'q:circuit breaker panel', 't:유리-파손': 'q:broken window glass', 't:창호-샷시': 'q:window installation', 't:입주청소': 'q:cleaning floor mop',
+ 't:유품정리': 'q:moving boxes', 't:방역-해충': 'q:pest control spraying', 't:간판-수리': 'q:shop signs Seoul street', 't:동물병원': 'q:veterinarian examining dog',
+ 's:hero': 'q:Emart supermarket Korea', 's:living': 'q:Lotte Mart interior', 's:deal': 'q:Myeongdong shopping street',
+ 'm:소고기무국': 'q:soegogi muguk', 'm:콩나물국': 'q:kongnamul guk', 'm:고추장찌개': 'q:gochujang jjigae', 'm:동태찌개': 'q:dongtae jjigae',
+ 'm:제육덮밥': 'q:jeyuk bokkeum', 'm:수육': 'q:bossam pork', 'm:고등어구이': 'q:grilled mackerel Korean', 'm:오징어볶음': 'q:ojingeo bokkeum', 'm:두부조림': 'q:dubu jorim',
+})

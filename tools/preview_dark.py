@@ -140,6 +140,7 @@ def make(ROOT, OUT, CFG):
                                for n, x in enumerate(best3 + [x for x in pick if x['d'] > 0][5:20])]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]}]
     page = open(tpl, encoding='utf-8').read()
+    page = scene_photos(ROOT, page)
     page = (page.replace('<!--LD-->', ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld))
                 .replace('<!--INFO-->', info)
                 .replace('{{SB_URL}}', json.dumps(CFG.get('supabase_url') or ''))
@@ -852,6 +853,54 @@ def unify(out, active='/', side=None, rail_top=''):
            'fetch("/preview/hotdeal-dark/data.json").then(function(r){return r.json()}).then(function(D){var it=(D.items||[]).filter(function(x){return x.d>0&&!x.m}).sort(function(a,b){return b.d-a.d}).slice(0,6);'
            'document.getElementById("r2d").innerHTML=it.map(function(x,i){return \'<a href="/상품/\'+e(x.id)+\'/"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.n)+\'</strong><span><b>-\'+x.d+\'%</b> \'+x.p.toLocaleString()+\'원</span></div></a>\'}).join("");'
            'var u=(D.units||[]).slice(0,5);document.getElementById("r2u").innerHTML=u.map(function(x,i){return \'<a href="\'+e(x.l)+\'" target="_blank" rel="nofollow sponsored noopener"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.k)+\' · \'+e(x.n)+\'</strong><span>\'+e(x.pl)+\' <b>\'+Math.round(x.up).toLocaleString()+\'원</b></span></div></a>\'}).join("")}).catch(function(){document.getElementById("r2d").innerHTML="<span>잠시 뒤 다시 보여 드려요</span>"})})();</script>')
+    _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rail = scene_photos(_R, rail)
+    _cr = credits_html([(k, photo(_R, 's:' + k)) for k in ('direct', 'deal', 'airport', 'free') if photo(_R, 's:' + k)])
+    rail = rail.replace('</aside>', (f'<div style="font-size:12px;color:#bdbdcf;padding:0 4px">{_cr}</div>' if _cr else '') + '</aside>', 1)
     out = out[:ms] + f'<div class="in wrap2">{aside}<main class="in">{inner}</main>{rail}</div>{spy}{rjs}' + out[me + len('</main>'):]
     st = out.find('</style>')
     return out[:st] + UNI_CSS + out[st:] if st > 0 else out
+
+
+# ---------------------------------------------------------------- 실물 사진 (위키미디어 공용) — photo_list.PHOTOS
+_PH = None
+
+
+def photo(ROOT, key):
+    global _PH
+    if _PH is None:
+        try:
+            _PH = json.load(open(os.path.join(ROOT, 'data', 'tour.json'), encoding='utf-8')).get('photos') or {}
+        except Exception:
+            _PH = {}
+    return _PH.get(key)
+
+
+def credits_html(used):
+    """페이지에 쓴 사진의 저작자·라이선스 목록"""
+    used = [u for u in used if u]
+    if not used:
+        return ''
+    seen, rows = set(), []
+    for name, p in used:
+        if p['i'] in seen:
+            continue
+        seen.add(p['i'])
+        rows.append(f'<li>{E(name)}: <a href="{E(p.get("u") or p["i"])}" target="_blank" rel="noopener">{E(p["cr"])}</a></li>')
+    return '<details class="pcr"><summary>사진 출처</summary><ul>' + ''.join(rows) + '</ul></details>'
+
+
+def scene_photos(ROOT, html_):
+    """/img/scene/X.webp (만든 그림) → 위키미디어 실물 사진 's:X' 가 있으면 바꾸고, 맨 아래에 사진 출처를 붙여요"""
+    import re as _re
+    used = []
+    def rep(m):
+        k = m.group(1); p = photo(ROOT, 's:' + k)
+        if not p:
+            return m.group(0)
+        used.append((k, p)); return p['i']
+    html_ = _re.sub(r'/img/scene/([a-z]+)\.webp', rep, html_)
+    if used:
+        c = credits_html(used).replace('<details class="pcr">', '<details class="pcr" style="max-width:1320px;margin:10px auto;padding:0 20px;font-size:13px;color:#bdbdcf">')
+        html_ = html_.replace('</footer>', c + '</footer>', 1) if '</footer>' in html_ else html_.replace('</body>', c + '</body>', 1)
+    return html_

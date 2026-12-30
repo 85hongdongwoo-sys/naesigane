@@ -43,19 +43,20 @@ def portion(i):
 CSS = """
 .dh2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
 .pk{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#22202f,#1a1a23);border:1px solid #4a4678;padding:18px;display:flex;flex-direction:column;min-height:250px}
-.pk .em{width:96px;height:96px;margin:0 auto 8px}.pk .no{position:absolute;left:12px;top:12px;font-size:13px;background:#111116;padding:3px 10px;border-radius:999px}
+.pk .em{width:96px;height:96px;margin:0 auto 8px}.pk img.ph{width:calc(100% + 36px);margin:-18px -18px 12px;height:180px;object-fit:cover;max-width:none}.pk .no{position:absolute;left:12px;top:12px;font-size:13px;background:#111116;padding:3px 10px;border-radius:999px}
 .pk h3{font-size:21px;font-weight:500;text-align:center}.pk p{text-align:center;color:var(--sub);font-size:15px}.pk .mt{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pk .mt em,.mc2 .mt em{font-style:normal;font-size:13px;padding:3px 9px;border-radius:7px;background:#2c2a45;color:#e2e2ee}.pk .mt em.c,.mc2 .mt em.c{background:var(--lows);color:var(--low)}
 .pk a.go{margin-top:auto;text-align:center;padding:10px;border-radius:12px;background:#3b3866;margin-top:14px;font-size:15px}
 .ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .mc2{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.mc2 img{width:60px;height:60px}.mc2 b{font-size:16.5px;font-weight:500;display:block}.mc2 span.w{font-size:14px;color:var(--sub);display:block}.mc2 .mt{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.mc2 img{width:60px;height:60px}.mc2 img.ph{width:72px;height:72px;border-radius:10px;object-fit:cover}.mc2{grid-template-columns:72px 1fr}.mc2 b{font-size:16.5px;font-weight:500;display:block}.mc2 span.w{font-size:14px;color:var(--sub);display:block}.mc2 .mt{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.wk a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.wk a.td{border-color:#6b75ff;background:#27253a}
-.wk small{display:block;color:var(--mute);font-size:13px}.wk img{width:44px;height:44px;margin:6px auto}.wk b{font-size:15px;font-weight:500;display:block;word-break:keep-all}
+.wk small{display:block;color:var(--mute);font-size:13px}.wk img{width:44px;height:44px;margin:6px auto}.wk img.ph{width:100%;height:70px;border-radius:8px;object-fit:cover}.wk b{font-size:15px;font-weight:500;display:block;word-break:keep-all}
 .ss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ss div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.ss b{font-size:16px;font-weight:500;display:block}.ss span{font-size:14px;color:var(--sub)}
 @media(max-width:860px){.dh2,.ml{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-template-columns:repeat(4,minmax(0,1fr))}.ss{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dh2,.ml{grid-template-columns:1fr}.pk{min-height:0}}
 .rs{scroll-margin-top:170px}
+.pcr{margin-top:18px;font-size:13px;color:var(--mute)}.pcr ul{margin-top:6px;padding-left:16px}.pcr a{color:var(--mute);text-decoration:underline}
 """
 
 def build(ROOT, write, path, kwA):
@@ -73,7 +74,9 @@ def build(ROOT, write, path, kwA):
         ok = bool(ps) and all(x and x <= 9000 for x in ps) and sum(ps) / sv >= 1000   # 모든 재료 양을 알고, 한 재료가 비정상적으로 크지 않을 때만
         m['_pc'] = round(sum(ps) / sv, -1) if ok else None
         m['_full'] = ok
-        m['_img'] = M.img(m['e'])
+        _p = pdk.photo(ROOT, 'm:' + m['id'])
+        m['_ph'] = _p
+        m['_img'] = _p['i'] if _p else M.img(m['e'])
     # 오늘의 3개: 계절(추운 날) + 집밥 + 30분 이하 위주, 날짜로 돌아가며
     seed = today.toordinal()
     pool = sorted([m for m in D if season in m['w'] and 'home' in m['how']], key=lambda m: (hash(m['id']) + seed) % 97) or D
@@ -95,8 +98,8 @@ def build(ROOT, write, path, kwA):
         return ' '.join(f)
     tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read().replace('</style>', pdk.RECO_CSS + CSS + '</style>', 1)
     ms, me = tpl.find('<main'), tpl.find('</main>') + 7
-    picks = ''.join(f'<article class="pk"><span class="no">추천 {n + 1}</span><img class="em" src="{E(m["_img"])}" alt=""><h3>{E(m["n"])}</h3><p>{E(m["why"])}</p><div class="mt">{mt(m)}</div><a class="go" href="{E(m.get("url") or "/메뉴추천/" + m["id"] + "/")}">재료·만드는 법 보기</a></article>' for n, m in enumerate(top))
-    lst = ''.join(f'<a class="mc2" data-f="{flags(m)}" data-t="{m["t"] or 999}" data-c="{int(m["_pc"] or 999999)}" href="/메뉴추천/{E(m["id"])}/"><img src="{E(m["_img"])}" alt="" loading="lazy"><span><b>{E(m["n"])}</b><span class="w">{E(m["why"])}</span><span class="mt">{mt(m)}</span></span></a>' for m in D)
+    picks = ''.join(f'<article class="pk"><span class="no">추천 {n + 1}</span><img class="{"ph" if m["_ph"] else "em"}" src="{E(m["_img"])}" alt="{E(m["n"])}" loading="lazy" referrerpolicy="no-referrer"><h3>{E(m["n"])}</h3><p>{E(m["why"])}</p><div class="mt">{mt(m)}</div><a class="go" href="{E(m.get("url") or "/메뉴추천/" + m["id"] + "/")}">재료·만드는 법 보기</a></article>' for n, m in enumerate(top))
+    lst = ''.join(f'<a class="mc2" data-f="{flags(m)}" data-t="{m["t"] or 999}" data-c="{int(m["_pc"] or 999999)}" href="/메뉴추천/{E(m["id"])}/"><img class="{"ph" if m["_ph"] else ""}" src="{E(m["_img"])}" alt="{E(m["n"])}" loading="lazy" referrerpolicy="no-referrer"><span><b>{E(m["n"])}</b><span class="w">{E(m["why"])}</span><span class="mt">{mt(m)}</span></span></a>' for m in D)
     cheap = sorted([m for m in D if m.get('_pc')], key=lambda m: m['_pc'])[:10]
     cheap_rows = ''.join(f'<tr><td>{n + 1}</td><td><a href="/메뉴추천/{E(m["id"])}/">{E(m["n"])}</a></td><td class="n">{"약 " if not m["_full"] else ""}{int(m["_pc"]):,}원</td><td class="n">{m["t"]}분</td></tr>' for n, m in enumerate(cheap))
     # 일주일 식단: 겹치지 않게, 국물·볶음·구이 섞기
@@ -106,7 +109,7 @@ def build(ROOT, write, path, kwA):
         day = today + datetime.timedelta(days=d)
         m = next((x for x in rot if x['id'] not in used and ('home' in x['how'])), rot[d % len(rot)])
         used.add(m['id']); week.append((day, m))
-    wk = ''.join(f'<a class="{"td" if i == 0 else ""}" href="/메뉴추천/{E(m["id"])}/"><small>{dd.month}/{dd.day} {"월화수목금토일"[dd.weekday()]}</small><img src="{E(m["_img"])}" alt=""><b>{E(m["n"])}</b></a>' for i, (dd, m) in enumerate(week))
+    wk = ''.join(f'<a class="{"td" if i == 0 else ""}" href="/메뉴추천/{E(m["id"])}/"><small>{dd.month}/{dd.day} {"월화수목금토일"[dd.weekday()]}</small><img class="{"ph" if m["_ph"] else ""}" src="{E(m["_img"])}" alt="{E(m["n"])}" loading="lazy" referrerpolicy="no-referrer"><b>{E(m["n"])}</b></a>' for i, (dd, m) in enumerate(week))
     seas = [('무', '달고 시원해 뭇국·조림에'), ('배추', '겨울 배추는 달아요. 배춧국·겉절이'), ('굴', '11~2월 제철. 굴국밥·굴전'), ('꼬막', '겨울 제철. 꼬막무침·비빔밥'), ('시금치', '추울수록 달아져요. 나물·된장국'), ('대파', '겨울 대파는 단맛이 강해요'), ('귤', '디저트로'), ('방어', '겨울 회로 인기')]
     vol = lambda k: (kwA.get(k) or [0])[0]
     kws = sorted([(v[0], k) for k, v in kwA.items() if re.search('저녁|메뉴추천|오늘뭐먹지|야식|혼밥|집밥', k) and v[0] >= 500], reverse=True)[:28]
@@ -130,6 +133,7 @@ def build(ROOT, write, path, kwA):
             + (f'<section class="rs"><h2>사람들이 많이 찾는 저녁 검색어</h2><p class="s">네이버 한 달 검색 수예요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in kws) + '</div></section>' if kws else '')
             + '<section class="rs" id="g"><h2>저녁 메뉴 고르는 법</h2><div class="gd"><h3>시간이 없을 때</h3><p>15분 버튼을 누르세요. 볶음밥·덮밥·면 요리처럼 팬 하나로 끝나는 메뉴가 남아요.</p><h3>장보기를 줄이고 싶을 때</h3><p>재료비 싼 순으로 정렬하면 집에 있는 재료로 되는 메뉴가 위로 와요. 메뉴를 누르면 재료마다 오늘 쿠팡 가격이 나와요.</p><h3>가족 저녁</h3><p>찌개·탕·구이처럼 한 냄비로 여럿이 나눠 먹는 메뉴가 좋아요. 아이가 있으면 맵지 않은 메뉴를 고르세요.</p></div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
+            + pdk.credits_html([(m['n'], m['_ph']) for m in D if m.get('_ph')])
             + '<p class="disc">재료 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 재료비는 오늘 확인한 가격이며 바뀔 수 있어요.</p></main>'
             '<script>(function(){var ml=document.getElementById("ml"),cs=[].slice.call(ml.children),k="",fb=document.querySelectorAll("[data-k]"),sb=document.querySelectorAll("[data-s]");function ap(){cs.forEach(function(c){c.hidden=k&&(" "+c.dataset.f+" ").indexOf(" "+k+" ")<0})}'
             'fb.forEach(function(b){b.onclick=function(){fb.forEach(function(x){x.classList.toggle("on",x===b)});k=b.dataset.k;ap()}});'

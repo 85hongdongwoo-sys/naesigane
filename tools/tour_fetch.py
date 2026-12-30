@@ -1,7 +1,7 @@
 """한국관광공사 국문 관광정보(KorService2)에서 지역별 관광지(사진 있는 것)를 받아 tour.json 으로 저장.
 TOUR_API_KEY (없으면 DATA_GO_KR_KEY) 필요. 사용: python3 tools/tour_fetch.py out.json [지난.json]
 사진 저작권: 공공누리 1·3유형 — 출처(한국관광공사) 표시, 사진을 바꾸지 않고 그대로 써요."""
-import json, os, sys, time, urllib.parse, urllib.request, datetime
+import json, urllib.request, urllib.parse, os, sys, time, urllib.parse, urllib.request, datetime
 
 KEY = (os.environ.get('TOUR_API_KEY') or os.environ.get('DATA_GO_KR_KEY') or '').strip()
 URL = 'https://apis.data.go.kr/B551011/KorService2/areaBasedList2'
@@ -118,8 +118,18 @@ def fetch_photos(old):
     """사이트 곳곳에 쓰는 실물 사진 (photo_list.PHOTOS) — 위키미디어 공용 자유 이용 사진"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from photo_list import PHOTOS
-    titles = sorted(set(PHOTOS.values()))
+    titles = sorted(set(v for v in PHOTOS.values() if not v.startswith('q:')))
     page_img = {}
+    for q in sorted(set(v for v in PHOTOS.values() if v.startswith('q:'))):   # 공용 파일 검색: 맨 위 사진 파일
+        j = wiki({'action': 'query', 'list': 'search', 'srsearch': q[2:] + ' filetype:bitmap', 'srnamespace': 6, 'srlimit': 5}, ) if False else None
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'list': 'search', 'srsearch': q[2:] + ' filetype:bitmap', 'srnamespace': 6, 'srlimit': 5, 'format': 'json', 'formatversion': 2}), headers={'User-Agent': 'naesigane-bot/1.0 (bot@naesigane.co.kr)'}), timeout=30).read())
+            hit = [r['title'].split(':', 1)[1] for r in (j.get('query') or {}).get('search') or [] if r['title'].lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))]
+            if hit:
+                page_img[q] = hit[0]
+        except Exception as e:
+            print('공용 검색 실패', q, e)
+        time.sleep(1)
     for i in range(0, len(titles), 40):
         j = wiki({'action': 'query', 'titles': '|'.join(titles[i:i + 40]), 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1})
         qd = j.get('query') or {}
