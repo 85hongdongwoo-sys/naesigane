@@ -469,6 +469,9 @@ def pemoji(name):
     return next((e for k, e in PEMOJI if k in n), '🛒')
 
 
+TRAVEL_GUIDES = {'오사카'}   # tools/travel_city.py 로 만든 도시 가이드
+
+
 def build_deals(H):
     """H: page, E, url_path, faq_html, faq_ld, abs_url, write, DISCLOSURE, CFG → 만든 페이지 경로 목록(검색 등록용) 돌려줘요"""
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
@@ -1133,7 +1136,8 @@ def build_deals(H):
                     for it in lst[:12])
             stay = r.get('stay') or []
             secs += (f'<section class="card trs" id="tr-{i}"><div class="trh"><h2>{E(r["name"])}</h2>'
-                     f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a></div>'
+                     f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a>'
+                     + (f'<a class="kbtn trb" style="background:#2f3790" href="{E(url_path("여행", r["name"]))}">{E(r["name"])} 여행 가이드</a>' if r['name'] in TRAVEL_GUIDES else '') + '</div>'
                      f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소" if r["group"] == "국내" else "숙소")}</ul>'
                      + (f'<h3 class="trk">묵을 만한 곳 <small>사진을 누르면 크게 보여요</small></h3><ul class="trl">{rows(stay, "숙소 가격")}</ul>' if stay else '')
                      + '</section>')

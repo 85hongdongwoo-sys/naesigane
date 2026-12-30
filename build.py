@@ -2576,6 +2576,20 @@ def main():
         print('동네 업체 시안: 지역', local_preview.build(ROOT, OUT, write, '/preview/local/', _A2))
     except Exception as _e:
         import traceback; traceback.print_exc()
+    # 2026-12-30 새 다크 디자인을 실제 주소로 (시안 주소는 검색 제외로 남겨 둠)
+    for _pv, _lv in [('/preview/local/', '/우리동네/'), ('/preview/dinner/', '/메뉴추천/'), ('/preview/travel-osaka/', '/여행/오사카/')]:
+        _fp = os.path.join(OUT, _pv.strip('/'), 'index.html')
+        if not os.path.exists(_fp):
+            continue
+        _h = open(_fp, encoding='utf-8').read()
+        _au = abs_url(_lv)
+        _head = (f'<link rel="canonical" href="{E(_au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(_au)}">'
+                 '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                 + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>' if CFG.get('ga_id') else ''))
+        _h = _h.replace('<meta name="robots" content="noindex,nofollow">', _head, 1)
+        write(_lv, _h)
+        if _lv not in urls:
+            urls.append(_lv)
     for p, h in static_pages().items():
         write(p, h)
         if 'noindex' not in h: urls.append(p)
