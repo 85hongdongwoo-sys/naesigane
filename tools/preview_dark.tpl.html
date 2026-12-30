@@ -268,7 +268,7 @@ function openD(id,push=true){const x=D.items.find(i=>i.id===id);if(!x)return;con
  $('dt').innerHTML=`<div class="x"><span style="color:var(--sub);font-size:13px">${esc(x.c)} · 쿠팡</span><button type="button" id="dx" aria-label="닫기">✕</button></div><div class="bd">
  <div class="big"><img src="${esc(x.i)}" alt="${esc(x.n)}"></div><h2>${esc(x.n)}</h2>
  <div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s><em>-${x.d}%</em>`:''}</div>
- <div class="buy"><a href="${esc(x.l)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a><button type="button" class="s" id="dshare">링크 복사</button></div>
+ ${(D.pp||[]).includes(x.id)?`<a href="/preview/product-dark/${esc(x.id)}/" style="display:block;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #3a4386;background:#1a1f48;color:#dfe3ff;text-align:center">📈 가격 기록 자세히 보기 (지금 사도 될까?)</a>`:''}<div class="buy"><a href="${esc(x.l)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a><button type="button" class="s" id="dshare">링크 복사</button></div>
  <div class="facts"><div><span>지금 가격</span><b>${won(x.p)}</b></div><div><span>평소 가격</span><b>${x.u?won(x.u):'-'}</b></div><div><span>기록 중 최저</span><b>${won(lo)}</b></div></div>
  <div class="chart"><h4>가격 기록<small>${v.length?`최근 ${v.length}번 확인`:''}</small></h4>${chart(x.h)}</div>
  <div class="say">${say.map(s=>`<p>${s}</p>`).join('')}</div>
