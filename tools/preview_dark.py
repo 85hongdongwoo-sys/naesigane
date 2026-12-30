@@ -436,3 +436,72 @@ def build_brands(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         urls.append(path)
     print('브랜드 키워드 페이지:', len(urls))
     return urls
+
+
+def build_lists(ROOT, write, url_path, abs_url, products, date, time, ga=''):
+    """매일 바뀌는 고정 목록: 오늘 많이 내린 상품 / 30일 최저가. products는 build_brands와 같음 (+mid)"""
+    tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read()
+    main_s, main_e = tpl.find('<main'), tpl.find('</main>') + 7
+    dt = datetime.date.fromisoformat(date)
+    when = f'{dt.month}월 {dt.day}일 {time}'
+    _mult = lambda x: abs(x['mid'] / x['p'] - round(x['mid'] / x['p'])) < 0.03 and round(x['mid'] / x['p']) >= 2   # 2개→1개처럼 묶음만 바뀐 것
+    drops = sorted([x for x in products if not (x.get('mid') and _mult(x)) and x.get('mid') and x['days'] >= 5 and x['mid'] * 0.5 <= x['p'] < x['mid'] * 0.95 and not x.get('mix') and '체험' not in x['n'] and '샘플' not in x['n']],
+                   key=lambda x: x['p'] / x['mid'])[:60]
+    lows = sorted([x for x in products if not (x.get('mid') and _mult(x)) and x['days'] >= 7 and x['p'] <= x['lo'] and x.get('mid') and x['mid'] * 0.5 <= x['p'] < x['mid'] and not x.get('mix') and '체험' not in x['n'] and '샘플' not in x['n']],
+                  key=lambda x: x['p'] / x['mid'])[:80]
+    pages = [
+        ('오늘 가장 많이 내린 상품', '오늘-많이-내린-상품', drops,
+         f'{when} 기준, 쿠팡 상품 {len(products):,}개의 날짜별 가격 기록을 평소 가격(기록 중간값)과 비교해 가장 많이 내린 순서로 세웠어요.',
+         ['할인율은 쿠팡이 보여 주는 정가 대비가 아니라, 내시간에가 매일 직접 기록한 평소 가격 대비예요. 할인 직전에 값을 올렸다가 내리는 경우도 이 방식으로 걸러져요.',
+          '가격 기록이 5번 이상 쌓인 상품만 넣었어요. 처음 본 상품은 평소 가격을 알 수 없어서 빠져요.',
+          '옵션(묶음 수·용량)에 따라 값이 크게 오가는 상품은 같은 옵션끼리만 비교했어요.']),
+        ('30일 내 최저가 상품', '30일-최저가', lows,
+         f'{when} 기준, 가격을 7번 이상 기록한 상품 중 지금 값이 기록 중 가장 낮은 상품만 골랐어요.',
+         ['지금 값이 기록 최저와 같거나 더 낮고, 평소 가격보다도 낮은 상품이에요.',
+          '최저가는 오래 가지 않는 경우가 많아요. 필요한 물건이라면 지금이 사기 좋은 때예요.',
+          '상품 이름을 누르면 날짜별 가격 그래프와 할인 주기를 볼 수 있어요.']),
+    ]
+    urls = []
+    for title, slug, rows_, lead, say in pages:
+        if len(rows_) < 5:
+            continue
+        path = url_path('핫딜', slug)
+        rows = ''.join(
+            f'<tr><td><a href="{E(x["url"])}">' + (f'<img loading="lazy" src="{E(x["i"])}" alt="">' if x.get('i') else '') + f'<span>{E(x["n"])}<em class="lo">평소보다 {round((1 - x["p"] / x["mid"]) * 100)}%↓</em></span></a></td>'
+            f'<td class="n">{_won(x["p"])}<br><small style="color:var(--mute)">평소 {_won(x["mid"])}</small></td><td class="n hide"><a class="go" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">쿠팡</a></td></tr>' for x in rows_)
+        cats = {}
+        for x in rows_:
+            cats[x['cat']] = cats.get(x['cat'], 0) + 1
+        top = sorted(cats.items(), key=lambda kv: -kv[1])[:6]
+        best = rows_[0]
+        faq = [(f'{title}은 어떻게 골라요?', say[0]),
+               ('오늘 가장 많이 내린 상품은 뭐예요?', f'{when} 기준 {best["n"]}이 평소 {_won(best["mid"])}에서 {_won(best["p"])}로 {round((1 - best["p"] / best["mid"]) * 100)}% 내렸어요.'),
+               ('목록은 언제 바뀌어요?', '매일 새벽과 저녁에 쿠팡 파트너스 API로 가격을 다시 확인하고 목록을 새로 만들어요.'),
+               ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.')]
+        body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <span>{E(title)}</span></nav>'
+                f'<section class="bh"><h1>{E(title)} ({dt.month}월 {dt.day}일)</h1><p>{E(lead)}</p><div class="kp">'
+                f'<div><b>{len(rows_)}개</b><span>오늘 목록</span></div><div><b>{round((1 - best["p"] / best["mid"]) * 100)}%</b><span>가장 많이 내린 폭</span></div>'
+                f'<div><b>{len(products):,}개</b><span>매일 기록하는 상품</span></div><div><b>{E(top[0][0])}</b><span>가장 많은 분야</span></div></div></section>'
+                '<section class="sec"><div class="chips2">' + ''.join(f'<a href="#">{E(k)} {v}개</a>' for k, v in top) + '</div></section>'
+                f'<section class="sec box"><table class="cmp"><thead><tr><th>상품</th><th class="n">가격</th><th class="n hide"></th></tr></thead><tbody>{rows}</tbody></table>'
+                '<p style="font-size:13.5px;color:var(--mute);margin-top:8px">상품 이름을 누르면 날짜별 가격 기록 페이지로 가요. \'쿠팡\'을 누르면 쿠팡 상품 화면이 새 탭으로 열려요.</p></section>'
+                '<section class="sec box say"><h2 style="font-size:20px;font-weight:500;margin-bottom:8px">이 목록을 믿을 수 있는 이유</h2>' + ''.join(f'<p>{E(t)}</p>' for t in say) + '</section>'
+                '<section class="sec"><h2>함께 보기</h2><div class="chips2">' + ''.join(f'<a href="{E(url_path("핫딜", sl))}">{E(t)}</a>' for t, sl, *_ in pages if sl != slug) + '<a href="/">오늘의 핫딜</a><a href="/키워드/">키워드 검색량</a></div></section>'
+                '<section class="sec faq"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
+                f'<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 {E(when)} 기준이며 바뀔 수 있어요.</p></main>')
+        au = abs_url(path)
+        ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": title, "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": abs_url(x['url']), "name": x['n']} for n, x in enumerate(rows_[:30])]},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+        head = (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(au)}">'
+                '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+        out = tpl[:main_s] + body + tpl[main_e:]
+        rep = {'{{TITLE}}': E(f'{title} {dt.month}월 {dt.day}일 · 평소 가격 대비 할인 순위 | 내시간에'),
+               '{{DESC}}': E(f'{lead} 오늘 {len(rows_)}개, 최대 {round((1 - best["p"] / best["mid"]) * 100)}% 내림.'),
+               '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
+        for kk, v in rep.items():
+            out = out.replace(kk, v)
+        write(path, out)
+        urls.append(path)
+    print('매일 목록 페이지:', len(urls), len(drops), len(lows))
+    return urls

@@ -2026,7 +2026,8 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
                 uc = x.get('_uc'); unit = PD_UNIT.get(uc) if uc else None
                 prods.append({'pid': str(pid), 'n': x['n'], 'p': x['p'], 'l': x['l'], 'i': x.get('i'), 'r': x.get('r'), 'cat': x.get('_g') or '상품',
                               'up': x.get('up') if unit else None, 'ul': unit[0] if unit and x.get('up') else None,
-                              'lo': min([v for _, v in ser] + [x['p']]), 'days': len(ser) or 1, 'url': purl(pid)})
+                              'lo': min([v for _, v in ser] + [x['p']]), 'days': len(ser) or 1, 'url': purl(pid), 'mid': sorted(v for _, v in ser)[len(ser) // 2] if ser else None, 'mix': x.get('mix') or sum(1 for a_, b_ in zip([v for _, v in ser], [v for _, v in ser][1:]) if a_ and abs(b_ / a_ - 1) > 0.35) >= 2})
+            urls += _PR.build_lists(_os.path.dirname(_os.path.abspath(__file__)), write, H['url_path'], H['abs_url'], prods, D.get('date'), D.get('time', ''), H.get('ga', ''))
             urls += _PR.build_brands(_os.path.dirname(_os.path.abspath(__file__)), write, H['url_path'], H['abs_url'], prods, D.get('date'), D.get('time', ''), H.get('ga', ''))
         except Exception as _e:
             print('브랜드 페이지 실패:', _e)
