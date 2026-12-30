@@ -21,6 +21,15 @@ def _views(s):
     return float(m.group(1)) * (10000 if m.group(2) else 1) if m else 0
 
 
+def _clean_ser(ser):
+    '''표본이 적어 튄 날(보통 값의 1.8배 넘게 벗어난 날)은 뺀다'''
+    v = sorted(x[1] for x in ser if x[1])
+    if not v:
+        return []
+    m = v[len(v) // 2]
+    return [x for x in ser if x[1] and m / 1.8 <= x[1] <= m * 1.8]
+
+
 def make(ROOT, OUT, CFG):
     tpl = os.path.join(ROOT, 'tools', 'preview_dark.tpl.html')
     D = _load(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json'), {})
@@ -31,15 +40,34 @@ def make(ROOT, OUT, CFG):
     HI = H.get('items') or {}
     cat_meta = {c['name']: c for c in _load(os.path.join(ROOT, 'data', 'deals', 'catalog.json'), {}).get('items', [])}
 
-    cats, items = [], []
+    cats, items, seen_id = [], [], set()
     for v in D['best']['cats'].values():
         cats.append(v['name'])
         for i in v['items']:
             if not (i.get('p') and i.get('l') and i.get('i')):
                 continue
+            if i['id'] in seen_id:   # 같은 상품이 여러 분야에 겹치면 한 번만
+                continue
+            seen_id.add(i['id'])
             ser = sorted(((HI.get(i['id']) or {}).get('p') or {}).items())[-45:]
-            items.append({'id': i['id'], 'n': i['n'], 'p': int(i['p']), 'u': i.get('usual'), 'd': int(i.get('drop') or 0),
-                          'days': int(i.get('days') or len(ser)), 'lo': i.get('lo'), 'l': i['l'], 'i': i['i'],
+            p = int(i['p']); u = i.get('usual'); d = int(i.get('drop') or 0); lo = i.get('lo'); mix = bool(i.get('mix'))
+            seq = [x[1] for x in ser[-15:]]
+            t0 = ser[-1][1] if ser and ser[-1][0] == D.get('date') else None
+            if not mix and (sum(1 for a, b in zip(seq, seq[1:]) if a and abs(b / a - 1) > 0.35) >= 2 or (t0 and abs(p / t0 - 1) > 0.35)):
+                mix = True   # 옵션(묶음 수)이 섞인 상품: 같은 값대끼리만 비교
+                same = [x for x in seq if abs(x / p - 1) <= 0.2]
+                prev = [x for x in (seq[:-1] if seq and seq[-1] == p else seq) if abs(x / p - 1) <= 0.2]
+                u = round(sorted(prev)[len(prev) // 2]) if len(prev) >= 3 else None
+                d = round((1 - p / u) * 100) if u else 0
+                lo = min(same) if same else p
+            if t0 and t0 != p and abs(p / t0 - 1) <= 0.35:   # 같은 날 나중에 다시 확인한 값이 있으면 그 값으로
+                p = t0; d = round((1 - p / u) * 100) if u else 0
+            if not mix and d >= 45 and (HI.get(i['id']) or {}).get('c') == '_best' and not any(abs(x / p - 1) <= 0.2 for x in seq[:-1] if ser and ser[-1][0] == D.get('date')) and not any(abs(x / p - 1) <= 0.2 for x in seq if not (ser and ser[-1][0] == D.get('date'))):
+                mix = True; u = None; d = 0   # 처음 보는 큰 폭 하락 = 다른 옵션일 가능성
+            if d < 0:
+                d = 0
+            items.append({'id': i['id'], 'n': i['n'], 'p': p, 'u': u, 'd': d, 'm': 1 if mix else 0,
+                          'days': int(i.get('days') or len(ser)), 'lo': lo, 'l': i['l'], 'i': i['i'],
                           'r': bool(i.get('r')), 'c': v['name'], 'h': ser})
     # 분야마다: 내린 상품 전부 + 최근 최저가 + 나머지 조금
     pick, per = [], {}
@@ -65,7 +93,7 @@ def make(ROOT, OUT, CFG):
         b = min(its, key=lambda i: i['up'])
         units.append({'k': k, 'pl': cat_meta.get(k, {}).get('per_label', '1개당'), 'up': b['up'], 'n': b['n'], 'p': int(b['p']),
                       'l': b['l'], 'i': b['i'], 'cnt': len(v.get('items') or []),
-                      'ser': sorted((H.get('cat') or {}).get(k, {}).items())[-30:]})
+                      'ser': _clean_ser(sorted((H.get('cat') or {}).get(k, {}).items())[-30:])})
     tb = _load(os.path.join(ROOT, 'data', 'deals', 'toss_best.json'), {}).get('items', [])
     toss = [{'n': t['name'], 'l': t['url'], 'i': t['img'], 'v': t.get('views')}
             for t in sorted([t for t in tb if not t.get('soldout')], key=lambda t: -_views(t.get('views')))[:20]]

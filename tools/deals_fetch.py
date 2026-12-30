@@ -219,11 +219,25 @@ def remember(row, slug):
         y = pp[-1][1]; row['y'] = y
         if row['p'] >= y * 1.05: row['ch'] = 'up'
         elif row['p'] <= y * 0.95: row['ch'] = 'down'
-    own = med([v for _, v in pp[-14:]]) if len(pp) >= 3 else None
+    seq = [v for _, v in pp[-14:]] + [row['p']]
+    # 한 상품 번호 안에 묶음 수가 다른 옵션이 섞이면 값이 크게 오르내린다 → 같은 값대끼리만 비교
+    jumps = sum(1 for a, b in zip(seq, seq[1:]) if a and abs(b / a - 1) > 0.35)
+    t0 = h['p'].get(TODAY)   # 같은 날 다른 경로에서 크게 다른 값이 잡히면 옵션이 다른 것
+    if jumps >= 2 or (t0 and abs(row['p'] / t0 - 1) > 0.35):
+        row['mix'] = True
+        same = [v for v in seq if abs(v / row['p'] - 1) <= 0.2]
+        own = med(same[:-1]) if len(same) >= 4 else None
+        lo_pool = same
+    else:
+        own = med([v for _, v in pp[-14:]]) if len(pp) >= 3 else None
+        lo_pool = [v for _, v in pp] + [row['p']]
     if own:
         row['usual'] = round(own); row['drop'] = round((1 - row['p'] / own) * 100)
+        # 분야 베스트 목록은 옵션 이름 없이 상품 번호만 같아서, 처음 보는 큰 폭 하락은 다른 옵션일 때가 많다
+        if slug == '_best' and row['drop'] >= 45 and not any(abs(v / row['p'] - 1) <= 0.2 for v in seq[:-1]):
+            row['mix'] = True; row.pop('usual', None); row['drop'] = 0
     row['days'] = len(pp) + 1
-    row['lo'] = min([v for _, v in pp] + [row['p']])
+    row['lo'] = min(lo_pool)
     h['p'][TODAY] = row['p']
     return row
 
@@ -284,7 +298,7 @@ while CP_CALLS < CP_MAX - 2 - MRES and done < n:
             r['up'] = None
     rows = [remember(r, c['slug']) for r in rows]
     hist['last'][c['slug']] = {'d': TODAY, 't': NOWT, 'items': rows}
-    if any(r['up'] for r in rows):
+    if len(ups) >= 3:   # 단위 가격을 계산한 상품이 3개 이상일 때만 그날 값으로 기록 (1~2개면 튐)
         hist['cat'].setdefault(c['slug'], {})[TODAY] = min(r['up'] for r in rows if r['up'])
     print(f"{c['slug']}: {len(rows)}개")
 hist['ptr'] = (ptr + done) % n
@@ -416,6 +430,9 @@ for c in CAT:
         continue
     rows = L['items']
     cs = past({k: v for k, v in hist['cat'].get(slug, {}).items() if v})
+    _m = med([v for _, v in cs])
+    if _m:   # 예전에 적게 잡혀 튄 날은 빼고 본다
+        cs = [(k, v) for k, v in cs if _m / 1.8 <= v <= _m * 1.8]
     typical = med([v for _, v in cs[-30:]]) if len(cs) >= 3 else None
     ranked = sorted((r for r in rows if r.get('up')), key=lambda r: r['up'])
     cheap3 = {r['id'] for r in ranked[:3]}
@@ -441,7 +458,7 @@ for c in CAT:
             pp = past(h['p']); gone.append({'id': pid, 'n': h.get('n', ''), 'p': pp[-1][1] if pp else None})
     day_min = min((r['up'] for r in rows if r.get('up')), default=None)
     out['cats'][slug] = {'d': L['d'], 't': L['t'], 'n': len(rows), 'nu': len(ranked), 'min': day_min, 'typical': round(typical, 1) if typical else None,
-                         'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_min]] if day_min and L['d'] == TODAY else []),
+                         'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_min]] if day_min and L['d'] == TODAY and len(ranked) >= 3 else []),
                          'items': ranked + [r for r in rows if not r.get('up')], 'hot': [r['id'] for _, r in hot], 'gone': gone[:10]}
     out['total'] += len(rows)
 out['total'] += len(hist['gold'].get('items', [])) + sum(len(v['items']) for v in hist['best'].get('cats', {}).values())
