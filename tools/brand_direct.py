@@ -13,6 +13,7 @@ TAX_CLOTH = ('옷', 13)
 
 BRANDS = {
  '어그': {
+  'ads': [['W6wnA2lw2rU', 'UGG 공식 캠페인 · 첫걸음부터 아이코닉', 151268, 'UGG 공식', '1:21'], ['Co2d9WhSwHA', 'UGG 공식 캠페인 · 나를 표현하는 신발', 46733, 'UGG 공식', '1:01'], ['4RiMEH9q-mM', 'UGG 2022 가을 캠페인', 20203, 'UGG 공식', '1:43']],
   'en': 'UGG', 'kw': '어그', 'tax': TAX_SHOE, 'origin': '중국·베트남 등 (대부분)',
   'title': '어그 사이즈표·종류 비교(타스만·울트라 미니)·직구 관세 계산',
   'desc': '어그(UGG) 미국 사이즈를 mm로 바꾼 표, 타스만·타즈·울트라 미니·슬리퍼 비교, 미국 어그와 호주 어그 차이, 직구 관세 계산, 정품 확인법까지.',
@@ -57,6 +58,7 @@ BRANDS = {
   'cp_rx': r'\bUGG\b|어그\s*오스트레일리아|어그\(UGG\)',
  },
  '노스페이스': {
+  'ads': [['W9hJNGpSJIU', '노스페이스 공식 광고 · 재킷 그 이상', 11683485, 'The North Face 공식', '1:29'], ['vgM4jfii4B8', '노스페이스 공식 광고 · Have You Ever?', 138476, 'The North Face 공식', '1:00'], ['EgRZL85SO2U', '노스페이스 X 세실리에 반센 25 가을 컬렉션', 6097, 'The North Face 공식', '1:38']],
   'en': 'The North Face', 'kw': '노스페이스', 'tax': TAX_CLOTH, 'origin': '베트남·중국 등 (대부분)',
   'title': '노스페이스 눕시 사이즈·패딩 종류 비교·한국판 미국판 차이',
   'desc': '노스페이스 눕시·에코 눕시·경량패딩·롱패딩 비교, 한국 사이즈(90·95·100)와 미국 사이즈(S·M·L) 바꾸기, 한국판과 미국판 차이, 직구 관세 계산까지.',
@@ -102,6 +104,7 @@ BRANDS = {
   'cp_rx': r'노스페이스|NORTH\s*FACE',
  },
  '나이키': {
+  'ads': [['rKo-vh1GNM8', '나이키 코리아 광고 · 너라는 위대함을 믿어', 10761745, 'NIKE KOREA 공식', '1:01'], ['-SBsT032jVI', '나이키 코리아 광고 · 새로운 미래', 5652306, 'NIKE KOREA 공식', '1:44'], ['0bD2O2NpKdc', '나이키 코리아 광고 · 너만의 무늬가 우리의 무기', 956927, 'NIKE KOREA 공식', '1:11']],
   'en': 'Nike', 'kw': '나이키', 'tax': TAX_SHOE, 'origin': '베트남·중국·인도네시아 등',
   'title': '나이키 사이즈표(US→mm)·에어포스·보메로 사이즈 팁·직구 관세',
   'desc': '나이키 신발 US 사이즈를 mm로 바꾼 표(남성·여성·GS), 에어포스1·덩크·보메로 사이즈 고르는 요령, 우먼스·GS 차이, 직구 관세 계산까지.',
@@ -144,6 +147,7 @@ BRANDS = {
   'cp_rx': r'나이키|NIKE',
  },
  '뉴발란스': {
+  'ads': [['QjUiywy1aNQ', '뉴발란스 역사 · 회색이 대표색이 된 이야기 (Grey Days)', 2184375, 'New Balance 공식', '7:13'], ['ThjleyszaCc', '뉴발란스 메이드 인 UK 공장 영상', 20086, 'New Balance 공식', '1:00'], ['7omx62s9wio', '뉴발란스 코리아 CRT300 광고', 118686, '뉴발란스 코리아 공식', '2:10'], ['leOp-ttjhm4', '뉴발란스 코리아 2024 Run your way 캠페인', 22953, '뉴발란스 코리아 공식', '1:35']],
   'en': 'New Balance', 'kw': '뉴발란스', 'tax': TAX_SHOE, 'origin': '모델마다 다름 (990·992·993 일부는 미국산)',
   'title': '뉴발란스 사이즈표·발볼(D·2E·4E)·530·993 사이즈 팁·미국산 FTA 관세',
   'desc': '뉴발란스 US 사이즈를 mm로 바꾼 표, 발볼 D·2E·4E 고르는 법, 530·993·990 사이즈 팁, 메이드 인 USA 모델은 FTA 관세 0% 되는지까지.',
@@ -221,7 +225,8 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False):
     calc_js = ('<script>(function(){var u=document.getElementById("cu"),r=document.getElementById("cr"),o=document.getElementById("co"),t=document.getElementById("ct");'
                f'function f(){{var usd=+u.value||0,rate=+r.value||0,us=o.value==="us";var won=usd*rate;var free=usd<=200;var duty=free||us?0:won*{trate / 100};var vat=free?0:(won+duty)*0.1;'
                't.innerHTML=free?"<b>"+Math.round(won).toLocaleString()+"원</b> · 200달러 이하라 관세·부가세 없음":"상품값 "+Math.round(won).toLocaleString()+"원 + 관세 "+Math.round(duty).toLocaleString()+"원 + 부가세 "+Math.round(vat).toLocaleString()+"원 = <b>"+Math.round(won+duty+vat).toLocaleString()+"원</b>"+(us?" (미국산 FTA 관세 0%)":"")}'
-               '[u,r,o].forEach(function(e){e.oninput=f;e.onchange=f});f()})()</script>')
+               '[u,r,o].forEach(function(e){e.oninput=f;e.onchange=f});f();'
+               'fetch("https://open.er-api.com/v6/latest/USD").then(function(x){return x.json()}).then(function(j){var k=j&&j.rates&&j.rates.KRW;if(k){r.value=Math.round(k);var n=document.getElementById("fxn");if(n)n.textContent="오늘 환율 1달러 = "+Math.round(k).toLocaleString()+"원 ("+(j.time_last_update_utc||"").slice(5,16)+" 기준, 자동 반영)";f()}}).catch(function(){})})()</script>')
     tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read().replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + '</style>', 1)
     ms, me = tpl.find('<main'), tpl.find('</main>') + 7
     fig = (f'<figure class="bfig"><img src="{E(ph["i"])}" alt="{E(B["alt"])}" referrerpolicy="no-referrer"><figcaption><a href="{E(ph["u"])}" target="_blank" rel="noopener">사진 {E(ph["cr"])}</a></figcaption></figure>' if ph else '')
@@ -234,13 +239,14 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False):
             + f'<section class="rs" id="vs"><h2>{E(vt)}</h2><div class="gd">{vhtml}</div>{vtab}</section>'
             + f'<section class="rs" id="tax"><h2>{E(name)} 직구 관세 계산</h2><p class="s">미국에서 사면 200달러까지 관세·부가세가 없어요. 넘으면 {tnm} 관세 {trate}%와 부가세 10%가 붙어요 (원산지가 미국이면 FTA로 관세 0%). 이 브랜드 원산지: {E(B["origin"])}.</p>'
             '<div class="calc"><label>상품값 (달러)<input id="cu" type="number" inputmode="decimal" value="150" min="0"></label><label>환율 (원/달러)<input id="cr" type="number" inputmode="decimal" value="1450"></label>'
-            '<label>원산지<select id="co"><option value="etc">미국 아닌 나라</option><option value="us">미국 (Made in USA)</option></select></label></div><div class="cres" id="ct"></div>'
+            '<label>원산지<select id="co"><option value="etc">미국 아닌 나라</option><option value="us">미국 (Made in USA)</option></select></label></div><div class="cres" id="ct"></div><p class="s" id="fxn" style="font-size:12.5px">환율은 오늘 값으로 바꿔 넣어 보세요.</p><p class="s" style="font-size:11.5px">환율 자료: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> · 카드 결제 환율과 조금 다를 수 있어요.</p>'
             + li([('200달러는 물건값 기준', '미국 안에서 드는 세금·배송비가 붙으면 넘을 수 있으니 결제 화면 합계를 보세요.'), ('같은 날 들어오면 합쳐질 수 있어요', '같은 날 한국에 들어오는 물건은 합쳐서 세금을 매길 수 있어요.'),
                   ('원산지 확인', '상품 상세의 Country of Origin이나 안쪽 라벨에서 봐요. 정확한 세율은 관세청 관세 계산에서 다시 확인하세요.')]) + '</section>'
             + f'<section class="rs" id="real"><h2>{E(name)} 정품 확인하는 법</h2>{li(B["real"])}</section>'
             + f'<section class="rs" id="care"><h2>{E(name)} 관리법 · 오래 쓰는 법</h2>{li(B["care"])}</section>'
             + f'<section class="rs" id="v"><h2>▶ {E(name)} 영상 {len(B["vids"])}개 · 사이즈·모델 후기</h2><p class="s">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>'
             + pdk.video_cards(B['vids'], name) + '<p class="s">영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 조회수와 광고 수익은 원래 채널로 가요.</p></section>'
+            + (f'<section class="rs" id="ad"><h2>▶ {E(name)} 공식 광고·캠페인 영상</h2><p class="s">브랜드 공식 유튜브 채널에 올라온 광고·캠페인·컬렉션 영상이에요. 누르면 이 페이지에서 재생돼요.</p>' + pdk.video_cards(B['ads'], '공식') + '</section>' if B.get('ads') else '')
             + ('<section class="rs" id="buy"><h2>쿠팡에서 바로 사기</h2><div class="tps">' + ''.join(f'<a class="tp" href="{E(x["l"])}" target="_blank" rel="sponsored nofollow noopener"><p>{E(x["n"])}</p><p><b style="color:#ff5c6c;font-weight:500">{int(x["p"]):,}원</b></p></a>' for x in cp) + '</div></section>' if cp else '')
             + f'<section class="rs" id="where"><h2>{E(name)} 어디서 사면 좋을까</h2><div class="tw"><table class="bdt"><thead><tr><th></th><th>좋은 점</th><th>확인할 것</th></tr></thead><tbody>'
             '<tr><td>국내 매장·쿠팡</td><td>사이즈 교환이 쉽고 빨리 와요</td><td>직구보다 비쌀 때가 많아요</td></tr>'
