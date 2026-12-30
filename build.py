@@ -2620,6 +2620,7 @@ def main():
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     try:   # 사이트 전체를 메인('오늘 특가') 기준 한 틀로
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import sitewide; sitewide.run(ROOT, OUT)
+        import media_preview; media_preview.run(ROOT, OUT)
     except Exception:
         import traceback; traceback.print_exc()
     print(f'업체 {len(shops)}곳 / 지역 {len(by_region)}곳 / 공개 지역 {len(released)}곳 / 페이지 {len(urls)}쪽')
