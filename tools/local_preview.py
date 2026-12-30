@@ -47,7 +47,7 @@ def build(ROOT, OUT, write, path, kwA):
         s = r.split('-')[0]
         sido.setdefault(s, []).append(r)
     vol = lambda k: (kwA.get(k) or [0])[0]
-    urgent = ''.join(f'<a class="uc" href="/안내/{E(k)}/"><i>{ic}</i><b>{E(n)}</b><span>{E(d)}</span><small>{len(regs[k])}개 지역 · 월 {vol(n.split("·")[0].replace(" ", "")):,}번 검색</small></a>' for k, ic, n, d in GROUPS[0][1])
+    urgent = ''.join(f'<a class="uc" href="/안내/{E(k)}/"><i>{ic}</i><b>{E(n)}</b><span>{E(d)}</span><small>{len(regs[k])}개 지역' + (f' · 월 {vv:,}번 검색' if (vv := max(vol(n.split("·")[0].replace(" ", "")), vol(k.replace("-", "")))) else '') + '</small></a>' for k, ic, n, d in GROUPS[0][1])
     groups = ''.join(f'<section class="rs"><h2>{E(g)}</h2><div class="gc">' + ''.join(f'<a href="/안내/{E(k)}/"><i>{ic}</i><span><b>{E(n)}</b><small>{len(regs[k])}개 지역</small></span></a>' for k, ic, n, _ in items) + '</div></section>' for g, items in GROUPS[1:])
     other = ('<section class="rs"><h2>병원·전문가·맛집</h2><div class="gc">'
              + ''.join(f'<a href="{E(h)}"><i>{ic}</i><span><b>{E(n)}</b><small>{E(s)}</small></span></a>' for h, ic, n, s in [('/병원/', '🏥', '동네 병원', '진료과별·야간'), ('/전문가/', '⚖', '세무·법률 전문가', '세무사·변호사·법무사'), ('/자동차정비/', '🚗', '자동차 정비', '시군구별 정비소'), ('/음식점/', '🍽', '동네 맛집', '단체 예약·포장'), ('/착한가격업소/', '🏷', '착한가격 가게', '공공 지정 저렴한 가게'), ('/아파트/', '🏢', '우리 아파트', '난방 방식·지은 해')]) + '</div></section>')
