@@ -2411,6 +2411,7 @@ def main():
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import preview_dark; preview_dark.make(ROOT, OUT, CFG)
     except Exception as _e:
         print('preview_dark 실패:', _e)
+    TRAVEL_LIVE = []
     try:   # 여행 도시 가이드 시안 (오사카, 검색 제외)
         import travel_city
         _D = json.load(open(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json')) else {}
@@ -2420,6 +2421,14 @@ def main():
             fp = os.path.join(OUT, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(txt)
         travel_city.build(ROOT, _w, '/preview/travel-osaka/', _P, _A, _D.get('date') or datetime.date.today().isoformat())
         print('여행 가이드 시안: 오사카')
+        for _cn in ['도쿄', '후쿠오카', '교토', '삿포로', '오키나와']:
+            _lv = f'/여행/{_cn}/'; _au = abs_url(_lv)
+            _hd = (f'<link rel="canonical" href="{E(_au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(_au)}">'
+                   '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                   + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>' if CFG.get('ga_id') else ''))
+            travel_city.build(ROOT, _w, _lv, _P, _A, _D.get('date') or datetime.date.today().isoformat(), cname=_cn, head=_hd)
+            TRAVEL_LIVE.append(_lv)
+        print('여행 가이드:', TRAVEL_LIVE)
         import dinner_preview; print('저녁 메뉴 시안:', dinner_preview.build(ROOT, _w, '/preview/dinner/', _A)[0])
     except Exception as _e:
         import traceback; traceback.print_exc(); print('travel_city 실패:', _e)
@@ -2588,6 +2597,9 @@ def main():
                  + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>' if CFG.get('ga_id') else ''))
         _h = _h.replace('<meta name="robots" content="noindex,nofollow">', _head, 1)
         write(_lv, _h)
+        if _lv not in urls:
+            urls.append(_lv)
+    for _lv in TRAVEL_LIVE:
         if _lv not in urls:
             urls.append(_lv)
     for p, h in static_pages().items():

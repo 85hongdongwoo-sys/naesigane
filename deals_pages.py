@@ -469,7 +469,7 @@ def pemoji(name):
     return next((e for k, e in PEMOJI if k in n), '🛒')
 
 
-TRAVEL_GUIDES = {'오사카'}   # tools/travel_city.py 로 만든 도시 가이드
+TRAVEL_GUIDES = {'오사카', '도쿄', '후쿠오카', '교토', '삿포로', '오키나와'}   # tools/travel_city.py 로 만든 도시 가이드
 
 
 def build_deals(H):
