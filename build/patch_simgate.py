@@ -19,6 +19,8 @@ if len(keep) < 50:
 REV = ('/고치기/', '/진단/', '/정보/', '/여행/', '/카테고리/', '/아마존/', '/알리/', '/생필품/', '/먹거리/', '/미국차-순정부품/', '/비교/', '/메뉴추천/', '/키워드/')
 CNT = re.compile(r'<title>[^<]*?([\d,]+)곳')
 def exempt(u, s):
+    if 'name="hl-index"' in s[:8000]:   # 가격 기록이 7일 넘게 쌓인 상품 페이지 = 페이지마다 숫자가 다름
+        return True
     if u.startswith(REV) or (u.startswith('/핫딜/') and u.count('/') == 3):
         return True
     m = CNT.search(s)

@@ -170,6 +170,119 @@ def _won(n):
     return f'{round(n):,}원'
 
 
+def render_product(c, tpl):
+    """상품 가격 기록 페이지 한 장. c: pid,n,p,l,i,r,cat,series[[날짜,가격]],date,time,spec,unit(이름,단가),rank,
+    compare[{pid,n,p,up,i,url}], alts[{n,p,d,l,i,url}], ended, head, home"""
+    pid, nm, p = c['pid'], c['n'], int(c['p'])
+    dt = datetime.date.fromisoformat(c['date'])
+    when = f'{dt.month}월 {dt.day}일 {c.get("time", "")}'
+    h = [list(x) for x in (c.get('series') or [])] or [[c['date'], p]]
+    if h[-1][0] != c['date']:
+        h.append([c['date'], p])
+    else:
+        h[-1][1] = p
+    vals = [v for _, v in h]
+    seq = vals[-15:]
+    jumps = sum(1 for a, b in zip(seq, seq[1:]) if a and abs(b / a - 1) > 0.35)
+    mix = jumps >= 2
+    same = [v for v in vals if abs(v / p - 1) <= 0.2] if mix else vals
+    cmp_h = [s_ for s_ in h if s_[1] in same]
+    lo, hi = min(same), max(same)
+    mid = sorted(same)[len(same) // 2]
+    avg = sum(same) / len(same)
+    prev = [v for v in (same[:-1] if same and same[-1] == p else same)]
+    u = sorted(prev)[len(prev) // 2] if len(prev) >= 3 else None
+    d = round((1 - p / u) * 100) if u and u > p else 0
+    lo_d = next(s_[0] for s_ in cmp_h if s_[1] == lo); hi_d = next(s_[0] for s_ in cmp_h if s_[1] == hi)
+    changes = sum(1 for a, b in zip(vals, vals[1:]) if a != b)
+    days = len(h)
+    md = lambda s_: f'{int(s_[5:7])}월 {int(s_[8:])}일'
+    n_txt = f'같은 옵션 값대로 확인한 {len(same)}번' if mix else f'기록한 {days}일'
+    if c.get('ended'):
+        vcls, vt, vx = 'w', '판매가 끝났을 수 있어요', '오늘 목록에서 빠진 상품이에요. 품절이거나 판매가 끝났을 수 있으니 아래 비슷한 상품을 확인해 보세요.'
+    elif days < 5:
+        vcls, vt, vx = '', '가격 기록을 쌓는 중이에요', f'아직 {days}일만 기록했어요. 닷새가 넘으면 평소 가격과 비교해 판단해 드려요.'
+    elif p <= lo:
+        vcls, vt, vx = 'g', '✔ 지금 사기 좋아요', f'{n_txt} 가운데 지금 값이 가장 낮아요.' + (f' 평소({_won(mid)})보다 {_won(mid - p)} 저렴해요.' if mid > p else '')
+    elif d >= 10:
+        vcls, vt, vx = 'g', f'✔ 평소보다 {d}% 저렴해요', f'평소 {_won(u)} 안팎인데 지금 {_won(p)}이에요. 기록 최저 {_won(lo)}({md(lo_d)})보다는 {_won(p - lo)} 높아요.'
+    elif p > mid * 1.05:
+        vcls, vt, vx = 'w', '⏳ 조금 기다려 보세요', f'평소({_won(mid)})보다 {round((p / mid - 1) * 100)}% 비싸요. {md(lo_d)}에는 {_won(lo)}였어요.'
+    else:
+        vcls, vt, vx = '', '평소 가격이에요', f'{n_txt} 동안의 보통 값({_won(mid)})과 비슷해요. 급하지 않다면 값이 내릴 때 사도 돼요.'
+    pos = 50 if hi == lo else max(0, min(100, (p - lo) / (hi - lo) * 100))
+    cat = c.get('cat') or '상품'
+    chips = ''.join(f'<span>{E(x)}</span>' for x in [cat, '로켓배송' if c.get('r') else '판매자 배송', f'가격 기록 {days}일'] + ([c['rank']] if c.get('rank') else []))
+    was = (f'<s>{_won(u)}</s><em>-{d}%</em>' if u and d > 0 else '')
+    mixh = ('<p class="mix">이 상품 번호에는 묶음 수가 다른 옵션이 여러 개 있어서, 날마다 다른 옵션 값이 잡혀 가격이 크게 오르내려 보여요. 그래서 지금 값과 비슷한 값대끼리만 비교했어요. 쿠팡에서 옵션 이름과 개수를 꼭 확인하세요.</p>' if mix else '')
+    st = [('지금 가격', _won(p), when, ''), ('평소 가격', _won(mid), '기록의 가운데 값', ''), ('기록 최저', _won(lo), md(lo_d), 'lo'), ('기록 최고', _won(hi), md(hi_d), 'hi'),
+          ('평균', _won(avg), f'{len(same)}번 확인', ''), ('최저와 차이', '같아요' if p == lo else '+' + _won(p - lo), '지금 − 기록 최저', ''),
+          ('가격 바뀐 횟수', f'{changes}번', f'{days}일 동안', ''), ('기록 기간', f'{days}일', f'{md(h[0][0])}부터', '')]
+    stats = ''.join(f'<div class="{k}"><span>{E(a)}</span><b>{E(b)}</b><small>{E(x)}</small></div>' for a, b, x, k in st)
+    sp = c.get('spec'); un = c.get('unit')
+    say = [f'{when} 기준 쿠팡 가격은 {_won(p)}이에요.']
+    if sp:
+        say.append(f'구성은 {sp["t"]}이고, ' + ', '.join(f'{a} {round(b):,}원' for a, b in sp['u']) + '이에요.')
+    say.append(f'내시간에가 {md(h[0][0])}부터 {days}일 동안 기록한 가격은 가장 저렴할 때 {_won(lo)}({md(lo_d)}), 가장 비쌀 때 {_won(hi)}({md(hi_d)})였고, 보통은 {_won(mid)} 안팎이었어요.')
+    say.append((f'그동안 가격이 {changes}번 바뀌었어요. ' + ('자주 오르내리는 상품이라 급하지 않다면 최저가 근처로 내려올 때를 기다려 볼 만해요.' if changes >= days / 3 else '가격이 비교적 안정적인 상품이에요.')) if changes else '기록하는 동안 가격이 한 번도 바뀌지 않았어요. 지금 값이 이 상품의 보통 가격이에요.')
+    if c.get('rank'):
+        say.append(c['rank'] + '.')
+    say.append(vx)
+    say.append('로켓배송 상품이라 보통 다음 날 받아요. 와우 회원이 아니면 금액에 따라 배송비가 붙을 수 있어요.' if c.get('r') else '판매자 배송 상품이라 배송비와 도착일이 판매자마다 달라요. 결제 화면에서 총액을 확인하세요.')
+    rows, pv = [], None
+    for dte, v in h:
+        ch = '' if pv is None else ('–' if v == pv else (f'<span class="dn">▼ {_won(pv - v)}</span>' if v < pv else f'<span class="up">▲ {_won(v - pv)}</span>'))
+        rows.append(f'<tr><td>{md(dte)}</td><td class="n">{_won(v)}</td><td class="n">{ch}</td></tr>'); pv = v
+    rows = rows[::-1]
+    more = (f'<details class="more"><summary>날짜별 가격 {len(rows) - 8}일 더 보기</summary><table class="days"><tbody>{"".join(rows[8:])}</tbody></table></details>' if len(rows) > 8 else '')
+    spec_rows = [('상품 이름', nm), ('분야', cat), ('배송', '로켓배송(보통 다음 날)' if c.get('r') else '판매자 배송')]
+    if sp:
+        spec_rows.append(('구성', sp['t']))
+        spec_rows += [(a.replace('당', ' 가격'), f'{round(b):,}원') for a, b in sp['u']]
+    if un:
+        spec_rows.append((f'{un[0]}당 가격', f'{round(un[1]):,}원'))
+    spec_rows += [('쿠팡 상품번호', pid), ('가격 기록 시작', md(h[0][0])), ('가격 확인 시각', when)]
+    spec_html = '<section class="sec box"><h3>상품 정보</h3><table class="spec">' + ''.join(f'<tr><th>{E(a)}</th><td>{E(b)}</td></tr>' for a, b in spec_rows) + '</table></section>'
+    cmp_ = c.get('compare') or []
+    cmp_html = ''
+    if cmp_ and un:
+        allr = sorted(cmp_ + [{'pid': pid, 'n': nm, 'p': p, 'up': un[1], 'i': c.get('i'), 'url': None, 'me': 1}], key=lambda y: y['up'])[:12]
+        best = allr[0]['up']
+        tr = ''.join(f'<tr class="{"me" if y.get("me") else ""}"><td>' + (f'<a href="{E(y["url"])}">' if y.get('url') else '<a>') + (f'<img loading="lazy" src="{E(y["i"])}" alt="">' if y.get('i') else '') + f'<span>{E(y["n"])}' + ('<span class="best">이 상품</span>' if y.get('me') else ('<span class="best">1개당 가장 저렴</span>' if y['up'] == best else '')) + f'</span></a></td><td class="n">{_won(y["p"])}</td><td class="n">{un[0]}당 {round(y["up"]):,}원</td><td class="n hide">' + ('' if y['up'] == best else f'+{round((y["up"] / best - 1) * 100)}%') + '</td></tr>' for y in allr)
+        cmp_html = f'<section class="sec box"><h3>같은 품목 {un[0]}당 가격 비교</h3><table class="cmp"><thead><tr><th>상품</th><th class="n">가격</th><th class="n">{un[0]}당</th><th class="n hide">차이</th></tr></thead><tbody>{tr}</tbody></table><p class="pnote">오늘 확인한 같은 품목 상품을 {un[0]}당 가격 순으로 세웠어요. 묶음 크기가 달라도 이 표로 비교하면 정확해요.</p></section>'
+    alts = c.get('alts') or []
+    alt = ('<section class="sec"><h2>비슷한 상품</h2><div class="alt">' + ''.join(
+        f'<a href="{E(y["url"])}"><div class="im">' + (f'<img loading="lazy" src="{E(y["i"])}" alt="">' if y.get('i') else '') + f'</div><div><b>{_won(y["p"])}</b>' + (f' <em>-{y["d"]}%</em>' if y.get('d') else '') + f'<span>{E(y["n"])}</span></div></a>' for y in alts[:8]) + '</div></section>') if alts else ''
+    tips = ''.join(f'<li>{E(t)}</li>' for t in CAT_TIPS.get(cat, ['옵션 이름의 개수와 용량을 확인하세요.', '배송비를 더한 총액으로 비교하세요.', '가격 기록 그래프로 평소 가격을 확인하세요.']))
+    faq = [(f'{nm} 지금 가격은 얼마예요?', f'{when} 기준 쿠팡에서 {_won(p)}이에요. 쿠팡 가격은 하루에도 여러 번 바뀌어요.'),
+           (f'{nm} 가장 저렴했을 때는 언제예요?', f'내시간에가 기록한 {days}일 중에는 {md(lo_d)}에 {_won(lo)}로 가장 저렴했어요.'),
+           (f'{nm} 평소 가격은 얼마예요?', f'기록한 가격의 가운데 값은 {_won(mid)}이고, 평균은 {_won(avg)}이에요.')]
+    if sp:
+        faq.append((f'{nm} 1개당 가격은 얼마예요?', f'구성 {sp["t"]} 기준 ' + ', '.join(f'{a} {round(b):,}원' for a, b in sp['u']) + '이에요.'))
+    faq += [('지금 사도 될까요?', vx), ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.')]
+    faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
+    ld = [{"@context": "https://schema.org", "@type": "Product", "name": nm, "sku": pid, "category": cat, **({"image": c['i']} if c.get('i') else {}),
+           **({} if c.get('ended') else {"offers": {"@type": "Offer", "price": p, "priceCurrency": "KRW", "url": c.get('abs') or c['l'], "availability": "https://schema.org/InStock"}})},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    if c.get('crumb_ld'):
+        ld.append(c['crumb_ld'])
+    short = nm if len(nm) <= 24 else nm[:24] + '…'
+    title = f'{nm[:48]} 최저가·가격 기록 {_won(p)}' + (f' · {un[0]}당 {round(un[1]):,}원' if un else '') + ' | 내시간에'
+    desc = f'{nm[:60]} 쿠팡 가격 기록. 지금 {_won(p)}, 기록 최저 {_won(lo)}({md(lo_d)}), 평소 {_won(mid)}. 날짜별 가격 그래프와 지금 사도 되는지 판단을 확인하세요.'
+    rep = {'{{TITLE}}': E(title), '{{DESC}}': E(desc), '{{HEAD}}': c.get('head', '<meta name="robots" content="noindex,nofollow">'), '{{HOME}}': c.get('home', '/'),
+           '{{CAT}}': E(cat), '{{SHORT}}': E(short), '{{IMG}}': E(c.get('i') or ''), '{{NAME}}': E(nm), '{{ID}}': E(pid), '{{CHIPS}}': chips,
+           '{{P}}': _won(p), '{{WAS}}': was, '{{WHEN}}': E(when), '{{VCLS}}': vcls, '{{VTITLE}}': E(vt), '{{VTEXT}}': E(vx),
+           '{{POS}}': f'{pos:.0f}', '{{LO}}': _won(lo), '{{MID}}': _won(mid), '{{HI}}': _won(hi), '{{MIX}}': mixh, '{{LINK}}': E(c['l']),
+           '{{STATS}}': stats, '{{SAY}}': ''.join(f'<p>{E(x)}</p>' for x in say), '{{DAYS}}': ''.join(rows[:8]), '{{DAYSMORE}}': more,
+           '{{SPEC}}': spec_html, '{{CMP}}': cmp_html, '{{ALT}}': alt, '{{TIPS}}': tips, '{{FAQ}}': faq_html,
+           '{{SERIES}}': json.dumps(cmp_h if mix else h), '{{MIDV}}': str(mid), '{{LOV}}': str(lo),
+           '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
+    out = tpl
+    for k, v in rep.items():
+        out = out.replace(k, v)
+    return out
+
+
 def make_products(ROOT, OUT, D, HI, data, picks):
     tpl_p = os.path.join(ROOT, 'tools', 'preview_product.tpl.html')
     if not os.path.exists(tpl_p):
@@ -177,91 +290,15 @@ def make_products(ROOT, OUT, D, HI, data, picks):
     tpl = open(tpl_p, encoding='utf-8').read()
     by_id = {x['id']: x for x in data['items']}
     made = []
-    dt = datetime.date.fromisoformat(D['date'])
-    when = f'{dt.month}월 {dt.day}일 {D.get("time", "")}'
     for pid in picks:
         x = by_id.get(pid)
         if not x:
             continue
-        h = [list(s) for s in x['h']] or [[D['date'], x['p']]]
-        if h[-1][0] != D['date']:
-            h.append([D['date'], x['p']])
-        else:
-            h[-1][1] = x['p']
-        mix = bool(x.get('m'))
-        vals = [v for _, v in h]
-        same = [v for v in vals if abs(v / x['p'] - 1) <= 0.2] if mix else vals
-        cmp_h = [s for s in h if s[1] in same]
-        lo = min(same); hi = max(same); mid = sorted(same)[len(same) // 2]; avg = sum(same) / len(same)
-        lo_d = next(s[0] for s in cmp_h if s[1] == lo); hi_d = next(s[0] for s in cmp_h if s[1] == hi)
-        changes = sum(1 for a, b in zip(vals, vals[1:]) if a != b)
-        days = len(h); p = x['p']
-        md = lambda s: f'{int(s[5:7])}월 {int(s[8:])}일'
-        # 판정
-        if days < 5:
-            vcls, vt, vx = '', '가격 기록을 쌓는 중이에요', f'아직 {days}일만 기록했어요. 닷새가 넘으면 평소 가격과 비교해 판단해 드려요.'
-        elif p <= lo:
-            vcls, vt, vx = 'g', '✔ 지금 사기 좋아요', (f'같은 옵션 값대로 확인한 {len(same)}번 가운데 지금 값이 가장 낮아요.' if mix else f'기록한 {days}일 가운데 지금 값이 가장 낮아요.') + (f' 평소({_won(mid)})보다 {_won(mid - p)} 싸요.' if mid > p else '')
-        elif x['d'] >= 10:
-            vcls, vt, vx = 'g', f'✔ 평소보다 {x["d"]}% 싸요', f'평소 {_won(x["u"])} 안팎인데 지금 {_won(p)}이에요. 기록 최저 {_won(lo)}({md(lo_d)})보다는 {_won(p - lo)} 높아요.'
-        elif p > mid * 1.05:
-            vcls, vt, vx = 'w', '⏳ 조금 기다려 보세요', f'평소({_won(mid)})보다 {round((p / mid - 1) * 100)}% 비싸요. {md(lo_d)}에는 {_won(lo)}였어요.'
-        else:
-            vcls, vt, vx = '', '평소 가격이에요', f'{"같은 옵션 값대로 확인한 " + str(len(same)) + "번" if mix else "기록한 " + str(days) + "일"} 동안의 보통 값({_won(mid)})과 비슷해요. 급하지 않다면 값이 내릴 때 사도 돼요.'
-        pos = 50 if hi == lo else max(0, min(100, (p - lo) / (hi - lo) * 100))
-        chips = ''.join(f'<span>{E(c)}</span>' for c in [x['c'], '로켓배송' if x['r'] else '판매자 배송', f'가격 기록 {days}일'] if c)
-        was = (f'<s>{_won(x["u"])}</s><em>-{x["d"]}%</em>' if x.get('u') and x['d'] > 0 else '')
-        mixh = ('<p class="mix">이 상품 번호에는 묶음 수가 다른 옵션이 여러 개 있어서, 날마다 다른 옵션 값이 잡혀 가격이 크게 오르내려 보여요. 그래서 지금 값과 비슷한 값대끼리만 비교했어요. 쿠팡에서 옵션 이름과 개수를 꼭 확인하세요.</p>' if mix else '')
-        st = [('지금 가격', _won(p), when.split(' ')[0] + ' ' + when.split(' ')[1], ''), ('평소 가격', _won(mid), '기록의 가운데 값', ''),
-              ('기록 최저', _won(lo), md(lo_d), 'lo'), ('기록 최고', _won(hi), md(hi_d), 'hi'),
-              ('평균', _won(avg), f'{len(same)}번 확인', ''), ('최저와 차이', '같아요' if p == lo else '+' + _won(p - lo), '지금 − 기록 최저', ''),
-              ('가격 바뀐 횟수', f'{changes}번', f'{days}일 동안', ''), ('기록 기간', f'{days}일', f'{md(h[0][0])}부터', '')]
-        stats = ''.join(f'<div class="{c}"><span>{E(a)}</span><b>{E(b)}</b><small>{E(s)}</small></div>' for a, b, s, c in st)
-        say = [f'{when} 기준 쿠팡 가격은 {_won(p)}이에요.']
-        say.append(f'내시간에가 {md(h[0][0])}부터 {days}일 동안 기록한 가격은 가장 쌀 때 {_won(lo)}({md(lo_d)}), 가장 비쌀 때 {_won(hi)}({md(hi_d)})였고, 보통은 {_won(mid)} 안팎이었어요.')
-        if changes:
-            say.append(f'그동안 가격이 {changes}번 바뀌었어요. ' + ('자주 오르내리는 상품이라 급하지 않다면 최저가 근처로 내려올 때를 기다려 볼 만해요.' if changes >= days / 3 else '가격이 비교적 안정적인 상품이에요.'))
-        else:
-            say.append('기록하는 동안 가격이 한 번도 바뀌지 않았어요. 지금 값이 이 상품의 보통 가격이에요.')
-        say.append(vx)
-        say.append('로켓배송 상품이라 보통 다음 날 받아요. 와우 회원이 아니면 금액에 따라 배송비가 붙을 수 있어요.' if x['r'] else '판매자 배송 상품이라 배송비와 도착일이 판매자마다 달라요. 결제 화면에서 총액을 확인하세요.')
-        rows = []
-        prev = None
-        for dte, v in h:
-            ch = '' if prev is None else ('–' if v == prev else (f'<span class="dn">▼ {_won(prev - v)}</span>' if v < prev else f'<span class="up">▲ {_won(v - prev)}</span>'))
-            rows.append(f'<tr><td>{md(dte)}</td><td class="n">{_won(v)}</td><td class="n">{ch}</td></tr>')
-            prev = v
-        rows = rows[::-1]
-        days_html = ''.join(rows[:8]); more = (f'<details class="more"><summary>날짜별 가격 {len(rows) - 8}일 더 보기</summary><table class="days"><tbody>{"".join(rows[8:])}</tbody></table></details>' if len(rows) > 8 else '')
-        alts = [y for y in data['items'] if y['c'] == x['c'] and y['id'] != pid and y['d'] > 0][:8]
-        alt = ('<section class="sec"><h2>같은 분야에서 지금 내린 상품</h2><div class="alt">' + ''.join(
-            f'<a href="{E(y["l"])}" target="_blank" rel="nofollow sponsored noopener"><div class="im"><img loading="lazy" src="{E(y["i"])}" alt=""></div><div><b>{_won(y["p"])}</b> <em>-{y["d"]}%</em><span>{E(y["n"])}</span></div></a>' for y in alts) + '</div></section>') if alts else ''
-        tips = ''.join(f'<li>{E(t)}</li>' for t in CAT_TIPS.get(x['c'], ['옵션 이름의 개수와 용량을 확인하세요.', '배송비를 더한 총액으로 비교하세요.', '가격 기록 그래프로 평소 가격을 확인하세요.']))
-        nm = x['n']
-        faq = [(f'{nm} 지금 가격은 얼마예요?', f'{when} 기준 쿠팡에서 {_won(p)}이에요. 쿠팡 가격은 하루에도 여러 번 바뀌어요.'),
-               (f'{nm} 가장 쌌을 때는 언제예요?', f'내시간에가 기록한 {days}일 중에는 {md(lo_d)}에 {_won(lo)}로 가장 쌌어요.'),
-               (f'{nm} 평소 가격은 얼마예요?', f'기록한 가격의 가운데 값은 {_won(mid)}이고, 평균은 {_won(avg)}이에요.'),
-               ('지금 사도 될까요?', vx),
-               ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.')]
-        faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
-        ld = [{"@context": "https://schema.org", "@type": "Product", "name": nm, "image": x['i'], "sku": pid, "category": x['c'],
-               "offers": {"@type": "Offer", "price": p, "priceCurrency": "KRW", "url": x['l'], "availability": "https://schema.org/InStock"}},
-              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
-        short = nm if len(nm) <= 24 else nm[:24] + '…'
-        rep = {'{{TITLE}}': E(f'{nm} 최저가·가격 기록 {_won(p)} - 지금 사도 될까 | 내시간에'),
-               '{{DESC}}': E(f'{nm} 쿠팡 가격 기록. 지금 {_won(p)}, 기록 최저 {_won(lo)}({md(lo_d)}), 평소 {_won(mid)}. 날짜별 가격 그래프와 지금 사도 되는지 판단을 확인하세요.'),
-               '{{CAT}}': E(x['c']), '{{SHORT}}': E(short), '{{IMG}}': E(x['i']), '{{NAME}}': E(nm), '{{ID}}': E(pid), '{{CHIPS}}': chips,
-               '{{P}}': _won(p), '{{WAS}}': was, '{{WHEN}}': E(when), '{{VCLS}}': vcls, '{{VTITLE}}': E(vt), '{{VTEXT}}': E(vx),
-               '{{POS}}': f'{pos:.0f}', '{{LO}}': _won(lo), '{{MID}}': _won(mid), '{{HI}}': _won(hi), '{{MIX}}': mixh, '{{LINK}}': E(x['l']),
-               '{{STATS}}': stats, '{{SAY}}': ''.join(f'<p>{E(s)}</p>' for s in say), '{{DAYS}}': days_html, '{{DAYSMORE}}': more,
-               '{{ALT}}': alt, '{{TIPS}}': tips, '{{FAQ}}': faq_html,
-               '{{SERIES}}': json.dumps(cmp_h if mix else h), '{{MIDV}}': str(mid), '{{LOV}}': str(lo),
-               '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
-        page = tpl
-        for k, v in rep.items():
-            page = page.replace(k, v)
+        alts = [dict(y, url='/preview/product-dark/' + y['id'] + '/' if y['id'] in picks else y['l']) for y in data['items'] if y['c'] == x['c'] and y['id'] != pid and y['d'] > 0][:8]
+        c = {'pid': pid, 'n': x['n'], 'p': x['p'], 'l': x['l'], 'i': x['i'], 'r': x['r'], 'cat': x['c'], 'series': x['h'], 'date': D['date'], 'time': D.get('time', ''),
+             'alts': alts, 'home': '/preview/hotdeal-dark/'}
         od = os.path.join(OUT, 'preview', 'product-dark', pid)
         os.makedirs(od, exist_ok=True)
-        open(os.path.join(od, 'index.html'), 'w', encoding='utf-8').write(page)
+        open(os.path.join(od, 'index.html'), 'w', encoding='utf-8').write(render_product(c, tpl))
         made.append(pid)
     return made

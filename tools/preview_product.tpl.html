@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
+{{HEAD}}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(12,15,31,.94);backdrop-f
  <div class="in hd"><a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>내시간에</span></a>
   <form class="q" action="/찾기/" role="search"><input name="q" type="search" placeholder="상품·여행·맛집·업체 검색" aria-label="사이트 전체 검색"><button>검색</button></form>
   <a class="k" href="https://open.kakao.com/o/grwpTR0i" target="_blank" rel="noopener">카톡 핫딜방</a></div>
- <nav class="gnb" aria-label="주 메뉴"><div class="in"><a class="on" href="/preview/hotdeal-dark/">오늘 특가</a><a href="/생필품/">최저가 비교</a><a href="/메뉴추천/">점심·저녁 메뉴</a><a href="/고치기/">혼자 고치기</a><a href="/여행/">여행</a><a href="/착한가격업소/">착한가격 가게</a><a href="/음식점/">맛집</a><a href="/우리동네/">동네 업체</a><a href="/키워드/">키워드</a><a href="/아마존/">해외직구</a></div></nav>
+ <nav class="gnb" aria-label="주 메뉴"><div class="in"><a class="on" href="{{HOME}}">오늘 특가</a><a href="/생필품/">최저가 비교</a><a href="/메뉴추천/">점심·저녁 메뉴</a><a href="/고치기/">혼자 고치기</a><a href="/여행/">여행</a><a href="/착한가격업소/">착한가격 가게</a><a href="/음식점/">맛집</a><a href="/우리동네/">동네 업체</a><a href="/키워드/">키워드</a><a href="/아마존/">해외직구</a></div></nav>
 </header>
 
 <style>
@@ -57,7 +57,7 @@ h1{font-size:28px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
 @media(max-width:860px){.top{grid-template-columns:1fr;gap:16px}.pic{max-width:300px;margin:0 auto;width:100%}h1{font-size:23px}.price b{font-size:33px}}
 </style>
 <main class="in">
- <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a>›<a href="/preview/hotdeal-dark/">오늘 특가</a>›<a href="/preview/hotdeal-dark/">{{CAT}}</a>›<span>{{SHORT}}</span></nav>
+ <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a>›<a href="{{HOME}}">오늘 특가</a>›<a href="{{HOME}}">{{CAT}}</a>›<span>{{SHORT}}</span></nav>
  <section class="top">
   <div><div class="pic"><img src="{{IMG}}" alt="{{NAME}}"></div><p class="pnote">사진·상품 정보: 쿠팡 파트너스 제공 · 상품번호 {{ID}}</p></div>
   <div>
@@ -102,6 +102,10 @@ details.more summary{cursor:pointer;color:var(--acc);font-size:14.5px;margin-top
 .alt .im{background:#fff;aspect-ratio:1/1}.alt img{width:100%;height:100%;object-fit:contain}.alt div{padding:10px}.alt b{display:block;color:var(--price);font-size:17px;font-weight:600}.alt span{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.alt em{font-style:normal;font-size:12.5px;color:#ffb8cc;background:#3a1f3a;padding:1px 6px;border-radius:6px}
 .tips li{color:var(--sub);font-size:16px;line-height:1.8;margin-left:18px}
 .faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px;background:var(--card)}.faq summary{cursor:pointer;font-size:16px}.faq p{color:var(--sub);margin-top:6px;font-size:15.5px}
+.spec{width:100%;border-collapse:collapse;font-size:15.5px}.spec th{width:34%;text-align:left;color:var(--mute);font-weight:400;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.spec td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}.cmp th{color:var(--mute);font-weight:400;font-size:13.5px;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.cmp td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp td.n{text-align:right;white-space:nowrap}.cmp a{display:flex;gap:10px;align-items:center}.cmp img{width:44px;height:44px;border-radius:8px;background:#fff;object-fit:contain;flex:none}.cmp .me td{background:#1d2450}.cmp .best{color:var(--low);font-size:12.5px;display:block}
+@media(max-width:600px){.cmp .hide{display:none}}
 .disc{font-size:13.5px;color:var(--mute);margin:30px 0 60px;line-height:1.8}
 @media(max-width:860px){.two{grid-template-columns:1fr}.alt{grid-template-columns:1fr 1fr}}
 </style>
@@ -109,6 +113,8 @@ details.more summary{cursor:pointer;color:var(--acc);font-size:14.5px;margin-top
   <div class="box say"><h3>지금 사도 될까?</h3>{{SAY}}</div>
   <div class="box"><h3>날짜별 가격</h3><table class="days"><thead><tr><th>날짜</th><th class="n">가격</th><th class="n">전날보다</th></tr></thead><tbody>{{DAYS}}</tbody></table>{{DAYSMORE}}</div>
  </section>
+ {{SPEC}}
+ {{CMP}}
  {{ALT}}
  <section class="sec box"><h3>{{CAT}} 상품 살 때 볼 것</h3><ul class="tips">{{TIPS}}</ul></section>
  <section class="sec faq" aria-labelledby="h-faq"><h2 id="h-faq">자주 묻는 질문</h2>{{FAQ}}</section>

@@ -2531,7 +2531,7 @@ def main():
     p, h = purifier_calc_page(); write(p, h); urls.append(p)
     p, h = compare_index(); write(p, h); urls.append(p)
     from deals_pages import build_deals
-    urls += build_deals({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
+    urls += build_deals({'ga': CFG.get('ga_id') or '', 'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'abs_url': abs_url,
                          'write': write, 'DISCLOSURE': DISCLOSURE, 'CFG': CFG, 'cp_href': cp_href})
     from boiler_pages import build_boiler
     urls += build_boiler({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT, 'cp_href': cp_href, 'cp_search': cp_search})
@@ -2547,6 +2547,17 @@ def main():
     pass  # /핫딜/ 은 이제 핫딜 제보 게시판 (community pages)
     write(url_path('쇼핑'), f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생필품 핫딜로 옮겼어요</title><link rel="canonical" href="{E(abs_url(_hd))}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={E(_hd)}"></head><body><a href="{E(_hd)}">생필품 핫딜로 가기</a></body></html>')
     p, h = home(rc, centers, guides); write(p, h); urls.append(p)
+    _dk = os.path.join(OUT, 'preview', 'hotdeal-dark', 'index.html')
+    if os.path.exists(_dk):   # 2026-12-30 메인을 다크 핫딜 메인으로 (예전 홈은 /예전-홈/ 에 보관, 검색 제외)
+        shutil.copy(os.path.join(OUT, 'index.html'), os.path.join(OUT, '_old_home.html'))
+        _h = open(_dk, encoding='utf-8').read()
+        _head = (f'<link rel="canonical" href="{BASE}/"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에">'
+                 f'<meta property="og:title" content="오늘 핫딜·생필품 최저가 | 내시간에"><meta property="og:url" content="{BASE}/">'
+                 '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                 + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>' if CFG.get('ga_id') else ''))
+        _h = _h.replace('<meta name="robots" content="noindex,nofollow">', _head, 1)
+        open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(_h)
+        os.remove(os.path.join(OUT, '_old_home.html'))
     for p, h in static_pages().items():
         write(p, h)
         if 'noindex' not in h: urls.append(p)

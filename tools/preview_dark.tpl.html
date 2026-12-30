@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="dark only">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preload" href="./data.json?v={{V}}" as="fetch" crossorigin>
+<link rel="preload" href="/preview/hotdeal-dark/data.json?v={{V}}" as="fetch" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#0c0f1f;--bg2:#11152a;--card:#171c35;--card2:#1e2445;--line:#323b6e;--ink:#f6f7ff;--sub:#e3e7fc;--mute:#c0c7ec;--acc:#8a93ff;--accs:#262d60;--price:#ff8fa3;--low:#5fd4c4;--lows:#163a3c;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -91,6 +91,7 @@ select{background:var(--bg2);color:var(--sub);border:1px solid var(--line);borde
 .ct{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .nm{font-size:14.5px;font-weight:400;line-height:1.45;color:#f1f2ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;word-break:keep-all;overflow-wrap:anywhere}
 .pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pr b{font-size:19px;font-weight:600;color:var(--price)}.pr s{font-size:13px;color:var(--mute)}.pr em{font-style:normal;font-size:13px;color:#ffb0c8}
+.ct .go{display:block;text-align:center;margin-top:4px;padding:8px 0;border-radius:10px;background:#262d60;color:#e6e9ff;font-size:14px;border:1px solid #3a4386}.ct .go:hover{background:#2f3577}
 .mt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:auto}.mt .sp{margin-left:auto}
 .list .grid{grid-template-columns:1fr}.list .cd{flex-direction:row}.list .ph{width:112px;flex:none}
 .more{display:block;margin:16px auto 0;padding:11px 26px;border:1px solid var(--line);border-radius:12px;color:var(--sub)}
@@ -174,6 +175,7 @@ footer{background:#080a16;color:var(--mute);font-size:13px;padding:28px 0 90px;l
  <p>내시간에는 쿠팡 파트너스, 토스쇼핑 쉐어링크, 알리익스프레스, 아마존 어소시에이트, 아고다 제휴 링크를 씁니다.</p>
  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
  <p>가격은 확인한 시각 기준이며 판매처에서 바뀔 수 있어요. 사기 전에 판매처 가격을 꼭 확인해 주세요.</p>
+ <p><a href="/소개/">내시간에 소개</a> · <a href="/개인정보처리방침/">개인정보처리방침</a> · <a href="/정보-수정-삭제-요청/">정보 수정·삭제 요청</a> · <a href="/카테고리/">카테고리별 상품</a></p>
 </div></footer>
 
 <style>
@@ -181,7 +183,7 @@ footer{background:#080a16;color:var(--mute);font-size:13px;padding:28px 0 90px;l
 .dt{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:51;overflow:auto;transform:translateX(100%);transition:transform .25s}.dt.on{transform:none}
 .dt .x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--line);z-index:2}
 .dt .x button{width:44px;height:44px;font-size:20px;color:var(--sub)}
-.dt .bd{padding:18px}.dt .big{background:#fff;border-radius:var(--r);aspect-ratio:4/3}.dt .big img{width:100%;height:100%;object-fit:contain}
+.dt .bd{padding:18px 18px 90px}.dt .fb{position:sticky;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(17,21,42,0),#11152a 30%);margin:0 -18px}.dt .fb a{display:block;text-align:center;padding:14px;border-radius:12px;background:#323a86;color:#fff;font-size:16px}.dt .big{background:#fff;border-radius:var(--r);aspect-ratio:4/3}.dt .big img{width:100%;height:100%;object-fit:contain}
 .dt h2{font-size:20px;font-weight:500;margin:14px 0 8px;line-height:1.45}.dt .pr b{font-size:27px}
 .buy{display:flex;gap:8px;margin:14px 0}.buy a,.buy button{flex:1;text-align:center;padding:12px;border-radius:12px;background:#2f3577;color:#e2e5ff;font-weight:500}.buy .s{flex:none;padding:12px 16px;background:var(--card2);color:var(--sub);border:1px solid var(--line);font-weight:400}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px}.chart h4{font-weight:500;font-size:14px;margin-bottom:6px;display:flex}.chart h4 small{margin-left:auto;color:var(--mute);font-weight:400}
@@ -226,7 +228,7 @@ const COL=['#8a93ff','#5fd4c4','#ff8fa3','#b39bff','#7fc4ff','#f0b37a','#9be38a'
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 function spark(h,w=64,hh=18){if(!h||h.length<2)return'';const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(hh-2-(y-mn)/r*(hh-4)).toFixed(1)}`).join(' ');return`<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#aab1ff" stroke-width="2" stroke-linejoin="round"/></svg>`}
 function card(x){const b=[];if(isLow(x))b.push(`<span class="bg lo">최근 ${x.days}일 최저</span>`);if(x.d>0)b.push(`<span class="bg off">-${x.d}%</span>`);
- return`<article class="cd" data-id="${esc(x.id)}" tabindex="0"><div class="ph"><img loading="lazy" src="${esc(x.i)}" alt="${esc(x.n)}"><div class="bdg">${b.join('')}</div></div><div class="ct"><h3 class="nm">${esc(x.n)}</h3><div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s>`:''}</div><div class="mt"><span>${x.r?'로켓배송':'쿠팡'}</span><span>· ${esc(x.c)}</span><span class="sp">${spark(x.h)}</span></div></div></article>`}
+ return`<article class="cd" data-id="${esc(x.id)}" tabindex="0"><div class="ph"><img loading="lazy" src="${esc(x.i)}" alt="${esc(x.n)}"><div class="bdg">${b.join('')}</div></div><div class="ct"><h3 class="nm">${esc(x.n)}</h3><div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s>`:''}</div><div class="mt"><span>${x.r?'로켓배송':'쿠팡'}</span><span class="sp">${spark(x.h)}</span></div><a class="go" href="${esc(x.l)}" target="_blank" rel="nofollow sponsored noopener">쿠팡 바로가기</a></div></article>`}
 function pool(){let a=D.items.slice();if(S.cat)a=a.filter(x=>x.c===S.cat);
  if(S.q){const tk=S.q.toLowerCase().split(/\s+/).filter(Boolean);a=a.filter(x=>tk.every(w=>x.n.toLowerCase().includes(w)))}
  if(S.rocket)a=a.filter(x=>x.r);if(S.price){const[lo,hi]=S.price.split('-').map(Number);a=a.filter(x=>x.p>=lo&&x.p<hi)}
@@ -269,12 +271,12 @@ function openD(id,push=true){const x=D.items.find(i=>i.id===id);if(!x)return;con
  $('dt').innerHTML=`<div class="x"><span style="color:var(--sub);font-size:13px">${esc(x.c)} · 쿠팡</span><button type="button" id="dx" aria-label="닫기">✕</button></div><div class="bd">
  <div class="big"><img src="${esc(x.i)}" alt="${esc(x.n)}"></div><h2>${esc(x.n)}</h2>
  <div class="pr"><b>${won(x.p)}</b>${x.u&&x.u>x.p?`<s>${won(x.u)}</s><em>-${x.d}%</em>`:''}</div>
- ${(D.pp||[]).includes(x.id)?`<a href="/preview/product-dark/${esc(x.id)}/" style="display:block;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #3a4386;background:#1a1f48;color:#dfe3ff;text-align:center">📈 가격 기록 자세히 보기 (지금 사도 될까?)</a>`:''}<div class="buy"><a href="${esc(x.l)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a><button type="button" class="s" id="dshare">링크 복사</button></div>
+ ${true?`<a href="/상품/${esc(x.id)}/" style="display:block;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #3a4386;background:#1a1f48;color:#dfe3ff;text-align:center">📈 가격 기록 자세히 보기 · 1개당 비교 · 날짜별 가격</a>`:''}<div class="buy"><a href="${esc(x.l)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a><button type="button" class="s" id="dshare">링크 복사</button></div>
  <div class="facts"><div><span>지금 가격</span><b>${won(x.p)}</b></div><div><span>평소 가격</span><b>${x.u?won(x.u):'-'}</b></div><div><span>기록 중 최저</span><b>${won(lo)}</b></div></div>
  <div class="chart"><h4>가격 기록<small>${v.length?`최근 ${v.length}번 확인`:''}</small></h4>${chart(x.h)}</div>
  <div class="say">${say.map(s=>`<p>${s}</p>`).join('')}</div>
  ${rel.length?`<h4 style="font-weight:500;margin-top:20px">같은 분야 다른 특가</h4><div class="rel">${rel.map(card).join('')}</div>`:''}
- <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 ${esc(D.date)} ${esc(D.time)} 기준이며 바뀔 수 있어요.</p></div>`;
+ <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 ${esc(D.date)} ${esc(D.time)} 기준이며 바뀔 수 있어요.</p><div class="fb"><a href="${esc(x.l)}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 ${won(x.p)}에 보기</a></div></div>`;
  $('dt').classList.add('on');$('dt').setAttribute('aria-hidden','false');$('dim').classList.add('on');$('dt').scrollTop=0;document.body.style.overflow='hidden';
  if(push&&location.hash!=='#d-'+id)history.pushState(null,'','#d-'+id)}
 function closeD(back=true){if(!$('dt').classList.contains('on'))return;$('dt').classList.remove('on');$('dt').setAttribute('aria-hidden','true');$('dim').classList.remove('on');document.body.style.overflow='';if(back&&location.hash.startsWith('#d-'))history.replaceState(null,'',location.pathname+location.search)}
@@ -323,7 +325,7 @@ else $('board').innerHTML='<li class="empty" style="padding:10px"><a href="/핫�
 /* 표 칸 이름 (휴대폰) */
 for(const t of document.querySelectorAll('.stack')){const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent);for(const tr of t.querySelectorAll('tbody tr'))[...tr.cells].forEach((c,i)=>c.dataset.l=hs[i]||'')}
 /* 시작 */
-fetch('./data.json?v={{V}}').then(r=>r.json()).then(j=>{D=j;head();viz();draw();route()}).catch(()=>{$('feed').innerHTML='<p class="empty">오늘 가격을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'});
+fetch('/preview/hotdeal-dark/data.json?v={{V}}').then(r=>r.json()).then(j=>{D=j;head();viz();draw();route()}).catch(()=>{$('feed').innerHTML='<p class="empty">오늘 가격을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'});
 }
 </script>
 </body>

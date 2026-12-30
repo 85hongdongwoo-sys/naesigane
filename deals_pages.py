@@ -1797,6 +1797,15 @@ def _pd_svg(series):
             f'<polyline points="{pts}" fill="none" stroke="#3B3FB6" stroke-width="2"/></svg>')
 
 
+try:
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'tools'))
+    import preview_dark as _PR
+    _PR_TPL = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'tools', 'preview_product.tpl.html'), encoding='utf-8').read()
+except Exception as _e:
+    print('새 상품 틀을 못 읽어 예전 틀로:', _e); _PR = None; _PR_TPL = None
+
+
 def build_products(H, D, OG, CSS, JS, room_btn, when):
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
     _h = _load('data/deals/live/hist.json', {})
@@ -1924,6 +1933,25 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
             ld['offers'] = {'@type': 'Offer', 'price': p, 'priceCurrency': 'KRW', 'availability': 'https://schema.org/InStock', 'url': H['abs_url'](purl(pid))}
         title = f'{name[:48]} 가격 {won(p)}' + (f' · {unit[0]}당 {uwon(up)}' if up else '') + ' | 내시간에'
         desc = (f'{name[:60]} 오늘 쿠팡 가격 {won(p)}' + (f', {unit[0]}당 {uwon(up)}' if up else '') + f'. 매일 기록한 가격 흐름(최저 {won(lo)})과 비슷한 상품을 같이 보여 드려요.')
+        if _PR_TPL:   # 새 다크 가격 기록 틀 (2026-12-30)
+            ok_idx = (not ended) and days >= 7
+            au = H['abs_url'](purl(pid))
+            head = (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="product"><meta property="og:site_name" content="내시간에">'
+                    f'<meta property="og:title" content="{E(name[:60])} 가격 기록"><meta property="og:url" content="{E(au)}">' + (f'<meta property="og:image" content="{E(x["i"])}">' if x.get('i') else '')
+                    + '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90">'
+                    + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={H["ga"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{H["ga"]}");</script>' if H.get('ga') else '')
+                    + ('<meta name="hl-index" content="1">' if ok_idx else '<meta name="robots" content="noindex,follow">'))
+            gids = [i for i in groups.get(x['_gk'], ('', []))[1] if i != pid]
+            cmp_ = [{'pid': i, 'n': live[i]['n'], 'p': live[i]['p'], 'up': live[i]['up'], 'i': live[i].get('i'), 'url': purl(i)} for i in gids if live[i].get('up')] if up else []
+            alts = [{'n': live[i]['n'], 'p': live[i]['p'], 'i': live[i].get('i'), 'url': purl(i)} for i in gids[:8]]
+            ctx = {'pid': str(pid), 'n': name, 'p': p, 'l': link, 'i': x.get('i'), 'r': x.get('r'), 'cat': g_name, 'series': [list(t) for t in series],
+                   'date': D.get('date'), 'time': D.get('time', ''), 'spec': spec(name, p), 'unit': (unit[0], up) if up else None, 'rank': rank_txt,
+                   'compare': cmp_, 'alts': alts, 'ended': ended, 'head': head, 'home': '/', 'abs': au,
+                   'crumb_ld': {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': a, 'item': H['abs_url'](b)} for k, (a, b) in enumerate(crumbs)]}}
+            write(purl(pid), _PR.render_product(ctx, _PR_TPL))
+            if ok_idx:
+                urls.append(purl(pid))
+            return
         write(purl(pid), page(title, desc, purl(pid), body, crumbs=crumbs, jsonld=[ld, H['faq_ld'](faqs)], extra_head=OG + CSS + PDCSS,
                               noindex=ended, scripts=JS))
         if not ended:
