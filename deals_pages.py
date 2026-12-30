@@ -1142,7 +1142,7 @@ def build_deals(H):
                      f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a>'
                      + (f'<a class="kbtn trb" style="background:#2f3790" href="{E(url_path("여행", r["name"]))}">{E(r["name"])} 여행 가이드</a>' if r['name'] in TRAVEL_GUIDES else '') + '</div>'
                      f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소" if r["group"] == "국내" else "숙소")}</ul>'
-                     + (f'<h3 class="trk">영상으로 미리 보기 <small>누르면 이 페이지에서 바로 재생돼요</small></h3>' + _PR.video_cards(vids) if vids else '')
+                     + (f'<h3 class="trk">▶ {E(r["name"])} 여행 영상 {len(vids)}개 <small>누르면 이 페이지에서 재생 · 휴대폰은 옆으로 넘겨 보세요</small></h3>' + _PR.video_cards(vids) if vids else '')
                      + (f'<h3 class="trk">묵을 만한 곳 <small>사진을 누르면 크게 보여요</small></h3><ul class="trl">{rows(stay, "숙소 가격")}</ul>' if stay else '')
                      + '</section>')
         css = ('<style>.trtiles{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x mandatory}.trtile{position:relative;flex:none;width:150px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#E9EAF8;scroll-snap-align:start}.trtile img{width:100%;height:100%;object-fit:cover;display:block}.trtile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,40,.75),rgba(10,20,40,0) 55%)}.trtile b{position:absolute;left:10px;bottom:10px;z-index:1;color:#fff;font-size:16px}.trcr{display:none;font-size:11px;color:#8A8EA8;margin-top:4px;white-space:normal}.trr.big .trcr{display:block}'

@@ -934,6 +934,7 @@ VIDEO_CSS = (".ytv{display:grid;grid-template-columns:repeat(auto-fill,minmax(23
              ".ytc .ytth em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.8);color:#fff;padding:1px 6px;border-radius:5px}"
              ".ytc .yttx{padding:10px 12px 12px}.ytc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#f6f6fa)}"
              ".ytc small{display:block;margin-top:4px;font-size:13px;color:var(--mute,#bdbdcf)}"
+             "@media(max-width:700px){.ytv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin}.ytv .ytc{flex:0 0 74%;scroll-snap-align:start}}"
              "#ytm{position:fixed;inset:0;z-index:120;background:rgba(6,6,10,.9);display:none;align-items:center;justify-content:center;padding:16px}#ytm.on{display:flex}"
              "#ytm .bx2{width:min(960px,100%)}#ytm .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}#ytm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
              "#ytm p{color:#e6e6f0;margin-top:10px;font-size:14.5px}#ytm p a{color:#bdbdcf;text-decoration:underline}#ytm button.x{position:absolute;top:12px;right:16px;font-size:30px;color:#fff;background:none;border:0;cursor:pointer}")
