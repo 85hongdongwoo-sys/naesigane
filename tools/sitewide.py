@@ -74,6 +74,8 @@ def darken_html(h):
     return h
 
 OLD_EXTRA = """
+/* 쿠팡 버튼 작게·차분하게 */
+a.btn.cp,.wrap2 a.btn.cp{display:inline-flex!important;width:auto!important;min-height:0!important;height:auto!important;padding:6px 14px!important;font-size:13.5px!important;font-weight:400!important;background:#2c2a45!important;border:1px solid #3d3a60!important;color:#e6e6f0!important;border-radius:9px!important;box-shadow:none!important}
 html,body{background:#111116!important;color:#f6f6fa}
 .wrap2 .ppg{display:block}.wrap2 .pps2,.wrap2 .pp-notice,.wrap2 .pp-menu2{display:none!important}
 .wrap2 .ppgx{max-width:none}

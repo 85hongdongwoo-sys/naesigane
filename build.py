@@ -1937,12 +1937,14 @@ def fix_page(F):
                f'<a class="btn ghost wide" href="{E(url_path("자동차정비"))}">지역별 자동차 정비소 보기</a></nav>')
     others = ''.join(f'<a class="hot" href="{E(fix_path(G))}"><span class="ic" aria-hidden="true">{G["icon"]}</span><b>{E(G["name"])}</b></a>' for G in FIX if G is not F)
     total = sum(1 for _ in F['picks'])
+    _fv = fix_videos_html(F)
     body = (f'<section class="hero"><h1>{F["h1"]}</h1><p class="lead">{E(F["lead"])}</p>'
             f'<footer class="meta">내시간에 편집 · 제조사·공공기관 일반 안내 기준 · {TODAY.year}년 {TODAY.month}월 확인</footer></section>'
-            f'<nav class="card toc" aria-label="이 페이지 차례"><b>이 페이지 차례</b><ol><li><a href="#check">어떤 경우인가요</a></li><li><a href="#steps">혼자 고치는 순서</a></li><li><a href="#picks">필요한 물건 {total}가지</a></li><li><a href="#cost">혼자 vs 업체</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>'
+            f'<nav class="card toc" aria-label="이 페이지 차례"><b>이 페이지 차례</b><ol><li><a href="#check">어떤 경우인가요</a></li><li><a href="#steps">혼자 고치는 순서</a></li>' + ('<li><a href="#v">고치는 영상</a></li>' if _fv[0] else '') + f'<li><a href="#picks">필요한 물건 {total}가지</a></li><li><a href="#cost">혼자 vs 업체</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>'
             f'<div class="warn">{F["warn"]}</div>'
             f'<section class="card" id="check"><h2>{E(F["name"])}, 어떤 경우인가요?</h2><div class="tbl ck-tbl"><table><thead><tr><th scope="col">증상</th><th scope="col">원인과 확인</th></tr></thead><tbody>{check}</tbody></table></div></section>'
             f'<section class="card" id="steps"><h2>{E(F["name"])} 혼자 해결하는 순서</h2><ol class="steps">{steps}</ol></section>'
+            + _fv[0] +
             f'<section class="card" id="picks"><h2>{E(F["name"])}에 필요한 물건 {total}가지</h2>'
             f'<div class="picks">{picks}</div>{disclosure_html()}</section>'
             f'{related_box(FIX_TOPIC.get(F["slug"]) or F.get("kind", ""), path, F["name"] + " 관련 상품 전체", 0)}'
@@ -1956,7 +1958,28 @@ def fix_page(F):
              'description': F['desc'], 'tool': [{'@type': 'HowToTool', 'name': p['name']} for p in F['picks']],
              'step': [{'@type': 'HowToStep', 'name': t, 'text': d} for t, d in F['steps']]}
     crumbs = [('홈', '/'), ('혼자 고치기', url_path('고치기')), (F['name'], path)]
-    return path, page(F['title'] + ' | 내시간에', F['desc'], path, body, crumbs, [howto, faq_ld(F['faqs'])])
+    return path, page(F['title'] + ' | 내시간에', F['desc'], path, body, crumbs, [howto, faq_ld(F['faqs'])], extra_head=_fv[1], scripts=_fv[2])
+
+
+_FXV = None
+def fix_videos_html(F):
+    """혼자 고치기 영상 (유튜브 공식 퍼가기, 퍼가기 허용 확인) — data/fix_videos.tsv"""
+    global _FXV
+    if _FXV is None:
+        _FXV = {}
+        fp = os.path.join(ROOT, 'data', 'fix_videos.tsv')
+        if os.path.exists(fp):
+            for ln in open(fp, encoding='utf-8'):
+                c = ln.rstrip('\n').split('\t')
+                if len(c) > 1:
+                    _FXV[c[0]] = [[x.split('|')[0], x.split('|', 4)[4], int(x.split('|')[1]), x.split('|')[3], x.split('|')[2]] for x in c[1:] if x.count('|') >= 4]
+    vs = _FXV.get(F['slug'])
+    if not vs:
+        return '', '', ''
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import preview_dark as _pd
+    h = (f'<section class="card" id="v"><h2>▶ {E(F["name"])} 혼자 고치는 영상 {len(vs)}개</h2><p class="sub">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>'
+         + _pd.video_cards(vs, F['name'].split('·')[0].split(' ')[0]) + '<p class="sub" style="font-size:12.5px">영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 조회수와 광고 수익은 원래 채널로 가요.</p></section>')
+    return h, '<style>' + _pd.VIDEO_CSS + '</style>', _pd.VIDEO_JS
 
 FIX_GROUPS = [
     ('수도·배관', ['수도-동파', '하수구-막힘', '수도꼭지-물샘']),
