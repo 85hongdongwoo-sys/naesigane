@@ -928,11 +928,11 @@ def _views(n):
 
 
 VIDEO_CSS = (".ytv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}"
-             ".ytc{display:block;text-align:left;background:var(--card,#1c1c26);border:1px solid var(--line,#33333f);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit}"
-             ".ytc .th{position:relative;aspect-ratio:16/9;background:#000}.ytc .th img{width:100%;height:100%;object-fit:cover;display:block}"
-             ".ytc .th:after{content:'';position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(0,0,0,.65) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E\") center/22px no-repeat}"
-             ".ytc .th em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.8);color:#fff;padding:1px 6px;border-radius:5px}"
-             ".ytc .tx{padding:10px 12px 12px}.ytc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#f6f6fa)}"
+             ".ytv .ytc{width:100%;min-height:0;margin:0;box-shadow:none;line-height:1.4}.ytc{display:block;text-align:left;background:var(--card,#1c1c26);border:1px solid var(--line,#33333f);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit}"
+             ".ytc .ytth{position:relative;aspect-ratio:16/9;background:#000}.ytc .ytth{display:block;overflow:hidden}.ytc .ytth img{width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block;border-radius:0}.ytc .yttx{display:block}"
+             ".ytc .ytth:after{content:'';position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(0,0,0,.65) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E\") center/22px no-repeat}"
+             ".ytc .ytth em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.8);color:#fff;padding:1px 6px;border-radius:5px}"
+             ".ytc .yttx{padding:10px 12px 12px}.ytc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#f6f6fa)}"
              ".ytc small{display:block;margin-top:4px;font-size:13px;color:var(--mute,#bdbdcf)}"
              "#ytm{position:fixed;inset:0;z-index:120;background:rgba(6,6,10,.9);display:none;align-items:center;justify-content:center;padding:16px}#ytm.on{display:flex}"
              "#ytm .bx2{width:min(960px,100%)}#ytm .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}#ytm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
@@ -949,5 +949,5 @@ VIDEO_JS = ('<div id="ytm" role="dialog" aria-label="영상 보기"><button clas
 def video_cards(vs):
     """[[id, 제목, 조회수, 채널, 길이], ...] → 카드 (누르면 우리 페이지 안에서 재생)"""
     return '<div class="ytv">' + ''.join(
-        f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt=""><em>{E(v[4])}</em></span>'
-        f'<span class="tx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_views(v[2])}</small></span></button>' for v in vs) + '</div>'
+        f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="ytth"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt=""><em>{E(v[4])}</em></span>'
+        f'<span class="yttx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_views(v[2])}</small></span></button>' for v in vs) + '</div>'
