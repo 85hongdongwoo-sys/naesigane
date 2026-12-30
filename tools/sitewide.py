@@ -79,6 +79,7 @@ html,body{background:#111116!important;color:#f6f6fa}
 .wrap2 .ppgx{max-width:none}
 .wrap2 img{max-width:100%}
 .wrap2 input,.wrap2 select,.wrap2 textarea{background:#17171f;color:#f6f6fa;border-color:#33333f}
+.wrap2 main p,.wrap2 main li,.wrap2 main td,.wrap2 main dd{color:#e6e6f0}.wrap2 main .sub,.wrap2 main .dl-note,.wrap2 main small,.wrap2 main .note,.wrap2 main figcaption{color:#bdbdcf}.wrap2 main h1,.wrap2 main h2,.wrap2 main h3,.wrap2 main h4{color:#f6f6fa}
 """
 
 def _boost(css):
