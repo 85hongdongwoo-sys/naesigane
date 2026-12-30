@@ -62,6 +62,28 @@ def mphoto(m):
     return _MPH.photo(ROOT, 'm:' + m['id']) if _MPH else None
 
 
+_MV = None
+def mvideos(m):
+    import html as _h; E = lambda x: _h.escape(str(x), quote=True)
+    """메뉴 만드는 법 영상 (유튜브 공식 퍼가기, 조회수 10만+, 퍼가기 허용 확인) — data/menu_videos.tsv"""
+    global _MV
+    if _MV is None:
+        _MV = {}
+        fp = os.path.join(ROOT, 'data', 'menu_videos.tsv')
+        if os.path.exists(fp):
+            for ln in open(fp, encoding='utf-8'):
+                c = ln.rstrip('\n').split('\t')
+                if len(c) > 1:
+                    _MV[c[0]] = [[x.split('|')[0], x.split('|', 4)[4], int(x.split('|')[1]), x.split('|')[3], x.split('|')[2]] for x in c[1:] if x.count('|') >= 4]
+    mphoto(m)
+    vs = _MV.get(m['n'])
+    if not vs or not _MPH:
+        return ''
+    nm = re.sub(r'\s*\+.*$', '', m['n'])
+    return (f'<h3 id="v">▶ {E(nm)} 만드는 법 영상 {len(vs)}개 <small style="font-weight:400;color:#bdbdcf;font-size:13px">누르면 이 페이지에서 재생 · 휴대폰은 옆으로 넘겨 보세요</small></h3>'
+            + _MPH.video_cards(vs, nm) + '<p style="font-size:12.5px;color:#bdbdcf;margin:8px 2px 14px">영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 조회수와 광고 수익은 원래 채널로 가요.</p>')
+
+
 def mimg(m):
     p = mphoto(m)
     return p['i'] if p else img(m['e'])
@@ -351,6 +373,7 @@ def build_menus(H):
                 + (f'<em class="rxf">{E(st["fire"])}</em>' if st.get('fire') else '') + (f'<em class="rxm">⏱ {st["m"]}분</em>' if st.get('m') else '')
                 + f'<p>{E(st["d"])}</p>' + (f'<p class="rxt">💡 {E(st["tip"])}</p>' if st.get('tip') else '') + '</div></li>'
                 for n, st in enumerate(R['steps'], 1)) + '</ol>'
+            h += mvideos(m)
             if R.get('tips'):
                 h += '<h3>맛있게 만드는 요령</h3><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['tips']) + '</ul>'
             if R.get('fail'):
@@ -482,7 +505,7 @@ def build_menus(H):
         title = (f"{m['n']} 재료{cost} - 장보기 목록·만드는 순서 | 내시간에" if m['steps'] else f"{m['n']} 추천 - 오늘 특가·밀키트 | 내시간에")
         desc = (f"{m['n']} {m['sv']} 재료 {', '.join(i['n'] for i in m['ing'])}." + (f" 오늘 쿠팡 가격으로 재료비{' 약' if not m['cost_full'] else ''} {won(m['cost'])}." if m.get('cost') else '')
                 + (f" 착한가격업소 {m['gp']['name']} 가장 저렴한 곳 {won(m['gp']['min'])}." if m.get('gp') else '') + ' 만드는 순서까지 정리했어요.')
-        write(m['url'], page(title, desc, m['url'], body, [('홈', '/'), ('점심·저녁 메뉴', url_path('메뉴추천')), (m['n'], m['url'])], extra_head=CSS))
+        write(m['url'], page(title, desc, m['url'], body + (_MPH.VIDEO_JS if (_MPH and m['n'] in (_MV or {})) else ''), [('홈', '/'), ('점심·저녁 메뉴', url_path('메뉴추천')), (m['n'], m['url'])], extra_head=CSS + (('<style>' + _MPH.VIDEO_CSS + '</style>') if (_MPH and m['n'] in (_MV or {})) else '')))
         urls.append(m['url'])
     print(f'점심·저녁 메뉴: 메뉴 {len(menus)}개 · 재료 가격 {sum(1 for m in menus for i in m["ing"] if i.get("it"))}/{sum(1 for m in menus for i in m["ing"] if i["k"])} · 페이지 {len(urls)}쪽')
     return urls
