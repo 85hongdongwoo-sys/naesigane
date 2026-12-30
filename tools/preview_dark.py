@@ -779,6 +779,7 @@ UNI_CSS = """
 .wrap2 .toc{display:none}
 @media(max-width:900px){.wrap2{grid-template-columns:1fr;gap:0}.wrap2>aside.r2{grid-column:auto;margin-top:24px}.wrap2>aside.l{position:sticky;top:104px;z-index:6;max-height:none;overflow:visible;background:rgba(17,17,22,.96);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line)}
 .wrap2 .lt,.wrap2 .lnav.go{display:none}.wrap2 .lnav a b{display:none}.wrap2 .lnav{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}.wrap2 .lnav a{flex:none;border:1px solid var(--line);padding:7px 12px;font-size:14.5px}.wrap2 .lnav i{display:none}.wrap2 h2[id]{scroll-margin-top:150px}}
+/* 상자 제목 노랑 */.box h3,.r2 h3,.lt,.box>h3,.r2 .box h3{color:#FFD43B!important}
 /* 어두운 상자·글자색 하나로 */
 .wrap2 h1,.wrap2 h2,.wrap2 h3{color:var(--ink)}
 .wrap2 .bh{background:var(--card);border-color:var(--line)}.wrap2 .bh p,.wrap2 .rh p.l{color:var(--sub)}
