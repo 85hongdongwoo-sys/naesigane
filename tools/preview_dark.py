@@ -932,6 +932,7 @@ VIDEO_CSS = (".ytv{display:grid;grid-template-columns:repeat(auto-fill,minmax(23
              ".ytc .ytth{position:relative;aspect-ratio:16/9;background:#000}.ytc .ytth{display:block;overflow:hidden}.ytc .ytth img{width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block;border-radius:0}.ytc .yttx{display:block}"
              ".ytc .ytth:after{content:'';position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(0,0,0,.65) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E\") center/22px no-repeat}"
              ".ytc .ytth em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.8);color:#fff;padding:1px 6px;border-radius:5px}"
+             ".ytc .ytrg{position:absolute;left:6px;top:6px;font-style:normal;font-size:13px;background:rgba(44,42,69,.92);color:#fff;padding:2px 9px;border-radius:6px;z-index:1}"
              ".ytc .yttx{padding:10px 12px 12px}.ytc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;font-size:15px;line-height:1.45;color:var(--ink,#f6f6fa)}"
              ".ytc small{display:block;margin-top:4px;font-size:13px;color:var(--mute,#bdbdcf)}"
              "@media(max-width:700px){.ytv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin}.ytv .ytc{flex:0 0 74%;scroll-snap-align:start}}"
@@ -947,8 +948,8 @@ VIDEO_JS = ('<div id="ytm" role="dialog" aria-label="영상 보기"><button clas
             'if(m.classList.contains("on")&&(e.target===m||e.target.closest(".x")))close()},true);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>')
 
 
-def video_cards(vs):
+def video_cards(vs, name=''):
     """[[id, 제목, 조회수, 채널, 길이], ...] → 카드 (누르면 우리 페이지 안에서 재생)"""
     return '<div class="ytv">' + ''.join(
-        f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="ytth"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt=""><em>{E(v[4])}</em></span>'
+        f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="ytth"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt="">' + (f'<i class="ytrg">{E(name)}</i>' if name else '') + f'<em>{E(v[4])}</em></span>'
         f'<span class="yttx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_views(v[2])}</small></span></button>' for v in vs) + '</div>'
