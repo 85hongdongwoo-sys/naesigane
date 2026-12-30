@@ -2411,6 +2411,17 @@ def main():
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import preview_dark; preview_dark.make(ROOT, OUT, CFG)
     except Exception as _e:
         print('preview_dark 실패:', _e)
+    try:   # 여행 도시 가이드 시안 (오사카, 검색 제외)
+        import travel_city
+        _D = json.load(open(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json')) else {}
+        _P = [x for x in (_D.get('pool') or []) if 'link.coupang.com' in (x.get('l') or '') and x.get('i')]
+        _A = (json.load(open(os.path.join(ROOT, 'data', 'keywords', 'all.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'keywords', 'all.json')) else {}).get('k') or {}
+        def _w(path, txt):
+            fp = os.path.join(OUT, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(txt)
+        travel_city.build(ROOT, _w, '/preview/travel-osaka/', _P, _A, _D.get('date') or datetime.date.today().isoformat())
+        print('여행 가이드 시안: 오사카')
+    except Exception as _e:
+        import traceback; traceback.print_exc(); print('travel_city 실패:', _e)
     _kp = os.path.join(OUT, '키워드', 'index.html')
     if os.path.exists(_kp):   # 키워드 도구도 내시간에 머리글·메뉴를 그대로 (다른 창으로 넘어간 느낌 없게)
         _h = page('키워드', '', '/키워드/', '')
