@@ -2420,6 +2420,7 @@ def main():
             fp = os.path.join(OUT, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(txt)
         travel_city.build(ROOT, _w, '/preview/travel-osaka/', _P, _A, _D.get('date') or datetime.date.today().isoformat())
         print('여행 가이드 시안: 오사카')
+        import dinner_preview; print('저녁 메뉴 시안:', dinner_preview.build(ROOT, _w, '/preview/dinner/', _A)[0])
     except Exception as _e:
         import traceback; traceback.print_exc(); print('travel_city 실패:', _e)
     _kp = os.path.join(OUT, '키워드', 'index.html')
@@ -2569,6 +2570,12 @@ def main():
         _h = _h.replace('<meta name="robots" content="noindex,nofollow">', _head, 1)
         open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(_h)
         os.remove(os.path.join(OUT, '_old_home.html'))
+    try:   # 우리동네 업체 허브 시안 (안내 페이지가 다 만들어진 뒤)
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import local_preview
+        _A2 = (json.load(open(os.path.join(ROOT, 'data', 'keywords', 'all.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'keywords', 'all.json')) else {}).get('k') or {}
+        print('동네 업체 시안: 지역', local_preview.build(ROOT, OUT, write, '/preview/local/', _A2))
+    except Exception as _e:
+        import traceback; traceback.print_exc()
     for p, h in static_pages().items():
         write(p, h)
         if 'noindex' not in h: urls.append(p)
