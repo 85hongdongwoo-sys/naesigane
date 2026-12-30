@@ -2430,6 +2430,14 @@ def main():
             TRAVEL_LIVE.append(_lv)
         print('여행 가이드:', TRAVEL_LIVE)
         import dinner_preview; print('저녁 메뉴 시안:', dinner_preview.build(ROOT, _w, '/preview/dinner/', _A)[0])
+        try:
+            import brand_direct, json as _j
+            _pl = []
+            _dp = os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json')
+            if os.path.exists(_dp): _pl = _j.load(open(_dp, encoding='utf-8')).get('pool', [])
+            print('어그 브랜드 시안:', brand_direct.build(ROOT, _w, '/preview/brand-ugg/', _A, _pl))
+        except Exception:
+            import traceback; traceback.print_exc()
     except Exception as _e:
         import traceback; traceback.print_exc(); print('travel_city 실패:', _e)
     _kp = os.path.join(OUT, '키워드', 'index.html')
