@@ -302,3 +302,99 @@ def make_products(ROOT, OUT, D, HI, data, picks):
         open(os.path.join(od, 'index.html'), 'w', encoding='utf-8').write(render_product(c, tpl))
         made.append(pid)
     return made
+
+
+GENERIC = {'크리스마스', '국내산', '프리미엄', '대용량', '무료', '신상', '인기', '정품', '최신', '고급'}
+
+
+def build_brands(ROOT, write, url_path, abs_url, products, date, time, ga=''):
+    """검색량 확인된 '브랜드+품목' 키워드마다 한 페이지. products: [{pid,n,p,l,i,r,cat,up,ul,lo,days,url}]"""
+    import re as _re
+    A = (_load(os.path.join(ROOT, 'data', 'keywords', 'all.json'), {}) or {}).get('k') or {}
+    if not A or not products:
+        return []
+    nz = lambda x: _re.sub(r'\s+', '', str(x)).lower()
+    first = {}
+    for x in products:
+        for t in set(_re.findall(r'[가-힣A-Za-z]{2,}', _re.sub(r'^\[[^\]]*\]\s*', '', x['n']))[:3]):   # 이름 앞쪽 세 낱말
+            first[t] = first.get(t, 0) + 1
+    gen = GENERIC | {c['name'] for c in _load(os.path.join(ROOT, 'data', 'deals', 'catalog.json'), {}).get('items', [])} | {'무라벨', '대용량', '세트', '리필', '오리지널', '블랙', '화이트', '실속형', '고급형', '무선', '휴대용', '강아지', '고양이', '아기', '유아', '여성', '남성', '로켓프레시', '선물', '기획'}
+    brands = sorted([b for b, c in first.items() if c >= 3 and b not in gen], key=len, reverse=True)
+    for x in products:
+        x['_z'] = nz(x['n'])
+    cands = []
+    for k, (tot, pc, cp) in A.items():
+        if tot < 1000:
+            continue
+        kz = nz(k)
+        b = next((b for b in brands if kz.startswith(nz(b)) and len(kz) > len(nz(b))), None)
+        if not b:
+            continue
+        rest = kz[len(nz(b)):]
+        rest_core = _re.sub(r'(추천|최저가|가격|할인|세트|구매|후기|순위)$', '', rest)
+        if len(rest_core) == 1 and not rest_core.isdigit():   # '스파클링'처럼 한 글자만 붙은 건 다른 낱말
+            continue
+        hit = [x for x in products if nz(b) in x['_z'] and (not rest_core or rest_core in x['_z'])]
+        if len(hit) >= 3:
+            cands.append((tot, k, b, pc, cp, hit))
+    cands.sort(key=lambda c: -c[0])
+    tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read()
+    dt = datetime.date.fromisoformat(date)
+    when = f'{dt.month}월 {dt.day}일 {time}'
+    made, urls, seen = {}, [], set()
+    for tot, k, b, pc, cp, hit in cands[:400]:
+        key = nz(k)
+        if key in seen:
+            continue
+        seen.add(key)
+        made[k] = url_path('브랜드', k)
+    for tot, k, b, pc, cp, hit in cands[:400]:
+        if k not in made:
+            continue
+        path = made.pop(k) if False else url_path('브랜드', k)
+        hit = sorted(hit, key=lambda x: (x['up'] is None, x['up'] or x['p']))[:30]
+        unit = next((x['ul'] for x in hit if x.get('ul')), None)
+        cheapest = hit[0]
+        lows = [x for x in hit if x.get('lo') and x['p'] <= x['lo'] and x.get('days', 0) >= 5]
+        cat = max(set(x['cat'] for x in hit), key=lambda c: sum(1 for x in hit if x['cat'] == c))
+        pmin, pmax = min(x['p'] for x in hit), max(x['p'] for x in hit)
+        mob = tot - (pc or 0)
+        rows = ''.join(
+            f'<tr><td><a href="{E(x["url"])}">' + (f'<img loading="lazy" src="{E(x["i"])}" alt="">' if x.get('i') else '') + f'<span>{E(x["n"])}'
+            + ('<em class="lo">최근 최저가</em>' if x in lows else '') + f'</span></a></td><td class="n">{_won(x["p"])}</td><td class="n">'
+            + (f'{E(x["ul"])}당 {round(x["up"]):,}원' if x.get('up') else '-') + f'</td><td class="n hide"><a class="go" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">쿠팡</a></td></tr>' for x in hit)
+        rel = [kk for kk in A if kk != k and nz(kk).startswith(nz(b)) and A[kk][0] >= 300][:24]
+        chips = ''.join(f'<a href="{E(url_path("브랜드", kk))}">{E(kk)}</a>' if any(c[1] == kk for c in cands[:400]) else f'<a href="/키워드/#/?q={E(kk)}">{E(kk)}</a>' for kk in rel)
+        tips = ''.join(f'<li>{E(t)}</li>' for t in CAT_TIPS.get(cat, ['옵션 이름의 개수와 용량을 확인하세요.', '배송비를 더한 총액으로 비교하세요.']))
+        say = [f'{k}는 네이버에서 한 달에 약 {tot:,}번 검색되는 말이에요. 그중 휴대폰 검색이 {round(mob / tot * 100) if tot else 0}%예요.',
+               f'{when} 기준으로 쿠팡에서 {k} 관련 상품 {len(hit)}개의 가격을 확인했어요. 가격은 {_won(pmin)}부터 {_won(pmax)}까지예요.']
+        if unit:
+            say.append(f'묶음 크기가 달라서 {unit}당 가격으로 다시 세웠어요. {unit}당 가장 저렴한 상품은 {cheapest["n"]}({unit}당 {round(cheapest["up"]):,}원)이에요.')
+        else:
+            say.append(f'가장 저렴한 상품은 {cheapest["n"]}({_won(cheapest["p"])})이에요.')
+        say.append(f'지금 기록 중 가장 저렴한 값에 팔리는 상품은 {len(lows)}개예요.' if lows else '지금 기록 중 최저가인 상품은 없어요. 급하지 않다면 값이 내릴 때까지 기다려 봐도 돼요.')
+        say.append('상품 이름을 누르면 날짜별 가격 기록과 지금 사도 되는지 판단을 볼 수 있어요.')
+        faq = [(f'{k} 어디가 제일 저렴해요?', f'오늘 확인한 상품 중에는 {cheapest["n"]}이 ' + (f'{unit}당 {round(cheapest["up"]):,}원으로 가장 저렴해요.' if unit else f'{_won(cheapest["p"])}로 가장 저렴해요.')),
+               (f'{k} 가격은 얼마예요?', f'{when} 기준 쿠팡에서 {_won(pmin)}부터 {_won(pmax)}까지예요. 묶음 크기에 따라 달라요.'),
+               (f'{k} 언제 사면 저렴해요?', '상품마다 날짜별 가격을 기록해 두었어요. 가격 기록 페이지에서 \'지금 사기 좋아요\' 표시가 붙었을 때가 가장 저렴한 때예요.'),
+               ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.')]
+        au = abs_url(path)
+        ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"{k} 최저가", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": abs_url(x['url']), "name": x['n']} for n, x in enumerate(hit[:20])]},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+        head = (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(au)}">'
+                '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+        rep = {'{{TITLE}}': E(f'{k} 최저가 · {unit + "당 " if unit else ""}가격 비교 {len(hit)}개 | 내시간에'),
+               '{{DESC}}': E(f'{k} 쿠팡 최저가 {_won(pmin)}부터. 상품 {len(hit)}개를 ' + (f'{unit}당 가격 순으로' if unit else '가격 순으로') + ' 비교하고 날짜별 가격 기록으로 지금 사도 되는지 확인하세요.'),
+               '{{HEAD}}': head, '{{HOME}}': '/', '{{KW}}': E(k), '{{BRAND}}': E(b), '{{CAT}}': E(cat), '{{WHEN}}': E(when),
+               '{{N}}': str(len(hit)), '{{PMIN}}': _won(pmin), '{{TOT}}': f'{tot:,}', '{{MOB}}': f'{round(mob / tot * 100) if tot else 0}%', '{{COMP}}': E({0: '낮음', 1: '중간', 2: '높음'}.get(cp, '-')),
+               '{{UNIT}}': E(unit + '당' if unit else '가격'), '{{ROWS}}': rows, '{{SAY}}': ''.join(f'<p>{E(x)}</p>' for x in say),
+               '{{CHIPS}}': chips, '{{TIPS}}': tips, '{{FAQ}}': ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq),
+               '{{LOWS}}': str(len(lows)), '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
+        out = tpl
+        for kk, v in rep.items():
+            out = out.replace(kk, v)
+        write(path, out)
+        urls.append(path)
+    print('브랜드 키워드 페이지:', len(urls))
+    return urls

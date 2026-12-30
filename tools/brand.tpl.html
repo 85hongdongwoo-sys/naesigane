@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+{{HEAD}}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#0c0f1f">
+<meta name="color-scheme" content="dark only">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0f1f;--bg2:#11152a;--card:#171c35;--card2:#1e2445;--line:#323b6e;--ink:#f6f7ff;--sub:#e3e7fc;--mute:#c0c7ec;--acc:#8a93ff;--accs:#262d60;--price:#ff8fa3;--low:#5fd4c4;--lows:#163a3c;--warn:#ffc58a;--warns:#3a2c17;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:120px}
+body{font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(12,15,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;height:62px}.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;white-space:nowrap}.logo img{width:30px;height:30px}
+.q{flex:1;max-width:560px;display:flex;height:42px;border:1px solid #333b72;border-radius:12px;background:var(--bg2);overflow:hidden}.q input{flex:1;background:none;border:0;outline:0;color:var(--ink);padding:0 14px;font:inherit;font-size:16px}.q input::placeholder{color:var(--mute);font-size:14px}.q button{padding:0 16px;background:var(--accs);color:#d6d9ff}
+.k{margin-left:auto;height:38px;padding:0 13px;border-radius:10px;background:#2b2a17;border:1px solid #4d4a22;color:#f3e38b;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
+.gnb{border-top:1px solid var(--line)}.gnb .in{display:flex;overflow-x:auto;scrollbar-width:none}.gnb a{flex:none;padding:11px 13px;color:var(--sub);font-size:15px;white-space:nowrap}.gnb a.on{color:#fff;box-shadow:inset 0 -2px var(--acc)}
+@media(max-width:600px){.hd{gap:10px}.logo span,.k{display:none}.q{max-width:none}}
+.crumb{font-size:14px;color:var(--mute);padding:16px 0 10px;display:flex;gap:6px;flex-wrap:wrap}.crumb a{color:var(--sub)}
+</style>
+<!--LD-->
+</head>
+<body>
+<header>
+ <div class="in hd"><a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>내시간에</span></a>
+  <form class="q" action="/찾기/" role="search"><input name="q" type="search" placeholder="상품·여행·맛집·업체 검색" aria-label="사이트 전체 검색"><button>검색</button></form>
+  <a class="k" href="https://open.kakao.com/o/grwpTR0i" target="_blank" rel="noopener">카톡 핫딜방</a></div>
+ <nav class="gnb" aria-label="주 메뉴"><div class="in"><a href="{{HOME}}">오늘 특가</a><a href="/생필품/">최저가 비교</a><a href="/메뉴추천/">점심·저녁 메뉴</a><a href="/고치기/">혼자 고치기</a><a href="/여행/">여행</a><a href="/착한가격업소/">착한가격 가게</a><a href="/음식점/">맛집</a><a href="/우리동네/">동네 업체</a><a class="on" href="/키워드/">키워드</a><a href="/아마존/">해외직구</a></div></nav>
+</header>
+
+<style>
+.crumb2{font-size:14px;color:var(--mute);padding:16px 0 10px}.crumb2 a{color:var(--sub)}
+.bh{background:linear-gradient(120deg,#1a1f48,#211a45);border:1px solid #3a4188;border-radius:18px;padding:22px}
+.bh h1{font-size:28px;font-weight:500;line-height:1.3}.bh p{color:#eef0ff;margin-top:6px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.kp div{background:rgba(10,12,30,.6);border:1px solid #3a4188;border-radius:12px;padding:10px 12px}.kp b{display:block;font-size:20px;font-weight:500}.kp span{font-size:13.5px;color:#e3e7fc}
+.sec{margin-top:28px}.sec>h2{font-size:22px;font-weight:500;margin-bottom:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}.cmp th{color:var(--mute);font-weight:400;font-size:13.5px;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.cmp td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp td.n{text-align:right;white-space:nowrap}.cmp td a{display:flex;gap:10px;align-items:center}.cmp img{width:52px;height:52px;border-radius:9px;background:#fff;object-fit:contain;flex:none}.cmp span{overflow-wrap:anywhere}
+.cmp em.lo{display:inline-block;margin-left:6px;font-style:normal;font-size:12.5px;color:var(--low);background:var(--lows);padding:1px 7px;border-radius:6px}
+.cmp a.go{display:inline-block;padding:6px 12px;border-radius:9px;background:#262d60;border:1px solid #3a4386;color:#e6e9ff;font-size:13.5px}
+.say p{color:var(--sub);font-size:16px;line-height:1.85}.say p+p{margin-top:8px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 a{font-size:14.5px;padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--sub)}
+.tips li{color:var(--sub);font-size:16px;line-height:1.8;margin-left:18px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px;background:var(--card)}.faq summary{cursor:pointer;font-size:16px}.faq p{color:var(--sub);margin-top:6px}
+.disc{font-size:13.5px;color:var(--mute);margin:30px 0 60px;line-height:1.8}
+@media(max-width:700px){.kp{grid-template-columns:1fr 1fr}.bh h1{font-size:23px}.cmp .hide{display:none}.cmp img{width:44px;height:44px}}
+</style>
+<main class="in">
+ <nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/키워드/">키워드</a> › <span>{{KW}}</span></nav>
+ <section class="bh"><h1>{{KW}} 최저가 · {{UNIT}} 비교</h1><p>{{WHEN}} 기준 쿠팡에서 {{KW}} 상품 {{N}}개의 가격을 확인해 {{UNIT}} 순으로 세웠어요.</p>
+  <div class="kp"><div><b>{{PMIN}}</b><span>가장 낮은 가격</span></div><div><b>{{N}}개</b><span>비교한 상품</span></div><div><b>{{LOWS}}개</b><span>지금 최근 최저가</span></div><div><b>{{TOT}}</b><span>네이버 월 검색(모바일 {{MOB}})</span></div></div></section>
+ <section class="sec box"><table class="cmp"><thead><tr><th>상품</th><th class="n">가격</th><th class="n">{{UNIT}}</th><th class="n hide"></th></tr></thead><tbody>{{ROWS}}</tbody></table>
+  <p style="font-size:13.5px;color:var(--mute);margin-top:8px">상품 이름을 누르면 날짜별 가격 기록 페이지로 가요. '쿠팡'을 누르면 쿠팡 상품 화면이 새 탭으로 열려요.</p></section>
+ <section class="sec box say"><h2 style="font-size:20px;font-weight:500;margin-bottom:8px">{{KW}}, 지금 어디서 사면 좋을까?</h2>{{SAY}}</section>
+ <section class="sec"><h2>{{BRAND}} 함께 찾는 말</h2><div class="chips2">{{CHIPS}}</div></section>
+ <section class="sec box"><h2 style="font-size:20px;font-weight:500;margin-bottom:8px">{{CAT}} 살 때 볼 것</h2><ul class="tips">{{TIPS}}</ul></section>
+ <section class="sec faq"><h2>자주 묻는 질문</h2>{{FAQ}}</section>
+ <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 검색량은 네이버 검색광고 키워드 도구의 최근 30일 값이에요. 가격은 {{WHEN}} 기준이며 바뀔 수 있어요.</p>
+</main>
+</body>
+</html>

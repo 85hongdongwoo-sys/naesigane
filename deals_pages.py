@@ -1969,4 +1969,17 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
         if not lk:  # 제휴 링크가 없으면 페이지를 만들지 않아요 (수수료 안 생기는 링크 금지)
             continue
         one(pid, {'id': pid, 'n': h['n'], 'p': last_p, 'l': lk, '_g': groups[gk][0], '_gk': gk, '_uc': None}, ended=True)
+    # 검색량 확인된 '브랜드+품목' 키워드 페이지 (2026-12-30)
+    if _PR:
+        try:
+            prods = []
+            for pid, x in live.items():
+                ser = _pd_series((hist.get(pid) or {}).get('p'))
+                uc = x.get('_uc'); unit = PD_UNIT.get(uc) if uc else None
+                prods.append({'pid': str(pid), 'n': x['n'], 'p': x['p'], 'l': x['l'], 'i': x.get('i'), 'r': x.get('r'), 'cat': x.get('_g') or '상품',
+                              'up': x.get('up') if unit else None, 'ul': unit[0] if unit and x.get('up') else None,
+                              'lo': min([v for _, v in ser] + [x['p']]), 'days': len(ser) or 1, 'url': purl(pid)})
+            urls += _PR.build_brands(_os.path.dirname(_os.path.abspath(__file__)), write, H['url_path'], H['abs_url'], prods, D.get('date'), D.get('time', ''), H.get('ga', ''))
+        except Exception as _e:
+            print('브랜드 페이지 실패:', _e)
     return urls
