@@ -34,3 +34,13 @@ PHOTOS.update({
  'm:소고기무국': 'q:soegogi muguk', 'm:콩나물국': 'q:kongnamul guk', 'm:고추장찌개': 'q:gochujang jjigae', 'm:동태찌개': 'q:dongtae jjigae',
  'm:제육덮밥': 'q:jeyuk bokkeum', 'm:수육': 'q:bossam pork', 'm:고등어구이': 'q:grilled mackerel Korean', 'm:오징어볶음': 'q:ojingeo bokkeum', 'm:두부조림': 'q:dubu jorim',
 })
+
+# 직접 고른 공용 파일 (f:파일 이름)
+PHOTOS.update({
+ 't:보일러-고장': 'f:Wall_mounted_boiler_in_kitchen.jpg', 't:열쇠-도어락': 'f:Schlage_Door_Lock_Keypad_System_Installed.jpg', 't:수도-동파': 'f:Wien_Frozen_Pipes_(2311358162).jpg',
+ 't:창호-샷시': 'f:A_joiner_prepares_a_window_for_installation.jpg', 't:방역-해충': 'f:Fogging.jpg', 't:간판-수리': 'f:SK_南韓_Korea_tour_明洞_Myeong-dong_July-2013_shop_signs.JPG',
+ 't:유품정리': 'f:Some_old_moving_boxes_from_Sweden.jpg',
+ 's:hero': 'f:이마트_광주점.jpg', 's:living': 'f:E-mart_Gwangju_branch_20190521_102824.jpg', 's:deal': 'f:Myeong-dong_street_by_night.JPG',
+})
+for _k in ('t:입주청소', 't:유리-파손', 't:동물병원', 't:누수-탐지', 't:전기-고장'):   # 맞는 사진이 없으면 아이콘
+    PHOTOS.pop(_k, None)

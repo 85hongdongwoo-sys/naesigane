@@ -118,8 +118,8 @@ def fetch_photos(old):
     """사이트 곳곳에 쓰는 실물 사진 (photo_list.PHOTOS) — 위키미디어 공용 자유 이용 사진"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from photo_list import PHOTOS
-    titles = sorted(set(v for v in PHOTOS.values() if not v.startswith('q:')))
-    page_img = {}
+    titles = sorted(set(v for v in PHOTOS.values() if not v.startswith(('q:', 'f:'))))
+    page_img = {v: v[2:] for v in PHOTOS.values() if v.startswith('f:')}
     for q in sorted(set(v for v in PHOTOS.values() if v.startswith('q:'))):   # 공용 파일 검색: 맨 위 사진 파일
         j = wiki({'action': 'query', 'list': 'search', 'srsearch': q[2:] + ' filetype:bitmap', 'srnamespace': 6, 'srlimit': 5}, ) if False else None
         try:
@@ -159,8 +159,8 @@ def fetch_photos(old):
     for k, t in PHOTOS.items():
         m = info.get((page_img.get(t) or '').replace(' ', '_'))
         if m:
-            out[k] = m
-        elif k in (old or {}):
+            out[k] = dict(m, t=t)
+        elif (old or {}).get(k, {}).get('t') == t:
             out[k] = old[k]
     print(f'실물 사진: {len(out)}/{len(PHOTOS)}', [k for k in PHOTOS if k not in out], flush=True)
     return out
