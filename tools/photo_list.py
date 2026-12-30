@@ -55,3 +55,4 @@ PHOTOS.update({
 
 # 해외직구 브랜드 — 상품 실물 사진
 PHOTOS.update({'b:어그': 'Ugg boots'})
+PHOTOS.update({'b:노스페이스': 'q:North Face Nuptse jacket', 'b:나이키': 'q:Nike Air Force 1 sneakers', 'b:뉴발란스': 'q:New Balance 990 sneakers'})
