@@ -80,5 +80,8 @@ def build(ROOT, OUT, write, path, kwA):
     for kk, v in {'{{TITLE}}': '우리동네 업체 - 보일러·하수구·누수·열쇠 급할 때 바로 전화 | 내시간에', '{{DESC}}': '전국 시군구 동네 업체를 업종과 동네로 찾아 바로 전화하세요.',
                   '{{HEAD}}': '<meta name="robots" content="noindex,nofollow">', '{{HOME}}': '/', '<!--LD-->': ''}.items():
         out = out.replace(kk, v)
-    write(path, out)
+    side = [('지금 급한 일', [(f'/안내/{k}/', n, str(len(regs[k]))) for k, _, n, _ in GROUPS[0][1]]), ('지역', [(f'#r', SIDO.get(x, x), str(len(v))) for x, v in sorted(sido.items(), key=lambda kv: -len(kv[1]))[:10]])]
+    rt = ('<div class="bx"><h3>비상 연락처</h3><div class="tel"><a href="tel:119">화재·구조·응급<b>119</b></a><a href="tel:1544-4500">가스 사고 (한국가스안전공사)<b>1544-4500</b></a><a href="tel:123">정전 (한국전력)<b>123</b></a><a href="tel:121">수도 고장·단수<b>121</b></a></div></div>'
+          '<div class="bx"><h3>밤·주말에 급하면</h3><dl class="kv"><dt>응급실</dt><dd><a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener">응급의료포털 e-gen</a></dd><dt>약국</dt><dd><a href="https://www.pharm114.or.kr/" target="_blank" rel="noopener">휴일지킴이 약국</a></dd><dt>업체</dt><dd><a href="/정보/지금-문-연-가까운-곳-찾기/">문 연 곳 찾는 순서</a></dd></dl></div>')
+    write(path, pdk.unify(out, '/우리동네/', side, rt))
     return len(allr)

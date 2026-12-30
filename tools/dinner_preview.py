@@ -138,5 +138,9 @@ def build(ROOT, write, path, kwA):
     for kk, v in {'{{TITLE}}': E(f'오늘 저녁 메뉴 추천 {today.month}월 {today.day}일 · 1인분 재료비·간단한 저녁 | 내시간에'), '{{DESC}}': E('오늘 저녁 뭐 먹지? 15분 간단 메뉴, 혼밥·가족, 1인분 재료비 싼 순, 일주일 식단표까지.'),
                   '{{HEAD}}': '<meta name="robots" content="noindex,nofollow">', '{{HOME}}': '/', '<!--LD-->': ''}.items():
         out = out.replace(kk, v)
-    write(path, out)
+    side = [('상황별 메뉴', [('/메뉴추천/간단한-저녁메뉴/', '간단한 저녁', ''), ('/메뉴추천/국물요리-추천/', '국물 요리', '')] + [(m.get('url') or f'/메뉴추천/{m["id"]}/', m['n'], f'{m["t"]}분') for m in top]),
+            ('많이 찾는 검색어', [(f'/키워드/#/?q={k}', k, f'{v:,}') for v, k in kws[:6]])]
+    rt = ('<div class="bx"><h3>재료비 싼 저녁<small>1인분</small></h3><dl class="kv">' + ''.join(f'<dt>{E(m["n"])}</dt><dd>{int(m["_pc"]):,}원</dd>' for m in cheap[:5]) + '</dl></div>'
+          + f'<div class="bx"><h3>오늘의 추천</h3><dl class="kv">' + ''.join(f'<dt>{E(m["n"])}</dt><dd>{E(m["why"])}</dd>' for m in top) + '</dl><a class="btn" href="/메뉴추천/">조건으로 골라 받기</a></div>')
+    write(path, pdk.unify(out, '/메뉴추천/', side, rt))
     return len(D), [(m['n'], m['_pc']) for m in cheap]

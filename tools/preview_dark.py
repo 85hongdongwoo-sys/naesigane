@@ -318,7 +318,7 @@ def render_product(c, tpl):
     out = tpl
     for k, v in rep.items():
         out = out.replace(k, v)
-    return out
+    return unify(out, '/')
 
 
 def make_products(ROOT, OUT, D, HI, data, picks):
@@ -432,7 +432,7 @@ def build_brands(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         out = tpl
         for kk, v in rep.items():
             out = out.replace(kk, v)
-        write(path, out)
+        write(path, unify(out, '/생필품/' if '/추천/' in path or '/브랜드/' in path else '/'))
         urls.append(path)
     print('브랜드 키워드 페이지:', len(urls))
     return urls
@@ -501,7 +501,7 @@ def build_lists(ROOT, write, url_path, abs_url, products, date, time, ga=''):
                '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
         for kk, v in rep.items():
             out = out.replace(kk, v)
-        write(path, out)
+        write(path, unify(out, '/생필품/' if '/추천/' in path or '/브랜드/' in path else '/'))
         urls.append(path)
     print('매일 목록 페이지:', len(urls), len(drops), len(lows))
     return urls
@@ -729,7 +729,9 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
                '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
         for kk, v in rep.items():
             out = out.replace(kk, v)
-        write(path, out)
+        rt = (f'<div class="bx"><h3>{E(core)} 검색량<small>네이버 한 달</small></h3><dl class="kv"><dt>{E(core)}추천</dt><dd>{rv[0]:,}번</dd><dt>{E(core)}</dt><dd>{bv[0]:,}번</dd><dt>휴대폰</dt><dd>{round(mob)}%</dd></dl><a class="btn" href="/키워드/#/?q={E(core)}">검색량 자세히</a></div>')
+        sd = [('다른 추천', [(url_path('추천', c), c + ' 추천', '') for c in others[:10]]), ('종류별', [('#t', k, f'{v:,}') for v, k, _ in types[:6]])]
+        write(path, unify(out, '/생필품/', sd, rt))
         urls.append(path)
     if plan:   # 모아 보기 /추천/
         path = url_path('추천')
@@ -749,7 +751,85 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         out = tpl[:ms] + body + tpl[me:]
         for kk, v in {'{{TITLE}}': E(f'품목별 추천 순위 {dt.month}월 · 쿠팡 가격 기록으로 고른 {len(plan)}가지 | 내시간에'), '{{DESC}}': E(f'핫팩·수건·이어폰 등 많이 찾는 품목 {len(plan)}가지의 추천 순위. 광고가 아닌 날짜별 가격 기록으로 골랐어요.'), '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''}.items():
             out = out.replace(kk, v)
-        write(path, out)
+        write(path, unify(out, '/생필품/' if '/추천/' in path or '/브랜드/' in path else '/'))
         urls.append(path)
     print('추천 페이지:', len(urls), [c for c, _ in plan[:15]])
     return urls
+
+
+# ---------------------------------------------------------------- 모든 다크 페이지 공통 틀 (메인 '오늘 특가'처럼 왼쪽 목차)
+UNI_CSS = """
+.wrap2{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:22px;padding-bottom:40px}
+.wrap2>aside.r2{display:flex;flex-direction:column;gap:14px;align-self:start;padding-top:16px;position:sticky;top:118px;max-height:calc(100vh - 136px);overflow:auto;scrollbar-width:thin}
+.r2 .bx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.r2 h3{font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px;margin-bottom:10px}.r2 h3 a,.r2 h3 small{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:400}
+.r2 .rkl{display:flex;flex-direction:column;gap:10px}.r2 .rkl a{display:flex;gap:10px;align-items:center}.r2 .rkl i{font-style:normal;width:16px;color:var(--acc);font-size:13px;flex:none;text-align:center}
+.r2 .rkl img{width:44px;height:44px;border-radius:9px;background:#fff;object-fit:contain;flex:none}.r2 .rkl div{flex:1;min-width:0}.r2 .rkl strong{display:block;font-weight:400;font-size:14px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.r2 .rkl span{font-size:13px;color:var(--mute)}.r2 .rkl span b{color:var(--low);font-weight:500}
+.r2 .cta{background:linear-gradient(135deg,#2a2614,#2d2316);border-color:#4f4421}.r2 .cta p{color:#e9dca0;font-size:13.5px;margin-bottom:10px}.r2 .cta a{display:inline-block;padding:8px 14px;border-radius:10px;background:#4a4119;color:#ffeaa0;font-size:13.5px}
+.r2 .sh{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r2 .sh a{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;border-radius:12px;padding:9px;font-size:12.5px;color:#dfe3ff;background:linear-gradient(180deg,rgba(8,10,24,0) 25%,rgba(8,10,24,.88)),var(--im) center/cover;border:1px solid var(--line)}.r2 .sh a b{display:block;color:#fff;font-weight:500;font-size:14.5px}
+@media(max-width:1200px){.wrap2{grid-template-columns:200px minmax(0,1fr)}.wrap2>aside.r2{grid-column:1/-1;position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.wrap2>aside.l{position:sticky;top:118px;align-self:start;max-height:calc(100vh - 136px);overflow:auto;scrollbar-width:thin;padding-top:16px}
+.wrap2 .lt{font-size:13px;color:var(--mute);margin:14px 10px 6px}.wrap2 .lt:first-child{margin-top:0}
+.wrap2 .lnav a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:var(--sub);font-size:15px;line-height:1.35}.wrap2 .lnav a:hover{background:var(--card)}.wrap2 .lnav a.on{background:var(--accs);color:#fff}
+.wrap2 .lnav i{width:8px;height:8px;border-radius:50%;background:var(--c,#8a93ff);flex:none;opacity:.85}
+.wrap2 .lnav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrap2 .lnav a b{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--mute)}
+.r2 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}.r2 .kv dt{color:var(--mute)}.r2 .kv dd{color:var(--ink)}.r2 .btn{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;background:#2f3790;border:1px solid #4a54c0;font-size:14px}.r2 .tel a{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.r2 .tel a:first-child{border-top:0}.r2 .tel b{color:#ffd29e;font-weight:500}
+.wrap2>main{min-width:0}.wrap2>main.in{max-width:none;margin:0;padding:0}
+.wrap2 h2[id]{scroll-margin-top:130px}
+.wrap2 .toc{display:none}
+@media(max-width:900px){.wrap2{grid-template-columns:1fr;gap:0}.wrap2>aside.r2{grid-column:auto;margin-top:24px}.wrap2>aside.l{position:sticky;top:104px;z-index:6;max-height:none;overflow:visible;background:rgba(12,15,31,.96);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.wrap2 .lt,.wrap2 .lnav.go{display:none}.wrap2 .lnav a b{display:none}.wrap2 .lnav{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}.wrap2 .lnav a{flex:none;border:1px solid var(--line);padding:7px 12px;font-size:14.5px}.wrap2 .lnav i{display:none}.wrap2 h2[id]{scroll-margin-top:150px}}
+@media(max-width:600px){.wrap2>aside.l{top:62px}}
+"""
+UNI_GO = [('/', '오늘 특가'), ('/추천/', '품목별 추천'), ('/핫딜/오늘-많이-내린-상품/', '오늘 많이 내린 상품'), ('/핫딜/30일-최저가/', '30일 내 최저가'), ('/생필품/', '1개당 최저가 비교'),
+          ('/메뉴추천/', '점심·저녁 메뉴'), ('/여행/', '여행'), ('/우리동네/', '동네 업체'), ('/키워드/', '키워드 검색량')]
+_COLS = ['#8a93ff', '#5fd4c4', '#ff8fa3', '#ffc58a', '#9cc3ff', '#c79bff', '#7fe08a', '#ffa07a']
+
+
+def unify(out, active='/', side=None, rail_top=''):
+    """다크 페이지 HTML을 공통 틀로: 메뉴 활성 표시 + 왼쪽 목차(이 페이지 h2) + 바로 가기. 휴대폰에선 위쪽 가로 버튼."""
+    import re as _re
+    gnb_s = out.find('class="gnb"')
+    if gnb_s > 0:
+        gnb_e = out.find('</nav>', gnb_s)
+        g = out[gnb_s:gnb_e].replace(' class="on"', '')
+        g = g.replace(f'<a href="{active}">', f'<a class="on" href="{active}">', 1) if f'<a href="{active}">' in g else g
+        out = out[:gnb_s] + g + out[gnb_e:]
+    ms = out.find('<main class="in">')
+    me = out.find('</main>', ms)
+    if ms < 0 or me < 0 or 'class="wrap2"' in out:
+        return out
+    inner = out[ms + len('<main class="in">'):me]
+    inner = _re.sub(r'<nav class="toc"[^>]*>.*?</nav>', '', inner, count=1, flags=_re.S)
+    items, n = [], [0]
+
+    def fix(m):
+        attrs, txt = m.group(1), m.group(2)
+        idm = _re.search(r'id="([^"]+)"', attrs)
+        if idm:
+            hid = idm.group(1)
+        else:
+            n[0] += 1; hid = f'h{n[0]}'; attrs += f' id="{hid}"'
+        label = _re.sub(r'<[^>]+>', ' ', txt); label = _re.sub(r'\s+', ' ', label).strip()
+        if label:
+            items.append((hid, label))
+        return f'<h2{attrs}>{txt}</h2>'
+    inner = _re.sub(r'<h2([^>]*)>(.*?)</h2>', fix, inner, flags=_re.S)
+    toc = ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[i % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(items[:16]))
+    go = ''.join(f'<a href="{E(u)}"' + (' class="on"' if u == active and active != '/' else '') + f'><i></i><span>{E(t)}</span></a>' for u, t in UNI_GO)
+    extra = ''.join(f'<div class="lt">{E(t)}</div><nav class="lnav go">' + ''.join(f'<a href="{E(h)}" style="--c:{_COLS[(i + 3) % 8]}"><i></i><span>{E(l)}</span>' + (f'<b>{E(b)}</b>' if b else '') + '</a>' for i, (h, l, b) in enumerate(lst)) + '</nav>' for t, lst in (side or []) if lst)
+    aside = f'<aside class="l" aria-label="이 페이지 목차"><div class="lt">이 페이지</div><nav class="lnav" id="unav">{toc}</nav>{extra}<div class="lt">바로 가기</div><nav class="lnav go">{go}</nav></aside>'
+    spy = ('<script>(function(){var ls=[].slice.call(document.querySelectorAll("#unav a"));if(!ls.length||!("IntersectionObserver" in window))return;var m={};ls.forEach(function(a){m[a.getAttribute("href").slice(1)]=a});'
+           'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(x){x.classList.remove("on")});var a=m[e.target.id];if(a){a.classList.add("on");if(innerWidth<900)a.scrollIntoView({inline:"center",block:"nearest"})}}})},{rootMargin:"-140px 0px -65% 0px"});'
+           'Object.keys(m).forEach(function(id){var h=document.getElementById(id);if(h)io.observe(h)})})();</script>')
+    rail = ('<aside class="r2" aria-label="오늘의 특가">' + rail_top +
+            '<div class="bx"><h3>오늘 많이 내린 상품<a href="/핫딜/오늘-많이-내린-상품/">전체</a></h3><div class="rkl" id="r2d"><span>불러오는 중…</span></div></div>'
+            '<div class="bx"><h3>1개당 최저가<a href="/생필품/">전체</a></h3><div class="rkl" id="r2u"></div></div>'
+            '<div class="bx cta"><h3>카톡 핫딜방</h3><p>값이 크게 내린 먹거리·생활용품만 하루 몇 번 골라 보내 드려요.</p><a href="https://open.kakao.com/o/grwpTR0i" target="_blank" rel="noopener">방 들어가기</a></div>'
+            '<div class="bx"><h3>다른 곳 특가</h3><div class="sh"><a href="/알리/" style="--im:url(/img/scene/direct.webp)"><b>알리 초특가</b>해외직구</a><a href="/아마존/" style="--im:url(/img/scene/deal.webp)"><b>아마존</b>해외직구</a><a href="/여행/" style="--im:url(/img/scene/airport.webp)"><b>호텔·여행</b>아고다</a><a href="/공짜/" style="--im:url(/img/scene/free.webp)"><b>1000원·공짜</b>선착순</a></div></div></aside>')
+    rjs = ('<script>(function(){function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+           'fetch("/preview/hotdeal-dark/data.json").then(function(r){return r.json()}).then(function(D){var it=(D.items||[]).filter(function(x){return x.d>0&&!x.m}).sort(function(a,b){return b.d-a.d}).slice(0,6);'
+           'document.getElementById("r2d").innerHTML=it.map(function(x,i){return \'<a href="/상품/\'+e(x.id)+\'/"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.n)+\'</strong><span><b>-\'+x.d+\'%</b> \'+x.p.toLocaleString()+\'원</span></div></a>\'}).join("");'
+           'var u=(D.units||[]).slice(0,5);document.getElementById("r2u").innerHTML=u.map(function(x,i){return \'<a href="\'+e(x.l)+\'" target="_blank" rel="nofollow sponsored noopener"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.k)+\' · \'+e(x.n)+\'</strong><span>\'+e(x.pl)+\' <b>\'+Math.round(x.up).toLocaleString()+\'원</b></span></div></a>\'}).join("")}).catch(function(){document.getElementById("r2d").innerHTML="<span>잠시 뒤 다시 보여 드려요</span>"})})();</script>')
+    out = out[:ms] + f'<div class="in wrap2">{aside}<main class="in">{inner}</main>{rail}</div>{spy}{rjs}' + out[me + len('</main>'):]
+    st = out.find('</style>')
+    return out[:st] + UNI_CSS + out[st:] if st > 0 else out

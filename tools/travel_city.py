@@ -171,4 +171,9 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga=''):
                   '{{DESC}}': E(f'{C["name"]} 가볼만한 곳 {len(spots and C["spots"])}곳과 숙소 지역 고르기, 2박 3일~4박 5일 일정, 월별 날씨·옷차림, 2026년 11월 바뀐 면세 받는 법.'),
                   '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''}.items():
         out = out.replace(kk, v)
-    write(path, out)
+    others = [c['name'] for c in T['world'] if c.get('group') == city.get('group') and c['name'] != C['name']]
+    m0 = next(w for w in C['wx'] if w[0] == mon)
+    side = [(f'{city.get("group", "")} 다른 도시', [('/여행/', n, '') for n in others[:8]]), ('많이 찾는 검색어', [(f'/키워드/#/?q={k}', k, f'{v:,}') for v, k in kws[:6]])]
+    rt = (f'<div class="bx"><h3>이번 달 {E(C["name"])} 날씨<small>{mon}월 평년</small></h3><dl class="kv"><dt>낮 최고</dt><dd>{m0[1]}°</dd><dt>밤 최저</dt><dd>{m0[2]}°</dd><dt>강수량</dt><dd>{m0[3]}mm</dd><dt>옷차림</dt><dd>{E(C["wx_tip"][mon])}</dd></dl></div>'
+          + (f'<div class="bx"><h3>{E(C["name"])} 숙소</h3><dl class="kv">' + ''.join(f'<dt>{E(n)}</dt><dd>{E(fit)}</dd>' for n, _, fit, _, _ in C['areas'][:4]) + f'</dl><a class="btn" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 숙소 보기</a></div>' if agoda else ''))
+    write(path, pdk.unify(out, '/여행/', side, rt))
