@@ -317,6 +317,7 @@ qi.addEventListener('focus',()=>loadIdx().then(()=>qi.value&&show(qi.value)));
 qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{show(qi.value);loadIdx().then(()=>show(qi.value))},120)});
 qp.addEventListener('click',e=>{const a=e.target.closest('a[data-q]');if(a){e.preventDefault();qp.hidden=true;openD(a.dataset.q)}});
 $('qf').addEventListener('submit',e=>{e.preventDefault();S.q=qi.value.trim();S.tab='every';S.cat='';S.n=24;draw();qp.hidden=true;$('bar').scrollIntoView({behavior:'smooth',block:'start'})});
+{const _q=new URLSearchParams(location.search).get('q');if(_q){qi.value=_q;loadIdx().then(()=>{show(_q);qp.hidden=false});qi.focus()}}
 document.addEventListener('click',e=>{if(!e.target.closest('.qw'))qp.hidden=true},true);
 /* 회원 게시판 (실제 추천 수) */
 const when=s=>{const m=(Date.now()-new Date(s))/6e4;return m<60?Math.max(1,m|0)+'분 전':m<1440?(m/60|0)+'시간 전':(m/1440|0)+'일 전'};
