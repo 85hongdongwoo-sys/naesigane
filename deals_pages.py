@@ -618,10 +618,38 @@ def build_deals(H):
                 ch = x.get('ch')
                 chg = '<span class="chg up">올랐어요</span>' if ch == 'up' else ('<span class="chg down">내렸어요</span>' if ch == 'down' else '')
                 rows += (f'<tr><td>{i}</td><td><img class="th" src="{E(x.get("i", ""))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></td>'
-                         f'<td class="n"><a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>{spec_html(x["n"], x["p"], c["per_label"] if x.get("up") else "")}<small>{E(x.get("m", ""))}{chg}</small></td>'
+                         f'<td class="n"><a href="{E(url_path("상품", str(x["id"])))}">{E(x["n"])}</a> <a class="cpgo" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">쿠팡</a>{spec_html(x["n"], x["p"], c["per_label"] if x.get("up") else "")}<small>{E(x.get("m", ""))}{chg}</small></td>'
                          f'<td class="p">{won(x["p"])}' + (f'<small>{E(c["per_label"])} {uwon(x["up"])}</small>' if x.get('up') else '') + '</td></tr>')
             table = (f'<section class="card"><h2>{E(c["name"])} {E(c["per_label"])} 가격 순위</h2><p class="sub">상품 이름에 적힌 용량·개수로 계산했어요. 이름에 양이 없거나 읽기 어려운 상품은 아래쪽에 두었어요. '
                      f'어제보다 5% 넘게 바뀐 상품은 ‘올랐어요·내렸어요’로 표시해요.</p><div style="overflow-x:auto"><table class="rtab"><thead><tr><th>#</th><th></th><th>상품</th><th style="text-align:right">가격</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+        # 브랜드별 최저 (폴센트식 '브랜드별 가격비교')
+        brand_html = ''
+        pl = c['per_label']
+        bitems = []
+        for x in items:
+            u = x.get('up')
+            if not u:
+                sp = spec(x['n'], x['p']) or {}
+                u = next((v for l, v in sp.get('u', []) if l == pl), None)
+            if u:
+                bitems.append(dict(x, up=u))
+        if bitems:
+            bmap = {}
+            for x in bitems:
+                w = re.findall(r'[가-힣A-Za-z]+', re.sub(r'^\[[^\]]*\]\s*', '', x['n']))
+                b = w[0] if w else ''
+                if not b or b in (c['name'], '국내산', '무라벨', '대용량', '로켓프레시', '프리미엄', '기타'):
+                    continue
+                if b not in bmap or x['up'] < bmap[b]['up']:
+                    bmap[b] = dict(x, _cnt=bmap.get(b, {}).get('_cnt', 0))
+                bmap[b]['_cnt'] = bmap[b].get('_cnt', 0) + 1
+            br = sorted(bmap.items(), key=lambda kv: kv[1]['up'])[:12]
+            if len(br) >= 2:
+                b0 = br[0][1]['up']
+                brand_html = (f'<section class="card"><h2>{E(c["name"])} 브랜드별 {E(c["per_label"])} 가격비교</h2><p class="sub">브랜드마다 오늘 {E(c["per_label"])} 가장 저렴한 상품이에요. 같은 {E(c["name"])}{"이라도" if (ord(c["name"][-1]) - 0xAC00) % 28 else "라도"} 브랜드와 묶음에 따라 차이가 커요.</p>'
+                              '<div style="overflow-x:auto"><table class="rtab"><thead><tr><th>브랜드</th><th>가장 저렴한 상품</th><th style="text-align:right">' + E(c['per_label']) + '</th><th style="text-align:right">차이</th></tr></thead><tbody>'
+                              + ''.join(f'<tr><td><b>{E(b)}</b><small>{v["_cnt"]}개 비교</small></td><td class="n"><a href="{E(url_path("상품", str(v["id"])))}">{E(v["n"])}</a></td><td class="p">{uwon(v["up"])}</td><td class="p">' + ('가장 저렴' if v['up'] == b0 else f'+{round((v["up"] / b0 - 1) * 100)}%') + '</td></tr>' for b, v in br)
+                              + '</tbody></table></div></section>')
         gone = cc.get('gone') or []
         gone_html = ''
         if gone:
@@ -637,12 +665,12 @@ def build_deals(H):
         faqs += [tuple(f) for f in G_.get('faq', [])]
         faqs.append((f'{c["name"]} 가격은 언제 다시 확인해요?', f'{c["name"]}은(는) 매일 새벽 쿠팡 파트너스 API로 {c["per_label"]} 가격을 새로 계산해요. 확인한 날짜와 시각을 위쪽에 함께 적어 둬요.'))
         tips += ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in G_.get('sec', []))
-        intro = (f'<section class="dl-hero"><p class="ey">생필품 핫딜 · {E(c["group"])}</p><h1>{E(c["name"])} 최저가<br>오늘 {E(c["per_label"])} 가격 비교</h1><p>{E(c["intro"])}</p></section>')
-        body = (f'<div class="dl">{intro}<p class="dl-note" style="margin:10px 4px 0;color:#4E5968">※ {E(CP_DIS)}</p>{stats}{hot_html}{room_btn("cat")}{cp_html}{chart}{table}{gone_html}{tips}{H["faq_html"](faqs)}'
+        intro = (f'<section class="dl-hero"><p class="ey">생필품 핫딜 · {E(c["group"])}</p><h1>{E(c["name"])} 언제 사야 저렴할까?<br>오늘 {E(c["per_label"])} 최저가·브랜드별 비교</h1><p>{E(c["intro"])}</p></section>')
+        body = (f'<div class="dl">{intro}<p class="dl-note" style="margin:10px 4px 0;color:#4E5968">※ {E(CP_DIS)}</p>{stats}{hot_html}{room_btn("cat")}{cp_html}{chart}{brand_html}{table}{gone_html}{tips}{H["faq_html"](faqs)}'
                 + (f'<section class="card"><h2>다른 생필품 최저가</h2><div class="cats">' + ''.join(
                     f'<a class="cat" href="{E(url_path("핫딜", o["slug"]))}"><b>{E(o["name"])}</b>{cimg(o["slug"])}<span>{E(o["per_label"])} 비교</span></a>' for o in cat if o['group'] == c['group'] and o['slug'] != slug) + '</div></section>')
                 + f'<p class="dl-note">{E(H["DISCLOSURE"])} 가격은 쿠팡 파트너스 API로 확인한 값이며, 실제 결제 금액(쿠폰·배송비)과 다를 수 있어요.</p></div>')
-        title = f'{c["name"]} 최저가 비교 - 오늘 {c["per_label"]} 가격 순위' + (f' ({kdate(D["date"])})' if live else '')
+        title = f'{c["name"]} 언제 사야 저렴할까? {c["per_label"]} 최저가·브랜드별 가격비교' + (f' ({kdate(D["date"])})' if live else '')
         desc = f'{c["name"]} 상품 {cc.get("n", 0):,}개의 {c["per_label"]} 가격을 매일 비교해요.' + (f' 오늘 {c["per_label"]} 최저 {uwon(cc["min"])}.' if cc.get('min') else '') + ' 평소보다 저렴한 핫딜, 오른 상품, 품절 표시까지 한눈에.'
         ld = [H['faq_ld'](faqs)]
         if ups:
@@ -1806,6 +1834,19 @@ except Exception as _e:
     print('새 상품 틀을 못 읽어 예전 틀로:', _e); _PR = None; _PR_TPL = None
 
 
+_BASES = {}
+
+
+def _base_key(name):
+    '''같은 상품의 다른 묶음 찾기용: 숫자·단위·괄호·쉼표 뒤 옵션을 뺀 이름'''
+    t = re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', name or '')
+    t = t.split(',')[0]
+    t = re.sub(r'\d+(\.\d+)?\s*(ml|mL|ML|l|L|g|kg|KG|G|개입|개|입|매|롤|봉|캔|팩|병|박스|세트|p|P|EA|ea|구|장|켤레|족|m|cm|mm)?', ' ', t)
+    t = re.sub(r'[x×X\*+/]', ' ', t)
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t if len(t) >= 4 else ''
+
+
 def build_products(H, D, OG, CSS, JS, room_btn, when):
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
     _h = _load('data/deals/live/hist.json', {})
@@ -1944,7 +1985,9 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
             gids = [i for i in groups.get(x['_gk'], ('', []))[1] if i != pid]
             cmp_ = [{'pid': i, 'n': live[i]['n'], 'p': live[i]['p'], 'up': live[i]['up'], 'i': live[i].get('i'), 'url': purl(i)} for i in gids if live[i].get('up')] if up else []
             alts = [{'n': live[i]['n'], 'p': live[i]['p'], 'i': live[i].get('i'), 'url': purl(i)} for i in gids[:8]]
-            ctx = {'pid': str(pid), 'n': name, 'p': p, 'l': link, 'i': x.get('i'), 'r': x.get('r'), 'cat': g_name, 'series': [list(t) for t in series],
+            bk = _base_key(name)
+            variants = [{'n': live[i]['n'], 'p': live[i]['p'], 'up': live[i].get('up') if up else None, 'i': live[i].get('i'), 'url': purl(i)} for i in _BASES.get(bk, []) if i != pid][:10] if bk else []
+            ctx = {'variants': variants, 'pid': str(pid), 'n': name, 'p': p, 'l': link, 'i': x.get('i'), 'r': x.get('r'), 'cat': g_name, 'series': [list(t) for t in series],
                    'date': D.get('date'), 'time': D.get('time', ''), 'spec': spec(name, p), 'unit': (unit[0], up) if up else None, 'rank': rank_txt,
                    'compare': cmp_, 'alts': alts, 'ended': ended, 'head': head, 'home': '/', 'abs': au,
                    'crumb_ld': {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': a, 'item': H['abs_url'](b)} for k, (a, b) in enumerate(crumbs)]}}
@@ -1957,6 +2000,11 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
         if not ended:
             urls.append(purl(pid))
 
+    _BASES.clear()
+    for pid, x in live.items():
+        bk = _base_key(x['n'])
+        if bk:
+            _BASES.setdefault(bk, []).append(pid)
     for pid, x in live.items():
         one(pid, x)
     # 오늘 목록에서 빠졌지만 30일 안에 본 상품 → "목록에서 빠졌어요" 페이지 (검색 제외)
