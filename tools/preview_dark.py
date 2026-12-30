@@ -923,7 +923,7 @@ def travel_videos(ROOT, name):
     return _TV.get(name) or []
 
 
-def _views(n):
+def _ytviews(n):
     return f'{n / 10000:.0f}만회' if n >= 10000 else f'{n:,}회'
 
 
@@ -952,4 +952,4 @@ def video_cards(vs, name=''):
     """[[id, 제목, 조회수, 채널, 길이], ...] → 카드 (누르면 우리 페이지 안에서 재생)"""
     return '<div class="ytv">' + ''.join(
         f'<button class="ytc" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" aria-label="{E(v[1][:40])} 영상 재생"><span class="ytth"><img loading="lazy" src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt="">' + (f'<i class="ytrg">{E(name)}</i>' if name else '') + f'<em>{E(v[4])}</em></span>'
-        f'<span class="yttx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_views(v[2])}</small></span></button>' for v in vs) + '</div>'
+        f'<span class="yttx"><b>{E(v[1])}</b><small>{E(v[3])} · 조회수 {_ytviews(v[2])}</small></span></button>' for v in vs) + '</div>'
