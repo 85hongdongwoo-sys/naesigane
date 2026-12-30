@@ -51628,6 +51628,1610 @@
    ]
   },
   {
+   "keyword": "세탁기에러",
+   "category": "가전·차 고장",
+   "pc": 20,
+   "mobile": 240,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "삼성세탁기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "엘지세탁기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "LG세탁기에러코드",
+   "category": "가전·차 고장",
+   "pc": 30,
+   "mobile": 600,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "삼성세탁기에러코드",
+   "category": "가전·차 고장",
+   "pc": 20,
+   "mobile": 390,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "건조기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 140,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "식기세척기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 50,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "냉장고에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 50,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "삼성냉장고에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 30,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "엘지냉장고에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 20,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "에어컨에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 40,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "삼성에어컨에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 30,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "엘지에어컨에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "보일러에러코드",
+   "category": "가전·차 고장",
+   "pc": 90,
+   "mobile": 1080,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "경동보일러에러",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 60,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "린나이보일러에러",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 130,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "귀뚜라미보일러에러",
+   "category": "가전·차 고장",
+   "pc": 80,
+   "mobile": 840,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "귀뚜라미보일러삼방밸브",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "대성보일러에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 60,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "로봇청소기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "정수기에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "인덕션에러",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 180,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "전기밥솥에러",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "쿠쿠밥솥에러",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 230,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "자동차경고등",
+   "category": "가전·차 고장",
+   "pc": 830,
+   "mobile": 18600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "자동차언더코팅",
+     "pc": 210,
+     "mobile": 1340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차방음",
+     "pc": 150,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차소음",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차방음시공",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "엔진경고등",
+   "category": "가전·차 고장",
+   "pc": 1540,
+   "mobile": 22700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "엔진오일누유",
+     "pc": 280,
+     "mobile": 1890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진코팅제",
+     "pc": 300,
+     "mobile": 1830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "벤츠엔진경고등",
+     "pc": 90,
+     "mobile": 1680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "합성엔진오일",
+     "pc": 520,
+     "mobile": 770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진오일",
+     "pc": 200,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쉘엔진오일",
+     "pc": 230,
+     "mobile": 920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "합성유엔진오일",
+     "pc": 140,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진오일합성유",
+     "pc": 170,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벤츠엔진오일",
+     "pc": 130,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진오일교환",
+     "pc": 90,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진미미교체비용",
+     "pc": 80,
+     "mobile": 520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "벤츠엔진오일가격",
+     "pc": 50,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진오일가격",
+     "pc": 50,
+     "mobile": 410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW520D엔진오일",
+     "pc": 80,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아우디엔진오일",
+     "pc": 80,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니쿠퍼엔진오일",
+     "pc": 70,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "티구안엔진오일",
+     "pc": 100,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아우디A6엔진오일",
+     "pc": 80,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벤츠엔진오일교체",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW순정엔진오일",
+     "pc": 80,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "볼보엔진오일",
+     "pc": 40,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진오일누유",
+     "pc": "< 10",
+     "mobile": 240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "렉서스엔진오일",
+     "pc": 40,
+     "mobile": 190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "포드익스플로러엔진오일",
+     "pc": 50,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW528I엔진오일",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산엔진오일",
+     "pc": 70,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진오일전문점",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산수입차엔진오일",
+     "pc": "< 10",
+     "mobile": 190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "폭스바겐엔진오일",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMWX3엔진오일",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포르쉐엔진오일",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양산엔진오일",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW5시리즈엔진오일",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진마운트",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "벤츠엔진오일교환",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "520D엔진오일",
+     "pc": 30,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제타엔진오일",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW엔진오일교체",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수입차엔진오일교환",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마세라티엔진오일",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "타이어공기압경고등",
+   "category": "가전·차 고장",
+   "pc": 870,
+   "mobile": 17500,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "배터리경고등",
+   "category": "가전·차 고장",
+   "pc": 70,
+   "mobile": 490,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "에어백경고등",
+   "category": "가전·차 고장",
+   "pc": 170,
+   "mobile": 1700,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "브레이크경고등",
+   "category": "가전·차 고장",
+   "pc": 100,
+   "mobile": 1090,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "냉각수경고등",
+   "category": "가전·차 고장",
+   "pc": 330,
+   "mobile": 5580,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "자동차소모품교체주기",
+   "category": "가전·차 고장",
+   "pc": 220,
+   "mobile": 750,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "엔진오일교체주기",
+   "category": "가전·차 고장",
+   "pc": 600,
+   "mobile": 1820,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "엔진오일",
+     "pc": 7860,
+     "mobile": 32400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진오일교환",
+     "pc": 1490,
+     "mobile": 11200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차엔진오일교체주기",
+     "pc": 160,
+     "mobile": 800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "블루핸즈엔진오일",
+     "pc": 170,
+     "mobile": 770,
+     "comp": "중간"
+    },
+    {
+     "keyword": "엔진오일보충",
+     "pc": 90,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "티볼리엔진경고등",
+     "pc": 30,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "출장엔진오일",
+     "pc": 60,
+     "mobile": 300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주엔진오일",
+     "pc": 40,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "코란도C엔진오일",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "엔진오일자가교체",
+     "pc": 60,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진오일교환권",
+     "pc": 50,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대전엔진오일교체",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세종엔진오일교환",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청주엔진오일싼곳",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오창엔진오일교체",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엔진오일수명",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "SM6엔진오일교환비용",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "조치원엔진오일",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "더뉴K9엔진오일",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주엔진오일공임",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주엔진오일저렴한곳",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "오창엔진오일교환",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "브레이크패드교체",
+   "category": "가전·차 고장",
+   "pc": 180,
+   "mobile": 600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "브레이크패드",
+     "pc": 1650,
+     "mobile": 9540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브레이크패드교체비용",
+     "pc": 810,
+     "mobile": 5720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브레이크밟을때소리",
+     "pc": 290,
+     "mobile": 5970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브레이크라이닝",
+     "pc": 520,
+     "mobile": 3270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브레이크캘리퍼",
+     "pc": 440,
+     "mobile": 2170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "브레이크디스크",
+     "pc": 480,
+     "mobile": 1820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차브레이크패드",
+     "pc": 150,
+     "mobile": 1020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차브레이크소리",
+     "pc": 70,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "브렘보브레이크",
+     "pc": 120,
+     "mobile": 610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벤츠브레이크패드",
+     "pc": 60,
+     "mobile": 440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "네오테크브레이크",
+     "pc": 60,
+     "mobile": 270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "브레이크튜닝",
+     "pc": 70,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하드론브레이크패드",
+     "pc": 120,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브렘보브레이크패드",
+     "pc": 70,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아우디브레이크패드",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "EBC브레이크패드",
+     "pc": 30,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "브레이크캘리퍼교체",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아테온브레이크패드",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "BMW브레이크패드교체",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "만도4P브레이크",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벤츠브레이크패드교체",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브레이크4P",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "EBC브레이크",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이보크브레이크패드",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차브레이크튜닝",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "BMW528I브레이크패드",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "REBS브레이크",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "몬데오브레이크패드",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "브렘보브레이크튜닝",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "포드퓨전브레이크패드",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "쏘렌토R브레이크",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "타이어교체주기",
+   "category": "가전·차 고장",
+   "pc": 2400,
+   "mobile": 14100,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "타이어",
+     "pc": 10900,
+     "mobile": 61900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "윈터타이어",
+     "pc": 3300,
+     "mobile": 14000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "중고타이어",
+     "pc": 1920,
+     "mobile": 12300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콘티넨탈타이어",
+     "pc": 2380,
+     "mobile": 11200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어교체",
+     "pc": 2410,
+     "mobile": 10400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어렌탈",
+     "pc": 6210,
+     "mobile": 6090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어가격",
+     "pc": 1560,
+     "mobile": 9890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올웨더타이어",
+     "pc": 2000,
+     "mobile": 7280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "타이어핑",
+     "pc": 3520,
+     "mobile": 3110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "금호타이어가격표",
+     "pc": 830,
+     "mobile": 5750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어교체비용",
+     "pc": 720,
+     "mobile": 4240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차타이어",
+     "pc": 680,
+     "mobile": 4200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어종류",
+     "pc": 640,
+     "mobile": 4160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "코스트코타이어가격",
+     "pc": 620,
+     "mobile": 4150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "타이어교체시기",
+     "pc": 730,
+     "mobile": 3580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어위치교환비용",
+     "pc": 580,
+     "mobile": 3350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김포타이어",
+     "pc": 590,
+     "mobile": 3330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "티스테이션타이어",
+     "pc": 500,
+     "mobile": 3410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어위치교환주기",
+     "pc": 440,
+     "mobile": 3210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한국타이어등급",
+     "pc": 650,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어수명",
+     "pc": 530,
+     "mobile": 2770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어마모한계선",
+     "pc": 360,
+     "mobile": 1790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어규격보는법",
+     "pc": 460,
+     "mobile": 1640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어사이즈보는법",
+     "pc": 430,
+     "mobile": 1660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "중고타이어가격",
+     "pc": 210,
+     "mobile": 1750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어펑크",
+     "pc": 230,
+     "mobile": 1710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어펑크수리",
+     "pc": 230,
+     "mobile": 1660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어위치교환",
+     "pc": 330,
+     "mobile": 1540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "사계절타이어",
+     "pc": 700,
+     "mobile": 1160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "타이어교체시간",
+     "pc": 240,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차타이어수명",
+     "pc": 170,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "2356018타이어",
+     "pc": 250,
+     "mobile": 1220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "타이어매장",
+     "pc": 120,
+     "mobile": 1330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라우펜타이어",
+     "pc": 280,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김포타이어교체",
+     "pc": 70,
+     "mobile": 1260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "금호타이어등급",
+     "pc": 230,
+     "mobile": 1090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어전문점",
+     "pc": 180,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어회사",
+     "pc": 180,
+     "mobile": 1050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "출장타이어교체",
+     "pc": 170,
+     "mobile": 1040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "타이어교환",
+     "pc": 220,
+     "mobile": 970,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "에어컨필터교체",
+   "category": "가전·차 고장",
+   "pc": 60,
+   "mobile": 240,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "에어컨필터",
+     "pc": 1980,
+     "mobile": 6920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨필터",
+     "pc": 1200,
+     "mobile": 6500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "시스템에어컨설치비용",
+     "pc": 810,
+     "mobile": 2870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨필터교체",
+     "pc": 230,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차량에어컨필터",
+     "pc": 260,
+     "mobile": 1410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불스원에어컨필터",
+     "pc": 310,
+     "mobile": 1230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카니발에어컨필터",
+     "pc": 220,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어필터",
+     "pc": 200,
+     "mobile": 1090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쏘렌토에어컨필터",
+     "pc": 180,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포터2에어컨필터",
+     "pc": 140,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "K5에어컨필터",
+     "pc": 180,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쏘렌토MQ4에어컨필터",
+     "pc": 120,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG에어컨AS",
+     "pc": 250,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차량용에어컨필터",
+     "pc": 140,
+     "mobile": 550,
+     "comp": "중간"
+    },
+    {
+     "keyword": "LG에어컨서비스센터",
+     "pc": 160,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨냉매",
+     "pc": 130,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스포티지NQ5에어컨필터",
+     "pc": 110,
+     "mobile": 440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "EV6에어컨필터",
+     "pc": 100,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "GN7에어컨필터",
+     "pc": 80,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨가스",
+     "pc": 100,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "그랜저GN7에어컨필터",
+     "pc": 90,
+     "mobile": 380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싼타페TM에어컨필터",
+     "pc": 90,
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싼타페에어컨필터",
+     "pc": 70,
+     "mobile": 340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "MQ4에어컨필터",
+     "pc": 50,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현대모비스에어컨필터",
+     "pc": 100,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제네시스G80에어컨필터",
+     "pc": 50,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "CN7에어컨필터",
+     "pc": 50,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차에어컨필터",
+     "pc": 20,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올뉴말리부에어컨필터",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차에어컨필터추천",
+     "pc": 70,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에어컨필터교체비용",
+     "pc": 40,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "활성탄에어컨필터",
+     "pc": 60,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG에어컨수리",
+     "pc": 110,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오투코리아에어컨필터",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "렉스턴스포츠에어컨필터",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차량에어컨필터교체",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "DN8에어컨필터",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에어컨가스충전비용",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다보니에어컨필터",
+     "pc": 50,
+     "mobile": 110,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "자동차에어컨냄새",
+   "category": "가전·차 고장",
+   "pc": 60,
+   "mobile": 580,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "자동차유막제거",
+     "pc": 2630,
+     "mobile": 18100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨필터",
+     "pc": 1200,
+     "mobile": 6500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차에어컨필터교체",
+     "pc": 230,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에바크리닝",
+     "pc": 230,
+     "mobile": 1960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내세차",
+     "pc": 120,
+     "mobile": 1220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차선바이저",
+     "pc": 220,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차탈취제",
+     "pc": 210,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차히터냄새",
+     "pc": 80,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차발수코팅",
+     "pc": 150,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차엔진룸청소",
+     "pc": 70,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "명품자동차방향제",
+     "pc": 60,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차내부세차",
+     "pc": 70,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨청소",
+     "pc": 50,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내용품",
+     "pc": 80,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차냄새제거",
+     "pc": 60,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차공기청정기",
+     "pc": 50,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차시트코팅",
+     "pc": 60,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차향균필터",
+     "pc": 50,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차시트청소",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차냄새",
+     "pc": 10,
+     "mobile": 220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차에어컨",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차손세차",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내크리닝가격",
+     "pc": 30,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내냄새",
+     "pc": 20,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내세차가격",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차물때제거",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차스팀세차",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차디테일링",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차담배냄새제거",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차시트세척",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차시트클리닝",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내청소",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에바크리닝가격",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차청소",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차에어컨냄새제거",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차에어컨냄새제거방법",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차냄새탈취제",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차실내냄새제거",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차시트이염제거",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차내부청소",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
    "keyword": "도쿄여행",
    "category": "여행 도시",
    "pc": 12000,
