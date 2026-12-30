@@ -771,13 +771,23 @@ UNI_CSS = """
 .wrap2 .lt{font-size:13px;color:var(--mute);margin:14px 10px 6px}.wrap2 .lt:first-child{margin-top:0}
 .wrap2 .lnav a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:var(--sub);font-size:15px;line-height:1.35}.wrap2 .lnav a:hover{background:var(--card)}.wrap2 .lnav a.on{background:var(--accs);color:#fff}
 .wrap2 .lnav i{width:8px;height:8px;border-radius:50%;background:var(--c,#8a93ff);flex:none;opacity:.85}
-.wrap2 .lnav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrap2 .lnav a b{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--mute)}
+.wrap2 .lnav span{word-break:keep-all;overflow-wrap:anywhere}.wrap2 .lnav a b{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--mute)}
 .r2 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}.r2 .kv dt{color:var(--mute)}.r2 .kv dd{color:var(--ink)}.r2 .btn{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;background:#2f3790;border:1px solid #4a54c0;font-size:14px}.r2 .tel a{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.r2 .tel a:first-child{border-top:0}.r2 .tel b{color:#ffd29e;font-weight:500}
 .wrap2>main{min-width:0}.wrap2>main.in{max-width:none;margin:0;padding:0}
 .wrap2 h2[id]{scroll-margin-top:130px}
 .wrap2 .toc{display:none}
 @media(max-width:900px){.wrap2{grid-template-columns:1fr;gap:0}.wrap2>aside.r2{grid-column:auto;margin-top:24px}.wrap2>aside.l{position:sticky;top:104px;z-index:6;max-height:none;overflow:visible;background:rgba(12,15,31,.96);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line)}
 .wrap2 .lt,.wrap2 .lnav.go{display:none}.wrap2 .lnav a b{display:none}.wrap2 .lnav{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}.wrap2 .lnav a{flex:none;border:1px solid var(--line);padding:7px 12px;font-size:14.5px}.wrap2 .lnav i{display:none}.wrap2 h2[id]{scroll-margin-top:150px}}
+/* 어두운 상자·글자색 하나로 */
+.wrap2 h1,.wrap2 h2,.wrap2 h3{color:var(--ink)}
+.wrap2 .bh{background:var(--card);border-color:var(--line)}.wrap2 .bh p,.wrap2 .rh p.l{color:var(--sub)}
+.wrap2 .kp div,.wrap2 .kp4 div{background:var(--bg2);border-color:var(--line)}.wrap2 .kp span,.wrap2 .kp4 span{color:var(--mute)}
+.wrap2 .uc,.wrap2 .pk,.wrap2 .band,.wrap2 .gd,.wrap2 .box,.wrap2 .sc,.wrap2 .ac,.wrap2 .rc,.wrap2 .br,.wrap2 .mc2,.wrap2 .kt,.wrap2 .dy,.wrap2 .tax div,.wrap2 .stp div,.wrap2 .ss div,.wrap2 .wxt div,.wrap2 .wx div{background:var(--card);border-color:var(--line)}
+.wrap2 .uc span,.wrap2 .pk p,.wrap2 .sc p,.wrap2 .gd p,.wrap2 .gd li,.wrap2 .ac li,.wrap2 .tax p,.wrap2 .stp p,.wrap2 .ss span,.wrap2 .wxt div,.wrap2 .mc2 span.w,.wrap2 .kt span,.wrap2 .say p,.wrap2 .tips li,.wrap2 .faq p,.wrap2 .pl ol{color:var(--sub)}
+.wrap2 .uc small,.wrap2 p.s,.wrap2 .rg,.wrap2 .sc dt,.wrap2 .cr2,.wrap2 .cr{color:var(--mute)}
+.wrap2 .wx div.now,.wrap2 .wk a.td{border-color:var(--acc);background:var(--card2)}
+.wrap2 .pk a.go,.wrap2 .ac a.go,.r2 .btn,.wrap2 .th .cta a.p,.wrap2 .fd button{background:var(--accs);border-color:#4a54a8;color:#fff}
+.r2 .cta{background:var(--card);border-color:var(--line)}.r2 .cta p{color:var(--sub)}.r2 .cta a{background:var(--accs);color:#fff}
 @media(max-width:600px){.wrap2>aside.l{top:62px}}
 """
 UNI_GO = [('/', '오늘 특가'), ('/추천/', '품목별 추천'), ('/핫딜/오늘-많이-내린-상품/', '오늘 많이 내린 상품'), ('/핫딜/30일-최저가/', '30일 내 최저가'), ('/생필품/', '1개당 최저가 비교'),
@@ -814,6 +824,18 @@ def unify(out, active='/', side=None, rail_top=''):
             items.append((hid, label))
         return f'<h2{attrs}>{txt}</h2>'
     inner = _re.sub(r'<h2([^>]*)>(.*?)</h2>', fix, inner, flags=_re.S)
+    import collections as _c
+    fw = _c.Counter(t.split(' ')[0] for _, t in items)
+    subj = [w for w, n in fw.items() if n >= 3 and len(w) >= 2]
+    def short(t):
+        for w in subj:
+            if t.startswith(w + ' '):
+                t = t[len(w) + 1:]
+        t = _re.sub(r'^(사람들이 )?', '', t)
+        t = _re.sub(r',\s*', ' ', t)
+        t = _re.sub(r'\s*\([^)]*\)', '', t)
+        return t[:1].upper() + t[1:]
+    items = [(h, short(t)) for h, t in items]
     toc = ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[i % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(items[:16]))
     go = ''.join(f'<a href="{E(u)}"' + (' class="on"' if u == active and active != '/' else '') + f'><i></i><span>{E(t)}</span></a>' for u, t in UNI_GO)
     extra = ''.join(f'<div class="lt">{E(t)}</div><nav class="lnav go">' + ''.join(f'<a href="{E(h)}" style="--c:{_COLS[(i + 3) % 8]}"><i></i><span>{E(l)}</span>' + (f'<b>{E(b)}</b>' if b else '') + '</a>' for i, (h, l, b) in enumerate(lst)) + '</nav>' for t, lst in (side or []) if lst)
