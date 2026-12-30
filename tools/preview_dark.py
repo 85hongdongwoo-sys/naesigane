@@ -505,3 +505,251 @@ def build_lists(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         urls.append(path)
     print('매일 목록 페이지:', len(urls), len(drops), len(lows))
     return urls
+
+
+RECO_CSS = """
+.rh{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding:8px 0 18px}
+.rh h1{font-size:clamp(26px,4.2vw,40px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.rh p.l{color:var(--sub);font-size:16.5px;margin-top:10px}
+.col{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:300px}
+.col a{border-radius:16px;overflow:hidden;background:#fff;position:relative;display:block}.col a:first-child{grid-row:span 2}
+.col img{width:100%;height:100%;object-fit:contain;padding:10px}
+.col span{position:absolute;left:8px;bottom:8px;background:rgba(12,15,31,.86);color:#fff;font-size:13.5px;padding:3px 9px;border-radius:999px}
+.kp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.kp4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kp4 b{display:block;font-size:21px;font-weight:500;color:#fff}.kp4 span{font-size:13.5px;color:var(--mute)}
+.toc{position:sticky;top:104px;z-index:5;background:rgba(12,15,31,.95);border-bottom:1px solid var(--line);margin:0 -20px;padding:8px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;color:var(--sub);white-space:nowrap}
+.rs{margin-top:34px}.rs>h2{font-size:23px;font-weight:500;margin-bottom:6px}.rs>p.s{color:var(--mute);font-size:15px;margin-bottom:14px}
+.qt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qt th,.qt td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:15.5px;vertical-align:top}.qt th{width:38%;color:var(--mute);font-weight:400;background:var(--bg2)}.qt td{color:var(--ink)}
+.ft{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.ft button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;color:var(--sub)}.ft button.on{background:var(--accs);border-color:#4a54a8;color:#fff}
+.rk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rc{display:grid;grid-template-columns:132px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}
+.rc .im{background:#fff;border-radius:12px;aspect-ratio:1;overflow:hidden;position:relative}.rc .im img{width:100%;height:100%;object-fit:contain;padding:6px}
+.rc .no{position:absolute;left:6px;top:6px;background:#3b44a0;color:#fff;font-size:13px;min-width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.rc h3{font-size:15.5px;font-weight:400;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.bd em{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--accs);color:#d6d9ff}.bd em.lo{background:var(--lows);color:var(--low)}.bd em.dn{background:#3a1d2a;color:#ff9fb4}.bd em.rk2{background:#1f2c48;color:#9cc3ff}
+.rc .pr{font-size:19px;color:#fff}.rc .pr small{font-size:13.5px;color:var(--mute);margin-left:6px}
+.rc .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.rc .bt a{font-size:13.5px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);color:var(--sub)}.rc .bt a.go{background:#232a5c;border-color:#3b44a0;color:#e6e8ff}
+.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.band{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.band h3{font-size:17px;font-weight:500}.band .rg{color:var(--mute);font-size:14px;margin-bottom:10px}
+.mini{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.mini .im{background:#fff;border-radius:10px;width:56px;height:56px;overflow:hidden}.mini img{width:100%;height:100%;object-fit:contain;padding:3px}
+.mini span{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mini b{font-size:15px;font-weight:500;color:#fff}
+.brs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.br{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}
+.br .im{background:#fff;border-radius:10px;width:52px;height:52px;overflow:hidden}.br img{width:100%;height:100%;object-fit:contain;padding:3px}.br b{display:block;font-size:16px;font-weight:500}.br span{font-size:13.5px;color:var(--mute)}
+.hist svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}.hist text{fill:#c0c7ec;font-size:12px}
+.kw2{display:flex;flex-wrap:wrap;gap:8px}.kw2 a{padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14.5px}.kw2 a small{color:var(--mute);margin-left:6px}
+.gd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.gd h3{font-size:18px;font-weight:500;margin:16px 0 6px}.gd h3:first-child{margin-top:0}.gd p,.gd li{color:var(--sub);font-size:16px}.gd ul{padding-left:18px}
+@media(max-width:860px){.rh{grid-template-columns:1fr}.col{height:230px}.rk,.bands{grid-template-columns:1fr}.brs{grid-template-columns:repeat(2,minmax(0,1fr))}.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{top:104px}}
+@media(max-width:600px){.toc{top:62px}.rc{grid-template-columns:104px 1fr}.qt th{width:42%}}
+"""
+
+
+_MOD = set('블랙 화이트 그레이 네이비 베이지 핑크 블루 레드 그린 아이보리 실버 골드 세트 대용량 소용량 리필 본품 기획 증정 정품 국내 국내산 남성 여성 남자 여자 남녀공용 아동 아동용 유아 키즈 성인 공용 프리미엄 고급 미니 대형 중형 소형 휴대용 가정용 업소용 사무실 신형 최신형 단품 1+1 2+1 무료배송 로켓배송 랜덤 혼합 겨울 여름 사계절 방한 기모 경량 초경량 무선 유선 전기 자동 대 중 소 특대 슬림 롱 숏 오리지널 클래식 신상 고농축 저자극 무향 대량 박스 묶음 택1 택일'.split())
+
+
+def _headnoun(name, cz):
+    import re as _re
+    t = _re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', name).split(',')[0]
+    toks = [w for w in _re.split(r'[\s/·+]+', t) if w]
+    while toks and (_re.search(r'\d', toks[-1]) or toks[-1] in _MOD or len(toks[-1]) == 1):
+        toks.pop()
+    return bool(toks) and toks[-1].lower().endswith(cz)
+
+
+def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
+    """Agoda 도시 페이지식 '품목 추천' 페이지 /추천/<품목>/ — 네이버 '~추천' 검색량이 확인된 품목만"""
+    import re as _re
+    A = (_load(os.path.join(ROOT, 'data', 'keywords', 'all.json'), {}) or {}).get('k') or {}
+    DEM = (_load(os.path.join(ROOT, 'data', 'deals', 'demand.json'), {}) or {}).get('kw') or []
+    if not A or not DEM or not products:
+        return []
+    nz = lambda s: _re.sub(r'\s+', '', str(s)).lower()
+    Az = {}
+    for k, v in A.items():
+        Az.setdefault(nz(k), (k, v))
+    tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read()
+    tpl = tpl.replace('</style>', RECO_CSS + '</style>', 1)
+    ms, me = tpl.find('<main'), tpl.find('</main>') + 7
+    dt = datetime.date.fromisoformat(date)
+    when = f'{dt.month}월 {dt.day}일 {time}'
+    for x in products:
+        x['_z'] = nz(x['n'])
+    plan = []
+    for core in DEM:
+        cz = nz(core)
+        hit = [x for x in products if cz in x['_z'] and _headnoun(x['n'], cz)]
+        seen, uniq = set(), []
+        for x in hit:
+            key = _re.sub(r'\d+', '', x['_z'])[:24]
+            if key in seen:
+                continue
+            seen.add(key); uniq.append(x)
+        if len(uniq) >= 8:
+            plan.append((core, uniq))
+    made = {c for c, _ in plan}
+    urls = []
+    josa = lambda w, a, b: a if (ord(w[-1]) - 0xAC00) % 28 and '가' <= w[-1] <= '힣' else b
+    for core, hit in plan:
+        path = url_path('추천', core)
+        rv = Az.get(nz(core) + '추천', (None, [0, 0, 0]))[1]
+        bv = Az.get(nz(core), (None, [0, 0, 0]))[1]
+        ps = sorted(x['p'] for x in hit)
+        pmin, pmid, pmax = ps[0], ps[len(ps) // 2], ps[-1]
+        def disc(x):
+            return (1 - x['p'] / x['mid']) if x.get('mid') and not x.get('mix') and x['mid'] * 0.5 <= x['p'] else 0
+        for x in hit:
+            x['_d'] = disc(x)
+            x['_low'] = bool(x.get('days', 0) >= 5 and x['p'] <= x.get('lo', 0) and not x.get('mix'))
+            x['_s'] = x['_d'] * 2 + (0.25 if x['_low'] else 0) + (0.15 if x.get('r') else 0) + min(x.get('days', 0), 14) / 100 - abs(x['p'] / pmid - 1) * 0.05
+        rank = sorted(hit, key=lambda x: -x['_s'])
+        top = rank[:12]
+        lows = [x for x in hit if x['_low']]
+        drops = sorted([x for x in hit if x['_d'] >= 0.05], key=lambda x: -x['_d'])[:6]
+        rocket = sum(1 for x in hit if x.get('r'))
+        bmap = {}
+        for x in hit:
+            w = _re.findall(r'[가-힣A-Za-z]+', _re.sub(r'^\[[^\]]*\]\s*', '', x['n']))
+            b = next((t for t in w if nz(t) != nz(core) and t not in GENERIC and len(t) >= 2), None)
+            if b:
+                bmap.setdefault(b, []).append(x)
+        brands = sorted([(b, v) for b, v in bmap.items() if len(v) >= 1], key=lambda kv: (-len(kv[1]), min(y['p'] for y in kv[1])))[:8]
+        cat = max(set(x['cat'] for x in hit), key=lambda c: sum(1 for x in hit if x['cat'] == c))
+        n3 = len(ps) // 3
+        cut1, cut2 = ps[max(n3 - 1, 0)], ps[min(2 * n3, len(ps) - 1)]
+        bands = [('실속형', f'{_won(pmin)} ~ {_won(cut1)}', [x for x in hit if x['p'] <= cut1]),
+                 ('중간 가격', f'{_won(cut1)} ~ {_won(cut2)}', [x for x in hit if cut1 < x['p'] <= cut2]),
+                 ('고급형', f'{_won(cut2)} ~ {_won(pmax)}', [x for x in hit if x['p'] > cut2])]
+        rel = sorted([(v[0], k) for kz, (k, v) in Az.items() if kz.startswith(nz(core)) and kz != nz(core) and v[0] >= 200], reverse=True)[:20]
+
+        # 종류별 (예: 블루투스이어폰·유선이어폰) — 네이버 검색량이 있는 '○○+품목'
+        types = []
+        for kz, (k, v) in Az.items():
+            if kz.endswith(nz(core)) and kz != nz(core) and len(kz) - len(nz(core)) >= 2 and v[0] >= 300 and not kz.endswith('추천' + nz(core)):
+                pre = kz[:-len(nz(core))]
+                th = [x for x in products if pre in x['_z'] and _headnoun(x['n'], nz(core))] if pre else []
+                th = [x for x in th if x in hit] or th
+                types.append((v[0], k, th))
+        types = sorted(types, key=lambda t: -t[0])[:8]
+
+        def img(x, cls=''):
+            return f'<img loading="lazy" src="{E(x["i"])}" alt="{E(x["n"][:40])}" referrerpolicy="no-referrer" onerror="this.remove()">' if x.get('i') else ''
+
+        def card(n, x):
+            bd = ''
+            if x['_d'] >= 0.05:
+                bd += f'<em class="dn">평소보다 {round(x["_d"] * 100)}%↓</em>'
+            if x['_low']:
+                bd += '<em class="lo">기록 중 최저가</em>'
+            if x.get('r'):
+                bd += '<em class="rk2">로켓배송</em>'
+            if x.get('up') and x.get('ul'):
+                bd += f'<em>{E(x["ul"])}당 {round(x["up"]):,}원</em>'
+            fl = ' '.join(t for t, ok in (('r', x.get('r')), ('l', x['_low']), ('c', x['p'] <= cut1)) if ok)
+            return (f'<article class="rc" data-f="{fl}"><a class="im" href="{E(x["url"])}">{img(x)}<span class="no">{n}</span></a><div><h3><a href="{E(x["url"])}">{E(x["n"])}</a></h3>'
+                    f'<div class="bd">{bd}</div><div class="pr">{_won(x["p"])}' + (f'<small>평소 {_won(x["mid"])}</small>' if x.get('mid') and x['_d'] >= 0.05 else '') + '</div>'
+                    f'<div class="bt"><a href="{E(x["url"])}">가격 기록 보기</a><a class="go" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a></div></div></article>')
+
+        def mini(x):
+            return f'<a class="mini" href="{E(x["url"])}"><span class="im">{img(x)}</span><span><span>{E(x["n"])}</span><b>{_won(x["p"])}</b></span></a>'
+
+        # 가격 분포
+        nb = 8
+        lo_, hi_ = pmin, max(pmax, pmin + 1)
+        step = (hi_ - lo_) / nb
+        cnt = [0] * nb
+        for v in ps:
+            cnt[min(int((v - lo_) / step), nb - 1)] += 1
+        mx = max(cnt) or 1
+        W, Hh = 680, 220
+        bars = ''.join(f'<rect x="{30 + i * 78}" y="{180 - 140 * c / mx:.0f}" width="62" height="{140 * c / mx:.0f}" rx="5" fill="{"#7d87ff" if c == mx else "#3a4390"}"></rect><text x="{61 + i * 78}" y="{172 - 140 * c / mx:.0f}" text-anchor="middle">{c}개</text>' for i, c in enumerate(cnt))
+        bars += f'<text x="30" y="204">{_won(lo_)}</text><text x="650" y="204" text-anchor="end">{_won(hi_)}</text><text x="340" y="204" text-anchor="middle">가격 →</text>'
+        mode_i = cnt.index(mx)
+        mode_r = f'{_won(round(lo_ + step * mode_i, -2))} ~ {_won(round(lo_ + step * (mode_i + 1), -2))}'
+        tips = CAT_TIPS.get(cat, ['옵션 이름의 개수와 용량을 확인하세요.', '배송비를 더한 총액으로 비교하세요.', '같은 상품이라도 묶음 수에 따라 1개당 가격이 달라요.'])
+        mob = (rv[0] - rv[1]) / rv[0] * 100 if rv[0] else 0
+        guide = [
+            (f'{core} 가격은 보통 얼마예요?', f'{when} 기준으로 쿠팡에서 확인한 {core} {len(hit)}개는 {_won(pmin)}부터 {_won(pmax)}까지예요. 가운데 값은 {_won(pmid)}이고, 가장 많은 상품이 몰린 가격대는 {mode_r}예요. 이 가격대 밖에 있는 상품은 용량·구성이 크게 다르거나 기능이 더 붙은 경우가 많으니 상품 이름의 옵션을 먼저 확인하세요.'),
+            (f'지금 사기 좋은 {core}은 몇 개예요?' if josa(core, 1, 0) else f'지금 사기 좋은 {core}는 몇 개예요?', (f'날짜별 가격을 5번 이상 기록한 상품 중 지금 값이 기록 중 가장 낮은 상품이 {len(lows)}개예요. ' if lows else '지금 값이 기록 중 가장 낮은 상품은 없어요. ') + (f'평소 가격보다 5% 넘게 내린 상품은 {len([x for x in hit if x["_d"] >= .05])}개이고, 가장 많이 내린 상품은 {drops[0]["n"]}({round(drops[0]["_d"] * 100)}%↓)이에요.' if drops else '평소보다 크게 내린 상품도 아직 없어서, 급하지 않다면 며칠 기다려 보는 것도 방법이에요.')),
+            ('추천 순위는 어떻게 정했어요?', '광고비나 판매자 요청이 아니라 가격 기록만으로 정했어요. 평소 가격 대비 할인 폭을 가장 크게 보고, 기록 중 최저가인지, 로켓배송인지, 가격 기록이 충분히 쌓였는지를 더해 점수를 매겨요. 점수는 매일 새벽 가격을 다시 확인할 때마다 바뀌어요.'),
+            (f'{core} 가격대별로 무엇이 달라요?', f'비교한 상품을 가격 순으로 세 묶음으로 나눴어요. 실속형은 {bands[0][1]}, 중간 가격은 {bands[1][1]}, 고급형은 {bands[2][1]}이에요. 가격대가 올라갈수록 용량이 크거나 묶음 수가 많거나 기능이 더해지는 경우가 많아요. 1개당·용량당 가격이 표시된 상품은 그 값으로 비교하면 정확해요.'),
+            (f'{core} 종류는 어떻게 골라요?', (f'검색이 많은 종류는 ' + ', '.join(f'{k}(월 {v:,}번)' for v, k, _ in types[:4]) + '예요. ' if types else '') + f'종류마다 쓰임과 가격대가 달라서, 먼저 어디에 쓸지 정한 뒤 그 종류 안에서 가격 기록을 비교하는 게 가장 빨라요. 같은 종류라면 용량·개수·구성이 같은 상품끼리 비교해야 정확해요.'),
+            ('로켓배송 상품은 얼마나 돼요?', f'{len(hit)}개 중 {rocket}개({round(rocket / len(hit) * 100)}%)가 로켓배송이에요. 로켓배송은 보통 다음 날 도착하고, 와우 회원이 아니어도 일정 금액 이상이면 배송비가 붙지 않아요. 판매자 배송 상품은 배송비를 더한 값으로 비교하세요.'),
+            (f'사람들은 {core}을 얼마나 찾아요?' if josa(core, 1, 0) else f'사람들은 {core}를 얼마나 찾아요?', f'네이버에서 \'{core}추천\'은 한 달에 약 {rv[0]:,}번, \'{core}\'은 약 {bv[0]:,}번 검색돼요. \'{core}추천\' 검색 중 휴대폰 검색이 {round(mob)}%예요. 함께 많이 찾는 말은 ' + (', '.join(k for _, k in rel[:5]) if rel else '아직 모으는 중') + '이에요.'),
+        ]
+        faq = [(q, a) for q, a in guide[:2]] + [
+            (f'{core} 어디가 제일 저렴해요?', f'오늘 확인한 상품 중에는 {hit[0]["n"] if False else sorted(hit, key=lambda x: x["p"])[0]["n"]}이 {_won(pmin)}으로 가장 낮아요. 다만 용량·구성이 다를 수 있어요.'),
+            ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.'),
+            ('가격은 얼마나 자주 바뀌어요?', '매일 새벽과 저녁에 쿠팡 파트너스 API로 다시 확인해요. 페이지 위쪽에 마지막 확인 시각이 있어요.'),
+            (f'{core} 가격이 내리면 알 수 있어요?', '상품의 가격 기록 페이지에서 날짜별 값과 할인 주기를 볼 수 있어요. 내시간에 카톡방에서는 크게 내린 생활용품을 하루 세 번 알려 드려요.')]
+        brand_html = ''.join(f'<a class="br" href="{E(min(v, key=lambda y: y["p"])["url"])}"><span class="im">{img(min(v, key=lambda y: y["p"]))}</span><span><b>{E(b)}</b><span>{len(v)}개 · {_won(min(y["p"] for y in v))}부터</span></span></a>' for b, v in brands)
+        others = [c for c, _ in plan if c != core][:0] or [c for c, h in plan if c != core and any(x['cat'] == cat for x in h)][:14]
+        body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/키워드/">추천</a> › <span>{E(core)}</span></nav>'
+                f'<section class="rh"><div><h1>{E(core)} 추천 순위<br>쿠팡 최저가 비교 ({dt.month}월)</h1>'
+                f'<p class="l">{E(when)} 기준 쿠팡 {E(core)} {len(hit)}개의 가격을 매일 기록해, 평소보다 싼 상품부터 세웠어요. 광고 순위가 아니라 가격 기록으로 고른 추천이에요.</p>'
+                f'<div class="kp4"><div><b>{_won(pmin)}</b><span>가장 낮은 가격</span></div><div><b>{len(hit)}개</b><span>비교한 상품</span></div><div><b>{len(lows)}개</b><span>지금 기록 중 최저가</span></div><div><b>{rv[0]:,}</b><span>\'{E(core)}추천\' 월 검색</span></div></div></div>'
+                '<div class="col">' + ''.join(f'<a href="{E(x["url"])}">{img(x)}<span>{_won(x["p"])}</span></a>' for x in top[:3]) + '</div></section>'
+                '<nav class="toc" aria-label="이 페이지 목차"><a href="#q">빠르게 보기</a><a href="#r">추천 순위</a><a href="#b">가격대별</a>' + ('<a href="#t">종류별</a>' if types else '') + ('<a href="#m">브랜드별</a>' if brands else '') + ('<a href="#d">많이 내린 상품</a>' if drops else '') + '<a href="#h">가격 분포</a><a href="#g">고르는 법</a><a href="#f">자주 묻는 질문</a></nav>'
+                f'<section class="rs" id="q"><h2>{E(core)} 빠르게 살펴보기</h2><table class="qt"><tbody>'
+                f'<tr><th>가격 범위</th><td>{_won(pmin)} ~ {_won(pmax)} (가운데 값 {_won(pmid)})</td></tr>'
+                f'<tr><th>가장 많은 가격대</th><td>{mode_r}</td></tr>'
+                f'<tr><th>지금 기록 중 최저가</th><td>{len(lows)}개</td></tr>'
+                f'<tr><th>평소보다 5% 넘게 내린 상품</th><td>{len([x for x in hit if x["_d"] >= .05])}개' + (f' (최대 {round(drops[0]["_d"] * 100)}%↓)' if drops else '') + '</td></tr>'
+                f'<tr><th>로켓배송</th><td>{rocket}개 ({round(rocket / len(hit) * 100)}%)</td></tr>'
+                + (f'<tr><th>상품이 가장 많은 브랜드</th><td>{E(brands[0][0])} ({len(brands[0][1])}개)</td></tr>' if brands else '')
+                + f'<tr><th>네이버 월 검색</th><td>\'{E(core)}추천\' {rv[0]:,}번 · \'{E(core)}\' {bv[0]:,}번 (휴대폰 {round(mob)}%)</td></tr>'
+                f'<tr><th>마지막 가격 확인</th><td>{E(when)}</td></tr></tbody></table></section>'
+                f'<section class="rs" id="r"><h2>{E(core)} 추천 순위 TOP {len(top)}</h2><p class="s">평소 가격 대비 할인 폭, 기록 중 최저가, 로켓배송을 점수로 매겼어요.</p>'
+                '<div class="ft" role="group" aria-label="걸러 보기"><button class="on" data-k="">전체</button><button data-k="r">로켓배송만</button><button data-k="l">기록 중 최저가</button><button data-k="c">실속형 가격</button></div>'
+                '<div class="rk">' + ''.join(card(i + 1, x) for i, x in enumerate(top)) + '</div><p class="s" id="nf" hidden>조건에 맞는 상품이 순위에 없어요. 다른 조건을 눌러 보세요.</p></section>'
+                f'<section class="rs" id="b"><h2>{E(core)} 가격대별 추천</h2><p class="s">비교한 상품을 가격 순으로 셋으로 나눠, 각 가격대에서 점수가 높은 상품이에요.</p><div class="bands">'
+                + ''.join(f'<div class="band"><h3>{E(t)}</h3><p class="rg">{E(r)} · {len(v)}개</p>' + ''.join(mini(x) for x in sorted(v, key=lambda x: -x['_s'])[:4]) + '</div>' for t, r, v in bands) + '</div></section>'
+                + (f'<section class="rs" id="t"><h2>{E(core)} 종류별</h2><p class="s">사람들이 실제로 찾는 {E(core)} 종류와 한 달 검색 수, 오늘 확인한 가장 낮은 가격이에요.</p><div class="brs">'
+                   + ''.join(f'<a class="br" href="' + (E(url_path('추천', k)) if k in made else (E(min(th, key=lambda y: y['p'])['url']) if th else f'/키워드/#/?q={E(k)}')) + f'"><span class="im">' + (img(min(th, key=lambda y: y['p'])) if th else '') + f'</span><span><b>{E(k)}</b><span>월 {v:,}번' + (f' · {_won(min(y["p"] for y in th))}부터' if th else '') + '</span></span></a>' for v, k, th in types) + '</div></section>' if types else '')
+                + (f'<section class="rs" id="m"><h2>{E(core)} 브랜드별</h2><p class="s">브랜드마다 비교한 상품 수와 가장 낮은 가격이에요.</p><div class="brs">{brand_html}</div></section>' if brands else '')
+                + (f'<section class="rs" id="d"><h2>평소보다 많이 내린 {E(core)}</h2><p class="s">내시간에가 매일 기록한 평소 가격(기록 중간값)과 비교했어요.</p><div class="rk">' + ''.join(card(i + 1, x) for i, x in enumerate(drops)) + '</div></section>' if drops else '')
+                + f'<section class="rs hist" id="h"><h2>{E(core)} 가격 분포</h2><p class="s">비교한 {len(hit)}개가 어느 가격대에 몰려 있는지 보여 줘요. 가장 많은 가격대는 {mode_r}예요.</p><svg viewBox="0 0 {W} {Hh}" role="img" aria-label="{E(core)} 가격대별 상품 수">{bars}</svg></section>'
+                + (f'<section class="rs"><h2>{E(core)} 함께 많이 찾는 말</h2><p class="s">네이버 한 달 검색 수예요. 누르면 키워드 도구에서 자세히 볼 수 있어요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in rel) + '</div></section>' if rel else '')
+                + f'<section class="rs" id="g"><h2>{E(core)} 고르는 법</h2><div class="gd">' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in guide[2:]) + f'<h3>{E(cat)} 살 때 볼 것</h3><ul>' + ''.join(f'<li>{E(t)}</li>' for t in tips) + '</ul></div></section>'
+                + f'<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
+                + (f'<section class="rs"><h2>다른 {E(cat)} 추천</h2><div class="kw2">' + ''.join(f'<a href="{E(url_path("추천", c))}">{E(c)} 추천</a>' for c in others) + '</div></section>' if others else '')
+                + f'<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 검색량은 네이버 검색광고 키워드 도구의 최근 30일 값이에요. 가격은 {E(when)} 기준이며 바뀔 수 있어요.</p></main>'
+                '<script>(function(){var bs=document.querySelectorAll(".ft button"),cs=document.querySelectorAll("#r .rc"),nf=document.getElementById("nf");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});var k=b.dataset.k,n=0;cs.forEach(function(c){var ok=!k||(" "+c.dataset.f+" ").indexOf(" "+k+" ")>-1;c.hidden=!ok;if(ok)n++});nf.hidden=n>0})})})();</script>')
+        au = abs_url(path)
+        ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"{core} 추천 순위", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": abs_url(x['url']), "name": x['n']} for n, x in enumerate(top)]},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": abs_url('/')}, {"@type": "ListItem", "position": 2, "name": f"{core} 추천", "item": au}]}]
+        head = (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(au)}">'
+                + (f'<meta property="og:image" content="{E(top[0]["i"])}">' if top and top[0].get('i') else '')
+                + '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+        out = tpl[:ms] + body + tpl[me:]
+        rep = {'{{TITLE}}': E(f'{core} 추천 순위 {dt.month}월 · 쿠팡 최저가 {_won(pmin)}부터 {len(hit)}개 비교 | 내시간에'),
+               '{{DESC}}': E(f'{core} 추천 TOP {len(top)}: 광고가 아닌 가격 기록으로 골랐어요. 쿠팡 {core} {len(hit)}개 {_won(pmin)}~{_won(pmax)}, 지금 최저가 {len(lows)}개, 가격대별·브랜드별 비교와 고르는 법.'),
+               '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
+        for kk, v in rep.items():
+            out = out.replace(kk, v)
+        write(path, out)
+        urls.append(path)
+    if plan:   # 모아 보기 /추천/
+        path = url_path('추천')
+        grp = {}
+        for core, h in plan:
+            c_ = max(set(x['cat'] for x in h), key=lambda c: sum(1 for x in h if x['cat'] == c))
+            grp.setdefault(c_, []).append((core, h))
+        body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <span>품목별 추천</span></nav>'
+                f'<section class="bh"><h1>품목별 추천 순위 ({dt.month}월)</h1><p>사람들이 네이버에서 \'○○ 추천\'으로 많이 찾는 품목 {len(plan)}가지를, 광고가 아닌 쿠팡 가격 기록으로 골라 세웠어요. {E(when)} 기준이에요.</p></section>'
+                + ''.join(f'<section class="rs"><h2>{E(c_)}</h2><div class="brs">' + ''.join(
+                    f'<a class="br" href="{E(url_path("추천", core))}"><span class="im">' + (f'<img loading="lazy" src="{E(min(h, key=lambda y: y["p"])["i"])}" alt="" referrerpolicy="no-referrer">' if min(h, key=lambda y: y['p']).get('i') else '') + f'</span><span><b>{E(core)} 추천</b><span>{len(h)}개 · {_won(min(y["p"] for y in h))}부터</span></span></a>' for core, h in v) + '</div></section>'
+                    for c_, v in sorted(grp.items(), key=lambda kv: -len(kv[1])))
+                + '<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></main>')
+        au = abs_url(path)
+        head = (f'<link rel="canonical" href="{E(au)}"><meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+        out = tpl[:ms] + body + tpl[me:]
+        for kk, v in {'{{TITLE}}': E(f'품목별 추천 순위 {dt.month}월 · 쿠팡 가격 기록으로 고른 {len(plan)}가지 | 내시간에'), '{{DESC}}': E(f'핫팩·수건·이어폰 등 많이 찾는 품목 {len(plan)}가지의 추천 순위. 광고가 아닌 날짜별 가격 기록으로 골랐어요.'), '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''}.items():
+            out = out.replace(kk, v)
+        write(path, out)
+        urls.append(path)
+    print('추천 페이지:', len(urls), [c for c, _ in plan[:15]])
+    return urls

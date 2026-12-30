@@ -390,6 +390,32 @@ try:
 except Exception:
     DISC = []
 pool = hist.setdefault('pool', {})
+try:  # 검색량 확인된 품목은 7일에 한 번씩 꼭 다시 검색 (추천 페이지용)
+    DEM = json.load(open(os.path.join(ROOT, 'data', 'deals', 'demand.json'), encoding='utf-8'))['kw']
+except Exception:
+    DEM = []
+DSEEN = hist.setdefault('dseen', {})
+_wk = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=7)).isoformat()
+dtodo = [kw for kw in DEM if DSEEN.get(kw, '') <= _wk]
+dgot = 0
+for kw in dtodo:
+    if CP_CALLS >= CP_MAX - 4:
+        break
+    res = cp_get('/products/search', {'keyword': kw, 'limit': 10})
+    if res is None:
+        break
+    DSEEN[kw] = TODAY
+    for it in cp_list(res):
+        r = cp_row(it)
+        if not (r['id'] and r['p'] >= 500 and r['l'] and r['n']):
+            continue
+        e = pool.get(r['id']) or {'f': TODAY, 'k': kw}
+        e.update(n=r['n'], p=r['p'], l=r['l'], i=r['i'], r=r['r'], s=TODAY, dk=kw)
+        pool[r['id']] = e
+        remember(r, '_kw')
+        dgot += 1
+if DEM:
+    print(f'검색량 품목: 남은 {len(dtodo)}개 중 이번에 상품 {dgot}개, 7일 안에 검색한 품목 {sum(1 for k in DEM if DSEEN.get(k, "") > _wk)}/{len(DEM)}')
 if DISC:
     dptr = hist.get('dptr', 0) % len(DISC); k = 0; got = 0; new = 0
     while CP_CALLS < CP_MAX - 2 and k < len(DISC):
@@ -507,7 +533,7 @@ hist['hot'] = {k: v for k, v in hist['hot'].items() if k >= cut}
 pcut = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=120)).isoformat()
 for pid in [p for p, e in pool.items() if e.get('s', '') < pcut]:
     del pool[pid]
-out['pool'] = [dict(id=pid, **{k: e.get(k) for k in ('n', 'p', 'l', 'i', 'r', 'k', 'f', 's')}) for pid, e in sorted(pool.items(), key=lambda kv: kv[1].get('s', ''), reverse=True)]
+out['pool'] = [dict(id=pid, **{k: e.get(k) for k in ('n', 'p', 'l', 'i', 'r', 'k', 'f', 's', 'dk')}) for pid, e in sorted(pool.items(), key=lambda kv: kv[1].get('s', ''), reverse=True)]
 os.makedirs(OUT, exist_ok=True)
 json.dump(out, open(os.path.join(OUT, 'deals.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(hist, open(os.path.join(OUT, 'hist.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
