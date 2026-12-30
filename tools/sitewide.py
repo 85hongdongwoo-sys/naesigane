@@ -160,3 +160,17 @@ def run(ROOT, OUT):
             open(fp, 'w', encoding='utf-8').write(h)
             n['all'] += 1
     print('사이트 전체 통일:', n)
+
+
+def unify_price(OUT, P='#ff5c6c'):
+    """가격 빨강을 사이트 전체 한 색으로 (옛 #D9302C 등)."""
+    import re as _re
+    rx = _re.compile(r'#(?:D9302C|d9302c|ff8fa3|FF8FA3)\b')
+    for dp, _, fs in os.walk(OUT):
+        for f in fs:
+            if f.endswith(('.html', '.css')):
+                fp = os.path.join(dp, f)
+                t = open(fp, encoding='utf-8').read()
+                u = rx.sub(P, t)
+                if u != t:
+                    open(fp, 'w', encoding='utf-8').write(u)
