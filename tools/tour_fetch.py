@@ -114,6 +114,48 @@ def fetch_world(old):
     return out
 
 
+def fetch_photos(old):
+    """사이트 곳곳에 쓰는 실물 사진 (photo_list.PHOTOS) — 위키미디어 공용 자유 이용 사진"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from photo_list import PHOTOS
+    titles = sorted(set(PHOTOS.values()))
+    page_img = {}
+    for i in range(0, len(titles), 40):
+        j = wiki({'action': 'query', 'titles': '|'.join(titles[i:i + 40]), 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1})
+        qd = j.get('query') or {}
+        back = {}
+        for n in (qd.get('normalized') or []) + (qd.get('redirects') or []):
+            back[n['to']] = back.get(n['from'], n['from'])
+        for pg in qd.get('pages') or []:
+            if pg.get('pageimage'):
+                src = pg['title']
+                while src in back:
+                    src = back[src]
+                page_img[src] = pg['pageimage']; page_img[pg['title']] = pg['pageimage']
+        time.sleep(1)
+    files = sorted(set(page_img.values()))
+    info = {}
+    for i in range(0, len(files), 40):
+        j = wiki({'action': 'query', 'titles': '|'.join('File:' + f for f in files[i:i + 40]), 'prop': 'imageinfo', 'iiprop': 'url|extmetadata', 'iiurlwidth': 900})
+        for pg in (j.get('query') or {}).get('pages') or []:
+            ii = (pg.get('imageinfo') or [{}])[0]
+            md = ii.get('extmetadata') or {}
+            lic = strip_html((md.get('LicenseShortName') or {}).get('value'))
+            if not ii.get('thumburl') or not lic or ii['thumburl'].lower().endswith(('.svg.png',)):
+                continue
+            info[pg['title'].split(':', 1)[1].replace(' ', '_')] = {'i': ii['thumburl'], 'cr': (strip_html((md.get('Artist') or {}).get('value'))[:40] + ' / ' + lic + ' · Wikimedia Commons').strip(' /'), 'u': ii.get('descriptionurl', '')}
+        time.sleep(1)
+    out = {}
+    for k, t in PHOTOS.items():
+        m = info.get((page_img.get(t) or '').replace(' ', '_'))
+        if m:
+            out[k] = m
+        elif k in (old or {}):
+            out[k] = old[k]
+    print(f'실물 사진: {len(out)}/{len(PHOTOS)}', [k for k in PHOTOS if k not in out], flush=True)
+    return out
+
+
 def main():
     out_p = sys.argv[1]
     try:
@@ -165,7 +207,8 @@ def main():
         regions = old.get('regions') or []
     if sum(len(r['items']) for r in regions) < 10:
         print('받은 관광지가 너무 적어서 저장하지 않아요'); sys.exit(1)
-    json.dump({'date': datetime.date.today().isoformat(), 'src': '한국관광공사', 'regions': regions, 'world': world},
+    photos = fetch_photos(old.get('photos') or {})
+    json.dump({'date': datetime.date.today().isoformat(), 'src': '한국관광공사', 'regions': regions, 'world': world, 'photos': photos},
               open(out_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 

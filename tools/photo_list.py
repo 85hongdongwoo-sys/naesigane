@@ -1,0 +1,27 @@
+"""사이트 곳곳에 쓰는 실물 사진 목록 — 키: 영어 위키백과 문서 제목 (대표 사진을 위키미디어 공용에서 받아요, 저작자·라이선스 함께)
+m:<메뉴 id>, t:<업종 slug>, s:<장면>"""
+PHOTOS = {
+ # 메뉴
+ 'm:김치찌개': 'Kimchi-jjigae', 'm:된장찌개': 'Doenjang-jjigae', 'm:순두부찌개': 'Sundubu-jjigae', 'm:부대찌개': 'Budae-jjigae', 'm:어묵탕': 'Eomuk',
+ 'm:미역국': 'Miyeok-guk', 'm:소고기무국': 'Muguk', 'm:콩나물국': 'Kongnamul-guk', 'm:떡국': 'Tteokguk', 'm:만둣국': 'Mandu-guk', 'm:육개장': 'Yukgaejang',
+ 'm:감자탕': 'Gamja-tang', 'm:갈비탕': 'Galbi-tang', 'm:삼계탕': 'Samgye-tang', 'm:청국장': 'Cheonggukjang', 'm:고추장찌개': 'Gochujang-jjigae',
+ 'm:닭볶음탕': 'Dak-bokkeum-tang', 'm:동태찌개': 'Saengseon-jjigae', 'm:칼국수': 'Kalguksu', 'm:잔치국수': 'Janchi-guksu', 'm:비빔국수': 'Bibim-guksu',
+ 'm:라면': 'Ramyeon', 'm:짜장면': 'Jajangmyeon', 'm:짬뽕': 'Jjamppong', 'm:우동': 'Udon', 'm:냉면': 'Naengmyeon', 'm:쫄면': 'Jjolmyeon',
+ 'm:토마토파스타': 'Pasta al pomodoro', 'm:크림파스타': 'Fettuccine Alfredo', 'm:볶음우동': 'Yaki udon', 'm:비빔밥': 'Bibimbap', 'm:김치볶음밥': 'Kimchi fried rice',
+ 'm:계란볶음밥': 'Egg fried rice', 'm:제육덮밥': 'Jeyuk-bokkeum', 'm:오므라이스': 'Omurice', 'm:카레라이스': 'Japanese curry', 'm:규동': 'Gyūdon',
+ 'm:마파두부': 'Mapo tofu', 'm:김밥': 'Gimbap', 'm:유부초밥': 'Inarizushi', 'm:주먹밥': 'Jumeok-bap', 'm:삼겹살': 'Samgyeop-sal', 'm:닭갈비': 'Dak-galbi',
+ 'm:불고기': 'Bulgogi', 'm:수육': 'Suyuk', 'm:돈가스': 'Tonkatsu', 'm:스테이크': 'Steak', 'm:찜닭': 'Jjimdak', 'm:고등어구이': 'Godeungeo-gui',
+ 'm:떡볶이': 'Tteok-bokki', 'm:군만두': 'Mandu (food)', 'm:토스트': 'Gilgeori toast', 'm:샐러드': 'Chicken salad', 'm:김치전': 'Kimchijeon', 'm:해물파전': 'Pajeon',
+ 'm:오징어볶음': 'Ojingeo-bokkeum', 'm:두부조림': 'Dubu-jorim', 'm:월남쌈': 'Gỏi cuốn', 'm:사케동': 'Kaisendon', 'm:치킨': 'Korean fried chicken', 'm:피자': 'Pizza',
+ 'm:족발': 'Jokbal', 'm:햄버거': 'Hamburger', 'm:마라탕': 'Malatang', 'm:초밥': 'Sushi', 'm:탕수육': 'Tangsuyuk', 'm:참치마요덮밥': 'Donburi',
+ # 동네 업체 업종
+ 't:보일러-고장': 'Boiler', 't:수도-동파': 'Frost', 't:하수구-막힘': 'Drain cleaner', 't:누수-탐지': 'Leak', 't:열쇠-도어락': 'Locksmithing',
+ 't:전기-고장': 'Distribution board', 't:유리-파손': 'Glazier', 't:에어컨-고장': 'Air conditioning', 't:가전-수리': 'Home appliance', 't:수전-교체': 'Tap (valve)',
+ 't:창호-샷시': 'Window', 't:집수리': 'Handyman', 't:방수': 'Waterproofing', 't:입주청소': 'Housekeeping', 't:줄눈-탄성코트': 'Grout', 't:유품정리': 'Estate sale',
+ 't:폐기물-철거': 'Demolition', 't:방역-해충': 'Pest control', 't:타이어-출동': 'Tire', 't:동물병원': 'Veterinary medicine', 't:약국': 'Pharmacy (shop)',
+ 't:사다리차': 'Aerial work platform', 't:셔터-자동문': 'Roller shutter', 't:업소용-냉장고': 'Refrigerator', 't:간판-수리': 'Signage', 't:팝업-인테리어': 'Pop-up retail',
+ # 장면 (머리 사진·오른쪽 타일)
+ 's:hero': 'Supermarket', 's:living': 'Hypermarket', 's:food': 'Korean cuisine', 's:local': 'Plumber', 's:airport': 'Incheon International Airport',
+ 's:direct': 'Parcel (package)', 's:market': 'Namdaemun Market', 's:free': 'Gift', 's:seollal': 'Korean New Year', 's:deal': 'Shopping',
+ 's:dinner': 'Korean table d\'hôte', 's:travel': 'Dōtonbori',
+}
