@@ -274,9 +274,14 @@ def live_path(n):
     return f'/아마존/브랜드/{n}/'
 
 
-def hub_html():
-    """해외직구 첫 화면에 넣는 브랜드 바로 가기"""
-    items = ''.join(f'<a href="{E(live_path(n))}" style="display:block;padding:12px 14px;border:1px solid #33333f;border-radius:12px;background:#1c1c26;color:#f6f6fa;text-decoration:none">'
+def hub_html(ROOT):
+    """해외직구 첫 화면에 넣는 브랜드 바로 가기 (실물 사진 카드)"""
+    sp_ = __import__('importlib.util').util.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py'))
+    pdk = __import__('importlib.util').util.module_from_spec(sp_); sp_.loader.exec_module(pdk)
+    def im(n):
+        p = pdk.photo(ROOT, 'b:' + n)
+        return f'<img src="{E(p["i"])}" alt="{E(BRANDS[n]["alt"])}" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:calc(100% + 28px);height:130px;object-fit:cover;margin:-12px -14px 10px;background:#24242f">' if p else ''
+    items = ''.join(f'<a href="{E(live_path(n))}" style="display:block;overflow:hidden;padding:12px 14px;border:1px solid #33333f;border-radius:12px;background:#1c1c26;color:#f6f6fa;text-decoration:none">' + im(n) +
                     f'<b style="font-weight:500">{E(n)}</b> <small style="color:#bdbdcf">{E(B["en"])}</small><br><span style="font-size:13px;color:#bdbdcf">{E(B["title"].split("·")[0])} · 관세 계산</span></a>' for n, B in BRANDS.items())
     return ('<section class="card" id="brands"><h2>브랜드별 사이즈·직구 가이드</h2><p class="sub">사이즈표(US→mm), 모델 비교, 관세 계산, 정품 확인, 영상까지 브랜드마다 정리했어요.</p>'
             f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">{items}</div></section>')

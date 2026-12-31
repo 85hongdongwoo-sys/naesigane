@@ -2461,6 +2461,7 @@ def main():
             if os.path.exists(_dp): _pl = _j.load(open(_dp, encoding='utf-8')).get('pool', [])
             _bu = brand_direct.build(ROOT, _w, '', _A, _pl, BASE, CFG.get('ga_id', ''))
             BRAND_URLS[:] = _bu
+            import car_warn; print('경고등 시안:', car_warn.build(ROOT, _w))
             print('브랜드 페이지:', _bu)
         except Exception:
             import traceback; traceback.print_exc()
@@ -2660,7 +2661,7 @@ def main():
             _t = open(_ap, encoding='utf-8').read()
             if 'id="brands"' not in _t and '</h1>' in _t:
                 _k = _t.find('<section', _t.find('</h1>'))
-                if _k > 0: open(_ap, 'w', encoding='utf-8').write(_t[:_k] + _bd.hub_html() + _t[_k:])
+                if _k > 0: open(_ap, 'w', encoding='utf-8').write(_t[:_k] + _bd.hub_html(ROOT) + _t[_k:])
         except Exception as _e:
             print('해외직구 브랜드 링크 실패', _e)
         import sitewide; sitewide.run(ROOT, OUT)
