@@ -151,7 +151,10 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
     N = C['name']
     import hashlib as _hl
     _h = int(_hl.md5(N.encode()).hexdigest(), 16)
-    pick = lambda *xs: xs[_h % len(xs)]
+    _pc = [0]
+    def pick(*xs):
+        _pc[0] += 1
+        return xs[(_h // (7 ** _pc[0])) % len(xs)]
     josa_ro = lambda w: w + ('로' if (ord(w[-1]) - 0xAC00) % 28 in (0, 8) else '으로') if '가' <= w[-1] <= '힣' else w + '로'
     fact = dict(C['facts'])
     pk = list(C['plans'])
@@ -163,7 +166,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
            (f'공항에서 {N} 시내까지 어떻게 가요?', fact.get('공항 → 시내', ''))]
     body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/여행/">여행</a> › <a href="/여행/">{E(C.get('country', '일본'))}</a> › <span>{E(C["name"])}</span></nav>'
             f'<section class="th">' + (f'<img src="{E(hero["i"])}" alt="{E(C["name"])} {E(hero["t"])}" referrerpolicy="no-referrer">' if hero else '')
-            + f'<div class="tx"><h1>{E(C["name"])} 여행 가이드</h1><p>가볼만한 곳 {len([t for t in C["spots"] if t in ph])}곳, 숙소 지역 고르기, {E(' · '.join(C['plans']))} 일정, 월별 날씨와 옷차림{E(C.get('lead_tail', ', 바뀐 면세 제도'))}까지 한 페이지에 모았어요.</p>'
+            + f'<div class="tx"><h1>{E(C["name"])} 여행 가이드</h1><p>{E(pick(f"가볼만한 곳 {len([t for t in C['spots'] if t in ph])}곳, 숙소 지역 고르기, {' · '.join(C['plans'])} 일정, 월별 날씨와 옷차림{C.get('lead_tail', ', 바뀐 면세 제도')}까지 한 페이지에 모았어요.", f"{N}에 가기 전 궁금한 것들, 그러니까 어디를 보고 어디서 자고 며칠을 잡을지, 몇 월에 무엇을 입을지{C.get('lead_tail', ', 면세 받는 법')}까지 차례로 정리했어요.", f"처음 {N}에 가는 사람 눈높이로 명소·숙소 동네·일정·날씨{C.get('lead_tail', '·면세')}를 한 번에 볼 수 있게 묶었어요."))}</p>'
             + '<div class="cta">' + (f'<a class="p" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 {E(C["name"])} 숙소 보기</a>' if agoda else '') + '<a href="#s">가볼만한 곳</a><a href="#p">추천 일정</a></div></div></section>'
             + (f'<p class="cr">대표 사진: {E(hero.get("cr", ""))}</p>' if hero else '')
             + '<nav class="toc" aria-label="이 페이지 목차"><a href="#q">빠르게 보기</a><a href="#w">월별 날씨</a><a href="#s">가볼만한 곳</a><a href="#a">숙소 지역</a><a href="#p">추천 일정</a><a href="#n">근교 당일치기</a><a href="#k">준비물</a>' + ('<a href="#t">' + E(C.get('t_label', '면세')) + '</a>') + '<a href="#f">자주 묻는 질문</a></nav>'
@@ -179,7 +182,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             + (C.get('t_html') if C.get('t_html') is not None else '<section class="rs" id="t"><h2>바뀐 일본 면세, 이렇게 받아요 (2026년 11월부터)</h2><div class="tax"><div><b>1. 가게에서</b><p>세금을 포함한 값을 내요. 같은 가게에서 하루 세금 빼고 5,000엔 이상이면 대상이에요. 여권을 보여 주세요.</p></div><div><b>2. 공항에서 짐 맡기기 전</b><p>출발 로비의 면세 단말에 여권을 대요. 물건을 보여 달라고 하면 세관 검사대로 가요.</p></div><div><b>3. 돌려받기</b><p>세관 확인이 끝나면 가게나 환급 회사가 카드·앱 등으로 소비세를 돌려줘요.</p></div></div></section>')
             + f'<section class="rs"><h2>사람들이 많이 찾는 {E(C["name"])} 검색어</h2><div class="kw2">{chips}</div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
-            + '<p class="disc">숙소 링크는 아고다로 연결돼요. 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 날씨는 ' + E(C.get('wx_src_short', '일본 기상청 평년값')) + '이고, 교통·입국·면세 정보는 바뀔 수 있으니 출발 전에 확인하세요.</p></main>'
+            + '<p class="disc">' + E(pick('숙소 링크는 아고다로 연결돼요.', '숙소 버튼을 누르면 아고다로 넘어가요.', '숙소 예약은 아고다 화면에서 이어져요.')) + ' 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 날씨는 ' + E(C.get('wx_src_short', '일본 기상청 평년값')) + '이고, 교통·입국·면세 정보는 바뀔 수 있으니 출발 전에 확인하세요.</p></main>'
             + pdk.VIDEO_JS + '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'
             '<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img"),cp=lb.querySelector("p");document.querySelectorAll(".sc button.ph").forEach(function(b){b.addEventListener("click",function(){im.src=b.dataset.src;cp.textContent=b.dataset.cap;lb.classList.add("on")})});lb.addEventListener("click",function(e){if(e.target!==im)lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});'
             'var tb=document.querySelectorAll(".pt button"),pl=document.querySelectorAll(".pl");tb.forEach(function(b){b.addEventListener("click",function(){tb.forEach(function(x){x.classList.toggle("on",x===b)});pl.forEach(function(p){p.hidden=p.dataset.p!==b.dataset.p})})})})();</script>')
