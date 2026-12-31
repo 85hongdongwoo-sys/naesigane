@@ -57,3 +57,4 @@ PHOTOS.update({
 PHOTOS.update({'b:어그': 'Ugg boots'})
 PHOTOS.update({'b:노스페이스': 'f:The North Face Mountain Light Triclimate Down Jacket.jpg', 'b:나이키': 'f:Nike air Force 1 white on white.jpg', 'b:뉴발란스': "f:New Balance Women's 990 Running Shoes.jpg"})
 PHOTOS.update({'t:누수-탐지': 'f:Ceiling water damage.jpg', 't:전기-고장': 'f:Inside a residential electrical control panel.jpg', 't:유리-파손': 'f:Broken window glass in Esbjerg, 1.jpg'})
+PHOTOS.update({'c:계기판': 'f:Dashboard display showing warning lights in a vehicle during nighttime driving.jpg', 'c:엔진경고등': 'f:Check-Engine-Light.jpg', 'c:브레이크경고등': 'f:A parking brake warning light glows amber on a car dashboard, indicating that the parking brake is engaged.jpg'})
