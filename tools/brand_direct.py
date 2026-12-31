@@ -315,7 +315,10 @@ TILE_KEYS = [('올클래드', 'a:올클래드'), ('롯지', 'a:롯지'), ('바�
              ('익스플로러', 'c:포드'), ('에비에이터', 'c:링컨'), ('랭글러', 'c:지프'), ('타호', 'c:쉐보레'), ('에스컬레이드', 'c:캐딜락'), ('시에라', 'c:GMC'), ('모델Y', 'c:테슬라'),
              ('포드', 'c:포드'), ('링컨', 'c:링컨'), ('지프', 'c:지프'), ('쉐보레', 'c:쉐보레'), ('캐딜락', 'c:캐딜락'), ('GMC', 'c:GMC'), ('테슬라', 'c:테슬라')]
 TILE_CSS = ('<style>.dt .sq{position:relative;overflow:hidden}.dt .sq img.tph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#24242f}'
-            '.dt .sq .bd,.dt .sq .stp{position:relative;z-index:1}</style>')
+            '.dt .sq .bd,.dt .sq .stp{position:relative;z-index:1}'
+            '@media(max-width:700px){a.dt{grid-template-columns:88px 1fr!important;column-gap:12px!important;row-gap:2px!important;align-items:start!important}'
+            'a.dt .sq{width:88px!important;height:88px!important;grid-row:1/span 3}a.dt .nm{grid-column:2;height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important;-webkit-line-clamp:unset!important;display:block!important;word-break:keep-all}'
+            'a.dt .pr,a.dt .cdn,a.dt .cd{grid-column:2;text-align:left!important;justify-self:start}}</style>')
 
 
 def photoize_tiles(ROOT, OUT):
