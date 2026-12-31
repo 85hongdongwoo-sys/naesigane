@@ -204,7 +204,7 @@ CSS = ('.bdt{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}.
        '.ck li{margin:0 0 8px;line-height:1.6}.kw2 a small{margin-left:4px;color:#bdbdcf}')
 
 
-def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False):
+def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head=''):
     B = BRANDS[name]
     path = path or f'/preview/brand-{name}/'
     def vol(k):
@@ -260,10 +260,10 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False):
     out = tpl[:ms] + body + tpl[me:]
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in B['faq']]}, ensure_ascii=False)
     for kk, v in {'{{TITLE}}': E(B['title'] + ' | 내시간에'), '{{DESC}}': E(B['desc']),
-                  '{{HEAD}}': '' if live else '<meta name="robots" content="noindex,nofollow">', '{{HOME}}': '/', '<!--LD-->': f'<script type="application/ld+json">{ld}</script>'}.items():
+                  '{{HEAD}}': head if live else '<meta name="robots" content="noindex,nofollow">', '{{HOME}}': '/', '<!--LD-->': f'<script type="application/ld+json">{ld}</script>'}.items():
         out = out.replace(kk, v)
     out = out.replace('</body>', pdk.VIDEO_JS + '</body>', 1)
-    others = [(f'/preview/brand-{n}/', n, '') for n in BRANDS if n != name]
+    others = [(live_path(n), n, '') for n in BRANDS if n != name]
     side = [(f'{name} 모델', [(f'#t{i}', t[0], f'{vol(t[6]):,}' if vol(t[6]) else '') for i, t in enumerate(B['types'])]), ('다른 브랜드', others)]
     rt = ('<div class="bx"><h3>사이즈 바로 보기</h3><dl class="kv">' + ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in B['rail']) + '</dl><a class="btn" href="#size">사이즈표 전체</a></div>'
           f'<div class="bx"><h3>직구 세금</h3><dl class="kv"><dt>200달러 이하</dt><dd>관세·부가세 없음</dd><dt>200달러 넘으면</dt><dd>관세 {trate}% + 부가세 10%</dd></dl><a class="btn" href="#tax">관세 계산하기</a></div>')
@@ -271,11 +271,33 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False):
     return len(cp)
 
 
-def build(ROOT, write, path, kwA, pool=None):
+def live_path(n):
+    return f'/아마존/브랜드/{n}/'
+
+
+def hub_html():
+    """해외직구 첫 화면에 넣는 브랜드 바로 가기"""
+    items = ''.join(f'<a href="{E(live_path(n))}" style="display:block;padding:12px 14px;border:1px solid #33333f;border-radius:12px;background:#1c1c26;color:#f6f6fa;text-decoration:none">'
+                    f'<b style="font-weight:500">{E(n)}</b> <small style="color:#bdbdcf">{E(B["en"])}</small><br><span style="font-size:13px;color:#bdbdcf">{E(B["title"].split("·")[0])} · 관세 계산</span></a>' for n, B in BRANDS.items())
+    return ('<section class="card" id="brands"><h2>브랜드별 사이즈·직구 가이드</h2><p class="sub">사이즈표(US→mm), 모델 비교, 관세 계산, 정품 확인, 영상까지 브랜드마다 정리했어요.</p>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">{items}</div></section>')
+
+
+def build(ROOT, write, path, kwA, pool=None, base='', ga=''):
     sp_ = __import__('importlib.util').util.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py'))
     pdk = __import__('importlib.util').util.module_from_spec(sp_); sp_.loader.exec_module(pdk)
-    res = {}
+    urls = []
     for n in BRANDS:
-        res[n] = build_one(ROOT, write, n, kwA, pool, pdk)
-    build_one(ROOT, write, '어그', kwA, pool, pdk, path='/preview/brand-ugg/')   # 처음 알려 드린 주소도 유지
-    return res
+        lp = live_path(n)
+        au = base + lp
+        head = (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="article"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(au)}">'
+                '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+        build_one(ROOT, write, n, kwA, pool, pdk, path=lp, live=True, head=head)
+        urls.append(lp)
+    # 처음 알려 드린 시안 주소는 공개 페이지로 넘겨 주기
+    for n in BRANDS:
+        rd = f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{E(base + live_path(n))}"><meta http-equiv="refresh" content="0;url={E(live_path(n))}"><a href="{E(live_path(n))}">{E(n)} 페이지로 이동</a>'
+        write(f'/preview/brand-{n}/', rd)
+    write('/preview/brand-ugg/', f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={E(live_path("어그"))}">')
+    return urls

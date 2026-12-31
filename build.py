@@ -2435,6 +2435,7 @@ def main():
     except Exception as _e:
         print('preview_dark 실패:', _e)
     TRAVEL_LIVE = []
+    BRAND_URLS = []
     try:   # 여행 도시 가이드 시안 (오사카, 검색 제외)
         import travel_city
         _D = json.load(open(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json')) else {}
@@ -2458,7 +2459,9 @@ def main():
             _pl = []
             _dp = os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json')
             if os.path.exists(_dp): _pl = _j.load(open(_dp, encoding='utf-8')).get('pool', [])
-            print('어그 브랜드 시안:', brand_direct.build(ROOT, _w, '/preview/brand-ugg/', _A, _pl))
+            _bu = brand_direct.build(ROOT, _w, '', _A, _pl, BASE, CFG.get('ga_id', ''))
+            BRAND_URLS[:] = _bu
+            print('브랜드 페이지:', _bu)
         except Exception:
             import traceback; traceback.print_exc()
     except Exception as _e:
@@ -2630,7 +2633,7 @@ def main():
         write(_lv, _h)
         if _lv not in urls:
             urls.append(_lv)
-    for _lv in TRAVEL_LIVE:
+    for _lv in TRAVEL_LIVE + BRAND_URLS:
         if _lv not in urls:
             urls.append(_lv)
     for p, h in static_pages().items():
@@ -2650,7 +2653,17 @@ def main():
         open(os.path.join(OUT, 'CNAME'), 'w').write(host + '\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     try:   # 사이트 전체를 메인('오늘 특가') 기준 한 틀로
-        sys.path.insert(0, os.path.join(ROOT, 'tools')); import sitewide; sitewide.run(ROOT, OUT)
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        try:
+            import brand_direct as _bd
+            _ap = os.path.join(OUT, '아마존', 'index.html')
+            _t = open(_ap, encoding='utf-8').read()
+            if 'id="brands"' not in _t and '</h1>' in _t:
+                _k = _t.find('<section', _t.find('</h1>'))
+                if _k > 0: open(_ap, 'w', encoding='utf-8').write(_t[:_k] + _bd.hub_html() + _t[_k:])
+        except Exception as _e:
+            print('해외직구 브랜드 링크 실패', _e)
+        import sitewide; sitewide.run(ROOT, OUT)
         import media_preview; media_preview.run(ROOT, OUT)
         sitewide.unify_price(OUT)
     except Exception:
