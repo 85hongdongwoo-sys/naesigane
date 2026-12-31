@@ -64,3 +64,7 @@ PHOTOS.update({'a:올클래드': 'f:Stainless Steel Frying Pan.jpg', 'a:롯지':
  'a:레드윙': 'f:Red Wing Iron Rangers.jpg', 'a:뉴발란스': "f:New Balance Women's 990 Running Shoes.jpg", 'a:ROG': 'f:ROG Strix G16 2026-08-08 ASUS 01.jpg', 'a:맥북': 'f:MacBook Pro (14-inch, M5, Space Black).jpg',
  'a:아이패드': 'f:About iPad Pro 11-inch (M4).jpg', 'a:그래픽카드': 'f:Nvidia GeForce RTX 5060 Ti 16GB, PNY Overclocked Dual Fan, front.jpg', 'a:울트라기어': 'f:Dual monitor setup in a gaming room with keyboard and mouse in focus.jpg',
  'a:게임기': 'f:Steam Deck LCD.png', 'a:SSD': 'f:SAMSUNG M.2 NVMe SSD 990 PRO 4TB.jpg'})
+# 차 부품 종류 실물 사진
+PHOTOS.update({'p:오일필터': 'f:Bosch Oil Filter.JPG', 'p:에어필터': 'f:2014 Filtr powietrza DEMCiflex.jpg', 'p:필터': 'f:A dirty cabin filter.jpg', 'p:플러그': 'f:Spark plug.jpg',
+ 'p:패드': 'f:Brake pad.jpg', 'p:와이퍼': 'f:Windshield wiper arm rests on a car windshield in daylight.jpg', 'p:업소버': 'f:Close-up of a car mechanic holding a shock absorber.jpg',
+ 'p:알터네이터': 'f:Car alternator on a workbench surrounded by various auto parts in a garage setting.jpg', 'p:스캐너': 'f:MaxScan OE509 img06.jpg'})

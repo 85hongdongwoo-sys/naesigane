@@ -2662,6 +2662,7 @@ def main():
             if 'id="brands"' not in _t and '</h1>' in _t:
                 _k = _t.find('<section', _t.find('</h1>'))
                 if _k > 0: open(_ap, 'w', encoding='utf-8').write(_t[:_k] + _bd.hub_html(ROOT) + _t[_k:])
+            print('해외직구 상품 사진:', _bd.photoize_tiles(ROOT, OUT))
         except Exception as _e:
             print('해외직구 브랜드 링크 실패', _e)
         import sitewide; sitewide.run(ROOT, OUT)

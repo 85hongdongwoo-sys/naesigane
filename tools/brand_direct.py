@@ -305,3 +305,56 @@ def build(ROOT, write, path, kwA, pool=None, base='', ga=''):
         write(f'/preview/brand-{n}/', rd)
     write('/preview/brand-ugg/', f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={E(live_path("어그"))}">')
     return urls
+
+
+TILE_KEYS = [('올클래드', 'a:올클래드'), ('롯지', 'a:롯지'), ('바이타믹스', 'a:바이타믹스'), ('키친에이드', 'a:키친에이드'), ('벤치메이드', 'a:벤치메이드'), ('레더맨', 'a:레더맨'),
+             ('필슨', 'a:필슨'), ('대너', 'a:대너'), ('레드윙', 'a:레드윙'), ('뉴발란스', 'a:뉴발란스'), ('ROG', 'a:ROG'), ('맥북', 'a:맥북'), ('아이패드', 'a:아이패드'),
+             ('그래픽카드', 'a:그래픽카드'), ('울트라기어', 'a:울트라기어'), ('게임기', 'a:게임기'), ('SSD', 'a:SSD'),
+             ('오일필터', 'p:오일필터'), ('에어필터', 'p:에어필터'), ('필터', 'p:필터'), ('플러그', 'p:플러그'), ('브레이크 패드', 'p:패드'), ('패드', 'p:패드'), ('와이퍼', 'p:와이퍼'),
+             ('업소버', 'p:업소버'), ('스트럿', 'p:업소버'), ('알터네이터', 'p:알터네이터'), ('스캐너', 'p:스캐너'),
+             ('익스플로러', 'c:포드'), ('에비에이터', 'c:링컨'), ('랭글러', 'c:지프'), ('타호', 'c:쉐보레'), ('에스컬레이드', 'c:캐딜락'), ('시에라', 'c:GMC'), ('모델Y', 'c:테슬라'),
+             ('포드', 'c:포드'), ('링컨', 'c:링컨'), ('지프', 'c:지프'), ('쉐보레', 'c:쉐보레'), ('캐딜락', 'c:캐딜락'), ('GMC', 'c:GMC'), ('테슬라', 'c:테슬라')]
+TILE_CSS = ('<style>.dt .sq{position:relative;overflow:hidden}.dt .sq img.tph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#24242f}'
+            '.dt .sq .bd,.dt .sq .stp{position:relative;z-index:1}</style>')
+
+
+def photoize_tiles(ROOT, OUT):
+    """해외직구·미국차 상품 칸의 그림문자를 실물 사진으로 (사진 없으면 그대로)"""
+    sp_ = __import__('importlib.util').util.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py'))
+    pdk = __import__('importlib.util').util.module_from_spec(sp_); sp_.loader.exec_module(pdk)
+    ph = {k: pdk.photo(ROOT, k) for _, k in TILE_KEYS}
+    n_all = 0
+    for top in ('아마존', '아마존-관세0', '미국차-순정부품'):
+        base = os.path.join(OUT, top)
+        if not os.path.isdir(base):
+            continue
+        for dp, _, fs in os.walk(base):
+            if 'index.html' not in fs:
+                continue
+            fp = os.path.join(dp, 'index.html')
+            s = open(fp, encoding='utf-8').read()
+            used = []
+            def fix(m):
+                t = m.group(0)
+                nm = re.search(r'<div class="nm">([^<]*)', t)
+                if not nm or '<span style="font-size:52px">' not in t:
+                    return t
+                key = next((k for w, k in TILE_KEYS if w in nm.group(1)), None) or ('c:' + os.path.basename(dp) if ('c:' + os.path.basename(dp)) in ph else None)
+                p = ph.get(key) if key else None
+                if not p:
+                    return t
+                used.append((nm.group(1), p))
+                return re.sub(r'<span style="font-size:52px">[^<]*</span>', f'<img class="tph" src="{E(p["i"])}" alt="{E(nm.group(1))}" loading="lazy" referrerpolicy="no-referrer">', t, count=1)
+            s2 = re.sub(r'<a class="dt".*?</a>', fix, s, flags=re.S)
+            if used:
+                seen = {}
+                for a, p in used:
+                    seen.setdefault(p['u'], (a, p))
+                cr = ''.join(f'<li>{E(a)}: <a href="{E(p["u"])}" target="_blank" rel="noopener">{E(p["cr"])}</a></li>' for a, p in seen.values())
+                s2 = s2.replace('</head>', TILE_CSS + '</head>', 1)
+                k = s2.rfind('</main>')
+                note = f'<details class="pcr" style="margin:12px 0;font-size:12px;color:#bdbdcf"><summary>사진 출처 (같은 종류 상품 사진일 수 있어요)</summary><ul>{cr}</ul></details>'
+                s2 = s2[:k] + note + s2[k:] if k > 0 else s2.replace('</body>', note + '</body>', 1)
+                open(fp, 'w', encoding='utf-8').write(s2)
+                n_all += len(used)
+    return n_all
