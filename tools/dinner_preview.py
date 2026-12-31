@@ -130,7 +130,7 @@ def build(ROOT, write, path, kwA):
             f'<section class="rs" id="c"><h2>재료비가 가장 싼 저녁 TOP 10</h2><p class="s">쿠팡 오늘 가격으로, 실제로 쓰는 양만큼만 계산한 1인분 재료비예요.</p><table class="qt cmp"><thead><tr><th>#</th><th>메뉴</th><th class="n">1인분 재료비</th><th class="n">시간</th></tr></thead><tbody>{cheap_rows}</tbody></table></section>'
             f'<section class="rs" id="k"><h2>이번 주 저녁 식단표</h2><p class="s">겹치지 않게 일주일을 짰어요. 누르면 재료와 만드는 법이 나와요.</p><div class="wk">{wk}</div></section>'
             '<section class="rs" id="s"><h2>겨울 제철 재료</h2><div class="ss">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in seas) + '</div></section>'
-            + (f'<section class="rs"><h2>사람들이 많이 찾는 저녁 검색어</h2><p class="s">네이버 한 달 검색 수예요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in kws) + '</div></section>' if kws else '')
+            + (f'<section class="rs"><h2>사람들이 많이 찾는 저녁 검색어</h2><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}</a>' for v, k in kws) + '</div></section>' if kws else '')
             + '<section class="rs" id="g"><h2>저녁 메뉴 고르는 법</h2><div class="gd"><h3>시간이 없을 때</h3><p>15분 버튼을 누르세요. 볶음밥·덮밥·면 요리처럼 팬 하나로 끝나는 메뉴가 남아요.</p><h3>장보기를 줄이고 싶을 때</h3><p>재료비 싼 순으로 정렬하면 집에 있는 재료로 되는 메뉴가 위로 와요. 메뉴를 누르면 재료마다 오늘 쿠팡 가격이 나와요.</p><h3>가족 저녁</h3><p>찌개·탕·구이처럼 한 냄비로 여럿이 나눠 먹는 메뉴가 좋아요. 아이가 있으면 맵지 않은 메뉴를 고르세요.</p></div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
             + pdk.credits_html([(m['n'], m['_ph']) for m in D if m.get('_ph')])

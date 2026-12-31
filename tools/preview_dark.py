@@ -405,7 +405,7 @@ def build_brands(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         rel = [kk for kk in A if kk != k and nz(kk).startswith(nz(b)) and A[kk][0] >= 300][:24]
         chips = ''.join(f'<a href="{E(url_path("브랜드", kk))}">{E(kk)}</a>' if any(c[1] == kk for c in cands[:400]) else f'<a href="/키워드/#/?q={E(kk)}">{E(kk)}</a>' for kk in rel)
         tips = ''.join(f'<li>{E(t)}</li>' for t in CAT_TIPS.get(cat, ['옵션 이름의 개수와 용량을 확인하세요.', '배송비를 더한 총액으로 비교하세요.']))
-        say = [f'{k}는 네이버에서 한 달에 약 {tot:,}번 검색되는 말이에요. 그중 휴대폰 검색이 {round(mob / tot * 100) if tot else 0}%예요.',
+        say = [f'{k}는 많은 사람이 찾는 상품이에요. 아래에서 가격 기록과 브랜드별 비교를 확인하세요.',
                f'{when} 기준으로 쿠팡에서 {k} 관련 상품 {len(hit)}개의 가격을 확인했어요. 가격은 {_won(pmin)}부터 {_won(pmax)}까지예요.']
         if unit:
             say.append(f'묶음 크기가 달라서 {unit}당 가격으로 다시 세웠어요. {unit}당 가장 저렴한 상품은 {cheapest["n"]}({unit}당 {round(cheapest["up"]):,}원)이에요.')
@@ -674,9 +674,8 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
             (f'지금 사기 좋은 {core}은 몇 개예요?' if josa(core, 1, 0) else f'지금 사기 좋은 {core}는 몇 개예요?', (f'날짜별 가격을 5번 이상 기록한 상품 중 지금 값이 기록 중 가장 낮은 상품이 {len(lows)}개예요. ' if lows else '지금 값이 기록 중 가장 낮은 상품은 없어요. ') + (f'평소 가격보다 5% 넘게 내린 상품은 {len([x for x in hit if x["_d"] >= .05])}개이고, 가장 많이 내린 상품은 {drops[0]["n"]}({round(drops[0]["_d"] * 100)}%↓)이에요.' if drops else '평소보다 크게 내린 상품도 아직 없어서, 급하지 않다면 며칠 기다려 보는 것도 방법이에요.')),
             ('추천 순위는 어떻게 정했어요?', '광고비나 판매자 요청이 아니라 가격 기록만으로 정했어요. 평소 가격 대비 할인 폭을 가장 크게 보고, 기록 중 최저가인지, 로켓배송인지, 가격 기록이 충분히 쌓였는지를 더해 점수를 매겨요. 점수는 매일 새벽 가격을 다시 확인할 때마다 바뀌어요.'),
             (f'{core} 가격대별로 무엇이 달라요?', f'비교한 상품을 가격 순으로 세 묶음으로 나눴어요. 실속형은 {bands[0][1]}, 중간 가격은 {bands[1][1]}, 고급형은 {bands[2][1]}이에요. 가격대가 올라갈수록 용량이 크거나 묶음 수가 많거나 기능이 더해지는 경우가 많아요. 1개당·용량당 가격이 표시된 상품은 그 값으로 비교하면 정확해요.'),
-            (f'{core} 종류는 어떻게 골라요?', (f'검색이 많은 종류는 ' + ', '.join(f'{k}(월 {v:,}번)' for v, k, _ in types[:4]) + '예요. ' if types else '') + f'종류마다 쓰임과 가격대가 달라서, 먼저 어디에 쓸지 정한 뒤 그 종류 안에서 가격 기록을 비교하는 게 가장 빨라요. 같은 종류라면 용량·개수·구성이 같은 상품끼리 비교해야 정확해요.'),
+            (f'{core} 종류는 어떻게 골라요?', (f'많이 찾는 종류는 ' + ', '.join(k for v, k, _ in types[:4]) + '예요. ' if types else '') + f'종류마다 쓰임과 가격대가 달라서, 먼저 어디에 쓸지 정한 뒤 그 종류 안에서 가격 기록을 비교하는 게 가장 빨라요. 같은 종류라면 용량·개수·구성이 같은 상품끼리 비교해야 정확해요.'),
             ('로켓배송 상품은 얼마나 돼요?', f'{len(hit)}개 중 {rocket}개({round(rocket / len(hit) * 100)}%)가 로켓배송이에요. 로켓배송은 보통 다음 날 도착하고, 와우 회원이 아니어도 일정 금액 이상이면 배송비가 붙지 않아요. 판매자 배송 상품은 배송비를 더한 값으로 비교하세요.'),
-            (f'사람들은 {core}을 얼마나 찾아요?' if josa(core, 1, 0) else f'사람들은 {core}를 얼마나 찾아요?', f'네이버에서 \'{core}추천\'은 한 달에 약 {rv[0]:,}번, \'{core}\'은 약 {bv[0]:,}번 검색돼요. \'{core}추천\' 검색 중 휴대폰 검색이 {round(mob)}%예요. 함께 많이 찾는 말은 ' + (', '.join(k for _, k in rel[:5]) if rel else '아직 모으는 중') + '이에요.'),
         ]
         faq = [(q, a) for q, a in guide[:2]] + [
             (f'{core} 어디가 제일 저렴해요?', f'오늘 확인한 상품 중에는 {hit[0]["n"] if False else sorted(hit, key=lambda x: x["p"])[0]["n"]}이 {_won(pmin)}으로 가장 낮아요. 다만 용량·구성이 다를 수 있어요.'),
@@ -688,7 +687,7 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
         body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="{E(url_path('추천'))}">품목별 추천</a> › <span>{E(core)}</span></nav>'
                 f'<section class="rh"><div><h1>{E(core)} 추천 순위<br>쿠팡 최저가 비교 ({dt.month}월)</h1>'
                 f'<p class="l">{E(when)} 기준 쿠팡 {E(core)} {len(hit)}개의 가격을 매일 기록해, 평소보다 싼 상품부터 세웠어요. 광고 순위가 아니라 가격 기록으로 고른 추천이에요.</p>'
-                f'<div class="kp4"><div><b>{_won(pmin)}</b><span>가장 낮은 가격</span></div><div><b>{len(hit)}개</b><span>비교한 상품</span></div><div><b>{len(lows)}개</b><span>지금 기록 중 최저가</span></div><div><b>{rv[0]:,}</b><span>\'{E(core)}추천\' 월 검색</span></div></div></div>'
+                f'<div class="kp4"><div><b>{_won(pmin)}</b><span>가장 낮은 가격</span></div><div><b>{len(hit)}개</b><span>비교한 상품</span></div><div><b>{len(lows)}개</b><span>지금 기록 중 최저가</span></div><div><b>{len(brands)}곳</b><span>비교한 브랜드</span></div></div></div>'
                 '<div class="col">' + ''.join(f'<a href="{E(x["url"])}">{img(x)}<span>{_won(x["p"])}</span></a>' for x in top[:3]) + '</div></section>'
                 '<nav class="toc" aria-label="이 페이지 목차"><a href="#q">빠르게 보기</a><a href="#r">추천 순위</a><a href="#b">가격대별</a>' + ('<a href="#t">종류별</a>' if types else '') + ('<a href="#m">브랜드별</a>' if brands else '') + ('<a href="#d">많이 내린 상품</a>' if drops else '') + '<a href="#h">가격 분포</a><a href="#g">고르는 법</a><a href="#f">자주 묻는 질문</a></nav>'
                 f'<section class="rs" id="q"><h2>{E(core)} 빠르게 살펴보기</h2><table class="qt"><tbody>'
@@ -698,23 +697,23 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
                 f'<tr><th>평소보다 5% 넘게 내린 상품</th><td>{len([x for x in hit if x["_d"] >= .05])}개' + (f' (최대 {round(drops[0]["_d"] * 100)}%↓)' if drops else '') + '</td></tr>'
                 f'<tr><th>로켓배송</th><td>{rocket}개 ({round(rocket / len(hit) * 100)}%)</td></tr>'
                 + (f'<tr><th>상품이 가장 많은 브랜드</th><td>{E(brands[0][0])} ({len(brands[0][1])}개)</td></tr>' if brands else '')
-                + f'<tr><th>네이버 월 검색</th><td>\'{E(core)}추천\' {rv[0]:,}번 · \'{E(core)}\' {bv[0]:,}번 (휴대폰 {round(mob)}%)</td></tr>'
+                + ''
                 f'<tr><th>마지막 가격 확인</th><td>{E(when)}</td></tr></tbody></table></section>'
                 f'<section class="rs" id="r"><h2>{E(core)} 추천 순위 TOP {len(top)}</h2><p class="s">평소 가격 대비 할인 폭, 기록 중 최저가, 로켓배송을 점수로 매겼어요.</p>'
                 '<div class="ft" role="group" aria-label="걸러 보기"><button class="on" data-k="">전체</button><button data-k="r">로켓배송만</button><button data-k="l">기록 중 최저가</button><button data-k="c">실속형 가격</button></div>'
                 '<div class="rk">' + ''.join(card(i + 1, x) for i, x in enumerate(top)) + '</div><p class="s" id="nf" hidden>조건에 맞는 상품이 순위에 없어요. 다른 조건을 눌러 보세요.</p></section>'
                 f'<section class="rs" id="b"><h2>{E(core)} 가격대별 추천</h2><p class="s">비교한 상품을 가격 순으로 셋으로 나눠, 각 가격대에서 점수가 높은 상품이에요.</p><div class="bands">'
                 + ''.join(f'<div class="band"><h3>{E(t)}</h3><p class="rg">{E(r)} · {len(v)}개</p>' + ''.join(mini(x) for x in sorted(v, key=lambda x: -x['_s'])[:4]) + '</div>' for t, r, v in bands) + '</div></section>'
-                + (f'<section class="rs" id="t"><h2>{E(core)} 종류별</h2><p class="s">사람들이 실제로 찾는 {E(core)} 종류와 한 달 검색 수, 오늘 확인한 가장 낮은 가격이에요.</p><div class="brs">'
-                   + ''.join(f'<a class="br" href="' + (E(url_path('추천', k)) if k in made else (E(min(th, key=lambda y: y['p'])['url']) if th else f'/키워드/#/?q={E(k)}')) + f'"><span class="im">' + (img(min(th, key=lambda y: y['p'])) if th else '') + f'</span><span><b>{E(k)}</b><span>월 {v:,}번' + (f' · {_won(min(y["p"] for y in th))}부터' if th else '') + '</span></span></a>' for v, k, th in types) + '</div></section>' if types else '')
+                + (f'<section class="rs" id="t"><h2>{E(core)} 종류별</h2><p class="s">사람들이 많이 찾는 {E(core)} 종류와 오늘 확인한 가장 낮은 가격이에요.</p><div class="brs">'
+                   + ''.join(f'<a class="br" href="' + (E(url_path('추천', k)) if k in made else (E(min(th, key=lambda y: y['p'])['url']) if th else f'/키워드/#/?q={E(k)}')) + f'"><span class="im">' + (img(min(th, key=lambda y: y['p'])) if th else '') + f'</span><span><b>{E(k)}</b><span>' + (f'{_won(min(y["p"] for y in th))}부터' if th else '가격 보기') + '</span></span></a>' for v, k, th in types) + '</div></section>' if types else '')
                 + (f'<section class="rs" id="m"><h2>{E(core)} 브랜드별</h2><p class="s">브랜드마다 비교한 상품 수와 가장 낮은 가격이에요.</p><div class="brs">{brand_html}</div></section>' if brands else '')
                 + (f'<section class="rs" id="d"><h2>평소보다 많이 내린 {E(core)}</h2><p class="s">내시간에가 매일 기록한 평소 가격(기록 중간값)과 비교했어요.</p><div class="rk">' + ''.join(card(i + 1, x) for i, x in enumerate(drops)) + '</div></section>' if drops else '')
                 + f'<section class="rs hist" id="h"><h2>{E(core)} 가격 분포</h2><p class="s">비교한 {len(hit)}개가 어느 가격대에 몰려 있는지 보여 줘요. 가장 많은 가격대는 {mode_r}예요.</p><svg viewBox="0 0 {W} {Hh}" role="img" aria-label="{E(core)} 가격대별 상품 수">{bars}</svg></section>'
-                + (f'<section class="rs"><h2>{E(core)} 함께 많이 찾는 말</h2><p class="s">네이버 한 달 검색 수예요. 누르면 키워드 도구에서 자세히 볼 수 있어요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in rel) + '</div></section>' if rel else '')
+                + (f'<section class="rs"><h2>{E(core)} 함께 많이 찾는 말</h2><p class="s">누르면 그 검색어로 찾아볼 수 있어요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}</a>' for v, k in rel) + '</div></section>' if rel else '')
                 + f'<section class="rs" id="g"><h2>{E(core)} 고르는 법</h2><div class="gd">' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in guide[2:]) + f'<h3>{E(cat)} 살 때 볼 것</h3><ul>' + ''.join(f'<li>{E(t)}</li>' for t in tips) + '</ul></div></section>'
                 + f'<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
                 + (f'<section class="rs"><h2>다른 {E(cat)} 추천</h2><div class="kw2">' + ''.join(f'<a href="{E(url_path("추천", c))}">{E(c)} 추천</a>' for c in others) + '</div></section>' if others else '')
-                + f'<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 검색량은 네이버 검색광고 키워드 도구의 최근 30일 값이에요. 가격은 {E(when)} 기준이며 바뀔 수 있어요.</p></main>'
+                + f'<p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 {E(when)} 기준이며 바뀔 수 있어요.</p></main>'
                 '<script>(function(){var bs=document.querySelectorAll(".ft button"),cs=document.querySelectorAll("#r .rc"),nf=document.getElementById("nf");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});var k=b.dataset.k,n=0;cs.forEach(function(c){var ok=!k||(" "+c.dataset.f+" ").indexOf(" "+k+" ")>-1;c.hidden=!ok;if(ok)n++});nf.hidden=n>0})})})();</script>')
         au = abs_url(path)
         ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"{core} 추천 순위", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": abs_url(x['url']), "name": x['n']} for n, x in enumerate(top)]},
@@ -730,7 +729,7 @@ def build_reco(ROOT, write, url_path, abs_url, products, date, time, ga=''):
                '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
         for kk, v in rep.items():
             out = out.replace(kk, v)
-        rt = (f'<div class="bx"><h3>{E(core)} 검색량<small>네이버 한 달</small></h3><dl class="kv"><dt>{E(core)}추천</dt><dd>{rv[0]:,}번</dd><dt>{E(core)}</dt><dd>{bv[0]:,}번</dd><dt>휴대폰</dt><dd>{round(mob)}%</dd></dl><a class="btn" href="/키워드/#/?q={E(core)}">검색량 자세히</a></div>')
+        rt = ''
         sd = [('다른 추천', [(url_path('추천', c), c + ' 추천', '') for c in others[:10]]), ('종류별', [('#t', k, f'{v:,}') for v, k, _ in types[:6]])]
         write(path, unify(out, '/생필품/', sd, rt))
         urls.append(path)
@@ -793,7 +792,7 @@ UNI_CSS = """
 @media(max-width:600px){.wrap2>aside.l{top:62px}}
 """
 UNI_GO = [('/', '오늘 특가'), ('/추천/', '품목별 추천'), ('/핫딜/오늘-많이-내린-상품/', '오늘 많이 내린 상품'), ('/핫딜/30일-최저가/', '30일 내 최저가'), ('/생필품/', '1개당 최저가 비교'),
-          ('/메뉴추천/', '점심·저녁 메뉴'), ('/여행/', '여행'), ('/우리동네/', '동네 업체'), ('/키워드/', '키워드 검색량')]
+          ('/메뉴추천/', '점심·저녁 메뉴'), ('/여행/', '여행'), ('/우리동네/', '동네 업체'), ('/키워드/', '키워드')]
 _COLS = ['#8a93ff', '#5fd4c4', '#ff8fa3', '#ffc58a', '#9cc3ff', '#c79bff', '#7fe08a', '#ffa07a']
 
 

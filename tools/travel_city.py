@@ -143,7 +143,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             kit += f'<div class="kt"><span class="im"></span><span><b>{E(nm)}</b><span>{E(why)}</span><em>상품 모으는 중</em></span></div>'
     # 7 근교
     near = ''.join(f'<article class="ac"><div class="ph2">{pimg(p)}</div><div class="bd2"><h3>{E(n)} 당일치기</h3><p class="fit">{E(d)}</p><ul><li class="g">{E(C["spots"][p][3])}</li></ul></div></article>' for n, p, d in C['near'] if p in ph)
-    chips = ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in kws[:30])
+    chips = ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}</a>' for v, k in kws[:30])
     N = C['name']
     fact = dict(C['facts'])
     pk = list(C['plans'])
@@ -164,11 +164,11 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             + f'<section class="rs" id="s"><h2>{E(C["name"])} 가볼만한 곳</h2><p class="s">사진을 누르면 크게 볼 수 있어요. 머무는 시간과 가장 가까운 역을 같이 적었어요.</p><div class="sp">{spots}</div></section>'
             + f'<section class="rs" id="a"><h2>{E(C["name"])} 숙소, 어느 지역에 잡을까?</h2><p class="s">아고다처럼 지역마다 좋은 점과 아쉬운 점을 나눴어요. 버튼을 누르면 아고다 숙소 목록이 새 탭으로 열려요.</p><div class="ar2">{areas}</div></section>'
             + ((f'<section class="rs" id="v"><h2>{E(C["name"])} 여행 영상</h2><p class="s">조회수 20만 회가 넘는 한국어 {E(C["name"])} 여행 영상이에요. 누르면 이 페이지에서 바로 재생돼요.</p>' + pdk.video_cards(pdk.travel_videos(ROOT, C['name']), C['name']) + '</section>') if pdk.travel_videos(ROOT, C['name']) else '')
-            + f'<section class="rs" id="p"><h2>{E(C["name"])} 추천 일정</h2><p class="s">\'{E(C["name"])} 3박 4일 일정\'(월 {vol(C["name"] + "3박4일일정"):,}번), \'{E(C["name"])} 2박 3일 일정\'(월 {vol(C["name"] + "2박3일일정"):,}번)으로 많이 찾아요.</p><div class="pt" role="tablist">{tabs}</div>{plans}</section>'
+            + f'<section class="rs" id="p"><h2>{E(C["name"])} 추천 일정</h2><p class="s">2박 3일·3박 4일·4박 5일 일정을 탭으로 바꿔 보세요.</p><div class="pt" role="tablist">{tabs}</div>{plans}</section>'
             + (f'<section class="rs" id="n"><h2>{E(C["name"])}에서 당일치기</h2><div class="ar2">{near}</div></section>' if near else '')
             + f'<section class="rs" id="k"><h2>{E(C["name"])} 여행 준비물</h2><p class="s">쿠팡에서 매일 가격을 확인해요. 누르면 쿠팡 상품 화면이 새 탭으로 열려요.</p><div class="kit">{kit}</div></section>'
             + '<section class="rs" id="t"><h2>바뀐 일본 면세, 이렇게 받아요 (2026년 11월부터)</h2><div class="tax"><div><b>1. 가게에서</b><p>세금을 포함한 값을 내요. 같은 가게에서 하루 세금 빼고 5,000엔 이상이면 대상이에요. 여권을 보여 주세요.</p></div><div><b>2. 공항에서 짐 맡기기 전</b><p>출발 로비의 면세 단말에 여권을 대요. 물건을 보여 달라고 하면 세관 검사대로 가요.</p></div><div><b>3. 돌려받기</b><p>세관 확인이 끝나면 가게나 환급 회사가 카드·앱 등으로 소비세를 돌려줘요.</p></div></div></section>'
-            + f'<section class="rs"><h2>사람들이 많이 찾는 {E(C["name"])} 검색어</h2><p class="s">네이버 한 달 검색 수예요.</p><div class="kw2">{chips}</div></section>'
+            + f'<section class="rs"><h2>사람들이 많이 찾는 {E(C["name"])} 검색어</h2><div class="kw2">{chips}</div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
             + '<p class="disc">숙소 링크는 아고다로 연결돼요. 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 날씨는 일본 기상청 평년값이고, 교통·입국·면세 정보는 바뀔 수 있으니 출발 전에 확인하세요.</p></main>'
             + pdk.VIDEO_JS + '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'

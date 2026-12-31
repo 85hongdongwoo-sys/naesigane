@@ -215,7 +215,6 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
     size_kw = sum(v for v, k in kws if '사이즈' in k)
     cp = [x for x in (pool or []) if re.search(B['cp_rx'], x.get('n', ''), re.I) and str(x.get('l', '')).startswith('https://link.coupang.com/')][:8]
     tps = ''.join(f'<article class="tp" id="t{i}"><h3>{E(k)}<small>{E(en)}</small></h3><p>{E(d)}</p><p class="pl">좋은 점 · {E(g)}</p><p class="mi">아쉬운 점 · {E(b)}</p>'
-                  + (f'<p class="vol">네이버 한 달 검색 {vol(kk):,}회</p>' if vol(kk) else '')
                   + f'<a class="go" href="{E(AMZ(q))}" target="_blank" rel="nofollow sponsored noopener">아마존에서 보기 ↗</a></article>' for i, (k, en, d, g, b, q, kk) in enumerate(B['types']))
     sizes = ''.join(f'<h3>{E(t)}</h3><div class="tw"><table class="bdt"><tbody>' + ''.join(f'<tr><td>{E(a)}</td><td class="n">{E(c)}</td></tr>' for a, c in rows) + '</tbody></table></div>' for t, rows in B['sizes'])
     vt, vhtml, vrows = B['vs']
@@ -230,12 +229,12 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
     tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read().replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + '</style>', 1)
     ms, me = tpl.find('<main'), tpl.find('</main>') + 7
     fig = (f'<figure class="bfig"><img src="{E(ph["i"])}" alt="{E(B["alt"])}" referrerpolicy="no-referrer"><figcaption><a href="{E(ph["u"])}" target="_blank" rel="noopener">사진 {E(ph["cr"])}</a></figcaption></figure>' if ph else '')
-    kp = (f'<div class="kp4"><div><b>{vol(B["kw"]):,}</b><span>\'{E(name)}\' 한 달 검색</span></div>' + (f'<div><b>{size_kw:,}</b><span>사이즈 검색 (한 달)</span></div>' if size_kw else '')
+    kp = (f'<div class="kp4"><div><b>{len(B["sizes"][0][1])}칸</b><span>사이즈 바꾸기 표</span></div><div><b>{len(B["faq"])}개</b><span>자주 묻는 질문</span></div>'
           + f'<div><b>200달러</b><span>미국발 면세 한도</span></div><div><b>{len(B["types"])}가지</b><span>모델·종류 비교</span></div></div>')
     body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/아마존/">해외직구</a> › <span>{E(name)}</span></nav>' + fig
             + f'<section class="bh"><h1>{B["h1"]}</h1><p>{E(B["lead"])}</p>{kp}</section>'
             + f'<section class="rs" id="size"><h2>{E(name)} 사이즈표</h2><p class="s">{E(B["size_note"])}</p>{sizes}<h3>사이즈 고르는 요령</h3>{li(B["tips"])}</section>'
-            + f'<section class="rs" id="types"><h2>{E(name)} 모델·종류 비교 · 어떤 게 맞을까</h2><p class="s">많이 찾는 {len(B["types"])}가지예요. 검색 수는 네이버 한 달 기준이에요.</p><div class="tps">{tps}</div></section>'
+            + f'<section class="rs" id="types"><h2>{E(name)} 모델·종류 비교 · 어떤 게 맞을까</h2><p class="s">많이 찾는 {len(B["types"])}가지를 장단점으로 비교했어요.</p><div class="tps">{tps}</div></section>'
             + f'<section class="rs" id="vs"><h2>{E(vt)}</h2><div class="gd">{vhtml}</div>{vtab}</section>'
             + f'<section class="rs" id="tax"><h2>{E(name)} 직구 관세 계산</h2><p class="s">미국에서 사면 200달러까지 관세·부가세가 없어요. 넘으면 {tnm} 관세 {trate}%와 부가세 10%가 붙어요 (원산지가 미국이면 FTA로 관세 0%). 이 브랜드 원산지: {E(B["origin"])}.</p>'
             '<div class="calc"><label>상품값 (달러)<input id="cu" type="number" inputmode="decimal" value="150" min="0"></label><label>환율 (원/달러)<input id="cr" type="number" inputmode="decimal" value="1450"></label>'
@@ -252,7 +251,7 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
             '<tr><td>국내 매장·쿠팡</td><td>사이즈 교환이 쉽고 빨리 와요</td><td>직구보다 비쌀 때가 많아요</td></tr>'
             '<tr><td>아마존 (미국)</td><td>세일 때 싸고 종류가 많아요</td><td>200달러 넘으면 세금, 반품 배송비</td></tr></tbody></table></div>'
             f'<p><a class="go" style="display:inline-block;padding:6px 12px;font-size:13px;border-radius:9px;background:#2c2a45;color:#e6e6f0;text-decoration:none" href="{E(AMZ(B["en"]))}" target="_blank" rel="nofollow sponsored noopener">아마존 {E(B["en"])} 전체 보기 ↗ (새 창)</a></p></section>'
-            + (f'<section class="rs" id="kw"><h2>{E(name)} 관련 많이 찾는 검색어</h2><p class="s">네이버 한 달 검색 수예요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}<small>{v:,}</small></a>' for v, k in kws) + '</div></section>' if kws else '')
+            + (f'<section class="rs" id="kw"><h2>{E(name)} 관련 많이 찾는 검색어</h2><p class="s">누르면 그 검색어로 찾아볼 수 있어요.</p><div class="kw2">' + ''.join(f'<a href="/키워드/#/?q={E(k)}">{E(k)}</a>' for v, k in kws) + '</div></section>' if kws else '')
             + f'<section class="rs faq" id="f"><h2>{E(name)} 자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in B['faq']) + '</section>'
             + (pdk.credits_html([(B['alt'], ph)]) if ph else '')
             + '<p class="disc">아마존 링크는 아마존 어소시에이트, 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있어요. 사이즈·세율·환율은 바뀔 수 있으니 구매 전에 꼭 확인하세요.</p></main>'
@@ -264,7 +263,7 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
         out = out.replace(kk, v)
     out = out.replace('</body>', pdk.VIDEO_JS + '</body>', 1)
     others = [(live_path(n), n, '') for n in BRANDS if n != name]
-    side = [(f'{name} 모델', [(f'#t{i}', t[0], f'{vol(t[6]):,}' if vol(t[6]) else '') for i, t in enumerate(B['types'])]), ('다른 브랜드', others)]
+    side = [(f'{name} 모델', [(f'#t{i}', t[0], '') for i, t in enumerate(B['types'])]), ('다른 브랜드', others)]
     rt = ('<div class="bx"><h3>사이즈 바로 보기</h3><dl class="kv">' + ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in B['rail']) + '</dl><a class="btn" href="#size">사이즈표 전체</a></div>'
           f'<div class="bx"><h3>직구 세금</h3><dl class="kv"><dt>200달러 이하</dt><dd>관세·부가세 없음</dd><dt>200달러 넘으면</dt><dd>관세 {trate}% + 부가세 10%</dd></dl><a class="btn" href="#tax">관세 계산하기</a></div>')
     write(path, pdk.unify(out, '/아마존/', side, rt))
