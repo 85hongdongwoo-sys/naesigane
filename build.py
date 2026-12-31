@@ -2445,7 +2445,7 @@ def main():
             fp = os.path.join(OUT, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(txt)
         travel_city.build(ROOT, _w, '/preview/travel-osaka/', _P, _A, _D.get('date') or datetime.date.today().isoformat())
         print('여행 가이드 시안: 오사카')
-        for _cn in ['도쿄', '후쿠오카', '교토', '삿포로', '오키나와']:
+        for _cn in ['도쿄', '후쿠오카', '교토', '삿포로', '오키나와', '다낭', '나트랑', '싱가포르', '홍콩']:
             _lv = f'/여행/{_cn}/'; _au = abs_url(_lv)
             _hd = (f'<link rel="canonical" href="{E(_au)}"><meta property="og:type" content="website"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(_au)}">'
                    '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
