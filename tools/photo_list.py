@@ -68,3 +68,4 @@ PHOTOS.update({'a:올클래드': 'f:Stainless Steel Frying Pan.jpg', 'a:롯지':
 PHOTOS.update({'p:오일필터': 'f:Bosch Oil Filter.JPG', 'p:에어필터': 'f:2014 Filtr powietrza DEMCiflex.jpg', 'p:필터': 'f:A dirty cabin filter.jpg', 'p:플러그': 'f:Spark plug.jpg',
  'p:패드': 'f:Brake pad.jpg', 'p:와이퍼': 'f:Windshield wiper arm rests on a car windshield in daylight.jpg', 'p:업소버': 'f:Close-up of a car mechanic holding a shock absorber.jpg',
  'p:알터네이터': 'f:Car alternator on a workbench surrounded by various auto parts in a garage setting.jpg', 'p:스캐너': 'f:MaxScan OE509 img06.jpg'})
+PHOTOS.update({'a:커클랜드': 'f:Fish Oil Capsules.jpg', 'a:센트룸': 'f:Centrum multivitamin pills.jpg', 'a:버츠비': 'f:Burts Bees Lip Balm.jpg', 'a:바세린': 'f:Vaseline Drug Facts.jpg'})

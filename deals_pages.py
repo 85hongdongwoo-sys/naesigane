@@ -1202,7 +1202,7 @@ def build_deals(H):
         return (f'<a class="dt" href="{E(aff("amz", _amz(q)))}" target="_blank" rel="nofollow sponsored noopener">'
                 f'<div class="sq"><span class="bd{"" if free else " blue"}">{"🇰🇷 한국 면세" if free else "🇰🇷 FTA 관세 0%"}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">관세<br>0원</span>' if free else '') + '</div>'
-                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div>'
+                f'<div class="nm">{E(nm)}</div><div class="pr">가격은 아마존에서 확인</div>'
                 f'<span class="cdn" style="display:block;font-size:12px;color:#bdbdcf">{"200달러 안이면 면세" if free else "200달러 넘으면 부가세"}</span></a>')
     def mkhow(st):
         li = ''.join(f'<li style="margin:0 0 12px"><b style="font-family:\'Pretendard Variable\',\'Pretendard\',\'Noto Sans KR\',system-ui,sans-serif;font-weight:400;font-size:19px">{E(h)}</b><br><span style="color:#5D6283">{E(t)}</span></li>' for h, t in st)
@@ -1219,9 +1219,9 @@ def build_deals(H):
     def hero(h1, by, picks, cap='순정은 부품 번호부터!', quote='센터 부품값이 미국 두세 배면 너무 비싸요. 부품 번호 들고 직구하면 200달러까지 세금 0원이에요.', key='car'):
         return slip_hero('직구 메모', h1, by, [(n, '', pz, u, 0) for n, pz, u in picks], '미국발 면세 한도', '200달러', '가격<br>검인', cap, quote, key)
     guide = ''.join(f'<section class="card"><h2>{E(h)}</h2><p>{E(t)}</p></section>' for h, t in UX['sec'])
-    picks = [('익스플로러 순정 오일필터', f'약 {uwk(8)}원~', url_path(UX['slug'], '포드') + '#m0'),
-             ('랭글러 모파 에어필터', f'약 {uwk(15)}원~', url_path(UX['slug'], '지프') + '#m0'),
-             ('모델Y 올웨더 매트', f'약 {uwk(90)}원~', url_path(UX['slug'], '테슬라') + '#m0')]
+    picks = [('익스플로러 순정 오일필터', '가격 보기', url_path(UX['slug'], '포드') + '#m0'),
+             ('랭글러 모파 에어필터', '가격 보기', url_path(UX['slug'], '지프') + '#m0'),
+             ('모델Y 올웨더 매트', '가격 보기', url_path(UX['slug'], '테슬라') + '#m0')]
     top = ''.join(tile(ic, info['pb'], f'{b} {info["models"][0][0]} {pn}', f'{qb} {qe} {info["mk"]} {info["models"][0][1]}', lo, hi)
                   for b, info in USCAR.items() for ic, pn, qb, qe, lo, hi in info['parts'][:1])
     body = ('<div class="dl mhub">' + hero('미국차 순정부품<br>아마존 직구', '포드·링컨·지프·쉐보레·캐딜락·테슬라. 국내 센터보다 저렴하게, 200달러까지 관세 0원.', picks)
@@ -1243,7 +1243,7 @@ def build_deals(H):
         faq = [(f'{b} 순정 부품을 아마존에서 사도 되나요?', f'네. {info["pb"]}는 {b} 순정 부품 브랜드라 아마존에서도 팔아요. 기존 부품 번호로 검색하고 아마존 차량 호환 확인에 연식을 넣으면 정확해요.'),
                (f'{b} 부품 직구하면 관세가 있어요?', '미국에서 보내는 물건은 200달러까지 관세와 부가세가 없어요. 넘으면 부가세 10%가 붙고, 미국에서 만든 부품은 한미 FTA로 관세 0%가 될 수 있어요.')] + UX['faq'][4:6]
         bbody = ('<div class="dl mhub">' + hero(f'{b} 순정부품<br>직구로 반값', f'{mnames} 오너를 위한 {info["pb"]} 순정 필터·와이퍼·매트. 200달러까지 관세 0원.',
-                                                 [(f'{m} {info["parts"][0][1]}', f'약 {uwk(info["parts"][0][4])}원~', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
+                                                 [(f'{m} {info["parts"][0][1]}', '가격 보기', f'#m{i}') for i, (m, _, _) in enumerate(info['models'][:3])])
                  + chips + secs + board(b) + howto_car + room_btn('abroad') + H['faq_html'](faq) + note + '</div>')
         write(bp, page(f'{b} 순정부품 직구 - {mnames} 필터·와이퍼·매트 아마존 가격 | 내시간에',
                        f'{b} {mnames} 순정 부품({info["pb"]})을 아마존에서 사는 법. 차종별 오일필터·에어필터·와이퍼·브레이크패드·매트 가격대를 원화로, 200달러 면세 기준과 구매 순서까지.',
@@ -1256,7 +1256,7 @@ def build_deals(H):
         return (f'<a class="dt" href="{E(aff("amz", zu))}" target="_blank" rel="nofollow sponsored noopener">'
                 f'<div class="sq"><span class="bd{"" if hi <= 200 else " blue"}">{"🇰🇷 한국 면세" if hi <= 200 else "🇰🇷 관세 0%"}</span><span style="font-size:52px">{ic}</span>'
                 + ('<span class="stp">세금<br>0원</span>' if hi <= 200 else '') + '</div>'
-                f'<div class="nm">{E(nm)}</div><div class="pr">약 {uwk(lo)}원부터</div><span class="cd" style="color:#5D6283">{E(memo)}</span></a>')
+                f'<div class="nm">{E(nm)}</div><div class="pr">가격은 아마존에서 확인</div><span class="cd" style="color:#5D6283">{E(memo)}</span></a>')
     zsecs = ''.join(f'<section class="card" id="z{i}"><h2>{E(c)}</h2><p class="sub">{E(d)}</p><div class="dl-grid">'
                     + ''.join(ztile(*it) for it in sorted(items, key=lambda x: (x[4] > 200, -x[4]))) + '</div></section>' for i, (c, d, items) in enumerate(AMZ0))
     zchips = '<nav class="card" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px">' + ''.join(
@@ -1278,7 +1278,7 @@ def build_deals(H):
               + board(''))
     zchips2 = zchips.replace(f'href="{E(ux_root)}"', 'href="#car"')
     zbody = ('<div class="dl mhub">' + hero('아마존 직구<br>한국 면세템만 골랐어요', '200달러까지 관세·부가세 0원 · 미국산·관세 0% 전자기기·미국차 순정부품',
-                                          [('롯지 무쇠 스킬렛', f'약 {uwk(25)}원~', '#z0'), ('올클래드 D3 프라이팬', f'약 {uwk(100)}원~', '#z0'), ('미국차 순정 오일필터', f'약 {uwk(8)}원~', '#car')],
+                                          [('롯지 무쇠 스킬렛', '가격 보기', '#z0'), ('올클래드 D3 프라이팬', '가격 보기', '#z0'), ('미국차 순정 오일필터', '가격 보기', '#car')],
                                           '관세 0원이면 직구가 이득', '국내에서 안 만드는 미국산은 FTA로 관세 0%. 200달러 안이면 부가세도 없어요. 계산은 미리 해 뒀어요.', 'main')
              + zchips2 + zsecs + carsec + zguide + howto + room_btn('abroad') + H['faq_html'](zfaq + AX['faq'][:3]) + note + '</div>')
     write(ap, page(AX['title'], AX['desc'], ap, zbody, crumbs=[('내시간에', '/'), (AX['crumb'], ap)],
@@ -1587,6 +1587,12 @@ AMZ_STEPS = [
 
 
 AMZ0 = [  # (세부 카테고리, 설명, [(아이콘, 상품, 검색어, 최저$, 최고$, 메모, ASIN)])
+    ('영양제·생활용품 (200달러 아래)', '물건값이 작아서 미국발 면세 한도 안에 들어가는 인기 생활용품이에요. 영양제(건강기능식품)는 개인 사용으로 6병까지만 들여올 수 있어요.', [
+        ('💊', '커클랜드 오메가3 피쉬오일', 'Kirkland Signature Fish Oil', 15, 30, '영양제는 6병까지', ''),
+        ('💊', '센트룸 멀티비타민', 'Centrum Multivitamin', 15, 35, '영양제는 6병까지', ''),
+        ('💄', '버츠비 립밤 세트', "Burt's Bees Lip Balm pack", 9, 16, '여러 개 묶음이 싸요', ''),
+        ('🧴', '바세린 오리지널 퓨어 젤리', 'Vaseline Original Petroleum Jelly', 5, 12, '대용량이 국내보다 싸요', ''),
+    ]),
     ('미국산 주방 가전·조리도구', '미국 공장에서 만든 제품은 한미 FTA로 관세가 0%예요. 국내 판매가가 미국보다 크게 비싼 대표 품목이에요.', [
         ('🥤', '바이타믹스 A3500 블렌더', 'Vitamix A3500', 350, 650, '110V 전용, 변압기 필요', 'B09TS1KKHV'),
         ('🥣', '키친에이드 아티산 스탠드 믹서 5쿼트', 'KitchenAid KSM150PS', 300, 450, '110V 전용, 변압기 필요', 'B00005UP2L'),
