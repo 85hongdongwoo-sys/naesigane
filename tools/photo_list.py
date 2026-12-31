@@ -58,3 +58,9 @@ PHOTOS.update({'b:어그': 'Ugg boots'})
 PHOTOS.update({'b:노스페이스': 'f:The North Face Mountain Light Triclimate Down Jacket.jpg', 'b:나이키': 'f:Nike air Force 1 white on white.jpg', 'b:뉴발란스': "f:New Balance Women's 990 Running Shoes.jpg"})
 PHOTOS.update({'t:누수-탐지': 'f:Ceiling water damage.jpg', 't:전기-고장': 'f:Inside a residential electrical control panel.jpg', 't:유리-파손': 'f:Broken window glass in Esbjerg, 1.jpg'})
 PHOTOS.update({'c:계기판': 'f:Dashboard display showing warning lights in a vehicle during nighttime driving.jpg', 'c:엔진경고등': 'f:Check-Engine-Light.jpg', 'c:브레이크경고등': 'f:A parking brake warning light glows amber on a car dashboard, indicating that the parking brake is engaged.jpg'})
+# 해외직구 상품 칸 — 상품(또는 같은 종류) 실물 사진, 위키미디어 공용
+PHOTOS.update({'a:올클래드': 'f:Stainless Steel Frying Pan.jpg', 'a:롯지': 'f:Lodge skillet.jpg', 'a:바이타믹스': 'f:Vitamix 5200 Classic Blender.jpg', 'a:키친에이드': 'f:Red KitchenAid Artisan.jpg',
+ 'a:벤치메이드': 'f:Benchmade 551.JPG', 'a:레더맨': 'f:Leatherman Wave 060407 115706.jpg', 'a:필슨': 'f:Faire Leather Briefcase.jpg', 'a:대너': 'f:Danner boots VOA image.jpg',
+ 'a:레드윙': 'f:Red Wing Iron Rangers.jpg', 'a:뉴발란스': "f:New Balance Women's 990 Running Shoes.jpg", 'a:ROG': 'f:ROG Strix G16 2026-08-08 ASUS 01.jpg', 'a:맥북': 'f:MacBook Pro (14-inch, M5, Space Black).jpg',
+ 'a:아이패드': 'f:About iPad Pro 11-inch (M4).jpg', 'a:그래픽카드': 'f:Nvidia GeForce RTX 5060 Ti 16GB, PNY Overclocked Dual Fan, front.jpg', 'a:울트라기어': 'f:Dual monitor setup in a gaming room with keyboard and mouse in focus.jpg',
+ 'a:게임기': 'f:Steam Deck LCD.png', 'a:SSD': 'f:SAMSUNG M.2 NVMe SSD 990 PRO 4TB.jpg'})
