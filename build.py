@@ -2461,7 +2461,9 @@ def main():
             if os.path.exists(_dp): _pl = _j.load(open(_dp, encoding='utf-8')).get('pool', [])
             _bu = brand_direct.build(ROOT, _w, '', _A, _pl, BASE, CFG.get('ga_id', ''))
             BRAND_URLS[:] = _bu
-            import car_warn; print('경고등 시안:', car_warn.build(ROOT, _w))
+            import car_warn
+            _cw = car_warn.build_live(ROOT, _w, BASE, CFG.get('ga_id', ''))
+            BRAND_URLS.extend(_cw); print('경고등 페이지:', len(_cw))
             print('브랜드 페이지:', _bu)
         except Exception:
             import traceback; traceback.print_exc()
@@ -2663,6 +2665,16 @@ def main():
                 _k = _t.find('<section', _t.find('</h1>'))
                 if _k > 0: open(_ap, 'w', encoding='utf-8').write(_t[:_k] + _bd.hub_html(ROOT) + _t[_k:])
             print('해외직구 상품 사진:', _bd.photoize_tiles(ROOT, OUT))
+            import car_warn as _cwm
+            for _fp in ('고치기', '고치기/차-배터리-방전', '고치기/와이퍼-교체'):
+                _pp = os.path.join(OUT, _fp, 'index.html')
+                if os.path.exists(_pp):
+                    _t = open(_pp, encoding='utf-8').read()
+                    if 'id="warn"' not in _t:
+                        _h = _t.find('</h1>')
+                        _k = min([x for x in (_t.find('<section', _h), _t.find('<nav class="card"', _h)) if x > 0] or [-1])
+                        if _k > 0 and _fp != '고치기': _k = _t.find('<section', _k + 5)
+                        if _k > 0: open(_pp, 'w', encoding='utf-8').write(_t[:_k] + _cwm.link_card() + _t[_k:])
         except Exception as _e:
             print('해외직구 브랜드 링크 실패', _e)
         import sitewide; sitewide.run(ROOT, OUT)

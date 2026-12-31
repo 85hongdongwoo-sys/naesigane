@@ -71,6 +71,97 @@ CSS = ('.cw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr
        '.clr{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.clr div{padding:12px;border-radius:12px;background:#1c1c26;border:1px solid #33333f;font-size:14px;line-height:1.6}.clr b{font-weight:500}')
 
 
+SLUG = {'engine': '엔진-경고등', 'tpms': '타이어-공기압-경고등', 'coolant': '냉각수-경고등', 'battery': '배터리-경고등', 'airbag': '에어백-경고등', 'brake': '브레이크-경고등', 'oil': '엔진오일-경고등'}
+HUB = '/고치기/자동차-경고등/'
+
+
+def _sec(pdk, row, ph_extra):
+    k, n, c, mean, now, self_, shop, cost, vids = row
+    lvl = {'r': ('빨강 · 바로 세우기', 'r'), 'y': ('노랑 · 곧 점검', 'y')}
+    extra = ph_extra.get(k)
+    return (f'<section class="rs" id="w-{k}"><h2>{E(n)} 켜졌을 때</h2><div class="wl">{ico(k, c)}<p><b>{E(mean)}</b><span class="lv {lvl[c][1]}">{lvl[c][0]}</span></p></div>'
+            + (f'<figure class="bfig"><img src="{E(extra["i"])}" alt="{E(n)} 실제 모습" loading="lazy" referrerpolicy="no-referrer" style="height:200px"><figcaption><a href="{E(extra["u"])}" target="_blank" rel="noopener">사진 {E(extra["cr"])}</a></figcaption></figure>' if extra else '')
+            + '<h3>바로 할 일</h3><ul class="ck">' + ''.join(f'<li>{E(x)}</li>' for x in now) + '</ul>'
+            + '<h3>혼자 확인할 것</h3><ul class="ck">' + ''.join(f'<li>{E(x)}</li>' for x in self_) + '</ul>'
+            + '<h3>이럴 땐 정비소로</h3><ul class="ck">' + ''.join(f'<li>{E(x)}</li>' for x in shop) + '</ul>'
+            + '<h3>대략 드는 비용</h3><table class="cost"><tbody>' + ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td></tr>' for a, b in cost) + '</tbody></table><p class="s" style="font-size:12.5px">차종·정비소마다 달라요. 견적을 두 곳 이상 받아 보세요.</p>'
+            + f'<h3>▶ {E(n.split(" (")[0])} 영상</h3>' + pdk.video_cards(vids, n.split(' ')[0]) + '</section>')
+
+
+def _page(ROOT, pdk, write, path, title, desc, h1, lead, inner, faq, side, rt, head, used, hero):
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}, ensure_ascii=False)
+    tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read().replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + '</style>', 1)
+    ms, me = tpl.find('<main'), tpl.find('</main>') + 7
+    fig = (f'<figure class="bfig"><img src="{E(hero["i"])}" alt="경고등이 켜진 자동차 계기판" referrerpolicy="no-referrer"><figcaption><a href="{E(hero["u"])}" target="_blank" rel="noopener">사진 {E(hero["cr"])}</a></figcaption></figure>' if hero else '')
+    crumb = '<nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/고치기/">혼자 고치기</a> › ' + (f'<a href="{HUB}">자동차 경고등</a> › ' if path != HUB else '') + f'<span>{E(h1.split("<br>")[0])}</span></nav>'
+    body = (f'<main class="in">{crumb}{fig}<section class="bh"><h1>{h1}</h1><p>{E(lead)}</p></section>{inner}'
+            + f'<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
+            + (pdk.credits_html(used) if used else '') + '<p class="disc">일반적인 안내예요. 차종마다 경고등 모양과 대처가 다를 수 있으니 차량 설명서를 함께 확인하세요. 영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요.</p></main>')
+    out = tpl[:ms] + body + tpl[me:]
+    for kk, v in {'{{TITLE}}': E(title + ' | 내시간에'), '{{DESC}}': E(desc), '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': f'<script type="application/ld+json">{ld}</script>'}.items():
+        out = out.replace(kk, v)
+    out = out.replace('</body>', pdk.VIDEO_JS + '</body>', 1)
+    write(path, pdk.unify(out, '/고치기/', side, rt))
+
+
+def build_live(ROOT, write, base='', ga=''):
+    sp_ = __import__('importlib.util').util.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py'))
+    pdk = __import__('importlib.util').util.module_from_spec(sp_); sp_.loader.exec_module(pdk)
+    ph = pdk.photo(ROOT, 'c:계기판')
+    px = {'engine': pdk.photo(ROOT, 'c:엔진경고등'), 'brake': pdk.photo(ROOT, 'c:브레이크경고등')}
+    def head(path):
+        au = base + path
+        return (f'<link rel="canonical" href="{E(au)}"><meta property="og:type" content="article"><meta property="og:site_name" content="내시간에"><meta property="og:url" content="{E(au)}">'
+                '<meta name="naver-site-verification" content="97956313d2e74474464ffa2d5116351dfbe48f90"><meta name="hl-index" content="1">'
+                + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>' if ga else ''))
+    lp = lambda k: HUB + SLUG[k] + '/'
+    side = [('경고등', [(lp(k), n.split(' (')[0], '') for k, n, *_ in L]), ('함께 보기', [('/고치기/차-배터리-방전/', '차 배터리 방전', ''), ('/고치기/와이퍼-교체/', '와이퍼 교체', '')])]
+    rt = '<div class="bx"><h3>지금 세워야 할 불</h3><dl class="kv"><dt>빨간색</dt><dd>바로 세우기</dd><dt>노란색</dt><dd>곧 점검</dd><dt>깜빡임</dt><dd>더 급해요</dd></dl></div>'
+    grid = lambda cur=None: ''.join(f'<a href="{lp(k)}">{ico(k, c)}<span>{E(n.split(" (")[0])}</span><small>{"바로 세우기" if c == "r" else "곧 점검"}</small></a>' for k, n, c, *_ in L if k != cur)
+    color = ('<section class="rs" id="color"><h2>경고등 색깔부터 보세요</h2><div class="clr"><div><b style="color:#ff5c6c">빨간색</b><br>위험해요. 안전한 곳에 바로 세우고 확인하세요.</div><div><b style="color:#ffc23d">노란색·주황색</b><br>이상이 생겼어요. 며칠 안에 점검받으세요.</div><div><b style="color:#5fd4c4">초록·파란색</b><br>기능이 켜져 있다는 표시예요 (전조등, 크루즈 등).</div></div></section>')
+    urls = []
+    for row in L:
+        k, n, c = row[0], row[1], row[2]
+        nm = n.split(' (')[0]
+        path = lp(k)
+        cost = row[7]
+        faq = [(f'{nm} 켜졌는데 계속 달려도 돼요?', ('빨간색 경고등이라 계속 달리면 안 돼요. ' if c == 'r' else '노란색 경고등이라 당장 위험하진 않지만 며칠 안에 점검받으세요. ') + row[4][0]),
+               (f'{nm} 혼자 확인할 수 있는 건 뭐예요?', ' '.join(row[5][:2])),
+               (f'{nm} 고치는 비용은 얼마예요?', ', '.join(f'{a}은(는) {b}' for a, b in cost) + '예요. 차종·정비소마다 달라요.'),
+               (f'{nm} 언제 정비소에 가야 해요?', ', '.join(row[6]) + '에는 정비소로 가세요.')]
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location('cwm', os.path.join(ROOT, 'tools', 'car_warn_more.py')); _cwm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_cwm)
+        more_html, more_faq = _cwm.html(k, E, nm)
+        faq = faq + more_faq
+        inner = _sec(pdk, row, px) + more_html + f'<section class="rs" id="other"><h2>다른 경고등</h2><div class="cw">{grid(k)}</div></section>' + color
+        used = [(a, b) for a, b in (('계기판', ph), (nm, px.get(k))) if b]
+        _page(ROOT, pdk, write, path, f'{nm} 켜졌을 때 · 원인·바로 할 일·비용',
+              f'{nm}이(가) 켜졌을 때 뜻({row[3]}), 바로 할 일, 혼자 확인할 것, 정비소 가야 할 때, 대략 비용과 영상까지.',
+              f'{E(nm)} 켜졌을 때<br>원인·바로 할 일·비용', row[3] + ' ' + row[4][0], inner, faq, side, rt, head(path), used, ph)
+        urls.append(path)
+    hub_inner = (color + f'<section class="rs" id="list"><h2>어떤 경고등이 켜졌나요?</h2><p class="s">모양을 누르면 그 경고등 설명으로 가요.</p><div class="cw">{grid()}</div></section>'
+                 + '<section class="rs" id="v"><h2>▶ 경고등 전체 한눈에 보기 영상</h2>' + pdk.video_cards(ALL_V, '경고등') + '</section>')
+    hfaq = [('계기판 경고등 색깔은 무슨 뜻이에요?', '빨간색은 바로 멈춰야 하는 위험, 노란색(주황색)은 곧 점검이 필요하다는 뜻, 초록·파란색은 기능이 켜져 있다는 표시예요.'),
+            ('경고등이 켜졌다가 꺼졌어요. 괜찮은 거예요?', '일시적인 센서 반응일 수도 있지만, 같은 경고등이 자주 켜졌다 꺼진다면 고장의 시작일 수 있어요. 진단기로 고장 코드 기록을 확인해 보세요.'),
+            ('경고등이 깜빡이는 건 더 위험해요?', '네, 엔진 경고등처럼 깜빡이는 경고는 계속 켜져 있는 것보다 급한 경우가 많아요. 속도를 줄이고 가까운 정비소로 가세요.'),
+            ('빨간 주전자 모양 불은 뭐예요?', '엔진오일 압력 경고등이에요. 엔진오일이 부족하거나 돌지 않는다는 뜻이라 바로 세우고 시동을 꺼야 해요.')]
+    _page(ROOT, pdk, write, HUB, '자동차 경고등 종류와 뜻 · 색깔별 위험도·켜졌을 때 할 일',
+          '엔진·타이어 공기압(TPMS)·냉각수·배터리·에어백·브레이크·엔진오일 경고등 모양과 뜻, 색깔별 위험도, 켜졌을 때 바로 할 일과 비용.',
+          '자동차 경고등 종류와 뜻<br>모양을 눌러 바로 확인하세요', '계기판에 낯선 불이 켜지면 당황스럽죠. 색깔로 위험도를 먼저 보고, 켜진 경고등 모양을 누르면 그 경고등의 원인·할 일·비용이 나와요.',
+          hub_inner, hfaq, side, rt, head(HUB), [('계기판', ph)] if ph else [], ph)
+    urls.insert(0, HUB)
+    for k in SLUG:   # 예전 시안 주소는 새 주소로
+        pass
+    write('/preview/car-warn/', f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={HUB}">')
+    return urls
+
+
+def link_card():
+    return (f'<section class="card" id="warn"><h2>자동차 경고등이 켜졌다면</h2><p class="sub">엔진·타이어 공기압·냉각수·배터리·에어백·브레이크·엔진오일 경고등의 뜻과 바로 할 일, 비용을 정리했어요.</p>'
+            '<div style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<a href="{HUB}{SLUG[k]}/" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #33333f;border-radius:10px;background:#1c1c26;color:#f6f6fa;text-decoration:none;font-size:14px">'
+            + ico(k, c).replace('width="56" height="52"', 'width="24" height="22"') + f'{E(n.split(" (")[0])}</a>' for k, n, c, *_ in L) + f'<a href="{HUB}" style="padding:6px 12px;font-size:14px;color:#8a93ff">전체 보기</a></div></section>')
+
+
 def build(ROOT, write, path='/preview/car-warn/'):
     sp_ = __import__('importlib.util').util.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py'))
     pdk = __import__('importlib.util').util.module_from_spec(sp_); sp_.loader.exec_module(pdk)
