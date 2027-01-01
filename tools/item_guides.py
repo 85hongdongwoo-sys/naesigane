@@ -92,9 +92,9 @@ def page(k, C, D, H, V, BASE, today):
         return t + ('. 로켓배송이에요.' if x.get('r') else '. 일반배송이에요.')
     notes = ''.join(f'<li><b>{E(x["n"][:46])}</b> — {E(note(x))}</li>' for x in items)
     q1, q3 = items[len(items) // 4]['up'], items[(len(items) * 3) // 4]['up']
-    band = (f'<tr><td style="color:#7fe08a">싼 편</td><td>{unit}당 {round(q1):,}원 아래</td><td>보이면 사 두기 좋은 가격</td></tr>'
-            f'<tr><td style="color:#FFD43B">보통</td><td>{round(q1):,}~{round(q3):,}원</td><td>급하면 사고, 아니면 가격 흐름을 보며 기다려요</td></tr>'
-            f'<tr><td style="color:#ff5c6c">비싼 편</td><td>{round(q3):,}원 넘게</td><td>브랜드·기능 때문이 아니면 다른 상품을 봐요</td></tr>')
+    band = (f'<tr><td style="color:#7fe08a;white-space:nowrap">싼 편</td><td>{unit}당 {round(q1):,}원 아래</td><td>보이면 사 두기 좋은 가격</td></tr>'
+            f'<tr><td style="color:#FFD43B;white-space:nowrap">보통</td><td>{round(q1):,}~{round(q3):,}원</td><td>급하면 사고, 아니면 가격 흐름을 보며 기다려요</td></tr>'
+            f'<tr><td style="color:#ff5c6c;white-space:nowrap">비싼 편</td><td>{round(q3):,}원 넘게</td><td>브랜드·기능 때문이 아니면 다른 상품을 봐요</td></tr>')
     more = (f'<section class="card" id="g2c"><h2>상품별 한 줄 분석</h2><ul class="gd-txt" style="padding-left:18px;margin:0">{notes}</ul></section>'
             f'<section class="card" id="g2d"><h2>{E(k)} 가격대 정리 (오늘 기준)</h2><table class="gd-t"><tbody>{band}</tbody></table>'
             f'<p class="sub" style="margin-top:8px">오늘 비교한 {len(items)}개 상품의 {unit}당 가격을 네 구간으로 나눠 아래쪽 4분의 1을 ‘싼 편’, 위쪽 4분의 1을 ‘비싼 편’으로 봤어요. 매일 가격이 바뀌면 구간도 같이 바뀌어요.</p></section>')
