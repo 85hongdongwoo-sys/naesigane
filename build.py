@@ -2681,9 +2681,13 @@ def main():
         import media_preview; media_preview.run(ROOT, OUT)
         sitewide.unify_price(OUT)
         try:
-            import guide_preview; guide_preview.build(ROOT, OUT)
-        except Exception as _e:
-            print('품목 가이드 시안 실패', _e)
+            import item_guides as _ig
+            _gu = _ig.build(ROOT, OUT, BASE)
+            _smp = os.path.join(OUT, 'sitemap.xml'); _sm = open(_smp, encoding='utf-8').read()
+            _add = ''.join(f'<url><loc>{abs_url(_p)}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>' for _p in _gu if abs_url(_p) not in _sm)
+            open(_smp, 'w', encoding='utf-8').write(_sm.replace('</urlset>', _add + '</urlset>'))
+        except Exception:
+            import traceback; traceback.print_exc()
     except Exception:
         import traceback; traceback.print_exc()
     print(f'업체 {len(shops)}곳 / 지역 {len(by_region)}곳 / 공개 지역 {len(released)}곳 / 페이지 {len(urls)}쪽')
