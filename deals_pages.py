@@ -1130,7 +1130,7 @@ def build_deals(H):
             def rows(lst, go):
                 return ''.join(
                     f'<li><a class="trr" href="{ah}" target="_blank" rel="nofollow sponsored noopener" data-big="{E(it["i"])}" data-go="{E(go)} 보기">'
-                    f'<span class="trp"><img src="{E(it["th"])}" alt="{E(it["t"])}" loading="lazy" referrerpolicy="no-referrer"></span>'
+                    f'<span class="trp"><img src="{E(it["th"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"></span>'
                     f'<span class="trx"><b>{E(it["t"])}</b><em>{E(it["a"])}{pcount(it)}</em>' + (f'<small class="trcr">사진: {E(it["cr"])}</small>' if it.get('cr') else '') + f'</span><span class="trgo">{E(go)}</span>'
                     + (f'<span class="trgal">' + ''.join(f'<img class="trth" data-src="{E(u)}" alt="" referrerpolicy="no-referrer">' for u in (it.get('g') or [])[:8] if len(it.get('g') or []) > 1)
                        + ''.join(f'<span class="trvd" data-yt="{E(v[0])}" data-ytt="{E(v[1][:60] + " · " + v[3])}" title="{E(v[1])}"><img class="trvdi" data-src="https://i.ytimg.com/vi/{E(v[0])}/mqdefault.jpg" alt="영상"><i>▶</i></span>' for v in vids[:4]) + '</span>' if len(it.get('g') or []) > 1 or vids else '')
@@ -1138,7 +1138,7 @@ def build_deals(H):
                     for it in lst[:12])
             stay = r.get('stay') or []
             vids = _PR.travel_videos(_os.path.dirname(_os.path.abspath(__file__)), r['name']) if _PR else []
-            secs += (f'<section class="card trs" id="tr-{i}"><div class="trh"><h2>{E(r["name"])}</h2>'
+            secs += (f'<section class="card trs" id="tr-{i}"><div class="trh"><h2 data-g="{E(r["group"])}">{E(r["name"])}</h2>'
                      f'<a class="kbtn trb" href="{ah}" target="_blank" rel="nofollow sponsored noopener">{E(r["name"])} 숙소 전체 보기</a>'
                      + (f'<a class="kbtn trb" style="background:#2f3790" href="{E(url_path("여행", r["name"]))}">{E(r["name"])} 여행 가이드</a>' if r['name'] in TRAVEL_GUIDES else '') + '</div>'
                      f'<h3 class="trk">가볼 만한 곳</h3><ul class="trl">{rows(r["items"], "근처 숙소" if r["group"] == "국내" else "숙소")}</ul>'
@@ -1154,7 +1154,7 @@ def build_deals(H):
                '.trx{flex:1;min-width:0}.trx b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trx em{display:block;font-style:normal;font-size:12.5px;color:#8A8EA8;margin-top:3px}'
                '.trgo{flex:none;font-size:12.5px;color:#0E7C86;font-weight:700}.trgo:after{content:" ›"}'
                '.trl li:has(.big){grid-column:1/-1}.trr.big{flex-wrap:wrap}.trgal{display:none}.trr.big .trgal{display:flex;gap:6px;width:100%;overflow-x:auto;order:2}.trgal img{flex:none;width:64px;height:48px;object-fit:cover;border-radius:3px;border:2px solid transparent;cursor:pointer}.trgal img.on{border-color:#0E7C86}.trvd{position:relative;flex:none;width:86px;height:48px;cursor:pointer;margin-left:2px}.trvd img{width:86px!important;height:48px!important}.trvd i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px;text-shadow:0 0 6px #000;pointer-events:none}.trvd:first-of-type{margin-left:10px}.trr.big .trx,.trr.big .trgo{order:3}.trr.big .trp{width:100%;max-width:760px;height:auto;aspect-ratio:16/10}.trr.big .trgo{padding:6px 12px;border-radius:3px;background:#0E7C86;color:#fff}'
-               '@media (max-width:720px){.trl{grid-template-columns:1fr}.trp{width:104px;height:78px}}</style>')
+               '@media (max-width:720px){.trl{grid-template-columns:1fr}.trp{width:104px;height:78px}}''section.trs .trh h2{font-size:24px!important;font-weight:700!important;color:#fff!important;letter-spacing:-.3px}''section.trs h3.trk{display:flex;align-items:center;gap:8px;margin:22px 0 8px!important;padding:6px 10px!important;border-left:4px solid #FFD43B;background:rgba(255,212,59,.08);border-radius:0 6px 6px 0;font-size:14px!important;font-weight:600!important;color:#FFD43B!important}''section.trs h3.trk small{color:#b9bdd9!important}''section.trs .trx b{font-size:15px;font-weight:500!important;color:#e9ebff!important}section.trs .trx em{color:#9aa0c8!important}''section.trs+section.trs{margin-top:22px}</style>')
         js = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".trr");if(!a)return;'
               'var th=e.target.closest(".trth");if(th){e.preventDefault();a.querySelector(".trp img").src=th.src;a.querySelectorAll(".trth").forEach(function(o){o.classList.toggle("on",o===th)});return;}'
               'if(a.classList.contains("big"))return;e.preventDefault();'

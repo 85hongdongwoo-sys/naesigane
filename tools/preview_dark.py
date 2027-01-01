@@ -822,11 +822,12 @@ def unify(out, active='/', side=None, rail_top=''):
             n[0] += 1; hid = f'h{n[0]}'; attrs += f' id="{hid}"'
         label = _re.sub(r'<[^>]+>', ' ', txt); label = _re.sub(r'\s+', ' ', label).strip()
         if label:
-            items.append((hid, label))
+            gm = _re.search(r'data-g="([^"]+)"', attrs)
+            items.append((hid, label) if not gm else (hid, label, gm.group(1)))
         return f'<h2{attrs}>{txt}</h2>'
     inner = _re.sub(r'<h2([^>]*)>(.*?)</h2>', fix, inner, flags=_re.S)
     import collections as _c
-    fw = _c.Counter(t.split(' ')[0] for _, t in items)
+    fw = _c.Counter(t.split(' ')[0] for _, t, *_ in items)
     subj = [w for w, n in fw.items() if n >= 3 and len(w) >= 2]
     def short(t):
         for w in subj:
@@ -836,8 +837,16 @@ def unify(out, active='/', side=None, rail_top=''):
         t = _re.sub(r',\s*', ' ', t)
         t = _re.sub(r'\s*\([^)]*\)', '', t)
         return t[:1].upper() + t[1:]
-    items = [(h, short(t)) for h, t in items]
+    grp = [x for x in items if len(x) == 3]
+    items = [(x[0], short(x[1])) for x in items if len(x) == 2] if grp else [(x[0], short(x[1])) for x in items]
     toc = ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[i % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(items[:16]))
+    if grp:   # 여행처럼 도시가 많은 페이지: 지역별로 묶어 모두 보여 줘요
+        gs = list(dict.fromkeys(g for _, _, g in grp))
+        toc += '<style>.lgrp summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:13px;color:var(--muted,#9aa0c8)}.lgrp summary::-webkit-details-marker{display:none}.lgrp summary:after{content:" ▾";font-size:11px}.lgrp[open] summary:after{content:" ▴"}.lgrp summary b{font-weight:500;color:var(--ink,#e9ebff)}.lgrp summary em{font-style:normal;margin-left:4px;font-size:12px}</style>'
+        for gi, g in enumerate(gs):
+            xs = [(h, t) for h, t, gg in grp if gg == g]
+            toc += (f'<details class="lgrp"' + (' open' if gi < 2 else '') + f'><summary><b>{E(g)}</b><em>{len(xs)}곳</em></summary>'
+                    + ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[(gi + i) % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(xs)) + '</details>')
     go = ''.join(f'<a href="{E(u)}"' + (' class="on"' if u == active and active != '/' else '') + f'><i></i><span>{E(t)}</span></a>' for u, t in UNI_GO)
     extra = ''.join(f'<div class="lt">{E(t)}</div><nav class="lnav go">' + ''.join(f'<a href="{E(h)}" style="--c:{_COLS[(i + 3) % 8]}"><i></i><span>{E(l)}</span>' + (f'<b>{E(b)}</b>' if b else '') + '</a>' for i, (h, l, b) in enumerate(lst)) + '</nav>' for t, lst in (side or []) if lst)
     aside = f'<aside class="l" aria-label="이 페이지 목차"><div class="lt">이 페이지</div><nav class="lnav" id="unav">{toc}</nav>{extra}<div class="lt">바로 가기</div><nav class="lnav go">{go}</nav></aside>'
