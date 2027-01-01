@@ -39,6 +39,8 @@ jobs:
         run: |
           git fetch -q --depth 1 origin data-sim && git show FETCH_HEAD:sim.json > /tmp/sim.json || echo "no sim data"
           python3 build/patch_simgate.py _site /tmp/sim.json
+      - name: 반복되는 디자인 코드를 공통 파일로 (용량 줄이기)
+        run: python3 tools/dedupe_assets.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
