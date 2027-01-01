@@ -2680,6 +2680,10 @@ def main():
         import sitewide; sitewide.run(ROOT, OUT)
         import media_preview; media_preview.run(ROOT, OUT)
         sitewide.unify_price(OUT)
+        try:
+            import guide_preview; guide_preview.build(ROOT, OUT)
+        except Exception as _e:
+            print('품목 가이드 시안 실패', _e)
     except Exception:
         import traceback; traceback.print_exc()
     print(f'업체 {len(shops)}곳 / 지역 {len(by_region)}곳 / 공개 지역 {len(released)}곳 / 페이지 {len(urls)}쪽')
