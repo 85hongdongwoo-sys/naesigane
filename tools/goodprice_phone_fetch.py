@@ -45,18 +45,30 @@ def get(pk):
 
 
 def main():
+    rows, src, fetched = [], {}, datetime.date.today().isoformat()
     try:
         old = json.load(open(OUT, encoding='utf-8'))
-        if (datetime.date.today() - datetime.date.fromisoformat(old['_fetched'])).days < 7 and len(old.get('rows', [])) > 1000:
-            print('착한가격업소 전화번호: 7일 안에 받은 자료가 있어 그대로 써요', len(old['rows'])); return
+        rows, src = old.get('rows', []), old.get('_src', {})
+        if (datetime.date.today() - datetime.date.fromisoformat(old['_fetched'])).days < 7:
+            fetched = old['_fetched']
+        else:
+            rows, src = [], {}
     except Exception:
         pass
-    rows, src = [], {}
-    for pk in PKS:
-        try:
-            nm, t = get(pk)
-        except Exception as e:
-            print('받기 실패', pk, e); continue
+    todo = [pk for pk in PKS if pk not in src]
+    if not todo:
+        print('착한가격업소 전화번호: 받을 자료 없음', len(rows)); return
+    print('착한가격업소 전화번호: 받을 자료', len(todo))
+    for pk in todo:
+        nm = t = None
+        for k in range(3):   # 포털이 연결을 끊으면 잠깐 쉬었다 다시
+            try:
+                nm, t = get(pk); break
+            except Exception as e:
+                if k == 2:
+                    print('받기 실패', pk, e)
+                time.sleep(3 * (k + 1))
+        time.sleep(1.5)
         if not t:
             continue
         R = [r for r in csv.reader(io.StringIO(t)) if len(r) > 2]
@@ -66,6 +78,7 @@ def main():
         ni = next((i for i, s in enumerate(h) if NAME_RX.search(s)), -1)
         pi = next((i for i, s in enumerate(h) if TEL_RX.search(s)), -1)
         ai = next((i for i, s in enumerate(h) if ADDR_RX.search(s)), -1)
+        src[pk] = nm
         if ni < 0 or pi < 0:
             continue
         n0 = len(rows)
@@ -76,12 +89,10 @@ def main():
             if not PH.match(p):
                 continue
             rows.append([r[ni].strip(), (r[ai].strip() if 0 <= ai < len(r) else ''), p, pk])
-        src[pk] = nm
         print(pk, nm, len(rows) - n0)
-        time.sleep(0.3)
     if len(rows) < 500:
         print('착한가격업소 전화번호: 너무 적어서 저장 안 함', len(rows)); return
-    json.dump({'_fetched': datetime.date.today().isoformat(), '_src': src, 'rows': rows}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'_fetched': fetched, '_src': src, 'rows': rows}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
     print('착한가격업소 전화번호 저장:', len(rows), '자료', len(src))
 
 
