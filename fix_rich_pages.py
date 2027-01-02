@@ -22,7 +22,7 @@ def pages():
     global _PS
     if _PS is None:
         _PS = []
-        for m in ('fix_rich_car', 'fix_rich_appl', 'fix_rich_home'):
+        for m in ('fix_rich_car', 'fix_rich_appl', 'fix_rich_more', 'fix_rich_home'):
             try:
                 mod = __import__(m)
             except ImportError:
@@ -238,9 +238,11 @@ LINKS_FROM = {
     '고치기/결로-곰팡이': ['곰팡이-제거', '타일-줄눈-보수'],
     '고치기/욕실-실리콘': ['타일-줄눈-보수', '곰팡이-제거'],
     '고치기/수도꼭지-물샘': ['싱크대-수전-교체', '변기-물이-안-차요'],
-    '고치기/누전-차단기': ['LED-전등-교체', '에어컨-에러코드'],
     '고치기/외풍-문풍지': ['방충망-보수-교체', '방문-손잡이-교체'],
     '고치기/도어락-배터리': ['방문-손잡이-교체'],
+    '고치기/변기-막힘': ['비데-고장'],
+    '고치기/싱크대-수전-교체': ['정수기-고장'],
+    '고치기/누전-차단기': ['LED-전등-교체', '에어컨-에러코드', '인덕션-에러코드'],
     '고치기/보일러-에러코드': ['에어컨-에러코드', '삼성-세탁기-에러코드', 'LG-세탁기-에러코드'],
 }
 
@@ -277,4 +279,20 @@ def inject(OUT):
         k = k if k > 0 else t.rfind('<div id="faq">', 0, j)
         at = k if k > 0 else j
         open(fp, 'w', encoding='utf-8').write(t[:at] + box + t[at:]); n += 1
+    try:   # 기존 페이지에 제조사별 칸 (tools/fix_rich_brand.py)
+        from fix_rich_brand import EXTRA
+    except ImportError:
+        EXTRA = {}
+    for rel, box in EXTRA.items():
+        fp = os.path.join(OUT, rel, 'index.html')
+        if not os.path.exists(fp):
+            continue
+        t = open(fp, encoding='utf-8').read()
+        if 'id="brand"' in t:
+            continue
+        j = t.rfind('</main>')
+        k = max(t.rfind('<div id="faq">', 0, j), t.rfind('<section class="rs faq"', 0, j), t.rfind('<section class="rs" id="other"', 0, j))
+        at = k if k > 0 else j
+        if at > 0:
+            open(fp, 'w', encoding='utf-8').write(t[:at] + box + t[at:]); n += 1
     print('혼자 고치기 새 페이지 링크 붙임:', n)
