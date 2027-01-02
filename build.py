@@ -2738,6 +2738,10 @@ def main():
             open(_smp, 'w', encoding='utf-8').write(_sm.replace('</urlset>', _add + '</urlset>'))
         except Exception:
             import traceback; traceback.print_exc()
+        try:   # 업종×지역 페이지: 그 지역만의 정보 칸 + 적거나 거의 같은 페이지는 사이트맵에서 빼기 (페이지는 그대로)
+            import importlib.util as _iu9; _s12 = _iu9.spec_from_file_location('region_unique', os.path.join(ROOT, 'tools', 'region_unique.py')); _m12 = _iu9.module_from_spec(_s12); _s12.loader.exec_module(_m12); _m12.run(OUT)
+        except Exception:
+            import traceback; traceback.print_exc()
     except Exception:
         import traceback; traceback.print_exc()
     print(f'업체 {len(shops)}곳 / 지역 {len(by_region)}곳 / 공개 지역 {len(released)}곳 / 페이지 {len(urls)}쪽')
