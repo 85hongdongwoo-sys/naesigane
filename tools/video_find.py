@@ -14,7 +14,7 @@ from item_guides_data import G
 from item_guides_x import X
 
 VP = os.path.join(ROOT, 'data', 'item_videos.json')
-UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'Accept-Language': 'ko-KR,ko;q=0.9'}
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'Accept-Language': 'ko-KR,ko;q=0.9', 'Cookie': 'CONSENT=YES+cb; SOCS=CAI'}
 BAD_CH = ('KBS', 'MBC', 'SBS', 'JTBC', 'tvN', 'TVN', 'YTN', '연합뉴스', 'MBN', '채널A', 'TV조선', 'TVCHOSUN', 'EBS', '스브스', '엠뚜루', '14F', '비디오머그', '달라스튜디오', '뉴스', 'News', 'NEWS',
           '디글', '티비플', '문명특급', '놀면뭐하니', '런닝맨', '나혼자산다', '전참시', '편스토랑', 'Mnet', 'KBS Entertain', 'SBS Entertainment', 'ENA', 'tvN D', '채널S', 'MBCNEWS')
 BAD_W = ('협찬', '유료광고', '유료 광고', '광고 포함', '광고포함', '수수료', '파트너스', '제품을 제공', '제품 제공', '지원받', '지원을 받', 'PPL', '#광고', '[광고]', '(광고)', '#AD', '#ad ', '브랜디드', '제작지원', '제작 지원', '쿠팡 링크', '구매링크', '구매 링크')
@@ -102,7 +102,8 @@ def ok_video(v):
         return False
     try:
         w = get(f'https://www.youtube.com/watch?v={vid}&hl=ko')
-    except Exception:
+    except Exception as e:
+        WHY['watch_err'] = WHY.get('watch_err', 0) + 1; print('  watch', vid, e)
         return False
     pr = js_obj(w, 'ytInitialPlayerResponse') or {}
     if not pr:
