@@ -77,7 +77,7 @@ def build(ROOT, write, path, kwA):
         ok = bool(ps) and all(x and x <= 9000 for x in ps) and sum(ps) / sv >= 1000   # 모든 재료 양을 알고, 한 재료가 비정상적으로 크지 않을 때만
         m['_pc'] = round(sum(ps) / sv, -1) if ok else None
         m['_full'] = ok
-        _p = pdk.photo(ROOT, 'm:' + m['id'])
+        _p = M.mphoto(m)   # 공용 사진, 없으면 플리커 CC (data/menus/photos_extra.json)
         m['_ph'] = _p
         m['_img'] = _p['i'] if _p else M.img(m['e'])
     # 오늘의 3개: 계절(추운 날) + 집밥 + 30분 이하 위주, 날짜로 돌아가며

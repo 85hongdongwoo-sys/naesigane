@@ -51,9 +51,17 @@ def img(e):
 _MPH = None
 
 
+_MPX = None
+
+
 def mphoto(m):
-    """메뉴 실물 사진 (위키미디어 공용) — 없으면 None"""
-    global _MPH
+    """메뉴 실물 사진 (위키미디어 공용, 없으면 data/menus/photos_extra.json 의 플리커 CC 사진) — 없으면 None"""
+    global _MPH, _MPX
+    if _MPX is None:
+        try:
+            _MPX = {k: v for k, v in json.load(open(os.path.join(ROOT, 'data', 'menus', 'photos_extra.json'), encoding='utf-8')).items() if not k.startswith('_')}
+        except Exception:
+            _MPX = {}
     if _MPH is None:
         try:
             import importlib.util as _u
@@ -61,7 +69,7 @@ def mphoto(m):
             _MPH = _p
         except Exception:
             _MPH = False
-    return _MPH.photo(ROOT, 'm:' + m['id']) if _MPH else None
+    return (_MPH.photo(ROOT, 'm:' + m['id']) if _MPH else None) or _MPX.get(m['id'])
 
 
 _MV = None
@@ -584,8 +592,8 @@ def build_menus(H):
 
     def menu_ld(m):
         R = m.get('rx') or {}
-        if not R.get('steps'):
-            return []
+        if not R.get('steps'):   # 배달 메뉴 등 만드는 법이 없으면 FAQ만
+            return [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in R['faq']]}] if R.get('faq') else []
         nm = re.sub(r'\s*\+.*$', '', m['n'])
         _p = mphoto(m)
         rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': nm, 'description': R.get('intro') or m['why'],

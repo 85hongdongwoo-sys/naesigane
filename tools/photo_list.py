@@ -115,4 +115,4 @@ PHOTOS.update({
  'm:스크램블에그': 'f:Scrambled eggs on toast - Floral Cafe 2026-02-25.jpg',
  'm:누룽지탕': 'f:Making sungnyung 4 sungnyung in dolsot.jpg',
 })
-PHOTOS.update({'m:닭곰탕': 'f:프레퍼스 다이어트 푸드 성신여대점 닭가슴살 곰탕.jpg', 'm:스팸마요덮밥': 'f:SPAM and Eggs.jpg'})   # 2027-01 다시 찾음 (밀푀유나베·차돌숙주볶음은 맞는 공용 사진 없음)
+PHOTOS.update({'m:스팸마요덮밥': 'f:SPAM and Eggs.jpg'})   # 2027-01 다시 찾음 (닭곰탕은 가게 이름 든 파일이라 뺌 · 밀푀유나베·소고기무국은 photos_extra.json 플리커 CC · 차돌숙주볶음은 없음)
