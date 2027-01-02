@@ -14,7 +14,7 @@ ITEM_PHOTOS = {
  'g:오메가3': 'Fish oil', 'g:마그네슘': 'q:magnesium supplement tablets', 'g:비타민D': 'q:vitamin D capsules', 'g:유산균': 'Probiotic', 'g:콜라겐': 'q:collagen supplement', 'g:밀크씨슬': 'Silybum marianum',
  'g:루테인': 'q:lutein supplement', 'g:프로틴': 'Protein supplement', 'g:핸드크림': 'q:hand cream tube', 'g:바디로션': 'Lotion', 'g:립밤': 'Lip balm', 'g:마스크팩': 'Sheet mask',
  'g:헤어에센스': 'q:hair oil bottle', 'g:염색약': 'Hair coloring', 'g:수분크림': 'Moisturizer', 'g:선크림': 'Sunscreen', 'g:클렌징폼': 'q:facial cleansing foam', 'g:토너': 'Toner (skin care)',
- 'g:가습기': 'Humidifier', 'g:에어프라이어': 'Air fryer', 'g:전자레인지': 'Microwave oven', 'g:무선청소기': 'q:cordless stick vacuum cleaner', 'g:로봇청소기': 'Robotic vacuum cleaner',
+ 'g:에어프라이어': 'Air fryer', 'g:전자레인지': 'Microwave oven', 'g:무선청소기': 'q:cordless stick vacuum cleaner', 'g:로봇청소기': 'Robotic vacuum cleaner',
  'g:정수기': 'Water dispenser', 'g:커피머신': 'Espresso machine', 'g:공기청정기': 'Air purifier', 'g:제습기': 'Dehumidifier', 'g:전기장판': 'Electric blanket', 'g:헤어드라이어': 'Hair dryer',
  'g:노트북': 'Laptop', 'g:보조배터리': 'Battery charger', 'g:키보드': 'Computer keyboard', 'g:무선이어폰': 'Wireless earbuds', 'g:모니터': 'Computer monitor', 'g:스마트워치': 'Smartwatch',
  'g:마우스': 'Computer mouse', 'g:태블릿': 'Tablet computer', 'g:sd카드': 'SD card', 'g:고속충전기': 'q:USB-C charger',
