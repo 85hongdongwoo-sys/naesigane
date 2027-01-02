@@ -42,6 +42,28 @@ jobs:
         with:
           path: data/goodprice.csv
           key: goodprice-${{ github.run_id }}
+      - name: 지난번 착한가격업소 전화번호·약국 번호 꺼내기
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/goodprice_phone.json
+            data/hira_phone.json
+          key: bizphone-${{ github.run_id }}
+          restore-keys: bizphone-
+      - name: 착한가격업소 전화번호(지자체 자료)·약국 번호(심평원) 받기 — 7일에 한 번
+        run: |
+          python3 tools/goodprice_phone_fetch.py
+          python3 tools/hira_phone_fetch.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - name: 전화번호 자료 저장
+        if: hashFiles('data/goodprice_phone.json', 'data/hira_phone.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/goodprice_phone.json
+            data/hira_phone.json
+          key: bizphone-${{ github.run_id }}
       - run: python3 build.py
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}

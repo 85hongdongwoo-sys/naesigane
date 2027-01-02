@@ -4,7 +4,7 @@
 - /착한가격업소/메뉴/<메뉴>/      : 메뉴(짜장면·김치찌개·커트…) 전국 최저가 순위와 지역별 최저가
 data/goodprice.csv 가 없으면 아무 페이지도 만들지 않아요 (tools/goodprice_fetch.py 가 빌드 때 받아요).
 """
-import csv, io, os, re, statistics
+import csv, io, json, os, re, statistics
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'data', 'goodprice.csv')
@@ -64,9 +64,44 @@ def load():
                      'name': re.sub(r'\s+', ' ', r[5]).strip(), 'addr': re.sub(r'\s+', ' ', r[6]).strip(), 'menus': menus})
     return rows
 
+_PH_SRC = os.path.join(ROOT, 'data', 'goodprice_phone.json')
+PHONE_META = {}
+
+
+def _norm(t):
+    return re.sub(r"[\s·.,\-_'\"]", '', re.sub(r'\(.*?\)|\[.*?\]', '', t or '')).lower()
+
+
+def attach_phones(rows):
+    """지자체가 올린 착한가격업소 파일의 전화번호를 업소명 + 주소로 맞춰 붙여요 (둘 다 맞을 때만, 한 곳만 맞을 때만)."""
+    try:
+        D = json.load(open(_PH_SRC, encoding='utf-8'))
+    except Exception:
+        return 0
+    PHONE_META.update({'date': D.get('_fetched', ''), 'n_src': len(D.get('_src', {}))})
+    by = {}
+    for i, x in enumerate(rows):
+        by.setdefault(_norm(x['name']), []).append(i)
+    src = D.get('_src', {})
+    n = 0
+    for name, addr, tel, pk in D.get('rows', []):
+        c = by.get(_norm(name))
+        if not c:
+            continue
+        la = (addr or '') + ' ' + src.get(pk, '')
+        pick = [i for i in c if rows[i]['sgg'] in la or sum(1 for t in rows[i]['addr'].split()[1:4] if len(t) > 1 and t in la) >= 2]
+        if len(pick) == 1 and not rows[pick[0]].get('tel'):
+            rows[pick[0]]['tel'] = tel; n += 1
+    PHONE_META['n'] = n
+    return n
+
+
 def build_goodprice(H):
     E, url_path, page, write = H['E'], H['url_path'], H['page'], H['write']
     rows = load()
+    attach_phones(rows)
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location('biz_photos', os.path.join(ROOT, 'tools', 'biz_photos.py')); BP = _iu.module_from_spec(_sp); _sp.loader.exec_module(BP)
     if not rows:
         print('착한가격업소: 데이터 없음 (준비 중 페이지만)')
         p = url_path('착한가격업소')
@@ -95,13 +130,27 @@ def build_goodprice(H):
         q = x['name'] + ' ' + ' '.join(x['addr'].split()[:3])
         return 'https://map.naver.com/p/search/' + __import__('urllib.parse').parse.quote(q)
 
+    def pkey(x):
+        for it, _p in x['menus']:
+            n = menu_of(it)
+            if n and BP.get('m:' + n):
+                return 'm:' + n
+        return 'g:' + G_OF.get(x['c1'], '기타')
+
     def row_html(x, extra=''):
         g = G_OF.get(x['c1'], '기타')
         mm = ' · '.join(f'{E(it)} <b>{won(p)}</b>' for it, p in x['menus']) or '메뉴 정보 없음'
-        return (f'<li class="gp-r" data-g="{E(g)}"><div class="gp-t"><b class="ml">[{E(x["c2"] or x["c1"])}]</b> <span class="gp-n">{E(x["name"])}</span>{extra}</div>'
-                f'<div class="gp-m">{mm}</div><div class="gp-a">{E(x["addr"])} · <a href="{E(map_link(x))}" target="_blank" rel="noopener">지도</a></div></li>')
+        tel = x.get('tel')
+        tl = (f'<div class="gp-tel">☎ <a href="tel:{E(re.sub(r"[^0-9]", "", tel))}">{E(tel)}</a></div>') if tel else ''
+        return (f'<li class="gp-r" data-g="{E(g)}">{BP.thumb(pkey(x))}<div class="gp-t"><b class="ml">[{E(x["c2"] or x["c1"])}]</b> <span class="gp-n">{E(x["name"])}</span>{extra}</div>'
+                f'<div class="gp-m">{mm}</div><div class="gp-a">{E(x["addr"])}</div>{tl}<div class="gp-a"><a href="{E(map_link(x))}" target="_blank" rel="noopener">지도에서 보기</a></div></li>')
 
-    CSS = ('<style>.gp-r{display:block!important;padding:9px 12px!important}.gp-t{font-size:14px}.gp-n{font-weight:700}.gp-m{margin-top:2px;font-size:13.5px;color:#3A3F5C}'
+    def lb_ld(L):
+        items = [{'@type': 'LocalBusiness', 'name': x['name'], 'address': {'@type': 'PostalAddress', 'streetAddress': x['addr'], 'addressRegion': x['sido'], 'addressLocality': x['sgg'], 'addressCountry': 'KR'},
+                  'telephone': x['tel']} for x in L if x.get('tel')][:40]
+        return {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': it} for i, it in enumerate(items)]} if items else None
+
+    CSS = BP.CSS + ('<style>.gp-r{display:block!important;padding:9px 12px!important;overflow:hidden}.gp-tel{margin-top:3px;font-size:14px}.gp-tel a{color:#7fd1ff;font-weight:600;text-decoration:none;white-space:nowrap}.gp-t{font-size:14px}.gp-n{font-weight:700}.gp-m{margin-top:2px;font-size:13.5px;color:#3A3F5C}'
            '.gp-m b{color:#D9302C}.gp-a{margin-top:2px;font-size:12px;color:#8A8EA8}.gp-a a{color:#2E3192}'
            '.gp-f{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-bottom:1px solid #EEEFF4}.gp-f button{min-height:28px;padding:3px 10px;border:1px solid #DADCE6;border-radius:2px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}'
            '.gp-f button.on{background:#2E3192;border-color:#2E3192;color:#fff}.gp-tb{width:100%;border-collapse:collapse;font-size:13.5px}.gp-tb th,.gp-tb td{padding:7px 12px;border-bottom:1px solid #EEEFF4;text-align:left}'
@@ -111,15 +160,18 @@ def build_goodprice(H):
            '.gp-reg a:hover{background:#F6F7FD}.gp-reg small{color:#8A8EA8;margin-left:4px}.gp-note{font-size:12px;color:#8A8EA8;margin:10px 2px}</style>')
     FJS = ('<script>(function(){var b=[].slice.call(document.querySelectorAll(".gp-f button"));b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.toggle("on",y===x)});'
            'var g=x.getAttribute("data-g");document.querySelectorAll(".gp-r").forEach(function(r){r.hidden=!(g==="all"||r.getAttribute("data-g")===g)})}})})()</script>')
-    SRC_NOTE = ('<p class="gp-note">자료: 공공데이터포털 「행정안전부_착한가격업소 등록현황」(분기마다 갱신, 이용 제한 없음). 가격·영업 여부는 바뀔 수 있으니 가기 전에 전화로 확인해 주세요. '
+    SRC_NOTE = ('<p class="gp-note">자료: 공공데이터포털 「행정안전부_착한가격업소 등록현황」(분기마다 갱신, 이용 제한 없음). '
+                + (f'전화번호는 시·도·시·군·구가 공공데이터포털에 올린 착한가격업소 자료 {PHONE_META.get("n_src", 0)}개에서 업소명·주소가 맞는 곳만 붙였어요({PHONE_META.get("date", "")} 받음). 번호가 없는 가게는 지도에서 확인해 주세요. ' if PHONE_META.get('n') else '')
+                + '정보가 바뀌었을 수 있으니 가기 전에 전화로 확인해 주세요. '
                 f'정보가 다르면 <a href="{E(url_path("정보-수정-삭제-요청"))}">수정·삭제 요청</a>을 보내 주세요.</p>')
     FAQ = [('착한가격업소가 뭐예요?', '행정안전부와 지자체가 지역 평균보다 값이 저렴하고 위생·서비스가 좋은 가게를 골라 지정한 곳이에요. 식당·미용실·이발소·세탁소·목욕탕 등이 있어요.'),
            ('가격은 언제 기준이에요?', '공공데이터포털에 올라온 행정안전부 자료(분기마다 갱신)를 그대로 옮겼어요. 가게 사정으로 바뀌었을 수 있으니 가기 전에 확인해 주세요.'),
            ('착한가격업소는 어떻게 지정돼요?', '가게가 시·군·구청에 신청하면 가격, 위생, 서비스 등을 심사해 지정해요. 지정된 가게에는 문 앞에 착한가격업소 표찰이 붙어 있어요.'),
            ('우리 가게 정보가 틀려요.', '아래 수정·삭제 요청으로 알려 주시면 확인해서 고쳐 드려요. 공공데이터 원본은 해당 시·군·구청에서 고칠 수 있어요.')]
 
-    def gp_page(title, desc, path, body, crumbs):
-        return page(title, desc, path, '<div class="dl pp-home">' + body + '</div>', crumbs=crumbs, jsonld=[H['faq_ld'](FAQ)], extra_head=CSS, scripts=FJS)
+    def gp_page(title, desc, path, body, crumbs, L=None):
+        ld = [H['faq_ld'](FAQ)] + ([lb_ld(L)] if L and lb_ld(L) else [])
+        return page(title, desc, path, '<div class="dl pp-home">' + body + '</div>', crumbs=crumbs, jsonld=ld, extra_head=CSS, scripts=FJS)
 
     def box(title, inner, more=None, sub=''):
         return (f'<section class="ppb"><div class="ppbh"><h2>{title}</h2>' + (f'<span class="pps">{sub}</span>' if sub else '')
@@ -145,9 +197,12 @@ def build_goodprice(H):
             f'<button type="button" data-g="{E(gn)}">{E(gn)} {cnt[gn]}</button>' for gn, _ in GROUPS if cnt.get(gn)) + '</div>'
         sibs = sorted([(gg, len(v)) for (ss, gg), v in by.items() if ss == s and gg != g], key=lambda z: -z[1])[:24]
         _top = ', '.join(f'{n} {won(p)}' for n, p, it, x, k in best[:3])
-        body = (f'<div class="pph"><h1>{E(nm)} 착한가격업소 {len(L)}곳</h1><span>메뉴·가격 한눈에 · 행정안전부 지정</span></div>'
+        _tk = max(cnt, key=lambda k: cnt[k]) if cnt else '한식'
+        _ntel = sum(1 for x in L if x.get('tel'))
+        body = (f'<div class="pph"><h1>{E(nm)} 착한가격업소 {len(L)}곳</h1><span>메뉴·가격·주소·전화 · 행정안전부 지정</span></div>'
+                + BP.hero('g:' + _tk, '이 동네에 많은 업종을 보여 주는 사진이에요. 실제 가게 사진이 아니에요.')
                 + box('이 동네 착한가격 가게는', f'<p class="gp-lead">{E(nm)}에는 행정안전부·지자체가 지정한 착한가격업소가 <b>{len(L)}곳</b> 있어요.'
-                      + (f' 이 동네 최저가는 {E(_top)}이에요.' if _top else '') + ' 업종 버튼으로 거르고, 지도 버튼으로 바로 위치를 볼 수 있어요.</p>'
+                      + (f' 이 동네 최저가는 {E(_top)}이에요.' if _top else '') + (f' 전화번호가 공개된 곳은 {_ntel}곳이에요.' if _ntel else '') + ' 업종 버튼으로 거르고, 지도 버튼으로 바로 위치를 볼 수 있어요.</p>'
                       + '<div class="gp-sum">' + ''.join(f'<span>{E(k)} {v}곳</span>' for k, v in sorted(cnt.items(), key=lambda z: -z[1])) + '</div>')
                 + (box('메뉴별 이 동네 최저가', btab, sub='누르면 전국 순위') if btab else '')
                 + box(f'{E(nm)} 착한가격업소 목록', chips + '<ol class="pp-rows">' + ''.join(row_html(x) for x in L) + '</ol>')
@@ -157,7 +212,7 @@ def build_goodprice(H):
         p = reg_url(s, g)
         write(p, gp_page(f'{nm} 착한가격업소 {len(L)}곳 - 메뉴 가격·위치 한눈에 | 내시간에',
                          f'{nm} 착한가격업소 {len(L)}곳의 메뉴와 가격, 주소를 모았어요.' + (f' 최저가: {_top}.' if _top else '') + ' 식당·미용실·이발소·세탁소까지 업종별로 볼 수 있어요.',
-                         p, body, [('내시간에', '/'), ('착한가격업소', url_path('착한가격업소')), (nm, p)]))
+                         p, body + BP.credits(['g:' + _tk] + [pkey(x) for x in L]), [('내시간에', '/'), ('착한가격업소', url_path('착한가격업소')), (nm, p)], L))
         urls.append(p)
 
     # ---- 메뉴 페이지
@@ -179,6 +234,7 @@ def build_goodprice(H):
         top = '<ol class="pp-rows">' + ''.join(row_html(x, f' <span class="pc" style="color:#D9302C;font-weight:700">{E(it)} {won(p_)}</span> <span class="mt" style="font-size:12px;color:#8A8EA8">{E(short(x["sido"], x["sgg"]))}</span>')
                                                for p_, it, x in c[:50]) + '</ol>'
         body = (f'<div class="pph"><h1>{E(n)} 싼 집 · 전국 착한가격업소 {len(c)}곳</h1><span>가운데 값 {won(med)} · 가장 저렴한 곳 {won(ps[0])}</span></div>'
+                + BP.hero('m:' + n, f'{n}을(를) 보여 주는 사진이에요. 실제 가게 음식 사진이 아니에요.')
                 + box(f'{E(n)} 가격은 얼마쯤?', f'<p class="gp-lead">전국 착한가격업소의 {E(n)} 가격은 가장 저렴한 곳 <b>{won(ps[0])}</b>, 가운데 값 <b>{won(med)}</b>이에요. '
                       f'{len(rr)}개 시·군·구에 {E(n)} 착한가격 가게가 있어요. 아래에서 가장 저렴한 순서와 우리 동네 최저가를 볼 수 있어요.</p>')
                 + box(f'{E(n)} 전국 최저가 50곳', top)
@@ -188,7 +244,7 @@ def build_goodprice(H):
         p = menu_url(n)
         write(p, gp_page(f'{n} 싼 집 전국 착한가격업소 {len(c)}곳 - 가장 싼 {won(ps[0])} | 내시간에',
                          f'전국 착한가격업소 {n} 가격: 가장 저렴한 곳 {won(ps[0])}, 가운데 값 {won(med)}. {len(rr)}개 지역의 {n} 최저가 가게와 주소를 모았어요.',
-                         p, body, [('내시간에', '/'), ('착한가격업소', url_path('착한가격업소')), (n, p)]))
+                         p, body + BP.credits(['m:' + n] + [pkey(x) for _p, _i, x in c[:50]]), [('내시간에', '/'), ('착한가격업소', url_path('착한가격업소')), (n, p)], [x for _p, _i, x in c[:50]]))
         urls.append(p)
 
     # ---- 전국 첫 페이지

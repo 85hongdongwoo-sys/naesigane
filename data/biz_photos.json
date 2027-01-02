@@ -1,0 +1,432 @@
+{
+"_note": "착한가격업소(메뉴·업종)·동네 업체(업종별) 실물 사진 — 위키미디어 공용, 상업 이용 가능 라이선스, 가게 간판 사진 제외. tools/biz_photos.py",
+"p": {
+"m:짬뽕": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jjamppong-sujebi_2.jpg",
+"cr": "대경라이프 / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Jjamppong-sujebi_2.jpg",
+"l": 1,
+"alt": "짬뽕"
+},
+"m:김치찌개": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Kimchi_jjigae_-_San_Francisco%2C_CA.jpg/960px-Kimchi_jjigae_-_San_Francisco%2C_CA.jpg",
+"cr": "Daderot / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Kimchi_jjigae_-_San_Francisco%2C_CA.jpg",
+"l": 0,
+"alt": "김치찌개"
+},
+"m:된장찌개": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Doenjang-jjigae_4.jpg/960px-Doenjang-jjigae_4.jpg",
+"cr": "이동원 / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae_4.jpg",
+"l": 1,
+"alt": "된장찌개"
+},
+"m:순두부찌개": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Korean_stew-Sundubu_jjigae-05.jpg/960px-Korean_stew-Sundubu_jjigae-05.jpg",
+"cr": "titanium22 / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_stew-Sundubu_jjigae-05.jpg",
+"l": 1,
+"alt": "순두부찌개"
+},
+"m:칼국수": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Kalguksu_20230430_001.jpg/960px-Kalguksu_20230430_001.jpg",
+"cr": "Mobius6 / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Kalguksu_20230430_001.jpg",
+"l": 1,
+"alt": "칼국수"
+},
+"m:국수": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/4/42/Janchi-guksu.jpg",
+"cr": "Chloe Lim / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Janchi-guksu.jpg",
+"l": 0,
+"alt": "잔치국수"
+},
+"m:김밥": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gimbap_%28pixabay%29.jpg/960px-Gimbap_%28pixabay%29.jpg",
+"cr": "changupn / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Gimbap_%28pixabay%29.jpg",
+"l": 1,
+"alt": "김밥"
+},
+"m:라면": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Korean_food-Tasty_ramyeon-03.jpg/960px-Korean_food-Tasty_ramyeon-03.jpg",
+"cr": "Timber Tank / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_food-Tasty_ramyeon-03.jpg",
+"l": 1,
+"alt": "라면"
+},
+"m:돈가스": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tonkatsu_of_Kimukatsu.jpg/960px-Tonkatsu_of_Kimukatsu.jpg",
+"cr": "Minseong Kim / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg",
+"l": 1,
+"alt": "돈가스"
+},
+"m:백반·정식": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Korean.food-Andong.Hansik-Heotjesabab.jpg/960px-Korean.food-Andong.Hansik-Heotjesabab.jpg",
+"cr": "ebifry / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean.food-Andong.Hansik-Heotjesabab.jpg",
+"l": 1,
+"alt": "한식 백반 상차림"
+},
+"m:커트·이발": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg/960px-Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+"cr": "Nenad Stojkovic / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+"l": 1,
+"alt": "이발"
+},
+"m:염색": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hair_coloring_at_hair_salon_%2851213255633%29.jpg/960px-Hair_coloring_at_hair_salon_%2851213255633%29.jpg",
+"cr": "Hair Spies / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Hair_coloring_at_hair_salon_%2851213255633%29.jpg",
+"l": 0,
+"alt": "미용실 염색"
+},
+"m:목욕": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sauna_stool_1.JPG/960px-Sauna_stool_1.JPG",
+"cr": "MKFI / Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Sauna_stool_1.JPG",
+"l": 1,
+"alt": "사우나 나무 의자"
+},
+"m:세탁": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Dry_cleaned_clothes_%28Unsplash%29.jpg/960px-Dry_cleaned_clothes_%28Unsplash%29.jpg",
+"cr": "m0851 / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Dry_cleaned_clothes_%28Unsplash%29.jpg",
+"l": 1,
+"alt": "드라이클리닝한 옷"
+},
+"t:팝업-인테리어": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Applying_drywall_joint_compound_%285891937812%29.jpg/960px-Applying_drywall_joint_compound_%285891937812%29.jpg",
+"cr": "Georgia National Guard / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Applying_drywall_joint_compound_%285891937812%29.jpg",
+"l": 1,
+"alt": "벽 마감 작업"
+},
+"t:가전-수리": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Electronics_technician.jpg/960px-Electronics_technician.jpg",
+"cr": "Bigcee007 / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Electronics_technician.jpg",
+"l": 0,
+"alt": "가전 기판 수리"
+},
+"t:보일러-고장": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Gas_boiler_Junkers.jpg/960px-Gas_boiler_Junkers.jpg",
+"cr": "Wikimedia Commons 사용자 / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Gas_boiler_Junkers.jpg",
+"l": 0,
+"alt": "벽걸이 가스보일러"
+},
+"t:유리-파손": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Broken_window_glass_in_Esbjerg%2C_2.jpg/960px-Broken_window_glass_in_Esbjerg%2C_2.jpg",
+"cr": "Kent Madsen / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Broken_window_glass_in_Esbjerg%2C_2.jpg",
+"l": 1,
+"alt": "깨진 창문 유리"
+},
+"t:창호-샷시": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Insect_on_pvc_window_frame-2.jpg/960px-Insect_on_pvc_window_frame-2.jpg",
+"cr": "Drabowitsch / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Insect_on_pvc_window_frame-2.jpg",
+"l": 0,
+"alt": "PVC 창틀"
+},
+"t:약국": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg/960px-Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg",
+"cr": "Wilfredo Rodríguez / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg",
+"l": 1,
+"alt": "약국 의약품 진열대"
+},
+"t:입주청소": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grace_Shrock-Hurst_mops_floor_Our_Community_Place_in_Harrisonburg_VA_May_2008.jpg/960px-Grace_Shrock-Hurst_mops_floor_Our_Community_Place_in_Harrisonburg_VA_May_2008.jpg",
+"cr": "Artaxerxes / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Grace_Shrock-Hurst_mops_floor_Our_Community_Place_in_Harrisonburg_VA_May_2008.jpg",
+"l": 1,
+"alt": "바닥 걸레질 청소"
+},
+"t:방역-해충": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Man_spraying_mosquito_breeding_places.jpg/960px-Man_spraying_mosquito_breeding_places.jpg",
+"cr": "Cecil Dzwowa / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Man_spraying_mosquito_breeding_places.jpg",
+"l": 1,
+"alt": "방역 약 뿌리기"
+},
+"t:수도-동파": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Thawing_water_pipe%2C_Kralingen-Crooswijk%2C_Rotterdam_%282021%29_02.jpg/960px-Thawing_water_pipe%2C_Kralingen-Crooswijk%2C_Rotterdam_%282021%29_02.jpg",
+"cr": "Donald Trung Quoc Don / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Thawing_water_pipe%2C_Kralingen-Crooswijk%2C_Rotterdam_%282021%29_02.jpg",
+"l": 1,
+"alt": "언 수도관 녹이기"
+},
+"t:열쇠-도어락": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/TP-Link_Tapo_Smart_Wi-Fi_Door_Lock.jpg/960px-TP-Link_Tapo_Smart_Wi-Fi_Door_Lock.jpg",
+"cr": "TaurusEmerald / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:TP-Link_Tapo_Smart_Wi-Fi_Door_Lock.jpg",
+"l": 0,
+"alt": "번호 키 도어락"
+},
+"t:업소용-냉장고": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/LG_refrigerator_interior.jpg/960px-LG_refrigerator_interior.jpg",
+"cr": "Milad Mosapoor / Attribution · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:LG_refrigerator_interior.jpg",
+"l": 0,
+"alt": "냉장고 내부"
+},
+"t:타이어-출동": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Project_366_-188_060724_Feeling_Flat_%2853839732221%29.jpg/960px-Project_366_-188_060724_Feeling_Flat_%2853839732221%29.jpg",
+"cr": "Pete from Liverpool / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Project_366_-188_060724_Feeling_Flat_%2853839732221%29.jpg",
+"l": 1,
+"alt": "바람 빠진 타이어"
+},
+"t:동물병원": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Stethoscope_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg/960px-Stethoscope_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg",
+"cr": "Veterinarian Pet Alliance / CC BY 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Stethoscope_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg",
+"l": 0,
+"alt": "강아지 청진 진료"
+},
+"t:전기-고장": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2.jpg/960px-%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2.jpg",
+"cr": "Retired electrician / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2.jpg",
+"l": 1,
+"alt": "분전반 차단기"
+},
+"t:에어컨-고장": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/U.S._Air_Force_Senior_Airman_Jacob_Lagodzinski%2C_a_heating%2C_ventilation_and_air_conditioning_technician_with_the_379th_Expeditionary_Civil_Engineer_Squadron%2C_uses_a_high_pressure_water_spray_to_clean_an_air_131022-F-EI671-006.jpg/960px-thumbnail.jpg",
+"cr": "TSgt Joselito Aribuabo / Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:U.S._Air_Force_Senior_Airman_Jacob_Lagodzinski%2C_a_heating%2C_ventilation_and_air_conditioning_technician_with_the_379th_Expeditionary_Civil_Engineer_Squadron%2C_uses_a_high_pressure_water_spray_to_clean_an_air_131022-F-EI671-006.jpg",
+"l": 1,
+"alt": "에어컨 실외기 세척"
+},
+"t:하수구-막힘": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Handyman_heavy_duty_drain_cleaning_machine.jpg/960px-Handyman_heavy_duty_drain_cleaning_machine.jpg",
+"cr": "Tomwsulcer / Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Handyman_heavy_duty_drain_cleaning_machine.jpg",
+"l": 1,
+"alt": "배수관 관통기"
+},
+"t:폐기물-철거": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Pohto_demolition_in_Oulu_20250518_014.jpg/960px-Pohto_demolition_in_Oulu_20250518_014.jpg",
+"cr": "Mikko J. Putkonen / CC BY 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Pohto_demolition_in_Oulu_20250518_014.jpg",
+"l": 1,
+"alt": "건물 철거 현장"
+},
+"t:누수-탐지": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Ceiling_sheetrock_damaged_by_water_so_paint_was_peeling.jpg",
+"cr": "Tomwsulcer / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Ceiling_sheetrock_damaged_by_water_so_paint_was_peeling.jpg",
+"l": 1,
+"alt": "물이 새서 벗겨진 천장"
+},
+"t:유품정리": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Large_Cardboard_Moving_Box_Taped_Closed_%2832067345357%29.jpg/960px-Large_Cardboard_Moving_Box_Taped_Closed_%2832067345357%29.jpg",
+"cr": "HireAHelper / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Large_Cardboard_Moving_Box_Taped_Closed_%2832067345357%29.jpg",
+"l": 1,
+"alt": "정리용 상자"
+},
+"t:셔터-자동문": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Garage_door_sliding_up.jpg/960px-Garage_door_sliding_up.jpg",
+"cr": "Oleg Alexandrov / Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Garage_door_sliding_up.jpg",
+"l": 0,
+"alt": "올라가는 셔터문"
+},
+"t:정화조-청소": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/3/39/Szambowoz_-_a_mobile_septic_tank.jpg",
+"cr": "Iwona Erskine-Kellie / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Szambowoz_-_a_mobile_septic_tank.jpg",
+"l": 1,
+"alt": "분뇨 수거 차량"
+},
+"t:방수": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Bituminous_waterproofing_on_flat_roof_2.jpg/960px-Bituminous_waterproofing_on_flat_roof_2.jpg",
+"cr": "W.carter / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Bituminous_waterproofing_on_flat_roof_2.jpg",
+"l": 1,
+"alt": "옥상 방수층"
+},
+"t:도배-장판": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/1/18/5713696880_wallpaper_hanging.jpg",
+"cr": "Rictor Norton & David Allen / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:5713696880_wallpaper_hanging.jpg",
+"l": 1,
+"alt": "도배 작업"
+},
+"t:비둘기-벌집": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Abandoned_wasp_nest_Bytom.jpg/960px-Abandoned_wasp_nest_Bytom.jpg",
+"cr": "Gower / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Abandoned_wasp_nest_Bytom.jpg",
+"l": 1,
+"alt": "말벌집"
+},
+"t2:비둘기-벌집": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Chiodi_antipiccione.jpg/960px-Chiodi_antipiccione.jpg",
+"cr": "Luigi Chiesa / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Chiodi_antipiccione.jpg",
+"l": 1,
+"alt": "비둘기 퇴치 침"
+},
+"t2:동물병원": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Ear_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg/960px-Ear_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg",
+"cr": "Veterinarian Pet Alliance / CC BY 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Ear_examination_of_a_white_dog_in_Newark%2C_New_Jersey.jpg",
+"l": 0,
+"alt": "강아지 귀 진료"
+},
+"m:짜장면": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg/960px-Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"cr": "아침꿀물 (Flickr) / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"l": 1,
+"alt": "짜장면"
+},
+"m:냉면": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/5/58/Naengmyeon_%28cold_noodles%29.jpg",
+"cr": "wjlee4284 / CC BY 2.5 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Naengmyeon_%28cold_noodles%29.jpg",
+"l": 1,
+"alt": "물냉면"
+},
+"m:국밥": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Dwaeji-gukbap_1.jpg/960px-Dwaeji-gukbap_1.jpg",
+"cr": "chomjong / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Dwaeji-gukbap_1.jpg",
+"l": 1,
+"alt": "돼지국밥"
+},
+"m:삼겹살": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Korean_barbecue-Samgyeopsal-04.jpg/960px-Korean_barbecue-Samgyeopsal-04.jpg",
+"cr": "Lil' Dee / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_barbecue-Samgyeopsal-04.jpg",
+"l": 1,
+"alt": "삼겹살"
+},
+"m:파마": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Hair_coloring_at_hair_salon_%2851213255633%29.jpg/960px-Hair_coloring_at_hair_salon_%2851213255633%29.jpg",
+"cr": "Hair Spies / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Hair_coloring_at_hair_salon_%2851213255633%29.jpg",
+"l": 0,
+"alt": "미용실 시술"
+},
+"g:한식": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Korean_side_dishes-Banchan-01.jpg",
+"cr": "Timber Tank / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_side_dishes-Banchan-01.jpg",
+"l": 1,
+"alt": "한식 반찬"
+},
+"g:중식": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg/960px-Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"cr": "아침꿀물 (Flickr) / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"l": 1,
+"alt": "짜장면"
+},
+"g:양식·일식": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tonkatsu_of_Kimukatsu.jpg/960px-Tonkatsu_of_Kimukatsu.jpg",
+"cr": "Minseong Kim / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg",
+"l": 1,
+"alt": "돈가스"
+},
+"g:미용·이발": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg/960px-Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+"cr": "Nenad Stojkovic / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+"l": 1,
+"alt": "이발"
+},
+"g:세탁": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Dry_cleaned_clothes_%28Unsplash%29.jpg/960px-Dry_cleaned_clothes_%28Unsplash%29.jpg",
+"cr": "m0851 / CC0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Dry_cleaned_clothes_%28Unsplash%29.jpg",
+"l": 1,
+"alt": "드라이클리닝한 옷"
+},
+"g:목욕·숙박": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sauna_stool_1.JPG/960px-Sauna_stool_1.JPG",
+"cr": "MKFI / Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Sauna_stool_1.JPG",
+"l": 1,
+"alt": "사우나 나무 의자"
+},
+"f:고기집": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Korean_barbecue-Samgyeopsal-04.jpg/960px-Korean_barbecue-Samgyeopsal-04.jpg",
+"cr": "Lil' Dee / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_barbecue-Samgyeopsal-04.jpg",
+"l": 1,
+"alt": "삼겹살"
+},
+"f:한식당": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Korean_side_dishes-Banchan-01.jpg",
+"cr": "Timber Tank / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_side_dishes-Banchan-01.jpg",
+"l": 1,
+"alt": "한식 반찬"
+},
+"f:횟집": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Korean_cuisine-Hoe-02.jpg/960px-Korean_cuisine-Hoe-02.jpg",
+"cr": "Gaël Chardon / CC BY-SA 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hoe-02.jpg",
+"l": 1,
+"alt": "모둠 회"
+},
+"f:중식당": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg/960px-Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"cr": "아침꿀물 (Flickr) / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean_black_bean_noodle_dish-Jaengban_Jajangmyeon-01.jpg",
+"l": 1,
+"alt": "짜장면"
+},
+"f:분식": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Korean.snacks-Tteokbokki-08.jpg/960px-Korean.snacks-Tteokbokki-08.jpg",
+"cr": "jetalone (Flickr) / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg",
+"l": 1,
+"alt": "떡볶이"
+},
+"f:피자": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/960px-Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+"cr": "Valerio Capello / CC BY-SA 3.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+"l": 1,
+"alt": "피자"
+},
+"f:일식-돈가스": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tonkatsu_of_Kimukatsu.jpg/960px-Tonkatsu_of_Kimukatsu.jpg",
+"cr": "Minseong Kim / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Tonkatsu_of_Kimukatsu.jpg",
+"l": 1,
+"alt": "돈가스"
+},
+"t:수전-교체": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Kitchen_faucets_in_Taichung.jpg/960px-Kitchen_faucets_in_Taichung.jpg",
+"cr": "Dquai / CC BY-SA 4.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Kitchen_faucets_in_Taichung.jpg",
+"l": 0,
+"alt": "싱크대 수전"
+},
+"t:줄눈-탄성코트": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Applying_grout.jpg/960px-Applying_grout.jpg",
+"cr": "Public domain · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Applying_grout.jpg",
+"l": 0,
+"alt": "줄눈 작업"
+},
+"t:집수리": {
+"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Closet_Door_Hinge%2C_Soft-Close_%2846195408205%29.jpg/960px-Closet_Door_Hinge%2C_Soft-Close_%2846195408205%29.jpg",
+"cr": "Tony Webster / CC BY 2.0 · Wikimedia Commons",
+"u": "https://commons.wikimedia.org/wiki/File:Closet_Door_Hinge%2C_Soft-Close_%2846195408205%29.jpg",
+"l": 1,
+"alt": "경첩 손보기"
+}
+}
+}

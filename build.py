@@ -346,7 +346,7 @@ def food_card(rec, i, g, region):
     base = url_path('요청') + '?r=' + qv(region) + '&s=' + qv(name)
     chips = ''.join(f'<span class="chip">{E(c)}</span>' for c in (sub, dong) if c)
     return (f'<article class="shop" id="s{i}"><div class="shop-head"><span class="pin" aria-hidden="true">{i + 1}</span><h3>{E(name)}</h3></div>'
-            f'<p class="addr">{E(short)}</p><div class="chips">{chips}</div>'
+            f'<p class="addr">{E(region + " " + short)}</p><div class="chips">{chips}</div>'
             + (f'<div class="actions two-btn"><a class="btn book" href="{E(base + "&t=" + qv("단체 예약"))}">단체 예약 요청</a>'
             f'<a class="btn book" href="{E(base + "&t=" + qv("포장 예약"))}">포장 예약</a></div>' if LIVE else '') +
             f'<div class="actions two-btn">{lookup_btn(name, q, lat, lng)}<a class="btn ghost sm" href="{E(nav)}" target="_blank" rel="noopener">길찾기</a></div>'
@@ -467,7 +467,7 @@ def store_card(rec, i, trade, region):
     nav = naver_nav(name + " " + gu + " " + short)
     chips = f'<div class="chips"><span class="chip">{E(dong)}</span></div>' if dong else ''
     return (f'<article class="shop" id="s{i}"><div class="shop-head"><span class="pin" aria-hidden="true">{i + 1}</span><h3>{E(name)}</h3></div>'
-            f'<p class="addr">{E(short)}</p>{chips}{act_row(trade, region, name, lookup_btn(name, q, lat, lng), nav)}'
+            f'<p class="addr">{E(region + " " + short)}</p>{chips}{act_row(trade, region, name, lookup_btn(name, q, lat, lng), nav)}'
             f'<p class="lookup-note" hidden></p></article>')
 
 def shop_card(s, i):
@@ -2702,6 +2702,7 @@ def main():
             import fix_rich_pages as _frp; _frp.inject(OUT)
             import hub_pages as _hub; _hub.inject(OUT)
             import importlib.util as _iu9; _s9 = _iu9.spec_from_file_location('photo_more', os.path.join(ROOT, 'tools', 'photo_more.py')); _m9 = _iu9.module_from_spec(_s9); _s9.loader.exec_module(_m9); _m9.run(ROOT, OUT)
+            _s10 = _iu9.spec_from_file_location('biz_inject', os.path.join(ROOT, 'tools', 'biz_inject.py')); _m10 = _iu9.module_from_spec(_s10); _s10.loader.exec_module(_m10); _m10.run(ROOT, OUT)
         except Exception:
             import traceback; traceback.print_exc()
         try:
