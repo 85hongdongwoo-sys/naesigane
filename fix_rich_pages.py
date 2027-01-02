@@ -3,7 +3,7 @@
 맨 위 실물 사진은 data/fix_rich_photos.json (위키미디어 공용).
 틀은 경고등 페이지(tools/car_warn.py)와 같은 다크 틀(brand.tpl + preview_dark.unify).
 에러코드 뜻은 제조사 공식 고객지원 페이지에서 확인한 것만 싣고, 출처 주소를 페이지에 적어요."""
-import html
+import re, html
 import json
 import os
 import sys
@@ -52,7 +52,33 @@ def pages():
                 P['picks'] = list(P.get('picks', [])) + [(n, q, w) for _, n, q, w in k['buy']]
             if k.get('faq'):
                 P['faq'] = list(P['faq']) + [(q, a) for _, q, a in k['faq']]
+        for P in _PS:   # 출처 없는 금액(어림값)은 빼요
+            P['faq'] = [(q, _clean(a)) for q, a in P['faq']]
+            P['secs'] = [(h, [_clean_blk(b) for b in bl]) for h, bl in P['secs']]
+            P.pop('cost', None)
     return _PS
+
+
+_MONEY = re.compile(r'\d[\d,.]*\s*(만|천)?\s*원(?!\s*(짜리\s*)?동전)')
+_ASK = '업체 비용은 공식 요금표가 없어요. 같은 조건으로 2~3곳 견적을 받아 비교하세요.'
+
+
+def _clean(t):
+    if not isinstance(t, str) or not _MONEY.search(t):
+        return t
+    keep = ' '.join(x for x in re.split(r'(?<=[.?!요])\s+', t) if x and not _MONEY.search(x))
+    return (keep + ' ' + _ASK).strip() if len(keep) > 8 else _ASK
+
+
+def _clean_blk(b):
+    k = b[0]
+    if k in ('p', 'ul', 'ol'):
+        return (k, [_clean(x) for x in b[1]])
+    if k == 'steps':
+        return (k, [(t, _clean(d)) for t, d in b[1]])
+    if k == 'table':
+        return (k, b[1], [tuple(_clean(c) for c in r) for r in b[2]]) + tuple(b[3:])
+    return b
 
 
 def kws():
@@ -174,9 +200,10 @@ def build(ROOT, write, base='', ga='', cp_href=None):
                      + ''.join(f'<div><b>{E(n)}</b><p>{E(w)}</p><a href="{E(cp(k))}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a></div>' for n, k, w in P['picks'])
                      + '</div><p class="aff">이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받아요. 수수료는 구매 가격에 더해지지 않아요.</p></section>')
         cost = ''
-        if P.get('cost'):
-            cost = (f'<section class="rs" id="cost"><h2>{E(P["name"])} 비용, 대략 얼마?</h2><table class="cost"><tbody>' + ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td></tr>' for a, b in P['cost'])
-                    + f'</tbody></table><p class="s" style="font-size:13px;margin-top:8px">{E(P.get("cost_note") or "지역·업체·제품·시기에 따라 크게 달라요. 어디까지나 어림값이니 두 곳 이상 견적을 받아 비교하세요.")}</p></section>')
+        _m = __import__('sys').modules.get('__main__')
+        if _m is not None and hasattr(_m, 'diy_cost_html'):
+            _off = P['slug'] in ('삼성-세탁기-에러코드', 'LG-세탁기-에러코드', '건조기-에러코드', '식기세척기-에러코드', '에어컨-에러코드', '냉장고-에러코드', '인덕션-에러코드')
+            cost = _m.diy_cost_html(P['name'], [(n, k) for n, k, w in P.get('picks', [])], 'rs', _off)
         call = (f'<section class="rs" id="pro"><h2>이럴 땐 혼자 하지 말고 전문가에게</h2><ul class="ck">' + ''.join(f'<li>{E(c)}</li>' for c in P['call']) + '</ul>'
                 + (f'<p class="s">{E(P["call_note"])}</p>' if P.get('call_note') else '') + '</section>') if P.get('call') else ''
         rel = [by[s] for s in P.get('rel', []) if s in by] + [G for G in PS if G['grp'] == P['grp'] and G is not P and G['slug'] not in P.get('rel', [])]

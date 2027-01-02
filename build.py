@@ -1895,6 +1895,29 @@ def _fix_item(kw):
         rows.sort(key=lambda r: (not r.get('r'), r.get('p', 0)))
     return pick_item(rows[:5])
 
+_AMT = re.compile(r'\d[\d,.]*\s*(만|천)?\s*원|\d+\s*만\s*~|\d+\s*만\s*원')
+
+def no_amount(text):
+    """출처 없는 금액이 든 문장은 빼고 나머지 문장만 남겨요."""
+    parts = re.split(r'(?<=[.?!요])\s+', text or '')
+    return ' '.join(x for x in parts if x and not _AMT.search(x))
+
+def diy_cost_html(name, items, cls='card', official=False):
+    """'혼자 하면 얼마 · 맡기면 얼마' — 물건값은 오늘 쿠팡 실제 상품 가격(있는 것만), 업체 비용은 공식 요금표가 없으면 견적 비교 안내"""
+    rows = []
+    for label, kw in items:
+        it = fix_item(kw)
+        if it and it.get('p'):
+            rows.append(f'<tr><td>{E(label)}</td><td><a href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">{E(it["n"][:40])}</a></td><td style="color:#ff5c6c;white-space:nowrap">{int(it["p"]):,}원</td></tr>')
+    parts = (('<div class="tw"><table class="fx-t"><thead><tr><th scope="col">물건</th><th scope="col">오늘 쿠팡 상품</th><th scope="col">가격</th></tr></thead><tbody>' + ''.join(rows)
+              + '</tbody></table></div><p style="font-size:12.5px;color:#bdbdcf">오늘 쿠팡 가격이에요. 바뀔 수 있어요. 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있어요(구매 가격에 더해지지 않아요).</p>')
+             if rows else '<p>물건값은 위 \'필요한 물건\'에서 오늘 쿠팡 가격을 확인하세요.</p>')
+    pro = ('<p><b style="font-weight:500">공식 요금표 없음 — 업체 2~3곳에 같은 조건으로 견적을 받아 비교하세요.</b> 견적서에 출장비·작업비·부품비가 나뉘어 있는지 꼭 보세요.</p>'
+           if not official else '<p>제조사가 공개한 공식 출장비는 아래 \'맡기면 얼마\' 칸에 출처와 함께 정리했어요. 부품비·수리비는 점검 뒤 정해져요.</p>')
+    return (f'<section class="{cls}" id="cost"><h2>{E(name)}, 혼자 하면 얼마 · 맡기면 얼마</h2>'
+            f'<h3 style="font-size:15.5px;font-weight:500;margin:10px 0 4px">혼자 할 때 드는 물건값</h3>{parts}'
+            f'<h3 style="font-size:15.5px;font-weight:500;margin:14px 0 4px">업체에 맡길 때</h3>{pro}</section>')
+
 def fix_photo(p, cls='pk-photo'):
     it = fix_item(p['kw'])
     if not it:
@@ -1957,7 +1980,7 @@ def fix_page(F):
             f'<section class="card" id="picks"><h2>{E(F["name"])}에 필요한 물건 {total}가지</h2>'
             f'<div class="picks">{picks}</div>{disclosure_html()}</section>'
             f'{related_box(FIX_TOPIC.get(F["slug"]) or F.get("kind", ""), path, F["name"] + " 관련 상품 전체", 0)}'
-            f'<section class="card" id="cost"><h2>{E(F["name"])}, 혼자 vs 업체 비용</h2><p>{E(F["cost"])}</p></section>'
+            + diy_cost_html(F['name'], [(p['name'], p['kw']) for p in F['picks']], 'card', F['slug'] in ('세탁기-청소',)).replace('</h2>', '</h2>' + (f'<p>{E(no_amount(F["cost"]))}</p>' if no_amount(F['cost']) else ''), 1) +
             f'<section class="card"><h2>{E(F["name"])}, 이럴 땐 전문가에게</h2><ul class="plain">{call}</ul></section>'
             f'{pro}'
             f'<div id="faq">{faq_html(F["faqs"])}</div>'
