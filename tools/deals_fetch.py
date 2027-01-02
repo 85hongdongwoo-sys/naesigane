@@ -28,6 +28,11 @@ if opt('--today'):  # 테스트용 날짜 바꾸기
     TODAY = opt('--today')
 
 CAT = json.load(open(os.path.join(ROOT, 'data', 'deals', 'catalog.json'), encoding='utf-8'))['items']
+try:  # '최저가 비교' 분야별 품목 (가전·디지털·패션 …) — 결과는 deals.json 'cats2'에만 넣어요 (핫딜 페이지는 그대로)
+    CAT2 = [c for c in json.load(open(os.path.join(ROOT, 'data', 'deals', 'catalog_more.json'), encoding='utf-8'))['items'] if c['slug'] not in {x['slug'] for x in CAT}]
+except Exception:
+    CAT2 = []
+CAT2_PER_RUN = 8   # 실행마다 최대 8번 (하루 24번 실행 → 192번, 품목마다 하루 한 번)
 
 # ---------------------------------------------------------------- 이름에서 양 읽기
 NUM = r'(\d+(?:[.,]\d+)?)'
@@ -110,6 +115,12 @@ def parse_amount(title, unit):
     return None
 
 
+def match2(c, r):
+    if r['p'] < c.get('minp', 500) or (c.get('maxp') and r['p'] > c['maxp']):
+        return False
+    return match(c, r['n'] + ' ')
+
+
 def clean(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s or ''))).strip()
 
@@ -186,7 +197,7 @@ def cp_row(it, c=None):
     p = int(it.get('productPrice') or 0)
     row = {'id': str(it.get('productId') or ''), 'n': name[:90], 'p': p, 'l': it.get('productUrl', ''), 'i': it.get('productImage', ''),
            'r': bool(it.get('isRocket')), 'm': '쿠팡' + (' 로켓배송' if it.get('isRocket') else ''), 'a': None, 'up': None}
-    if c:
+    if c and c.get('unit') not in (None, 'none'):
         a = parse_amount(name, c['unit'])
         if a and p:
             row['a'] = a; row['up'] = round(p / a * c['per'], 1)
@@ -302,6 +313,34 @@ while CP_CALLS < CP_MAX - 2 - MRES and done < n:
         hist['cat'].setdefault(c['slug'], {})[TODAY] = min(r['up'] for r in rows if r['up'])
     print(f"{c['slug']}: {len(rows)}개")
 hist['ptr'] = (ptr + done) % n
+
+# ---------------------------------------------------------------- 3-0b) 분야별 품목 (catalog_more.json, 실행당 최대 8번, 품목마다 하루 한 번) → hist['last2']
+LAST2 = hist.setdefault('last2', {})
+for k_ in [k_ for k_ in LAST2 if k_ not in {c['slug'] for c in CAT2}]:
+    del LAST2[k_]
+n2 = len(CAT2); ptr2 = hist.get('ptr2', 0) % n2 if n2 else 0; done2 = 0; calls2 = 0
+while CAT2 and calls2 < CAT2_PER_RUN and CP_CALLS < CP_MAX - 2 - MRES and done2 < n2:
+    c = CAT2[(ptr2 + done2) % n2]
+    if LAST2.get(c['slug'], {}).get('d') == TODAY:
+        done2 += 1; continue
+    res = cp_get('/products/search', {'keyword': c['q'][0], 'limit': 10})
+    done2 += 1; calls2 += 1
+    if res is None:
+        break
+    rows = [cp_row(it, c) for it in cp_list(res)]
+    rows = [r for r in rows if r['id'] and r['l'] and match2(c, r)]
+    ups = [r['up'] for r in rows if r['up']]; mu = med(ups)
+    for r in rows:
+        if r['up'] and mu and not (mu / 4 <= r['up'] <= mu * 4):
+            r['up'] = None
+    rows = [remember(r, c['slug']) for r in rows]
+    LAST2[c['slug']] = {'d': TODAY, 't': NOWT, 'items': rows}
+    if len(ups) >= 3:
+        hist['cat'].setdefault(c['slug'], {})[TODAY] = min(r['up'] for r in rows if r['up'])
+    elif c.get('unit') in (None, 'none') and len(rows) >= 3:   # 단위가 없는 품목은 그날 가운데 가격을 기록
+        hist['cat'].setdefault(c['slug'], {})[TODAY] = med([r['p'] for r in rows])
+    print(f"[분야] {c['slug']}: {len(rows)}개")
+hist['ptr2'] = (ptr2 + done2) % n2 if n2 else 0
 
 # ---------------------------------------------------------------- 3-1) 사이트 쿠팡 검색 링크를 파트너스 링크로 (build.py가 API를 부르지 않게 여기서 미리)
 CPL = hist.setdefault('cpl', {})
@@ -487,6 +526,19 @@ for c in CAT:
                          'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_min]] if day_min and L['d'] == TODAY and len(ranked) >= 3 else []),
                          'items': ranked + [r for r in rows if not r.get('up')], 'hot': [r['id'] for _, r in hot], 'gone': gone[:10]}
     out['total'] += len(rows)
+out['cats2'] = {}
+for c in CAT2:
+    L = LAST2.get(c['slug'])
+    if not L:
+        continue
+    cs = past({k: v for k, v in hist['cat'].get(c['slug'], {}).items() if v})
+    rows = L['items']
+    ranked = sorted((r for r in rows if r.get('up')), key=lambda r: r['up'])
+    none_u = c.get('unit') in (None, 'none')
+    day_v = (med([r['p'] for r in rows]) if len(rows) >= 3 else None) if none_u else min((r['up'] for r in rows if r.get('up')), default=None)
+    out['cats2'][c['slug']] = {'d': L['d'], 't': L['t'], 'n': len(rows), 'nu': len(ranked), 'min': day_v, 'f': c.get('group'),
+                               'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_v]] if day_v and L['d'] == TODAY and (none_u or len(ranked) >= 3) else []),
+                               'items': ranked + [r for r in rows if not r.get('up')] if not none_u else sorted(rows, key=lambda r: r['p'])}
 out['total'] += len(hist['gold'].get('items', [])) + sum(len(v['items']) for v in hist['best'].get('cats', {}).values())
 hist['hot'][TODAY] = sorted(set(hist['hot'].get(TODAY, []) + today_hot))
 out['hub'].sort(key=lambda x: -x['s'])
@@ -514,7 +566,7 @@ def use_short(rows):
 use_short(out['hub']); use_short(hist['gold'].get('items', []))
 for B in hist['best'].get('cats', {}).values():
     use_short(B['items'])
-for c_ in out['cats'].values():
+for c_ in list(out['cats'].values()) + list(out.get('cats2', {}).values()):
     use_short(c_.get('items', []))
 live_ids = set(hist['items'])
 hist['short'] = {k: v for k, v in SH.items() if k in live_ids}
