@@ -54,7 +54,8 @@ def run(OUT):
                         if w:
                             roads[w[-1]] += 1
                 sido, gu = reg.split('-', 1)
-                pages[(cat, typ, reg)] = dict(fp=fp, n=len(cards), pts=pts, dongs=dongs, subs=subs, roads=roads, sido=sido, gu=gu.replace('-', ' '),
+                tm = re.search(r'<title>[^<]*?([\d,]+)곳', s)
+                pages[(cat, typ, reg)] = dict(fp=fp, n=len(cards), tn=int(tm.group(1).replace(',', '')) if tm else len(cards), pts=pts, dongs=dongs, subs=subs, roads=roads, sido=sido, gu=gu.replace('-', ' '),
                                               c=(sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None)
     # 같은 종류 안 시·도별 순위
     grp = collections.defaultdict(list)
@@ -127,6 +128,8 @@ def run(OUT):
         url = '/' + '/'.join(quote(x) for x in k) + '/'
         if v['n'] < 5:
             drop.add(url); why[(k[0], '5곳 미만')] += 1
+        elif k[0] == '음식점' and (v['tn'] < 30 or share.get(k, 0) >= 0.6):   # 음식점은 가게가 충분하고 틀 문장이 적은 곳만
+            drop.add(url); why[(k[0], '30곳 미만 또는 글이 비슷함')] += 1
         elif share.get(k, 0) > 0.7 or (share.get(k, 0) >= 0.6 and v['n'] < 10):
             drop.add(url); why[(k[0], '글이 거의 같음')] += 1
     def keep(mm):
