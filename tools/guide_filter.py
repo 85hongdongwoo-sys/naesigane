@@ -109,12 +109,27 @@ def groups(k, f=None):
 CSS = ('<style>.gf{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px}.gf div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}.gf b{font-size:12.5px;color:#9aa0c8;font-weight:400;margin-right:2px}'
        '.gf button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#dfe1f5;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}.gf button.on{background:rgba(138,147,255,.22);border-color:#8a93ff;color:#fff}.gf button i{font-style:normal;color:#9aa0c8;font-size:11.5px;margin-left:3px}'
        '.gsort{display:flex;gap:12px;font-size:13px;margin:4px 0 8px;flex-wrap:wrap}.gsort a{color:#9aa0c8;cursor:pointer;text-decoration:none}.gsort a.on{color:#FFD43B}'
-       '.gp{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid rgba(255,255,255,.07)}.gp .rk{color:#FFD43B;font-weight:600;font-size:14px}.gp img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#fff}'
+       '.gp{display:grid;grid-template-columns:22px 104px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid rgba(255,255,255,.07)}.gp .rk{color:#FFD43B;font-weight:600;font-size:14px}.gp img{width:104px;height:104px;border-radius:12px;object-fit:cover;background:#fff}'
        '.gp .nm{color:#e9ebff;font-size:14px;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}.gp .sp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.gp .sp span{font-size:11.5px;color:#b9bdd9;background:rgba(255,255,255,.06);border-radius:5px;padding:1px 6px}'
        '.gp .pr{text-align:right;white-space:nowrap}.gp .pr b{display:block;color:var(--price,#ff5c6c);font-size:16px}.gp .pr small{color:#9aa0c8;font-size:12px}.gp label{display:block;margin-top:4px;font-size:12px;color:#c9ccff;cursor:pointer}'
        '.gvs{position:sticky;bottom:10px;display:none;background:#23233a;border:1px solid #8a93ff;border-radius:12px;padding:10px 14px;margin-top:10px;justify-content:space-between;align-items:center;color:#e9ebff;gap:8px}.gvs button{background:#8a93ff;color:#111;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}'
        '#gvt{overflow-x:auto}.gvt{width:100%;border-collapse:collapse;margin-top:10px}.gvt th,.gvt td{border-top:1px solid rgba(255,255,255,.08);padding:7px;font-size:13px;color:#dfe1f5;text-align:left;vertical-align:top;min-width:90px}.gvt th{color:#9aa0c8;font-weight:400;white-space:nowrap;min-width:0}'
-       '@media (max-width:720px){.gp{grid-template-columns:18px 52px minmax(0,1fr)}.gp img{width:52px;height:52px}.gp .pr{grid-column:3;text-align:left}.gp .pr b{display:inline;margin-right:6px}}</style>')
+       '@media (max-width:720px){.gp{grid-template-columns:18px 84px minmax(0,1fr)}.gp img{width:84px;height:84px}.gp .pr{grid-column:3;text-align:left}.gp .pr b{display:inline;margin-right:6px}}</style>')
+
+
+def IMG(x, cls='', size=None):
+    """상품 사진 한 장: 깨지면 같은 상품의 다른 사진(data-alt) → 품목 대표 실물 사진(data-fb) 순서로 바꿔요 (IMGFIX 스크립트)"""
+    st = f' style="width:{size}px;height:{size}px;object-fit:cover;border-radius:10px;background:#fff;flex:none"' if size else ''
+    src = x.get('i') or x.get('_fb') or ''
+    return (f'<img{(" class=" + chr(34) + cls + chr(34)) if cls else ""} src="{E(src)}" alt="{E(x["n"][:40])}" loading="lazy" referrerpolicy="no-referrer"'
+            + (f' data-alt="{E("|".join(x["_alt"]))}"' if x.get('_alt') else '') + (f' data-fb="{E(x["_fb"])}"' if x.get('_fb') else '') + f'{st}>')
+
+
+IMGFIX = ('<script>(function(){function fx(t){var a=(t.dataset.alt||"").split("|").filter(Boolean);'
+          'if(a.length){t.dataset.alt=a.slice(1).join("|");t.src=a[0];return}var f=t.dataset.fb||window.HLFB;if(f&&t.src!==f&&!t.dataset.fbd){t.dataset.fbd=1;t.src=f;return}t.dataset.fbd=1}'
+          'document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")fx(t)},true);'
+          'function sc(){[].forEach.call(document.images,function(t){if(t.complete&&!t.naturalWidth&&!t.dataset.fbd&&t.getAttribute("src"))fx(t)})}'
+          'if(document.readyState!=="loading")setTimeout(sc,50);else document.addEventListener("DOMContentLoaded",sc);window.addEventListener("load",sc)})();</script>')
 
 
 def _row(i, x, U, rank):
@@ -126,7 +141,7 @@ def _row(i, x, U, rank):
     if x.get('lo') and x['lo'] < x['p']:
         sp += f'<span>기록 최저 {x["lo"]:,}원</span>'
     pr = (f'<b>{x["up"]:,}원</b><small>{E(U)}당 · {x["p"]:,}원</small>' if x.get('up') else f'<b>{x["p"]:,}원</b><small>판매가</small>')
-    return (f'<div class="gp" data-k="{i}"><span class="rk">{rank}</span><img src="{E(x["i"])}" alt="{E(x["n"][:40])}" loading="lazy" referrerpolicy="no-referrer"><div><a class="nm" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>'
+    return (f'<div class="gp" data-k="{i}"><span class="rk">{rank}</span>{IMG(x)}<div><a class="nm" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>'
             f'<div class="sp">{sp}</div></div><div class="pr">{pr}<label><input type="checkbox" data-i="{i}"> 비교 담기</label></div></div>')
 
 
@@ -148,7 +163,7 @@ def block(items, unit, k='물티슈', f=None, title=None, extra=None, tagfn=None
                 if re.search(rx, x['n'], re.I):
                     t[g_] = lab
                     break
-        rows.append({'n': x['n'], 'l': x['l'], 'i': x.get('i', ''), 'p': x['p'], 'up': round(x['up']) if unit and x.get('up') else None, 'r': bool(x.get('r')),
+        rows.append({'_alt': x.get('_alt'), '_fb': x.get('_fb'), 'n': x['n'], 'l': x['l'], 'i': x.get('i', ''), 'p': x['p'], 'up': round(x['up']) if unit and x.get('up') else None, 'r': bool(x.get('r')),
                      'd': (x['usual'] - x['p']) if x.get('usual') and x['usual'] > x['p'] else 0, 'lo': x.get('lo'), 't': t, 'raw': raw})
     # 버튼: 상품이 실제로 있는 값만
     fb = ''

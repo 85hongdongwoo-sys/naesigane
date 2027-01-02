@@ -7,7 +7,7 @@
 - 상품 FAQ 추가
 본문이 3,000자보다 짧은 상품은 검색 제외(noindex)·사이트맵 제외로 둬요 (render_product 쪽에서 처리).
 setup(D, live_ids) 를 build_products 에서 한 번 부르고, render_product 가 extra(c) 를 불러요."""
-import re, statistics, urllib.parse as U
+import json, re, statistics, urllib.parse as U
 from html import escape as E
 
 try:
@@ -72,7 +72,7 @@ def setup(D, live_ids, catalog=None):
         if key in seen:
             return
         seen.add(key)
-        IDX.setdefault(k, []).append({'id': str(y['id']), 'n': y['n'], 'p': y['p'], 'up': y.get('up'), 'l': y.get('l'), 'r': y.get('r')})
+        IDX.setdefault(k, []).append({'id': str(y['id']), 'n': y['n'], 'p': y['p'], 'up': y.get('up'), 'l': y.get('l'), 'r': y.get('r'), 'i': y.get('i')})
     for slug, C in (D.get('cats') or {}).items():
         for y in C.get('items', []):
             put(slug, y)
@@ -142,6 +142,13 @@ def extra(c):
     nm, p, pid = c['n'], int(c['p']), str(c['pid'])
     k = item_of(nm, c.get('_uc'), p)
     f, t, b, T = _tb(k or '', nm)
+    fb = ''
+    try:
+        import preview_dark as _pd, os as _o
+        _p = _pd.photo(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'g:' + k) if k else None
+        fb = _p['i'] if _p else ''
+    except Exception:
+        _p = None
     nu = nums(nm)
     raw = GF.specs(nm, k or '', f)[1] if (GF and k) else {}
     rows = [('품목', k or c.get('cat') or '상품')]
@@ -204,14 +211,17 @@ def extra(c):
         pick = sorted(peers, key=lambda y: abs(((y.get('up') or 0) - up) if (up and y.get('up')) else (y['p'] - p)))[:5]
         pick = sorted(pick + [{'id': pid, 'n': nm, 'p': p, 'up': up, 'me': 1}], key=lambda y: y['p'])
         ul = (c.get('unit') or ('', None))[0]
+        def th(y):
+            src = y.get('i') or fb
+            return (f'<img src="{E(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"' + (f' data-fb="{E(fb)}"' if fb else '') + ' style="width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff;flex:none">') if src else ''
         def cell(y):
             if y.get('me'):
-                return f'<span>{E(y["n"][:60])}<span class="best">이 상품</span></span>'
+                return f'<span style="display:flex;gap:8px;align-items:center">{th(dict(y, i=c.get("i")))}<span>{E(y["n"][:60])}<span class="best">이 상품</span></span></span>'
             href = f'/상품/{U.quote(y["id"])}/' if y['id'] in LIVE else y.get('l')
             if not href:
-                return f'<span>{E(y["n"][:60])}</span>'
+                return f'<span style="display:flex;gap:8px;align-items:center">{th(y)}<span>{E(y["n"][:60])}</span></span>'
             rel = '' if y['id'] in LIVE else ' target="_blank" rel="nofollow sponsored noopener"'
-            return f'<a href="{E(href or "#")}"{rel}><span>{E(y["n"][:60])}</span></a>'
+            return f'<a href="{E(href or "#")}"{rel} style="display:flex;gap:8px;align-items:center">{th(y)}<span>{E(y["n"][:60])}</span></a>'
         tr = ''.join(f'<tr class="{"me" if y.get("me") else ""}"><td>{cell(y)}</td><td class="n">{_w(y["p"])}</td>'
                      + (f'<td class="n">{(str(round(y["up"])) + "원") if y.get("up") else "-"}</td>' if up else '')
                      + f'<td class="hide">{E(" · ".join(v for v in _tb(k or '', y["n"])[1:3] if v) or "-")}</td></tr>' for y in pick)
@@ -220,7 +230,11 @@ def extra(c):
     # 맞는 사람 / 안 맞는 사람
     if t and T:
         ty = next(x for x in T['types'] if x[0] == t)
-        html += (f'<section class="sec box"><h3>이 상품이 맞는 사람·안 맞는 사람</h3><p><b>잘 맞아요</b> — {E(ty[2])}. {E(ty[3])}</p>'
+        try:
+            _tp = _pd.photo(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), f'gt:{k}:{t}')
+        except Exception:
+            _tp = None
+        html += ('<section class="sec box"><h3>이 상품이 맞는 사람·안 맞는 사람</h3>' + (f'<p><img src="{E(_tp["i"])}" alt="{E(t)} {E(k)} 예시 사진" loading="lazy" style="width:100%;max-width:360px;aspect-ratio:4/3;object-fit:cover;border-radius:12px"><br><small>{E(t)} {E(k)} 예시 사진 · {E(_tp["cr"])}</small></p>' if _tp else '') + f'<p><b>잘 맞아요</b> — {E(ty[2])}. {E(ty[3])}</p>'
                  f'<p><b>아쉬울 수 있어요</b> — {E(ty[4])} 이 점이 걸리면 다른 {E(T["name"])}의 {E(k)}를 같이 보세요.</p></section>')
         faq.append((f'이 {k} 상품은 어떤 종류예요?', f'상품 이름으로 보면 {ye(t + " " + k)} {ty[3]}'))
     if b and TY.ORIGIN.get(b):
@@ -239,4 +253,8 @@ def extra(c):
     if k:
         html += (f'<section class="sec box" style="border:1px solid #8a93ff"><h3>{E(k)} 전체 최저가 비교</h3><p>이 상품 하나만 보지 말고, 오늘 {E(k)} 전체를 싼 순서·종류별·브랜드별로 비교해 보세요. '
                  f'평소보다 내린 상품과 고르는 법도 정리했어요.</p><p><a class="go" data-guide="{E(k)}" href="/생필품/{U.quote(k)}/" style="display:inline-block;padding:9px 14px;border-radius:10px;background:rgba(138,147,255,.18);color:#e9ebff;text-decoration:none">{E(k)} 최저가 비교 보러 가기 →</a></p></section>')
+    import guide_filter as _gf
+    html += _gf.IMGFIX + (f'<script>window.HLFB={json.dumps(fb)}</script>' if fb else '')
+    if _p:
+        html += f'<p class="pnote">품목 예시 사진: {E(_p["cr"])}</p>'
     return html, faq, k

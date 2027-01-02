@@ -1,0 +1,38 @@
+"""최저가 비교 품목 가이드의 대표 실물 사진 (위키미디어 공용, 저작자·라이선스는 tour_fetch.py 가 함께 받아요).
+g:<품목> = 품목 대표 사진 (상품 사진이 깨질 때 대신 쓰고, 고르는 법 칸에 씀)
+gt:<품목>:<종류> = 종류별 사진 (종류별 비교 칸). 값은 영어 위키백과 문서 제목 또는 q:공용 파일 검색어."""
+ITEM_PHOTOS = {
+ 'g:생수': 'Bottled water', 'g:라면': 'Instant noodle', 'g:즉석밥': 'q:instant rice microwave bowl', 'g:참치캔': 'q:canned tuna', 'g:우유': 'Milk', 'g:계란': 'Egg as food',
+ 'g:쌀': 'Rice', 'g:닭가슴살': 'q:chicken breast meat', 'g:귤': 'Mandarin orange', 'g:사과': 'Apple', 'g:딸기': 'Strawberry', 'g:고구마': 'Sweet potato', 'g:김': 'Gim (food)',
+ 'g:견과류': 'Nut (fruit)', 'g:원두': 'Coffee bean', 'g:두유': 'Soy milk', 'g:컵라면': 'q:cup noodles', 'g:캡슐커피': 'q:coffee capsules', 'g:커피믹스': 'q:instant coffee sticks',
+ 'g:통조림햄': 'Spam (food)', 'g:물티슈': 'Wet wipe', 'g:화장지': 'Toilet paper', 'g:키친타월': 'Paper towel', 'g:각티슈': 'Facial tissue', 'g:세탁세제': 'Laundry detergent',
+ 'g:섬유유연제': 'Fabric softener', 'g:주방세제': 'Dishwashing liquid', 'g:샴푸': 'Shampoo', 'g:치약': 'Toothpaste', 'g:칫솔': 'Toothbrush', 'g:바디워시': 'Shower gel',
+ 'g:면도기': 'Safety razor', 'g:생리대': 'Sanitary napkin', 'g:지퍼백': 'Zipper storage bag', 'g:건전지': 'AA battery', 'g:락스': 'Bleach', 'g:쓰레기봉투': 'Bin bag',
+ 'g:기저귀': 'Diaper', 'g:텀블러': 'Vacuum flask', 'g:전기포트': 'Electric kettle', 'g:프라이팬': 'Frying pan', 'g:도마': 'Cutting board', 'g:식기건조대': 'Dish drying cabinet',
+ 'g:냄비': 'Cookware and bakeware', 'g:수세미': 'q:kitchen sponge scourer', 'g:고무장갑': 'Rubber glove', 'g:칼': "Chef's knife",
+ 'g:카시트': 'Child safety seat', 'g:유모차': 'Baby transport', 'g:이유식': 'Baby food', 'g:분유': 'Infant formula', 'g:젖병': 'Baby bottle',
+ 'g:오메가3': 'Fish oil', 'g:마그네슘': 'q:magnesium supplement tablets', 'g:비타민D': 'q:vitamin D capsules', 'g:유산균': 'Probiotic', 'g:콜라겐': 'q:collagen supplement', 'g:밀크씨슬': 'Silybum marianum',
+ 'g:루테인': 'q:lutein supplement', 'g:프로틴': 'Protein supplement', 'g:핸드크림': 'q:hand cream tube', 'g:바디로션': 'Lotion', 'g:립밤': 'Lip balm', 'g:마스크팩': 'Sheet mask',
+ 'g:헤어에센스': 'q:hair oil bottle', 'g:염색약': 'Hair coloring', 'g:수분크림': 'Moisturizer', 'g:선크림': 'Sunscreen', 'g:클렌징폼': 'q:facial cleansing foam', 'g:토너': 'Toner (skin care)',
+ 'g:가습기': 'Humidifier', 'g:에어프라이어': 'Air fryer', 'g:전자레인지': 'Microwave oven', 'g:무선청소기': 'q:cordless stick vacuum cleaner', 'g:로봇청소기': 'Robotic vacuum cleaner',
+ 'g:정수기': 'Water dispenser', 'g:커피머신': 'Espresso machine', 'g:공기청정기': 'Air purifier', 'g:제습기': 'Dehumidifier', 'g:전기장판': 'Electric blanket', 'g:헤어드라이어': 'Hair dryer',
+ 'g:노트북': 'Laptop', 'g:보조배터리': 'Battery charger', 'g:키보드': 'Computer keyboard', 'g:무선이어폰': 'Wireless earbuds', 'g:모니터': 'Computer monitor', 'g:스마트워치': 'Smartwatch',
+ 'g:마우스': 'Computer mouse', 'g:태블릿': 'Tablet computer', 'g:sd카드': 'SD card', 'g:고속충전기': 'q:USB-C charger',
+ 'g:베개': 'Pillow', 'g:매트리스': 'Mattress', 'g:행거': 'q:clothes rack garment', 'g:의자': 'Office chair', 'g:암막커튼': 'Curtain', 'g:책상': 'Desk', 'g:이불': 'Duvet', 'g:러그': 'Carpet', 'g:무드등': 'q:bedside night lamp',
+ 'g:고양이사료': 'Cat food', 'g:강아지사료': 'Dog food', 'g:강아지간식': 'q:dog treats', 'g:고양이모래': 'Cat litter', 'g:배변패드': 'q:puppy training pad', 'g:고양이간식': 'q:cat treats',
+ 'g:등산화': 'Hiking boot', 'g:요가매트': 'Yoga mat', 'g:수영복': 'Swimsuit', 'g:자전거': 'Bicycle', 'g:폼롤러': 'Foam roller', 'g:캠핑의자': 'Folding chair', 'g:덤벨': 'Dumbbell',
+ 'g:타이어': 'Tire', 'g:차량용방향제': 'Air freshener', 'g:블랙박스': 'Dashcam', 'g:엔진오일': 'Motor oil', 'g:와이퍼': 'Windscreen wiper', 'g:워셔액': 'Windshield washer fluid',
+ 'g:레고': 'Lego', 'g:보드게임': 'Board game', 'g:장난감': 'Toy', 'g:인형': 'Stuffed toy', 'g:퍼즐': 'Jigsaw puzzle',
+ 'g:a4용지': 'Paper size', 'g:노트': 'Notebook', 'g:볼펜': 'Ballpoint pen', 'g:포스트잇': 'Post-it Note', 'g:프린터잉크': 'Ink cartridge',
+ 'g:경량패딩': 'Down jacket', 'g:롱패딩': 'q:long padded coat winter', 'g:운동화': 'Sneakers', 'g:양말': 'Sock', 'g:백팩': 'Backpack', 'g:슬리퍼': 'Slipper', 'g:맨투맨': 'Sweatshirt', 'g:후드티': 'Hoodie',
+ # 종류별
+ 'gt:가습기:초음파식': 'q:ultrasonic humidifier', 'gt:가습기:가열식': 'q:steam humidifier vaporizer', 'gt:가습기:자연기화식': 'q:evaporative humidifier',
+ 'gt:로봇청소기:자동 먼지 비움·스테이션': 'q:robot vacuum docking station', 'gt:로봇청소기:물걸레 겸용': 'q:robot mop', 'gt:에어프라이어:바스켓형': 'q:basket air fryer', 'gt:에어프라이어:오븐형': 'q:air fryer oven',
+ 'gt:무선청소기:스틱형': 'q:stick vacuum cleaner', 'gt:무선청소기:핸디형': 'q:handheld vacuum cleaner', 'gt:커피머신:캡슐머신': 'q:capsule coffee machine', 'gt:커피머신:드립 커피메이커': 'Coffeemaker',
+ 'gt:무선이어폰:오픈형·골전도': 'Bone conduction', 'gt:노트북:게이밍·고성능': 'q:gaming laptop', 'gt:모니터:게이밍(144Hz 이상)': 'q:gaming monitor', 'gt:키보드:기계식': 'Mechanical keyboard',
+ 'gt:마우스:버티컬': 'q:vertical mouse ergonomic', 'gt:블랙박스:2채널(전·후방)': 'q:dash cam front rear', 'gt:타이어:겨울용(스노우)': 'Snow tire', 'gt:와이퍼:플랫형': 'q:beam wiper blade',
+ 'gt:카시트:신생아(바구니형)': 'q:infant car seat carrier', 'gt:카시트:주니어·부스터': 'Booster seat', 'gt:유모차:휴대용': 'Umbrella stroller', 'gt:유모차:디럭스': 'Pram',
+ 'gt:매트리스:포켓스프링': 'Innerspring mattress', 'gt:매트리스:메모리폼·폼': 'Memory foam', 'gt:베개:메모리폼': 'q:memory foam pillow', 'gt:의자:게이밍': 'Gaming chair',
+ 'gt:등산화:미드·하이컷': 'q:hiking boots mid', 'gt:자전거:MTB': 'Mountain bike', 'gt:자전거:로드·하이브리드': 'Road bicycle', 'gt:자전거:접이식·미니벨로': 'Folding bicycle',
+ 'gt:운동화:러닝화': 'Running shoe', 'gt:백팩:여행·등산 배낭': 'q:hiking backpack', 'gt:경량패딩:구스다운': 'Down feather',
+}

@@ -119,3 +119,10 @@ PHOTOS.update({
  'm:누룽지탕': 'f:Making sungnyung 4 sungnyung in dolsot.jpg',
 })
 PHOTOS.update({'m:스팸마요덮밥': 'f:SPAM and Eggs.jpg'})   # 2027-01 다시 찾음 (닭곰탕은 가게 이름 든 파일이라 뺌 · 밀푀유나베·소고기무국은 photos_extra.json 플리커 CC · 차돌숙주볶음은 없음)
+# 최저가 비교 품목 가이드 대표 사진 (tools/photo_items.py, 2027-01-02)
+try:
+    import importlib.util as _iu3, os as _os3
+    _sp3 = _iu3.spec_from_file_location('photo_items', _os3.path.join(_os3.path.dirname(_os3.path.abspath(__file__)), 'photo_items.py')); _mi3 = _iu3.module_from_spec(_sp3); _sp3.loader.exec_module(_mi3)
+    PHOTOS.update(_mi3.ITEM_PHOTOS)
+except Exception:
+    pass
