@@ -6480,6 +6480,695 @@
    ]
   },
   {
+   "keyword": "감자보관법",
+   "category": "재료 사전",
+   "pc": 150,
+   "mobile": 1470,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "양파보관법",
+   "category": "재료 사전",
+   "pc": 120,
+   "mobile": 1190,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "두부보관법",
+   "category": "재료 사전",
+   "pc": 50,
+   "mobile": 480,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "계란보관법",
+   "category": "재료 사전",
+   "pc": 110,
+   "mobile": 2150,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "대파보관법",
+   "category": "재료 사전",
+   "pc": 400,
+   "mobile": 8190,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "애호박보관법",
+   "category": "재료 사전",
+   "pc": 40,
+   "mobile": 720,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "당근보관법",
+   "category": "재료 사전",
+   "pc": 140,
+   "mobile": 4130,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "양배추보관법",
+   "category": "재료 사전",
+   "pc": 250,
+   "mobile": 4690,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "무보관법",
+   "category": "재료 사전",
+   "pc": 280,
+   "mobile": 7910,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "콩나물보관법",
+   "category": "재료 사전",
+   "pc": 110,
+   "mobile": 2960,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "숙주보관법",
+   "category": "재료 사전",
+   "pc": 90,
+   "mobile": 2270,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "시금치보관법",
+   "category": "재료 사전",
+   "pc": 70,
+   "mobile": 2320,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "배추보관법",
+   "category": "재료 사전",
+   "pc": 220,
+   "mobile": 5130,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "김치보관법",
+   "category": "재료 사전",
+   "pc": 30,
+   "mobile": 120,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "마늘보관법",
+   "category": "재료 사전",
+   "pc": 480,
+   "mobile": 3080,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "청양고추보관법",
+   "category": "재료 사전",
+   "pc": 70,
+   "mobile": 1490,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "버섯보관법",
+   "category": "재료 사전",
+   "pc": 40,
+   "mobile": 1270,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "오이보관법",
+   "category": "재료 사전",
+   "pc": 50,
+   "mobile": 850,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "토마토보관법",
+   "category": "재료 사전",
+   "pc": 120,
+   "mobile": 3390,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "가지보관법",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 370,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "깻잎보관법",
+   "category": "재료 사전",
+   "pc": 40,
+   "mobile": 780,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "고구마보관법",
+   "category": "재료 사전",
+   "pc": 230,
+   "mobile": 2370,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "파프리카보관법",
+   "category": "재료 사전",
+   "pc": 60,
+   "mobile": 1360,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "돼지고기보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 150,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "삼겹살보관법",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 340,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "소고기보관법",
+   "category": "재료 사전",
+   "pc": 40,
+   "mobile": 500,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "닭고기보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 20,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "오징어보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 60,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "새우보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 20,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "바지락보관법",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 820,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "고등어보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 60,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "멸치보관법",
+   "category": "재료 사전",
+   "pc": 30,
+   "mobile": 710,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "어묵보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 40,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "떡보관법",
+   "category": "재료 사전",
+   "pc": 110,
+   "mobile": 1520,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "쌀보관법",
+   "category": "재료 사전",
+   "pc": 340,
+   "mobile": 4210,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "쌀보관통",
+     "pc": 440,
+     "mobile": 2520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쌀보관",
+     "pc": 350,
+     "mobile": 2390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쌀보관방법",
+     "pc": 130,
+     "mobile": 1050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쌀보관냉장고",
+     "pc": 50,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진공쌀보관통",
+     "pc": 60,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쌀보관함",
+     "pc": 80,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쌀보관용기",
+     "pc": 60,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진공쌀보관함",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "소면보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 30,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "우유보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "치즈보관법",
+   "category": "재료 사전",
+   "pc": 50,
+   "mobile": 720,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "참치캔보관법",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "부추보관법",
+   "category": "재료 사전",
+   "pc": 50,
+   "mobile": 940,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "감자손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 20,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "양파손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 90,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "두부손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "계란손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "대파손질",
+   "category": "재료 사전",
+   "pc": 30,
+   "mobile": 230,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "애호박손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 110,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "당근손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 110,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "양배추손질",
+   "category": "재료 사전",
+   "pc": 60,
+   "mobile": 610,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "무손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 110,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "콩나물손질",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 240,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "숙주손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 140,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "시금치손질",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 380,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "배추손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 80,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "김치손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "마늘손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 30,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "청양고추손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "버섯손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 70,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "오이손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 90,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "토마토손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "가지손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 40,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "깻잎손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "고구마손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 10,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "파프리카손질",
+   "category": "재료 사전",
+   "pc": 30,
+   "mobile": 660,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "돼지고기손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "삼겹살손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "소고기손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 30,
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "닭고기손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 50,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "오징어손질",
+   "category": "재료 사전",
+   "pc": 60,
+   "mobile": 710,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "새우손질",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 330,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "바지락손질",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 220,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "고등어손질",
+   "category": "재료 사전",
+   "pc": 20,
+   "mobile": 240,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "멸치손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": 40,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "어묵손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "떡손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "쌀손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "소면손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "우유손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "치즈손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "참치캔손질",
+   "category": "재료 사전",
+   "pc": "< 10",
+   "mobile": "< 10",
+   "comp": "낮음",
+   "related": []
+  },
+  {
+   "keyword": "부추손질",
+   "category": "재료 사전",
+   "pc": 10,
+   "mobile": 110,
+   "comp": "낮음",
+   "related": []
+  },
+  {
    "keyword": "여행",
    "category": "여행",
    "pc": 13900,
