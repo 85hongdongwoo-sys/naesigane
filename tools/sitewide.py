@@ -149,7 +149,7 @@ def run(ROOT, OUT):
             else:
                 n['dark'] += 1
             # 머리 CSS (메인과 똑같이) — 맨 뒤에 넣어 이기게
-            h = h.replace('</head>', '<style>' + HCSS + (OLD_EXTRA if old else '') + ('body .bar{background:#17171f!important;border-bottom:1px solid #33333f}body .bar .kwlogo,body .bar .kwh>a:first-child{display:none}' if path.startswith('/키워드/') else '') + '</style><meta name="color-scheme" content="dark only"></head>', 1)
+            h = h.replace('</head>', '<style>' + HCSS + (OLD_EXTRA if old else '') + ('body .kwh,body .kwh .wrap{background:#111116!important;border-bottom:1px solid #2a2a36!important}body .bar{background:#17171f!important;border-bottom:1px solid #33333f}body .bar .kwlogo,body .bar .kwh>a:first-child{display:none}' if path.startswith('/키워드/') else '') + '</style><meta name="color-scheme" content="dark only"></head>', 1)
             if old and 'class="wrap2"' not in h and not path.startswith('/키워드/'):
                 m = re.search(r'<main(\s[^>]*)?>', h)
                 if m:

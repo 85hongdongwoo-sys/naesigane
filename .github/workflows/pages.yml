@@ -28,8 +28,20 @@ jobs:
           git fetch -q --depth 1 origin data-weather && git show FETCH_HEAD:weather.json > data/weather/live.json || echo "no weather data yet"
       - name: 국내 관광지 받기 (data-tour 브랜치)
         run: git fetch -q --depth 1 origin data-tour && git show FETCH_HEAD:tour.json > data/tour.json || echo "no tour data yet"
+      - name: 지난번 착한가격업소 자료 꺼내기 (받기가 실패해도 준비 중으로 안 바뀌게)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/goodprice.csv
+          key: goodprice-${{ github.run_id }}
+          restore-keys: goodprice-
       - name: 착한가격업소 자료 받기 (공공데이터포털)
         run: python3 tools/goodprice_fetch.py
+      - name: 착한가격업소 자료 저장
+        if: hashFiles('data/goodprice.csv') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/goodprice.csv
+          key: goodprice-${{ github.run_id }}
       - run: python3 build.py
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
