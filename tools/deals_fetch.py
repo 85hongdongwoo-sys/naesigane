@@ -17,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(KST)
 TODAY = NOW.date().isoformat()
-KEEP_DAYS = 60
+KEEP_DAYS = 400   # 품목·상품 가격 기록 보관 (6·12개월 그래프용). 상품별 기록은 92일이 지나면 주 1점으로 줄여요
+DAILY_DAYS = 92
 
 args = sys.argv[1:]
 OUT = args[0] if args and not args[0].startswith('--') else 'deals-out'
@@ -347,6 +348,23 @@ while CAT2 and calls2 < CAT2_PER_RUN and CP_CALLS < CP_MAX - 2 - MRES and (done2
         hist['cat'].setdefault(c['slug'], {})[TODAY] = med([r['p'] for r in rows])
     print(f"[분야] {c['slug']}: {len(rows)}개")
 hist['ptr2'] = (ptr2 + done2) % n2 if n2 else 0
+# 분야별 품목 중 단위가 없는 품목: 그날 품목 값이 빠진 날은 상품별 기록(hist['items'])의 그날 가운데 가격으로 채워요 (상품 3개 이상일 때만)
+_byc = {}
+for _pid, _h in hist['items'].items():
+    _byc.setdefault(_h.get('c'), []).append(_h['p'])
+for c in CAT2:
+    if c.get('unit') not in (None, 'none'):
+        continue
+    _cd = hist['cat'].setdefault(c['slug'], {})
+    _days = {}
+    for _pp in _byc.get(c['slug'], []):
+        for _d, _v in _pp.items():
+            if _v: _days.setdefault(_d, []).append(_v)
+    for _d, _vs in _days.items():
+        if _d not in _cd and _d >= cut and len(_vs) >= 3:
+            _cd[_d] = med(_vs)
+    if not _cd:
+        del hist['cat'][c['slug']]
 
 # ---------------------------------------------------------------- 3-1) 사이트 쿠팡 검색 링크를 파트너스 링크로 (build.py가 API를 부르지 않게 여기서 미리)
 CPL = hist.setdefault('cpl', {})
@@ -585,6 +603,14 @@ hist['short'] = {k: v for k, v in SH.items() if k in live_ids}
 for pid in list(hist['items']):
     h = hist['items'][pid]
     h['p'] = {k: v for k, v in h['p'].items() if k >= cut}
+    _dcut = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=DAILY_DAYS)).isoformat()
+    if any(k < _dcut for k in h['p']):   # 오래된 기록은 한 주에 1점(그 주 마지막 날)만
+        _wk = {}
+        for k in sorted(h['p']):
+            if k < _dcut:
+                _wk[datetime.date.fromisoformat(k).isocalendar()[:2]] = k
+        _keep = set(_wk.values())
+        h['p'] = {k: v for k, v in h['p'].items() if k >= _dcut or k in _keep}
     if not h['p'] or max(h['p']) < (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=30)).isoformat():
         del hist['items'][pid]
 for s_ in hist['cat']:

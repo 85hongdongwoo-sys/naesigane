@@ -69,8 +69,9 @@ function mount(){var r=document.querySelector("aside.r2")||document.querySelecto
 function ac(){var qi=document.getElementById("qi"),qp=document.getElementById("qp");if(!qi||!qp||P==="/")return;var IDX=null,KW=[],tm;
  function load(){if(IDX)return Promise.resolve();IDX=[];return Promise.all([fetch("/ac-index/").then(function(r){return r.json()}).then(function(j){IDX=j.items||[]}).catch(function(){}),fetch("/hot-kw/").then(function(r){return r.json()}).then(function(j){KW=j.kw||[]}).catch(function(){})])}
  function nz(s){return String(s||"").toLowerCase().replace(/\s+/g,"")}
- function show(){var q=qi.value.trim(),h="";if(q){var k=nz(q),hit=IDX.filter(function(x){return nz(x[0]+" "+(x[3]||"")).indexOf(k)>-1}).sort(function(a,b){return(nz(a[0]).indexOf(k)===0?0:1)-(nz(b[0]).indexOf(k)===0?0:1)||a[0].length-b[0].length}).slice(0,10);
-  if(hit.length)h+="<h5>추천</h5>"+hit.map(function(x){return"<a href=\""+esc(x[1])+"\"><em class=\"tg\">"+esc(x[2])+"</em><b>"+esc(x[0])+"</b></a>"}).join("");
+ function show(){var q=qi.value.trim(),h="";if(q){var k=nz(q),hit=IDX.filter(function(x){return nz(x[0]+" "+(x[3]||"")).indexOf(k)>-1}).sort(function(a,b){return(nz(a[0]).indexOf(k)===0?0:1)-(nz(b[0]).indexOf(k)===0?0:1)||a[0].length-b[0].length}).slice(0,400);
+  var G={},O=[],cnt=0;hit.forEach(function(x){if(cnt>=8)return;var g=G[x[2]];if(!g){g=G[x[2]]=[];O.push(x[2])}if(g.length<3){g.push(x);cnt++}});
+  O.forEach(function(lab){h+="<h5>"+esc(lab)+"</h5>"+G[lab].map(function(x){return"<a href=\""+esc(x[1])+"\"><em class=\"tg\">"+esc(x[2])+"</em><b>"+esc(x[0])+"</b></a>"}).join("")});
   h+="<a href=\"/찾기/?q="+encodeURIComponent(q)+"\"><em class=\"tg\">전체</em><b>‘"+esc(q)+"’ 사이트 전체에서 찾기</b></a>"}
   if(KW.length)h+="<h5>많이 찾는 검색어</h5><p style=\"display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px\">"+KW.slice(0,10).map(function(w){return"<a href=\"/찾기/?q="+encodeURIComponent(w)+"\" style=\"display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px\">"+esc(w)+"</a>"}).join("")+"</p>";
   qp.innerHTML=h;qp.hidden=!h}
@@ -95,23 +96,56 @@ def _title(fp):
         return ''
 
 
+# 자동완성 색인: 검색에 공개한 페이지 제목 (개별 상품·지역 업체 단위 페이지는 빼요)
+AC_LAB = {'생필품': '최저가 비교', '메뉴추천': '메뉴', '여행': '여행', '고치기': '혼자 고치기', '브랜드': '브랜드',
+          '착한가격업소': '착한가격 가게', '음식점': '동네 업체', '병원': '동네 업체', '전문가': '동네 업체', '안내': '동네 업체',
+          '자동차정비': '동네 업체', '아파트': '동네 업체', '우리동네': '동네 업체', '아마존': '해외직구', '알리': '해외직구',
+          '아마존-관세0': '해외직구', '미국차-순정부품': '해외직구', '추천': '쇼핑 가이드', '카테고리': '카테고리', '쿠폰': '쿠폰·할인',
+          '핫딜': '핫딜', '장터': '장터', '진단': '진단', '경제': '생활 정보', '정보': '생활 정보', '비교': '비교'}
+AC_SKIP = {'assets', 'widget', 'embed', '.well-known', 'ac-index', 'hot-kw', 'auto-deals', 'side-deals', 'nh-index', 'preview',
+           '상품', '찾기', '요청', '내-요청', '답변', '정보-수정-삭제-요청', '연락처카드', '사장님-시연', '개인정보처리방침', '키워드'}
+AC_LEAF = {'핫딜', '장터'}   # 글 하나하나는 빼고 첫 화면만
+AC_DEEP = {'생필품', '메뉴추천', '고치기', '여행', '착한가격업소', '카테고리', '추천', '아마존', '알리', '브랜드'}   # 3단계까지 넣는 곳
+AC_REGS = {'음식점', '병원', '전문가', '안내', '자동차정비', '아파트', '착한가격업소', '우리동네'}   # 지역 단위 페이지가 있는 곳
+_REG = re.compile(r'(특별시|광역시|특별자치|^.+도$|도-|시-|군-|구-|[시군구]$)')
+
+
+def build_index(OUT):
+    items, seen = [], set()
+    for root, dirs, files in os.walk(OUT):
+        rel = os.path.relpath(root, OUT)
+        parts = [] if rel == '.' else rel.split(os.sep)
+        if parts and (parts[0] in AC_SKIP or parts[0].startswith(('_', '.'))):
+            dirs[:] = []; continue
+        n = len(parts)
+        maxd = 1 if (parts and parts[0] in AC_LEAF) else 3 if (parts and parts[0] in AC_DEEP) else 2
+        if n >= maxd:
+            dirs[:] = []   # 더 깊은 곳(개별 글·지역 업체 단위)은 안 봐요
+        if not parts or n > maxd or 'index.html' not in files or (parts[0] in AC_REGS and any(_REG.search(x) for x in parts[1:])):
+            continue
+        try:
+            head = open(os.path.join(root, 'index.html'), encoding='utf-8', errors='ignore').read(40000)
+        except Exception:
+            continue
+        if re.search(r'<meta[^>]+noindex', head):
+            continue
+        m = re.search(r'<title>([^<|]*)', head)
+        t = m.group(1).strip() if m else ''
+        if not t or t in seen:
+            continue
+        seen.add(t)
+        lab = AC_LAB.get(parts[0], '안내')
+        if parts[0] == '메뉴추천' and n >= 2 and parts[1] == '재료':
+            lab = '재료 사전'
+        url = '/' + '/'.join(parts) + '/'
+        items.append([t[:48], url, lab, parts[-1].replace('-', ' ')])
+    return items
+
+
 def finish(OUT):
     """ui2.js 쓰기, 검색 색인 만들기, 모든 페이지에 한 줄 붙이기"""
     open(os.path.join(OUT, 'ui2.js'), 'w', encoding='utf-8').write(UI2_JS)
-    items = []
-    SECS = [('생필품', '최저가 비교'), ('메뉴추천', '메뉴'), ('여행', '여행'), ('고치기', '혼자 고치기'), ('아마존', '해외직구'), ('알리', '해외직구'), ('추천', '쇼핑 가이드'), ('카테고리', '카테고리'), ('쿠폰', '쿠폰·할인')]
-    for d, lab in SECS:
-        base = os.path.join(OUT, d)
-        if not os.path.isdir(base):
-            continue
-        for root, dirs, files in os.walk(base):
-            if 'index.html' not in files or root.count(os.sep) - base.count(os.sep) > 2:
-                continue
-            t = _title(os.path.join(root, 'index.html'))
-            if not t:
-                continue
-            rel = '/' + os.path.relpath(root, OUT).replace(os.sep, '/') + '/'
-            items.append([t[:48], rel, lab, rel.strip('/').split('/')[-1].replace('-', ' ')])
+    items = build_index(OUT)
     os.makedirs(os.path.join(OUT, 'ac-index'), exist_ok=True)
     json.dump({'items': items}, open(os.path.join(OUT, 'ac-index', 'index.html'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     tag = f'<style>{UI2_CSS}</style><script src="/ui2.js" defer></script>'
