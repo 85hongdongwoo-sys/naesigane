@@ -87,7 +87,13 @@ def fx():
             with urllib.request.urlopen(urllib.request.Request(FX_URL, headers={'User-Agent': 'Mozilla/5.0'}), timeout=10) as f:
                 j = json.load(f)
             if j.get('result') == 'success' and j.get('rates'):
-                _FX['r'] = j['rates']; _FX['d'] = (j.get('time_last_update_utc') or '')[5:16]
+                _FX['r'] = j['rates']
+                try:
+                    import email.utils as _eu
+                    _t = _eu.parsedate_to_datetime(j.get('time_last_update_utc') or '')
+                    _FX['d'] = f'{_t.year}년 {_t.month}월 {_t.day}일'
+                except Exception:
+                    _FX['d'] = ''
         except Exception as e:
             print('환율 받기 실패 (환율 확인 링크로 대신):', e)
     return _FX['r'], _FX.get('d', '')
@@ -172,8 +178,29 @@ AG_REL = 'nofollow sponsored noopener'
 AG_SEARCH = 'https://www.agoda.com/ko-kr/search'
 
 
-def agoda_search(text, star5=False):
-    return AG_SEARCH + '?textToSearch=' + urllib.parse.quote(text) + ('&hotelStarRating=5' if star5 else '')
+# 아고다 도시 ID (아고다 도시 페이지에서 직접 확인한 값). 검색은 ?city=ID&checkIn=&los=&rooms=&adults=&children= 형식만 날짜가 들어가요.
+AG_CITY = {'괌': 6126, '교토': 1784, '나트랑': 2679, '다낭': 16440, '도쿄': 5085, '런던': 233, '로마': 16594, '마카오': 21397, '바르셀로나': 2002, '발리': 17193,
+           '방콕': 9395, '사이판': 16932, '삿포로': 3435, '상하이': 3987, '세부': 4001, '싱가포르': 4064, '오사카': 9590, '오키나와': 717899, '치앙마이': 7401,
+           '코타키나발루': 5070, '타이베이': 4951, '파리': 15470, '푸꾸옥': 17188, '하노이': 2758, '하와이': 10921, '호찌민': 13170, '홍콩': 16808, '후쿠오카': 16527}
+
+
+def default_dates():
+    import datetime
+    t = datetime.date.today()
+    ci = t + datetime.timedelta(days=((5 - t.weekday()) % 7) or 7)   # 다가오는 토요일
+    return ci.isoformat(), 2
+
+
+def agoda_search(city, star5=False):
+    """도시 ID 검색 (기본: 다가오는 토~월, 객실 1·성인 2). 페이지 안 스크립트가 열 때마다 날짜를 다시 맞춰요."""
+    ci, los = default_dates()
+    return AG_SEARCH + f'?city={AG_CITY[city]}&checkIn={ci}&los={los}&rooms=1&adults=2&children=0' + ('&hotelStarRating=5' if star5 else '')
+
+
+# 정적 링크(명소·지역·스타일 버튼)의 날짜를 오늘 기준 '다가오는 토~월'로 다시 맞춰요
+DATE_JS = ('<script>(function(){var t=new Date();t.setHours(0,0,0,0);var c=new Date(t);c.setDate(t.getDate()+((6-t.getDay()+7)%7||7));'
+           'var s=c.getFullYear()+"-"+("0"+(c.getMonth()+1)).slice(-2)+"-"+("0"+c.getDate()).slice(-2);'
+           '[].forEach.call(document.querySelectorAll("a.agd"),function(a){a.href=a.href.replace(/checkIn=[0-9-]+/,"checkIn="+s)})})();</script>')
 
 
 class Pick:
@@ -234,19 +261,18 @@ CSS = """
 # ── 0) 날짜·인원으로 숙소 찾기 ──
 def search_box(C):
     N = C['name']
-    opts = f'<option value="{E(N)}">{E(N)} 전체</option>' + ''.join(f'<option value="{E(re.split(r"[·(]", n)[0].strip() + " " + N)}">{E(N)} · {E(n)}</option>' for n, *_ in C['areas'])
     hol = json.dumps(kr_holidays(), ensure_ascii=False)
     return ('<section class="hs" id="hs" aria-label="날짜·인원으로 숙소 찾기"><h2>날짜·인원으로 숙소 찾기</h2><div class="f">'
-            f'<div class="w"><label for="hsA">지역</label><select id="hsA" class="in">{opts}</select></div>'
+            f'<div class="w"><label for="hsA">지역</label><div id="hsA" class="in" style="display:flex;align-items:center">{E(N)} 전체</div></div>'
             '<div><label for="hsI">체크인</label><button type="button" id="hsI" class="in"></button></div>'
             '<div><label for="hsO">체크아웃</label><button type="button" id="hsO" class="in"></button></div>'
             '<div class="w"><label for="hsG">객실·인원</label><button type="button" id="hsG" class="in"></button></div>'
-            f'<div class="w"><a id="hsGo" class="go2" href="{E(AG_SEARCH)}" target="_blank" rel="{AG_REL}">근처 숙소 보기 ↗</a></div></div>'
+            f'<div class="w"><a id="hsGo" class="go2" href="{E(agoda_search(N))}" target="_blank" rel="{AG_REL}">{E(N)} 숙소 보기 ↗</a></div></div>'
             '<div class="cal" id="hsC"><div class="ch"><button type="button" id="hsP" aria-label="이전 달">‹</button><span id="hsT"></span><button type="button" id="hsN" aria-label="다음 달">›</button></div><div class="ms" id="hsM"></div></div>'
             '<div class="gp" id="hsGP"><div class="row"><span>객실</span><span class="st"><button type="button" data-k="r" data-d="-1" aria-label="객실 빼기">−</button><b id="hsr">1</b><button type="button" data-k="r" data-d="1" aria-label="객실 더하기">+</button></span></div>'
             '<div class="row"><span>성인</span><span class="st"><button type="button" data-k="a" data-d="-1" aria-label="성인 빼기">−</button><b id="hsa">2</b><button type="button" data-k="a" data-d="1" aria-label="성인 더하기">+</button></span></div>'
             '<div class="row"><span>어린이 (17세 이하)</span><span class="st"><button type="button" data-k="c" data-d="-1" aria-label="어린이 빼기">−</button><b id="hsc">0</b><button type="button" data-k="c" data-d="1" aria-label="어린이 더하기">+</button></span></div><div id="hsAg"></div></div>'
-            '<p class="nt" id="hsX"></p><p class="nt">달력의 <b>빨간 날</b>은 주말과 한국 공휴일이에요. 버튼을 누르면 아고다에서 같은 날짜·인원으로 새 창이 열려요. 가격·평점은 아고다 화면에서 확인하세요.</p></section>'
+            '<p class="nt" id="hsX"></p><p class="nt">달력의 <b>빨간 날</b>은 주말과 한국 공휴일이에요. 버튼을 누르면 아고다에서 ' + E(N) + ' 전체 숙소를 같은 날짜·인원으로 새 창에 열어요. 동네는 아고다 지도에서 골라 보세요. 가격·평점은 아고다 화면에서 확인하세요.</p></section>'
             '<script>(function(){var H=' + hol + ',$=function(i){return document.getElementById(i)},W="일월화수목금토",T=new Date();T.setHours(0,0,0,0);'
             'var ci=new Date(T);ci.setDate(T.getDate()+((6-T.getDay()+7)%7||7));var co=new Date(ci);co.setDate(ci.getDate()+2);var pick=0,base=new Date(ci.getFullYear(),ci.getMonth(),1),g={r:1,a:2,c:0,ag:[]};'
             'function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}function lab(d){return (d.getMonth()+1)+"월 "+d.getDate()+"일 ("+W[d.getDay()]+")"}'
@@ -259,7 +285,7 @@ def search_box(C):
             '$("hsI").textContent=lab(ci);$("hsO").textContent=lab(co);$("hsI").classList.toggle("on",$("hsC").classList.contains("on")&&!pick);$("hsO").classList.toggle("on",$("hsC").classList.contains("on")&&pick);'
             'var los=Math.round((co-ci)/864e5);$("hsG").textContent="객실 "+g.r+" · 성인 "+g.a+(g.c?" · 어린이 "+g.c:"");'
             'var hs=[],d=new Date(ci);for(;d<co;d.setDate(d.getDate()+1))if(H[iso(d)])hs.push(H[iso(d)]);$("hsX").textContent=los+"박"+(hs.length?" · 한국 공휴일 포함("+hs.filter(function(v,i,a){return a.indexOf(v)===i}).join(", ")+")":"");'
-            'var u="' + AG_SEARCH + '?textToSearch="+encodeURIComponent($("hsA").value)+"&checkIn="+iso(ci)+"&checkOut="+iso(co)+"&los="+los+"&rooms="+g.r+"&adults="+g.a+"&children="+g.c+(g.c?"&childages="+g.ag.join(","):"");$("hsGo").href=u}'
+            'var u="' + AG_SEARCH + '?city=' + str(AG_CITY[N]) + '&checkIn="+iso(ci)+"&los="+los+"&rooms="+g.r+"&adults="+g.a+"&children="+g.c+(g.c?"&childages="+g.ag.join(","):"");$("hsGo").href=u}'
             'function ages(){var h="";for(var i=0;i<g.c;i++){h+="<select aria-label=\\"어린이 "+(i+1)+" 나이\\" data-i=\\""+i+"\\">";for(var a=0;a<18;a++)h+="<option"+(a===(g.ag[i]||0)?" selected":"")+" value=\\""+a+"\\">"+a+"세</option>";h+="</select>"}$("hsAg").innerHTML=g.c?"<div style=\\"font-size:13px;color:var(--mute);margin-top:6px\\">어린이 나이 (숙소 요금이 달라져요)</div>"+h:""}'
             '$("hsM").addEventListener("click",function(e){var b=e.target.closest("button[data-d]");if(!b)return;var p=b.dataset.d.split("-"),d=new Date(+p[0],p[1]-1,+p[2]);'
             'if(!pick||d<=ci){ci=d;co=new Date(d);co.setDate(d.getDate()+1);pick=1}else{co=d;pick=0;$("hsC").classList.remove("on")}draw()});'
@@ -268,7 +294,7 @@ def search_box(C):
             '$("hsP").onclick=function(){var b=new Date(base.getFullYear(),base.getMonth()-1,1);if(b>=new Date(T.getFullYear(),T.getMonth(),1)){base=b;draw()}};$("hsN").onclick=function(){base=new Date(base.getFullYear(),base.getMonth()+1,1);draw()};'
             '$("hsG").onclick=function(){$("hsC").classList.remove("on");$("hsGP").classList.toggle("on");draw()};'
             '$("hsGP").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k,v=g[k]+(+b.dataset.d),mn={r:1,a:1,c:0}[k],mx={r:9,a:20,c:6}[k];g[k]=Math.max(mn,Math.min(mx,v));if(g.r>g.a)g.a=g.r;while(g.ag.length<g.c)g.ag.push(0);g.ag.length=g.c;ages();draw()});'
-            '$("hsAg").addEventListener("change",function(e){g.ag[+e.target.dataset.i]=+e.target.value;draw()});$("hsA").onchange=draw;draw()})();</script>')
+            '$("hsAg").addEventListener("change",function(e){g.ag[+e.target.dataset.i]=+e.target.value;draw()});draw()})();</script>')
 
 
 # ── 1) 여행 정보 카드 ──
@@ -316,9 +342,9 @@ def style_cards(C):
     p = Pick(N + 's')
     out = [('5성급 호텔', p(f'{N} 5성급 호텔만 모아 보려면 별 5개 숙소를 먼저 걸러 보세요.', f'특별한 날이라면 별 5개 호텔부터 비교해 보세요. 5성급으로 거른 {N} 목록이 열려요.', f'{N}에서 고급 호텔을 찾는다면 5성급만 걸러 보고 위치를 비교하세요.'), agoda_search(N, True), '5성급')]
     if N in ONSEN:
-        out.append(('온천·료칸', p('숙소 종류를 료칸으로, 편의시설을 온천으로 걸러 보세요.', '객실 온천이나 대욕장이 있는지 숙소 설명의 편의시설 칸에서 확인하세요.', '료칸은 저녁·아침 식사 포함 요금인지 먼저 보세요. 온천 시설은 편의시설에서 걸러요.'), agoda_search(N + ' 료칸'), '료칸'))
+        out.append(('온천·료칸', p('숙소 종류를 료칸으로, 편의시설을 온천으로 걸러 보세요.', '객실 온천이나 대욕장이 있는지 숙소 설명의 편의시설 칸에서 확인하세요.', '료칸은 저녁·아침 식사 포함 요금인지 먼저 보세요. 온천 시설은 편의시설에서 걸러요.'), agoda_search(N), '료칸'))
     if N in POOLVILLA:
-        out.append(('풀빌라·스파 리조트', p('개인 수영장이 딸린 객실은 방 종류 이름에 풀빌라(Pool Villa)라고 적혀 있어요.', '스파·수영장 시설은 편의시설에서 거르고, 객실 전용 풀이 있는지는 방 설명에서 봐요.', '리조트형 숙소는 해변 접근성과 수영장 크기를 사진으로 먼저 확인하세요.'), agoda_search(N + ' 리조트'), '리조트'))
+        out.append(('풀빌라·스파 리조트', p('개인 수영장이 딸린 객실은 방 종류 이름에 풀빌라(Pool Villa)라고 적혀 있어요.', '스파·수영장 시설은 편의시설에서 거르고, 객실 전용 풀이 있는지는 방 설명에서 봐요.', '리조트형 숙소는 해변 접근성과 수영장 크기를 사진으로 먼저 확인하세요.'), agoda_search(N), '리조트'))
     fa = find_area(C, '가족', '아이')
     out.append(('가족·아이 동반', (f'{_i(fa[0])} {fa[1]} 일정에 맞는 지역이에요. ' if fa else '') + p('객실 최대 인원과 엑스트라 베드 가능 여부를 꼭 봐요.', '아이 나이를 넣고 검색하면 추가 요금이 붙는지 바로 보여요.', '패밀리룸·커넥팅룸이 있는지 방 종류에서 확인하세요.'), agoda_search(N), '가족'))
     ba = find_area(C, '가성비', '예산', '저예산', '배낭')
@@ -326,7 +352,7 @@ def style_cards(C):
     if N in BIZ:
         out.append(('비즈니스·역 근처', p('공항철도나 큰 역 근처 숙소가 이동 시간이 가장 짧아요.', '짧은 일정이면 역에서 걸어서 5~10분 안쪽 숙소가 편해요.', '업무 일정이면 책상·와이파이 후기를 먼저 확인하세요.'), agoda_search(N), '비즈니스'))
     return (f'<h3 class="h3x">{E(p(f"여행 스타일별 {N} 숙소 찾기", f"{N} 숙소, 스타일로 고르기", f"이런 숙소를 찾는다면 ({N})"))}</h3><div class="stl">'
-            + ''.join(f'<div class="stc"><h3>{E(t)}</h3><p>{E(d)}</p><a class="go" href="{E(u)}" target="_blank" rel="{AG_REL}">아고다에서 {E(lbl)} 숙소 찾기</a></div>' for t, d, u, lbl in out) + '</div>')
+            + ''.join(f'<div class="stc"><h3>{E(t)}</h3><p>{E(d)}</p><a class="go agd" href="{E(u)}" target="_blank" rel="{AG_REL}">' + (f'아고다에서 {E(N)} 5성급 보기' if lbl == '5성급' else f'아고다에서 {E(N)} 전체 숙소 보기 (필터로 {E(lbl)} 고르기)') + '</a></div>' for t, d, u, lbl in out) + '</div>')
 
 
 # ── 5) 교통 표 ──
@@ -371,7 +397,7 @@ def hotel_faq(C, kwA, spots_in):
         sg = next(a[3] for a in A if a[0] == shop[0])
         q.append((p(f'{N}에서 쇼핑하기 좋은 숙소 위치는?', f'{N} 쇼핑 위주면 어디에 묵어요?'), f'{_i(shop[0])} 쇼핑이 목적인 일정에 맞아요. ' + '. '.join(area_pros(N, shop[0], sg)) + '.'))
     q.append((p(f'{N} 5성급 호텔은 어떻게 찾아요?', f'{N} 고급 호텔 고르는 팁이 있나요?', f'{N}에서 별 5개 호텔을 찾으려면?'),
-              p('이 페이지 \'여행 스타일별 숙소\'의 5성급 버튼을 누르면 별 5개로 거른 목록이 열려요. ', '아고다에서 별점 5성으로 거르면 고급 호텔만 남아요. ') + p('같은 5성급이라도 위치에 따라 이동 시간이 크게 달라지니 지도 보기로 동선을 확인하세요.', '조식·라운지 포함 여부에 따라 값 차이가 크니 요금 조건을 꼭 비교하세요.')))
+              p('이 페이지 \'여행 스타일별 숙소\'의 5성급 버튼으로 아고다 목록을 연 뒤 별점 필터가 5성인지 확인하세요. ', '아고다 목록에서 별점을 5성으로 거르면 고급 호텔만 남아요. ') + p('같은 5성급이라도 위치에 따라 이동 시간이 크게 달라지니 지도 보기로 동선을 확인하세요.', '조식·라운지 포함 여부에 따라 값 차이가 크니 요금 조건을 꼭 비교하세요.')))
     if N in ONSEN:
         q.append((p(f'{N} 료칸은 어떻게 골라요?', f'{N} 온천 료칸 예약할 때 볼 것은?') if has('료칸', '온천료칸') else p(f'{N}에 온천 료칸이 있어요?', f'{N} 온천 숙소는 어떻게 찾아요?'),
                   p('숙소 종류를 료칸으로, 편의시설을 온천으로 걸러 찾으면 돼요. 료칸은 저녁·아침 식사 포함 요금이 많아 1인 가격으로 비교해야 정확해요.', '객실 전용 노천탕이 있는 방은 방 이름에 따로 적혀 있어요. 대욕장만 있는 곳과 값 차이가 커요.')))
@@ -394,7 +420,7 @@ def hotel_faq(C, kwA, spots_in):
     if spots_in:
         s2 = spots_in[:3]
         q.append((p(f'{s2[0]} 근처 호텔을 찾고 있어요', f'{N} 명소 근처 숙소는 어떻게 찾아요?', f'{s2[0]} 가까운 숙소 있어요?'),
-                  p('가볼만한 곳 카드마다 \'근처 숙소 예약 바로가기\' 버튼을 달았어요. ', '명소 카드 아래 버튼을 누르면 그 명소 이름으로 아고다 검색이 열려요. ') + '·'.join(s2) + p(' 같은 곳 근처 숙소를 바로 볼 수 있어요.', ' 주변 숙소를 지도로 비교해 보세요.')))
+                  p('가볼만한 곳 카드마다 \'근처 숙소 보기\' 버튼을 달았어요. 아고다 도시 검색이 열리면 지도에서 명소 주변으로 좁혀 보세요. ', '명소 카드 아래 버튼을 누르면 아고다 도시 검색이 열려요. 지도 보기로 명소 주변을 좁혀 보세요. ') + '·'.join(s2) + p(' 같은 곳을 기준으로 지도에서 가까운 숙소를 골라 보세요.', ' 주변 숙소를 지도로 비교해 보세요.')))
     best = fact.get('여행하기 좋은 때', '')
     q.append((p(f'{N} 숙소는 언제 예약하는 게 좋아요?', f'{N} 호텔 예약 시기가 있나요?'), p('사람이 몰리는 철에는 일찍 잡을수록 선택지가 넓어요. ', '성수기에는 좋은 위치부터 먼저 찹니다. ') + (f'여행 철 참고: {best}.' if best else '') + ' 위쪽 날짜 검색창에서 한국 공휴일이 낀 날짜를 바로 확인할 수 있어요.'))
     if ck in PLUG:

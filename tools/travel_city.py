@@ -129,10 +129,10 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
         if not i:
             continue
         spots += (f'<article class="sc"><button class="ph" data-src="{E(i["i"])}" data-cap="{E(t + " · " + i.get("cr", ""))}" aria-label="{E(t)} 사진 크게 보기">{pimg(t)}<span class="ar">{E(ar)}</span></button>'
-                  f'<div class="bd2"><h3>{E(t)}</h3><p>{E(d)}</p><dl><dt>머무는 시간</dt><dd>{E(tm)}</dd><dt>가는 법</dt><dd>{E(st)}</dd></dl><a class="go" href="{E(tx.agoda_search(t))}" target="_blank" rel="{tx.AG_REL}">근처 숙소 예약 바로가기</a><p class="cr2">사진 {E(i.get("cr", ""))}</p></div></article>')
+                  f'<div class="bd2"><h3>{E(t)}</h3><p>{E(d)}</p><dl><dt>머무는 시간</dt><dd>{E(tm)}</dd><dt>가는 법</dt><dd>{E(st)}</dd></dl><a class="go agd" href="{E(tx.agoda_search(C['name']))}" target="_blank" rel="{tx.AG_REL}">{E(t)} 근처 숙소 보기 ({E(C['name'])} 전체 검색)</a><p class="cr2">사진 {E(i.get("cr", ""))}</p></div></article>')
     # 4 숙소 지역
     areas = ''.join(f'<article class="ac"><div class="ph2">{pimg(pt)}</div><div class="bd2"><h3>{E(n)}</h3><p class="fit">추천 대상: {E(fit)}</p><ul>' + ''.join(f'<li class="g">{E(x)}</li>' for x in tx.area_pros(C['name'], n, g)) + ''.join(f'<li class="b2">아쉬운 점: {E(x)}</li>' for x in b[:1])
-                    + f'</ul>' + (f'<a class="go" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 {E(n)} 숙소 보기</a>' if agoda else '') + '</div></article>' for n, pt, fit, g, b in C['areas'])
+                    + f'</ul>' + (f'<a class="go agd" href="{E(tx.agoda_search(C["name"]))}" target="_blank" rel="nofollow sponsored noopener">{E(n)} 근처 숙소 보기 ({E(C["name"])} 전체 검색)</a>' if C['name'] in tx.AG_CITY else (f'<a class="go" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 {E(C["name"])} 숙소 보기</a>' if agoda else '')) + '</div></article>' for n, pt, fit, g, b in C['areas'])
     # 5 일정
     tabs = ''.join(f'<button class="{"on" if i == 0 else ""}" data-p="{i}">{E(k)}</button>' for i, k in enumerate(C['plans']))
     plans = ''.join(f'<div class="pl" data-p="{i}"' + ('' if i == 0 else ' hidden') + '>' + ''.join(f'<div class="dy"><h3>{E(d)}</h3><ol>' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ol></div>' for d, xs in v) + '</div>' for i, (k, v) in enumerate(C['plans'].items()))
@@ -188,7 +188,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
             + f'<section class="rs"><h2>사람들이 많이 찾는 {E(C["name"])} 검색어</h2><div class="kw2">{chips}</div></section>'
             + '<section class="rs faq" id="f"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</section>'
             + '<p class="disc">' + E(pick('숙소 링크는 아고다로 연결돼요.', '숙소 버튼을 누르면 아고다로 넘어가요.', '숙소 예약은 아고다 화면에서 이어져요.')) + ' 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 날씨는 ' + E(C.get('wx_src_short', '일본 기상청 평년값')) + '이고, 교통·입국·면세 정보는 바뀔 수 있으니 출발 전에 확인하세요.</p></main>'
-            + pdk.VIDEO_JS + '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'
+            + pdk.VIDEO_JS + tx.DATE_JS + '<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button aria-label="닫기">×</button><img alt=""><p></p></div>'
             '<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img"),cp=lb.querySelector("p");document.querySelectorAll(".sc button.ph").forEach(function(b){b.addEventListener("click",function(){im.src=b.dataset.src;cp.textContent=b.dataset.cap;lb.classList.add("on")})});lb.addEventListener("click",function(e){if(e.target!==im)lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});'
             'var tb=document.querySelectorAll(".pt button"),pl=document.querySelectorAll(".pl");tb.forEach(function(b){b.addEventListener("click",function(){tb.forEach(function(x){x.classList.toggle("on",x===b)});pl.forEach(function(p){p.hidden=p.dataset.p!==b.dataset.p})})})})();</script>')
     head = head or ('<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="hl-index" content="1">')
