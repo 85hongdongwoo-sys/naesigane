@@ -421,7 +421,7 @@ CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 .bar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.bar[hidden]{display:none!important}
 .bar .bs{display:flex;flex-direction:column;min-width:0;flex:1}.bar .bs small{font-size:12.5px;color:#767676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .bs b{font-size:19px;color:#111}.bar a{flex:none;min-width:46%}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags a{padding:7px 12px;border:1px solid #DDD;border-radius:999px;color:#333;font-size:14px;text-decoration:none}
-.mc .fit{display:inline-block;margin-right:6px;font-size:12.5px;color:#8B95A1}.fich{gap:6px!important}
+
 @media(max-width:520px){.ing{table-layout:fixed}.ing td.it{width:50px}.ing td.q{width:64px;white-space:normal;word-break:keep-all}.ing td.p{width:74px;white-space:normal}.ing .pn{max-width:100%}.ing td{overflow-wrap:anywhere}}
 .lx p{margin:0 0 10px;line-height:1.75;color:#333D4B;font-size:15px}.lx h2{margin-bottom:10px}.sum.pp{margin-top:6px}.sum.pp b{font-size:19px}
 #res,#detail,#ask,#fi{scroll-margin-top:132px}.lic{font-size:11.5px;color:#8B95A1;margin-top:8px}
@@ -574,6 +574,8 @@ def build_menus(H):
             h += '<section class="sec lx"><h2>재료 고르는 법</h2><dl class="rxq">' + ''.join(f'<dt>🥕 {E(_sc[1] if _sc and a == _sc[0] else a)}</dt><dd>{E(b)}</dd>' for a, b in R['ingnote']) + '</dl>' + (f'<h3>장보기 요령</h3><p>{E(R["buy"])}</p>' if R.get('buy') else '') + '</section>'
         if R.get('var'):
             h += f'<section class="sec lx"><h2>{E(nm)} 이렇게도 만들어요</h2><dl class="rxq">' + ''.join(f'<dt>🍳 {E(((m.get("rel") or {}).get("h", {}).get("var") or {}).get(a, a))}</dt><dd>{E(b)}</dd>' for a, b in R['var']) + '</dl></section>'
+        if R.get('more'):
+            h += f'<section class="sec lx"><h2>{E(nm)} 더 알아 두면 좋은 것</h2>' + ''.join(f'<h3>{E(a)}</h3><p>{E(b)}</p>' for a, b in R['more']) + '</section>'
         if R.get('pair'):
             h += '<section class="sec lx"><h2>같이 먹으면 좋은 것</h2><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['pair']) + '</ul></section>'
         if R.get('faq'):
@@ -655,29 +657,6 @@ def build_menus(H):
     first3 = pick(menus, {'meal': meal0, 'who': 2, 'how': 'home'}, 3)
     m0 = first3[0]
 
-    def finder_html():
-        """재료로 찾기 — 가진 재료를 고르면 그 재료로 만들 수 있는 메뉴 (화면에서 바로 걸러요)"""
-        cnt = {}
-        for m in menus:
-            for t in m['tags']:
-                cnt[t] = cnt.get(t, 0) + 1
-        labs = [l for l, _ in ING_VOC if cnt.get(l, 0) >= 2]
-        data = [[m['id'], m['n'], m['url'], mimg(m), m['meal'], m['t'], m['tags'], (m.get('pp') or 0)] for m in menus if m['tags']]
-        return ('<section class="sec" id="fi"><h2>재료로 찾기</h2><p class="sub">냉장고에 있는 재료를 눌러 보세요. 고른 재료가 많이 들어가는 메뉴부터 보여 드려요. 아침 메뉴도 같이 찾아요.</p>'
-                + '<div class="row" data-fm style="margin-top:12px">' + ''.join(f'<button class="{CH}" data-v="{v}"{" data-checked" if v == "" else ""}><span class="{CL}">{l}</span></button>' for v, l in (('', '전체'), ('breakfast', '아침'), ('lunch', '점심'), ('dinner', '저녁'))) + '</div>'
-                + '<div class="row fich" style="margin-top:10px">' + ''.join(f'<button class="{CH}" data-i="{E(l)}"><span class="{CL}">{E(l)}</span></button>' for l in labs) + '</div>'
-                + '<p class="sub" id="fin" style="margin-top:12px;font-size:13.5px">재료를 하나 이상 고르면 메뉴가 나와요.</p><div id="fir"></div>'
-                + f'<script>window.MNI={json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>'
-                + """<script>(function(){var D=window.MNI||[],S=[],ML='',r=document.getElementById('fir'),n=document.getElementById('fin');if(!r)return;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function draw(){if(!S.length){r.innerHTML='';n.textContent='재료를 하나 이상 고르면 메뉴가 나와요.';return}
-var L=D.filter(function(m){return(!ML||m[4].indexOf(ML)>=0)}).map(function(m){var h=S.filter(function(x){return m[6].indexOf(x)>=0});return[h.length,m,h]}).filter(function(x){return x[0]>0});
-L.sort(function(a,b){return(b[0]-a[0])||((a[1][6].length-a[0])-(b[1][6].length-b[0]))||(a[1][5]-b[1][5])});
-n.textContent='고른 재료 '+S.join(', ')+' · 메뉴 '+L.length+'개';
-r.innerHTML=L.slice(0,30).map(function(x){var m=x[1],more=m[6].filter(function(t){return x[2].indexOf(t)<0});return '<a class="mc" href="'+esc(m[2])+'"><img src="'+esc(m[3])+'" alt="'+esc(m[1])+'" width="72" height="72" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:12px"><span><b>'+esc(m[1])+'</b><span class="why">있는 재료 '+x[2].join('·')+(more.length?' · 더 필요: '+more.join('·'):' · 다 있어요')+'</span>'+(m[5]?'<span class="fit">'+m[5]+'분</span>':'')+(m[7]?'<span class="fit">1인분 약 '+Number(m[7]).toLocaleString('ko-KR')+'원</span>':'')+'</span></a>'}).join('')||'<p class="sub">고른 재료가 들어가는 메뉴가 없어요. 재료를 바꿔 보세요.</p>'}
-document.querySelector('#fi .fich').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.i,k=S.indexOf(v);if(k<0)S.push(v);else S.splice(k,1);b.toggleAttribute('data-checked',k<0);draw()});
-document.querySelector('#fi [data-fm]').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.querySelectorAll('button'),function(x){x.toggleAttribute('data-checked',x===b)});ML=b.dataset.v;draw()});})()</script></section>""")
-
     def app_page(path, h1, desc_t, f, title):
         f = dict(f)
         meal = f.get('meal', meal0)
@@ -699,7 +678,6 @@ document.querySelector('#fi [data-fm]').addEventListener('click',function(e){var
                 f'<div id="cards">{"".join(card(m, i == 0, False) for i, m in enumerate(L))}</div>'
                 f'<button class="{AB} ab-line w100" id="again">다른 메뉴 3개</button></section>'
                 f'<section class="sec" id="detail">{detail(m1, tab)}</section>'
-                + (finder_html() if path == url_path('메뉴추천') else '') +
                 '<section class="sec"><h2>메뉴 전체 보기</h2><p class="sub">메뉴마다 재료와 오늘 가격을 따로 정리했어요.</p><div class="tags" style="margin-top:12px">'
                 + ''.join(f'<a href="{E(m["url"])}">{E(m["n"])}</a>' for m in menus) + '</div></section>'
                 '<section class="sec"><h2>상황별 메뉴</h2><div class="tags" style="margin-top:10px">'
