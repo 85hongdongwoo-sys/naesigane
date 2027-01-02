@@ -204,6 +204,20 @@ CSS = ('.bdt{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}.
        '.ck li{margin:0 0 8px;line-height:1.6}.kw2 a small{margin-left:4px;color:#bdbdcf}')
 
 
+try:
+    import brand_more as _bm
+except ImportError:
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location('brand_more', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'brand_more.py'))
+    _bm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_bm)
+for _n, _x in _bm.EXTRA.items():
+    if _n in BRANDS:
+        BRANDS[_n].setdefault('more', []).extend(_x.get('more', []))
+        BRANDS[_n]['faq'] = BRANDS[_n]['faq'] + _x.get('faq2', [])
+BRANDS.update(_bm.B)
+SUMS = _bm.SUMS
+
+
 def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head=''):
     B = BRANDS[name]
     path = path or f'/preview/brand-{name}/'
@@ -233,9 +247,10 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
           + f'<div><b>200달러</b><span>미국발 면세 한도</span></div><div><b>{len(B["types"])}가지</b><span>모델·종류 비교</span></div></div>')
     body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/아마존/">해외직구</a> › <span>{E(name)}</span></nav>' + fig
             + f'<section class="bh"><h1>{B["h1"]}</h1><p>{E(B["lead"])}</p>{kp}</section>'
-            + f'<section class="rs" id="size"><h2>{E(name)} 사이즈표</h2><p class="s">{E(B["size_note"])}</p>{sizes}<h3>사이즈 고르는 요령</h3>{li(B["tips"])}</section>'
+            + f'<section class="rs" id="size"><h2>{E(name)} {E(B.get("size_h", "사이즈표"))}</h2><p class="s">{E(B["size_note"])}</p>{sizes}<h3>{E(B.get("tips_h", "사이즈 고르는 요령"))}</h3>{li(B["tips"])}</section>'
             + f'<section class="rs" id="types"><h2>{E(name)} 모델·종류 비교 · 어떤 게 맞을까</h2><p class="s">많이 찾는 {len(B["types"])}가지를 장단점으로 비교했어요.</p><div class="tps">{tps}</div></section>'
             + f'<section class="rs" id="vs"><h2>{E(vt)}</h2><div class="gd">{vhtml}</div>{vtab}</section>'
+            + ''.join(f'<section class="rs" id="m{i}"><h2>{E(t)}</h2><div class="gd">{h}</div></section>' for i, (t, h) in enumerate(B.get('more', [])))
             + f'<section class="rs" id="tax"><h2>{E(name)} 직구 관세 계산</h2><p class="s">미국에서 사면 200달러까지 관세·부가세가 없어요. 넘으면 {tnm} 관세 {trate}%와 부가세 10%가 붙어요 (원산지가 미국이면 FTA로 관세 0%). 이 브랜드 원산지: {E(B["origin"])}.</p>'
             '<div class="calc"><label>상품값 (달러)<input id="cu" type="number" inputmode="decimal" value="150" min="0"></label><label>환율 (원/달러)<input id="cr" type="number" inputmode="decimal" value="1450"></label>'
             '<label>원산지<select id="co"><option value="etc">미국 아닌 나라</option><option value="us">미국 (Made in USA)</option></select></label></div><div class="cres" id="ct"></div><p class="s" id="fxn" style="font-size:12.5px">환율은 오늘 값으로 바꿔 넣어 보세요.</p><p class="s" style="font-size:11.5px">환율 자료: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> · 카드 결제 환율과 조금 다를 수 있어요.</p>'
@@ -244,7 +259,7 @@ def build_one(ROOT, write, name, kwA, pool, pdk, path=None, live=False, head='')
             + f'<section class="rs" id="real"><h2>{E(name)} 정품 확인하는 법</h2>{li(B["real"])}</section>'
             + f'<section class="rs" id="care"><h2>{E(name)} 관리법 · 오래 쓰는 법</h2>{li(B["care"])}</section>'
             + f'<section class="rs" id="v"><h2>▶ {E(name)} 영상 {len(B["vids"])}개 · 사이즈·모델 후기</h2><p class="s">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>'
-            + pdk.video_cards(B['vids'], name) + '<p class="s">영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 조회수와 광고 수익은 원래 채널로 가요.</p></section>'
+            + pdk.video_cards(B['vids'], name) + ('<ul class="ck">' + ''.join(f'<li><b>{E(v[3])}:</b> {E(SUMS[v[0]])}</li>' for v in B['vids'] if v[0] in SUMS) + '</ul>' if any(v[0] in SUMS for v in B['vids']) else '') + '<p class="s">영상은 각 유튜버 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 조회수와 광고 수익은 원래 채널로 가요.</p></section>'
             + (f'<section class="rs" id="ad"><h2>▶ {E(name)} 공식 광고·캠페인 영상</h2><p class="s">브랜드 공식 유튜브 채널에 올라온 광고·캠페인·컬렉션 영상이에요. 누르면 이 페이지에서 재생돼요.</p>' + pdk.video_cards(B['ads'], '공식') + '</section>' if B.get('ads') else '')
             + ('<section class="rs" id="buy"><h2>쿠팡에서 바로 사기</h2><div class="tps">' + ''.join(f'<a class="tp" href="{E(x["l"])}" target="_blank" rel="sponsored nofollow noopener"><p>{E(x["n"])}</p><p><b style="color:#ff5c6c;font-weight:500">{int(x["p"]):,}원</b></p></a>' for x in cp) + '</div></section>' if cp else '')
             + f'<section class="rs" id="where"><h2>{E(name)} 어디서 사면 좋을까</h2><div class="tw"><table class="bdt"><thead><tr><th></th><th>좋은 점</th><th>확인할 것</th></tr></thead><tbody>'

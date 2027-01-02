@@ -393,6 +393,11 @@ def food_home():
     path = url_path('음식점')
     tiles = ''.join(f'<a class="hot" href="{E(url_path("음식점", g))}"><span class="ic" aria-hidden="true">{M["icon"]}</span><b>{E(M["name"])}</b></a>' for g, M in FOOD.items())
     body = f'<section class="hero"><h1>음식점 단체 예약·포장</h1><p class="lead">회식·모임 자리 잡기, 포장 주문 전에 동네 가게에 바로 전화하세요.</p></section><section class="card"><div class="hots">{tiles}</div></section>'
+    _hx = __import__('hub_pages').food_hub(FOOD, url_path)   # 맛집 대표 페이지 내용
+    if _hx:
+        body = ('<section class="hero"><h1>맛집 찾기 · 동네별·종류별</h1><p class="lead">근처 맛집을 동네와 종류로 좁혀 찾고, 회식·모임 예약과 포장 주문 전에 가게에 바로 전화하세요.</p></section>'
+                f'<section class="card"><div class="hots">{tiles}</div></section>' + _hx['html'] + faq_html(_hx['faq']))
+        return path, page(_hx['title'], _hx['desc'], path, body, [('홈', '/'), ('음식점', path)], [faq_ld(_hx['faq'])])
     return path, page('음식점 단체 예약·포장 전화 | 내시간에', '동네 고기집·한식당·횟집·중식당 단체 예약과 포장 주문 전화번호를 지역별로 찾아보세요.', path, body, [('홈', '/'), ('음식점', path)])
 
 DIRM = json.load(open(os.path.join(ROOT, 'data', 'dir_meta.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'data', 'dir_meta.json')) else {}
@@ -1129,6 +1134,7 @@ def static_pages():
 
 def guide_index(kind, regions):
     G = GUIDES[kind]
+    _hx = __import__('hub_pages').guide_hub(kind, url_path)   # 대표 페이지 내용 (약국 등)
     path = url_path('안내', kind)
     by_sido = defaultdict(list)
     for r in sorted(regions):
@@ -1155,9 +1161,12 @@ def guide_index(kind, regions):
 {related_articles(kind)}
 {slot_fig(kind, ['pro', 'prevent'], 'hub2')}
 {f'<section class="card"><h2>업체에 전화할 때 꼭 물어볼 것</h2><ul class="plain">' + ''.join(f'<li>{E(a)}</li>' for a in G.get('ask', [])) + '</ul></section>' if G.get('ask') else ''}
-{faq_html([(q.replace('{gu}', '우리 동네').replace('{region}', '우리 지역'), a.replace('{gu}', '우리 동네').replace('{region}', '우리 지역')) for q, a in G['faqs']])}
+{faq_html([(q.replace('{gu}', '우리 동네').replace('{region}', '우리 지역'), a.replace('{gu}', '우리 동네').replace('{region}', '우리 지역')) for q, a in G['faqs']] + (_hx['faq'] if _hx else []))}
+{_hx['html'] if _hx else ''}
 <section class="card"><h2>지역별 {E(G['name'])} 안내</h2><p class="muted">시·도를 찾아 우리 시·군·구를 누르세요.</p></section>
 {secs}'''
+    if _hx:
+        return path, page(_hx['title'], _hx['desc'], path, body, [('홈', '/'), (G['name'], path)], [faq_ld(G['faqs'] + _hx['faq'])])
     return path, page(f'{G["name"]} 지역별 안내 | 내시간에', f'{G["name"]} 때 바로 할 일과 업체 부르는 법을 시·군·구별로 안내해요.', path, body, [('홈', '/'), (G['name'], path)])
 
 ARTICLES = json.load(open(os.path.join(ROOT, 'data', 'articles.json'), encoding='utf-8'))
@@ -2424,7 +2433,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS] + [cp_search(k) for k in __import__('fix_rich_pages').kws()] + [cp_search(k) for k in ('캐리어', '해외 eSIM', '여행용 멀티어댑터', '보조배터리 20000mAh', '목베개', '여행용 파우치')])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS] + [cp_search(k) for k in __import__('fix_rich_pages').kws()] + [cp_search(k) for k in __import__('hub_pages').kws()] + [cp_search(k) for k in ('캐리어', '해외 eSIM', '여행용 멀티어댑터', '보조배터리 20000mAh', '목베개', '여행용 파우치')])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -2474,6 +2483,7 @@ def main():
     try:   # 혼자 고치기 자세한 상황 페이지 (fix_rich_pages.py)
         import fix_rich_pages as _frp
         _fr = _frp.build(ROOT, write, BASE, CFG.get('ga_id', ''), cp_href); BRAND_URLS.extend(_fr); print('혼자 고치기 상황 페이지:', len(_fr))
+        import hub_pages as _hub; BRAND_URLS.extend(_hub.build_flight(ROOT, write, OUT, BASE, CFG.get('ga_id', ''), cp_href))
     except Exception:
         import traceback; traceback.print_exc()
     _kp = os.path.join(OUT, '키워드', 'index.html')
@@ -2690,6 +2700,7 @@ def main():
         try:
             import fix_more_videos; fix_more_videos.run(ROOT, OUT)
             import fix_rich_pages as _frp; _frp.inject(OUT)
+            import hub_pages as _hub; _hub.inject(OUT)
         except Exception:
             import traceback; traceback.print_exc()
         try:
