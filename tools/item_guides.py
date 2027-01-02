@@ -368,7 +368,9 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             + f'<section class="card" id="g4"><h2>{E(k)} {"종류와 " if ("종류" in rinfo or "차이" in rinfo) else ""}고르는 법 {len(g["how"])}가지</h2><div class="gd-how">{how}</div></section>'
             + more2
             + f'<section class="card" id="g5"><h2>{(E(k) + " 추천: ") if (k + "추천") in rinfo.replace(" ", "") else ""}이럴 땐 이렇게 고르세요</h2><table class="gd-t"><tbody>{use}</tbody></table></section>'
-            + (f'<section class="card" id="g6"><h2>▶ {E(k)} 영상 {len(vids)}개</h2><p class="sub">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>{pdk.video_cards(vids, k)}</section>' if vids else '')
+            + (f'<section class="card" id="g6"><h2>▶ {E(k)} 영상 {len(vids)}개</h2><p class="sub">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>{pdk.video_cards([v[:5] for v in vids], k)}'
+               + '<ul class="gd-txt" style="padding-left:18px;margin:10px 0 0">' + ''.join(f'<li><b style="font-weight:500;color:#e9ebff">{E(v[1][:60])}</b> — {E(v[5] if len(v) > 5 else v[3] + " 채널 영상이에요.")}</li>' for v in vids) + '</ul>'
+               '<p class="sub" style="font-size:12.5px">영상은 각 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 광고·협찬 표시가 있는 영상은 넣지 않았어요.</p></section>' if vids else '')
             + f'<section class="card" id="g7"><h2>자주 묻는 질문</h2>{faq_h}</section>'
             '@@REL@@'
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
@@ -518,5 +520,20 @@ def build(ROOT, OUT, BASE):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
     except Exception:
         import traceback; traceback.print_exc()
+    # /상품/ 페이지의 '품목 최저가 비교' 링크: 아직 준비 중인 가이드면 /생필품/ 으로 (없는 주소로 보내지 않게)
+    pd = os.path.join(OUT, '상품'); fixed = 0
+    if os.path.isdir(pd):
+        rx = re.compile(r'<a class="go" data-guide="([^"]+)" href="[^"]*"([^>]*)>([^<]*)</a>')
+        for dn in os.listdir(pd):
+            fp = os.path.join(pd, dn, 'index.html')
+            if not os.path.exists(fp):
+                continue
+            t = open(fp, encoding='utf-8').read()
+            if 'data-guide="' not in t:
+                continue
+            t2 = rx.sub(lambda m: m.group(0) if m.group(1) in built else f'<a class="go" data-guide="{m.group(1)}" href="/생필품/"{m.group(2)}>품목별 최저가 비교 보러 가기 →</a>', t)
+            if t2 != t:
+                open(fp, 'w', encoding='utf-8').write(t2); fixed += 1
+    print('상품 페이지 가이드 링크를 /생필품/ 으로 돌린 것:', fixed)
     print('품목 가이드:', len(urls), '쪽', '/ 준비 중:', ', '.join(q for _, ks in FIELDS for q in ks if q not in built))
     return urls

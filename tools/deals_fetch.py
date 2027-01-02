@@ -319,12 +319,18 @@ LAST2 = hist.setdefault('last2', {})
 for k_ in [k_ for k_ in LAST2 if k_ not in {c['slug'] for c in CAT2}]:
     del LAST2[k_]
 n2 = len(CAT2); ptr2 = hist.get('ptr2', 0) % n2 if n2 else 0; done2 = 0; calls2 = 0
-while CAT2 and calls2 < CAT2_PER_RUN and CP_CALLS < CP_MAX - 2 - MRES and done2 < n2:
-    c = CAT2[(ptr2 + done2) % n2]
+# 먼저 볼 품목(pri: 검색이 많은데 가이드가 준비 중) 중 오늘 아직 안 본 것부터, 그다음 돌아가며
+_pri = [c for c in CAT2 if c.get('pri') and LAST2.get(c['slug'], {}).get('d') != TODAY]
+while CAT2 and calls2 < CAT2_PER_RUN and CP_CALLS < CP_MAX - 2 - MRES and (done2 < n2 or _pri):
+    if _pri:
+        c = _pri.pop(0)
+    else:
+        c = CAT2[(ptr2 + done2) % n2]
+        done2 += 1
     if LAST2.get(c['slug'], {}).get('d') == TODAY:
-        done2 += 1; continue
+        continue
     res = cp_get('/products/search', {'keyword': c['q'][0], 'limit': 10})
-    done2 += 1; calls2 += 1
+    calls2 += 1
     if res is None:
         break
     rows = [cp_row(it, c) for it in cp_list(res)]

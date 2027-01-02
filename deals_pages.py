@@ -1864,6 +1864,9 @@ def _base_key(name):
     return t if len(t) >= 4 else ''
 
 
+_PLEN = []
+
+
 def build_products(H, D, OG, CSS, JS, room_btn, when):
     page, E, url_path, write = H['page'], H['E'], H['url_path'], H['write']
     _h = _load('data/deals/live/hist.json', {})
@@ -2004,12 +2007,13 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
             alts = [{'n': live[i]['n'], 'p': live[i]['p'], 'i': live[i].get('i'), 'url': purl(i)} for i in gids[:8]]
             bk = _base_key(name)
             variants = [{'n': live[i]['n'], 'p': live[i]['p'], 'up': live[i].get('up') if up else None, 'i': live[i].get('i'), 'url': purl(i)} for i in _BASES.get(bk, []) if i != pid][:10] if bk else []
-            ctx = {'variants': variants, 'pid': str(pid), 'n': name, 'p': p, 'l': link, 'i': x.get('i'), 'r': x.get('r'), 'cat': g_name, 'series': [list(t) for t in series],
+            ctx = {'_uc': uc, 'variants': variants, 'pid': str(pid), 'n': name, 'p': p, 'l': link, 'i': x.get('i'), 'r': x.get('r'), 'cat': g_name, 'series': [list(t) for t in series],
                    'date': D.get('date'), 'time': D.get('time', ''), 'spec': spec(name, p), 'unit': (unit[0], up) if up else None, 'rank': rank_txt,
                    'compare': cmp_, 'alts': alts, 'ended': ended, 'head': head, 'home': '/', 'abs': au,
                    'crumb_ld': {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': a, 'item': H['abs_url'](b)} for k, (a, b) in enumerate(crumbs)]}}
             write(purl(pid), _PR.render_product(ctx, _PR_TPL))
-            if ok_idx:
+            _PLEN.append((ctx.get('_len', 0), ok_idx and not ctx.get('_thin'), ok_idx))
+            if ok_idx and not ctx.get('_thin'):
                 urls.append(purl(pid))
             return
         write(purl(pid), page(title, desc, purl(pid), body, crumbs=crumbs, jsonld=[ld, H['faq_ld'](faqs)], extra_head=OG + CSS + PDCSS,
@@ -2017,6 +2021,12 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
         if not ended:
             urls.append(purl(pid))
 
+    try:   # 상품 페이지 보강용 품목 묶음 (tools/product_plus.py)
+        import product_plus as _pp
+        _pp.setup(D, live.keys(), _load('data/deals/catalog.json', {'items': []})['items'] + _load('data/deals/catalog_more.json', {'items': []})['items'])
+    except Exception as _e:
+        print('상품 보강 준비 실패:', _e)
+    _PLEN.clear()
     _BASES.clear()
     for pid, x in live.items():
         bk = _base_key(x['n'])
@@ -2049,4 +2059,7 @@ def build_products(H, D, OG, CSS, JS, room_btn, when):
             urls += _PR.build_brands(_os.path.dirname(_os.path.abspath(__file__)), write, H['url_path'], H['abs_url'], prods, D.get('date'), D.get('time', ''), H.get('ga', ''))
         except Exception as _e:
             print('브랜드 페이지 실패:', _e)
+    if _PLEN:
+        _ls = sorted(l for l, *_ in _PLEN)
+        print(f'상품 페이지 {len(_ls)}쪽: 글자 수 가운데 {_ls[len(_ls) // 2]:,}, 3,000자 이상 {sum(1 for l in _ls if l >= 3000)}쪽, 사이트맵에 넣은 것 {sum(1 for _, ok, _o in _PLEN if ok)}쪽 (검색 공개 기준은 넘지만 3,000자가 안 돼 사이트맵에서 뺀 것 {sum(1 for _, ok, o in _PLEN if o and not ok)}쪽)')
     return urls

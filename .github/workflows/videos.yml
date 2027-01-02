@@ -1,0 +1,32 @@
+name: 품목 가이드 영상 찾기 (유튜브, 손으로 실행)
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: '품목 이름 (띄어쓰기로 여러 개, 비우면 전체)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: videos
+  cancel-in-progress: false
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 영상 찾기
+        run: python3 tools/video_find.py ${{ github.event.inputs.items }}
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/item_videos.json
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git commit -m "품목 가이드 영상 채우기 (video_find.py)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

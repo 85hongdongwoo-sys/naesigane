@@ -300,26 +300,40 @@ def render_product(c, tpl):
     if sp:
         faq.append((f'{nm} 1개당 가격은 얼마예요?', f'구성 {sp["t"]} 기준 ' + ', '.join(f'{a} {round(b):,}원' for a, b in sp['u']) + '이에요.'))
     faq += [('지금 사도 될까요?', vx), ('여기서 사면 더 비싸지나요?', '아니요. 같은 쿠팡 상품 페이지로 연결돼요. 내시간에는 쿠팡 파트너스 수수료를 받지만, 사는 사람이 내는 값은 같아요.')]
+    try:   # 상품만의 정보로 보강 (tools/product_plus.py)
+        import product_plus as _pp
+        pp_html, pp_faq, pp_k = _pp.extra(c)
+    except Exception as _e:
+        print('상품 보강 실패', pid, _e); pp_html, pp_faq, pp_k = '', [], None
+    faq = faq[:4] + pp_faq + faq[4:]
     faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
-    ld = [{"@context": "https://schema.org", "@type": "Product", "name": nm, "sku": pid, "category": cat, **({"image": c['i']} if c.get('i') else {}),
+    ld = [{"@context": "https://schema.org", "@type": "Product", "name": nm, "sku": pid, "category": pp_k or cat, **({"image": c['i']} if c.get('i') else {}),
            **({} if c.get('ended') else {"offers": {"@type": "Offer", "price": p, "priceCurrency": "KRW", "url": c.get('abs') or c['l'], "availability": "https://schema.org/InStock"}})},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     if c.get('crumb_ld'):
         ld.append(c['crumb_ld'])
     short = nm if len(nm) <= 24 else nm[:24] + '…'
-    title = f'{nm[:48]} 최저가·가격 기록 {_won(p)}' + (f' · {un[0]}당 {round(un[1]):,}원' if un else '') + ' | 내시간에'
+    title = f'{nm[:52]} 가격 기록 {_won(p)}' + (f' · {un[0]}당 {round(un[1]):,}원' if un else '') + ' | 내시간에'   # 상품 고유 이름 중심 ('최저가' 같은 일반 검색어는 품목 가이드가 맡아요)
     desc = f'{nm[:60]} 쿠팡 가격 기록. 지금 {_won(p)}, 기록 최저 {_won(lo)}({md(lo_d)}), 평소 {_won(mid)}. 날짜별 가격 그래프와 지금 사도 되는지 판단을 확인하세요.'
     rep = {'{{TITLE}}': E(title), '{{DESC}}': E(desc), '{{HEAD}}': c.get('head', '<meta name="robots" content="noindex,nofollow">'), '{{HOME}}': c.get('home', '/'),
            '{{CAT}}': E(cat), '{{SHORT}}': E(short), '{{IMG}}': E(c.get('i') or ''), '{{NAME}}': E(nm), '{{ID}}': E(pid), '{{CHIPS}}': chips,
            '{{P}}': _won(p), '{{WAS}}': was, '{{WHEN}}': E(when), '{{VCLS}}': vcls, '{{VTITLE}}': E(vt), '{{VTEXT}}': E(vx),
            '{{POS}}': f'{pos:.0f}', '{{LO}}': _won(lo), '{{MID}}': _won(mid), '{{HI}}': _won(hi), '{{MIX}}': mixh, '{{LINK}}': E(c['l']),
            '{{STATS}}': stats, '{{SAY}}': ''.join(f'<p>{E(x)}</p>' for x in say), '{{DAYS}}': ''.join(rows[:8]), '{{DAYSMORE}}': more,
-           '{{SPEC}}': ins_html + var_html + spec_html, '{{CMP}}': cmp_html, '{{ALT}}': alt, '{{TIPS}}': tips, '{{FAQ}}': faq_html,
+           '{{SPEC}}': ins_html + var_html + spec_html + pp_html, '{{CMP}}': cmp_html, '{{ALT}}': alt, '{{TIPS}}': tips, '{{FAQ}}': faq_html,
            '{{SERIES}}': json.dumps(cmp_h if mix else h), '{{MIDV}}': str(mid), '{{LOV}}': str(lo),
            '<!--LD-->': ''.join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>' for o in ld)}
     out = tpl
     for k, v in rep.items():
         out = out.replace(k, v)
+    if 'data-yt=' in pp_html and 'id="ytm"' not in out:
+        out = out.replace('</body>', '<style>' + VIDEO_CSS + '</style>' + VIDEO_JS + '</body>', 1)
+    # 본문이 3,000자보다 짧으면 사이트맵에서 빼요 (얇은 페이지를 늘리지 않아요. 검색 공개 여부는 기존 기준 그대로)
+    _m = out[out.find('<main'):out.find('</main>')]
+    _t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>|<style.*?</style>', '', _m, flags=re.S)))
+    c['_len'] = len(_t)
+    if len(_t) < 3000:
+        c['_thin'] = True
     return unify(out, '/')
 
 
