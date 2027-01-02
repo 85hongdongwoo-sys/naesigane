@@ -16,6 +16,7 @@ from item_guides_more import M, USE, WHY
 from item_guides_x import X, FIELDS, FIELD_OF
 from item_guides_care import CARE, FIXW
 import guide_filter as GF
+import ui2 as UI2
 import item_guides_types as TY
 
 try:   # 네이버 연관 검색어 (tools/item_guides_rel.py 가 만들어요. 검색량 숫자는 없어요)
@@ -113,6 +114,7 @@ CSS = ('<style>.gd-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;al
 
 SUBS = {}     # 품목 → 왼쪽 목록 하위 바로가기 [(이름, #앵커)]
 RELC = {'fix': None, 'menu': None}   # 관련 콘텐츠 (혼자 고치기·메뉴) 목록
+HCAT = {}     # 품목 → 날짜별 품목 가격(단위 최저 또는 가운데 값) 기록 (hist.json 'cat')
 ALT = {}      # 상품 번호 → 그 상품의 다른 사진 주소들 (깨질 때 대신)
 ROOT_ = ''
 PH_USED = []  # 이 페이지에 쓴 위키미디어 사진 (출처 표시)
@@ -187,6 +189,11 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     for x in items + rest:
         x['_alt'] = [u for u in ALT.get(str(x.get('id')), []) if u != x.get('i')][:3]
         x['_fb'] = _fbp['i'] if _fbp else ''
+        try:
+            import product_plus as _pp0
+            x['_fu'] = f'/상품/{U.quote(str(x["id"]))}/' if str(x.get('id')) in _pp0.LIVE else x.get('l')
+        except Exception:
+            x['_fu'] = x.get('l')
     best, hi = items[0], items[-1]
     vals = [val(x) for x in items]
     avg = sum(vals) / len(vals)
@@ -351,7 +358,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             href = f'/상품/{U.quote(str(x["id"]))}/' if str(x.get('id')) in _live else x['l']
             rel_ = '' if str(x.get('id')) in _live else ' target="_blank" rel="nofollow sponsored noopener"'
             why = ' · '.join(v for v in ((type_of(k, x['n']) if T else None), (brand_of(bl, x['n']) if bl else None)) if v and v != '기타')
-            return (f'<a class="gd-wc" href="{E(href)}"{rel_}>{GF.IMG(x)}<span class="nm">{E(x["n"][:40])}</span><b>{won(x["p"])}</b>' + (f'<small>{E(why)}</small>' if why else '') + '</a>')
+            return (f'<a class="gd-wc" href="{E(href)}"{rel_}{UI2.fav_attrs(x.get("id"), x["n"], x["p"], x.get("i"), href)}>{GF.IMG(x)}<span class="nm">{E(x["n"][:40])}</span><b>{won(x["p"])}</b>' + (f'<small>{E(why)}</small>' if why else '') + '</a>')
         more += (f'<section class="card" id="g2w"><h2>같이 많이 보는 상품</h2><p class="sub">오늘 가장 싼 상품과 같은 종류·비슷한 가격대의 {E(k)}{jo(k, "을", "를")} 골랐어요. 누르면 가격 기록 페이지(또는 쿠팡)로 가요.</p>'
                  f'<div class="gd-wv">{"".join(_card(x) for x in _pick)}</div></section>')
     more += tsec + bsec
@@ -428,7 +435,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'{k} {lab + " " if unit else ""}싼 순서', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['n']} for i, x in enumerate(items[:10])]}]
     vids = V.get(k) or []
-    secs = [('g1', '오늘 한 줄 결론'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2w', '같이 많이 보는 상품'), ('g2t', '종류별 비교'), ('g2b', '브랜드별 비교'), ('g2k', '전기요금'), ('g6c', '내 차 규격'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
+    secs = [('g1', '오늘 한 줄 결론'), ('g3p', '가격 흐름 그래프'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2w', '같이 많이 보는 상품'), ('g2t', '종류별 비교'), ('g2b', '브랜드별 비교'), ('g2k', '전기요금'), ('g6c', '내 차 규격'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
             ('g3', '가격 흐름'), ('g4', '고르는 법'), ('g4b', '보관·쓰는 법'), ('g4c', '자주 하는 실수'), ('g4d', '알아 둘 말'), ('g4e', '돈 아끼는 법'), ('g4f', '사용·관리·고장'), ('g5', '상황별 추천'), ('g6', '영상'), ('g7', '자주 묻는 질문'), ('g9', '관련 글'), ('g8', '같이 보는 품목')]
     hnote = f'<p class="gd-note">※ {E(HEALTH_NOTE)}</p>' if is_h else ''
     title_h1 = (f'{E(k)} 최저가 · {unit}당 가격 비교 (오늘 {len(items)}개)' if unit else f'{E(k)} 최저가 · 오늘 싼 순서 {len(items)}개 비교')
@@ -439,6 +446,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             + (f'<div class="gd-kp"><div><b>{won(avg)}</b><span>{lab} 평균</span></div><div><b>{len(items)}개</b><span>비교한 상품</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>' if unit else
                f'<div class="gd-kp"><div><b>{won(midv)}</b><span>가운데 가격</span></div><div><b>{len(disc)}개</b><span>평소보다 내림</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>')
             + f'<p class="gd-txt" style="margin-top:10px">{E(summ)}</p></section>'
+            + UI2.price_graph(sorted(HCAT.get(k, {}).items()), f'{k} 가격 흐름 ' + (f'({lab} 최저)' if unit else '(상품 가운데 가격)'), f' ({lab})' if unit else '', round(val(best)) if unit else None)
             + GF.block(items + rest[:8], unit, k, fld, f'{lab} 싼 순서' if unit else '싼 순서', extra=[('많이 찾는 조건', [(mod, r'\s*'.join(map(re.escape, mod))) for _, mod, _ in rm if not (bl and brand_of(bl, mod) != '기타')])] if rm else None,
                        tagfn=(lambda x: {**({'종류': type_of(k, x['n'])} if T else {}), **({'브랜드': brand_of(bl, x['n'])} if bl else {})}) if (T or bl) else None,
                        tagg=(['종류'] if T else []) + (['브랜드'] if bl else []), drop=tuple(T.get('drop', [])) if T else ())
@@ -535,7 +543,9 @@ def build(ROOT, OUT, BASE):
         return []
     D = json.load(open(dp, encoding='utf-8'))
     hp = os.path.join(ROOT, 'data', 'deals', 'live', 'hist.json')
-    H = json.load(open(hp, encoding='utf-8')).get('items', {}) if os.path.exists(hp) else {}
+    _HA0 = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
+    H = _HA0.get('items', {})
+    HCAT.clear(); HCAT.update(_HA0.get('cat') or {})
     vp = os.path.join(ROOT, 'data', 'item_videos.json')
     V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
     shell = open(shell_p, encoding='utf-8').read()
@@ -665,6 +675,10 @@ def build(ROOT, OUT, BASE):
         import coupon_page as _cp
         _HA = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
         urls += _cp.build(ROOT, OUT, BASE, shell, D, _HA)
+    except Exception:
+        import traceback; traceback.print_exc()
+    try:   # 2단계 화면: 찜·최근 본·검색 자동완성 (모든 페이지)
+        UI2.finish(OUT)
     except Exception:
         import traceback; traceback.print_exc()
     print('다른 품목이 섞여 빼낸 상품:', sum(len(v) for v in mixlog.values()), {k: len(v) for k, v in mixlog.items()})

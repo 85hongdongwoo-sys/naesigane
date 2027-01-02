@@ -253,6 +253,12 @@ def extra(c):
     if k:
         html += (f'<section class="sec box" style="border:1px solid #8a93ff"><h3>{E(k)} 전체 최저가 비교</h3><p>이 상품 하나만 보지 말고, 오늘 {E(k)} 전체를 싼 순서·종류별·브랜드별로 비교해 보세요. '
                  f'평소보다 내린 상품과 고르는 법도 정리했어요.</p><p><a class="go" data-guide="{E(k)}" href="/생필품/{U.quote(k)}/" style="display:inline-block;padding:9px 14px;border-radius:10px;background:rgba(138,147,255,.18);color:#e9ebff;text-decoration:none">{E(k)} 최저가 비교 보러 가기 →</a></p></section>')
+    try:
+        import ui2 as _ui2
+        html = _ui2.price_graph([list(x) for x in (c.get('series') or [])], '가격 그래프 (기간 선택)', '', p, sid='pg2p') + html
+        html = f'<div{_ui2.fav_attrs(pid, nm, p, c.get("i"), "/상품/" + U.quote(pid) + "/")} style="margin:10px 0"><span class="pnote">♡를 누르면 찜한 상품에 담겨요. 찜한 뒤 값이 내리면 오른쪽에 표시돼요.</span></div>' + html
+    except Exception:
+        pass
     import guide_filter as _gf
     html += _gf.IMGFIX + (f'<script>window.HLFB={json.dumps(fb)}</script>' if fb else '')
     if _p:

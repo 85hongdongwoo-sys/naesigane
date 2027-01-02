@@ -108,6 +108,9 @@ def groups(k, f=None):
 
 CSS = ('<style>.gf{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px}.gf div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}.gf b{font-size:12.5px;color:#9aa0c8;font-weight:400;margin-right:2px}'
        '.gf button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#dfe1f5;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}.gf button.on{background:rgba(138,147,255,.22);border-color:#8a93ff;color:#fff}.gf button i{font-style:normal;color:#9aa0c8;font-size:11.5px;margin-left:3px}'
+       '.gfp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%}.gfp input{width:108px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#e9ebff;border-radius:8px;padding:5px 8px;font-size:13.5px}.gfp span{color:#9aa0c8}'
+       '.gf button[data-pr],.gfp button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#dfe1f5;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}.gfp button.on{background:rgba(138,147,255,.22);border-color:#8a93ff;color:#fff}'
+       '.gfcn{font-size:13.5px;color:#9aa0c8;margin:2px 0 6px}.gfcn b{color:#FFD43B;font-weight:500}.gfcn a{color:#c9ccff}'
        '.gsort{display:flex;gap:12px;font-size:13px;margin:4px 0 8px;flex-wrap:wrap}.gsort a{color:#9aa0c8;cursor:pointer;text-decoration:none}.gsort a.on{color:#FFD43B}'
        '.gp{display:grid;grid-template-columns:22px 104px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid rgba(255,255,255,.07)}.gp .rk{color:#FFD43B;font-weight:600;font-size:14px}.gp img{width:104px;height:104px;border-radius:12px;object-fit:cover;background:#fff}'
        '.gp .nm{color:#e9ebff;font-size:14px;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}.gp .sp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.gp .sp span{font-size:11.5px;color:#b9bdd9;background:rgba(255,255,255,.06);border-radius:5px;padding:1px 6px}'
@@ -141,7 +144,8 @@ def _row(i, x, U, rank):
     if x.get('lo') and x['lo'] < x['p']:
         sp += f'<span>기록 최저 {x["lo"]:,}원</span>'
     pr = (f'<b>{x["up"]:,}원</b><small>{E(U)}당 · {x["p"]:,}원</small>' if x.get('up') else f'<b>{x["p"]:,}원</b><small>판매가</small>')
-    return (f'<div class="gp" data-k="{i}"><span class="rk">{rank}</span>{IMG(x)}<div><a class="nm" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>'
+    fav = (f' data-fid="{E(str(x["id"]))}" data-fn="{E(x["n"][:60])}" data-fp="{int(x["p"])}" data-fi="{E(x.get("i") or "")}" data-fu="{E(x.get("_fu") or x["l"])}"' if x.get('id') else '')
+    return (f'<div class="gp" data-k="{i}"{fav}><span class="rk">{rank}</span>{IMG(x)}<div><a class="nm" href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener">{E(x["n"])}</a>'
             f'<div class="sp">{sp}</div></div><div class="pr">{pr}<label><input type="checkbox" data-i="{i}"> 비교 담기</label></div></div>')
 
 
@@ -163,7 +167,7 @@ def block(items, unit, k='물티슈', f=None, title=None, extra=None, tagfn=None
                 if re.search(rx, x['n'], re.I):
                     t[g_] = lab
                     break
-        rows.append({'_alt': x.get('_alt'), '_fb': x.get('_fb'), 'n': x['n'], 'l': x['l'], 'i': x.get('i', ''), 'p': x['p'], 'up': round(x['up']) if unit and x.get('up') else None, 'r': bool(x.get('r')),
+        rows.append({'_alt': x.get('_alt'), '_fb': x.get('_fb'), '_fu': x.get('_fu'), 'id': x.get('id'), 'n': x['n'], 'l': x['l'], 'i': x.get('i', ''), 'p': x['p'], 'up': round(x['up']) if unit and x.get('up') else None, 'r': bool(x.get('r')),
                      'd': (x['usual'] - x['p']) if x.get('usual') and x['usual'] > x['p'] else 0, 'lo': x.get('lo'), 't': t, 'raw': raw})
     # 버튼: 상품이 실제로 있는 값만
     fb = ''
@@ -179,6 +183,17 @@ def block(items, unit, k='물티슈', f=None, title=None, extra=None, tagfn=None
         fb += f'<div><b>배송</b><button data-f="_r" data-v="1">로켓배송만<i>{nr}</i></button></div>'
     if nd:
         fb += f'<div><b>가격</b><button data-f="_d" data-v="1">평소보다 내린 것<i>{nd}</i></button></div>'
+    ps = sorted(r['p'] for r in rows)
+    def nice(v):
+        st = 10000 if v >= 30000 else (1000 if v >= 3000 else 100)
+        return int(round(v / st) * st) or st
+    prb = ''
+    if len(ps) >= 4:
+        a_, b_ = nice(ps[len(ps) // 3]), nice(ps[(len(ps) * 2) // 3])
+        if a_ < b_:
+            wf = lambda v: (f'{v // 10000:g}만원' if v >= 10000 and v % 10000 == 0 else f'{v:,}원')
+            prb = (f'<button data-pr="0-{a_}">{wf(a_)} 이하</button><button data-pr="{a_}-{b_}">{wf(a_)}~{wf(b_)}</button><button data-pr="{b_}-">{wf(b_)} 넘게</button>')
+    fb = (f'<div class="gfp"><b>가격대</b><input id="gpmin" type="number" inputmode="numeric" placeholder="최소 가격" aria-label="최소 가격"><span>~</span><input id="gpmax" type="number" inputmode="numeric" placeholder="최대 가격" aria-label="최대 가격">{prb}</div>') + fb
     U = unit or ''
     srt = (f'<a data-s="up" class="on">{E(U)}당 싼 순</a><a data-s="p">낮은 가격순</a>' if unit else '<a data-s="p" class="on">낮은 가격순</a><a data-s="hp">높은 가격순</a>') + '<a data-s="d">많이 내린 순</a>'
     html_rows = ''.join(_row(i, x, U, i + 1) for i, x in enumerate(rows))
@@ -186,17 +201,24 @@ def block(items, unit, k='물티슈', f=None, title=None, extra=None, tagfn=None
     js = ('<script>(function(){var D=' + json.dumps(js_rows, ensure_ascii=False) + ',G=' + json.dumps(gs, ensure_ascii=False) + ',U=' + json.dumps(U, ensure_ascii=False) + ',F={},S="' + ('up' if unit else 'p') + '",C=[];'
           'var L=document.getElementById("gfl"),N=[].slice.call(L.querySelectorAll(".gp"));'
           'function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
-          'function ok(x){for(var g in F){if(!F[g])continue;if(g=="_r"){if(!x.r)return false}else if(g=="_d"){if(!x.d)return false}else if(x.t[g]!=F[g])return false}return true}'
+          'var PR=[0,0];function ok(x){if(PR[0]&&x.p<PR[0])return false;if(PR[1]&&x.p>PR[1])return false;for(var g in F){var a=F[g];if(!a||!a.length)continue;if(g=="_r"){if(!x.r)return false}else if(g=="_d"){if(!x.d)return false}else if(a.indexOf(x.t[g])<0)return false}return true}'
+          'function nf(){var n=0;for(var g in F)n+=(F[g]||[]).length;return n+(PR[0]||PR[1]?1:0)}'
           'function draw(){var I=D.map(function(x,i){return i}).filter(function(i){return ok(D[i])}).sort(function(a,b){var A=D[a],B=D[b];if(S=="up")return(A.up||1e12)-(B.up||1e12)||A.p-B.p;if(S=="p")return A.p-B.p;if(S=="hp")return B.p-A.p;return B.d-A.d||A.p-B.p});'
           'N.forEach(function(n){n.style.display="none"});I.forEach(function(i,j){var n=N[i];n.style.display="";n.querySelector(".rk").textContent=j+1;L.appendChild(n)});'
-          'document.getElementById("gfn").textContent=I.length+"개";document.getElementById("gf0").style.display=I.length?"none":""}'
-          'document.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-f],[data-s],#gvb"):null;if(!t)return;if(t.dataset.f){var g=t.dataset.f;F[g]=F[g]==t.dataset.v?"":t.dataset.v;[].forEach.call(document.querySelectorAll("[data-f]"),function(b){if(b.dataset.f==g)b.classList.toggle("on",F[g]==b.dataset.v)});draw()}'
+          'document.getElementById("gfn").textContent=I.length+"개";document.getElementById("gf0").style.display=I.length?"none":"";var c=document.getElementById("gfc");if(c)c.innerHTML=nf()?"조건에 맞는 상품 <b>"+I.length+"개</b> · <a href=\\"#\\" id=\\"gfx\\">조건 지우기</a>":"여러 조건을 같이 고를 수 있어요"}'
+          'function setPR(a,b){PR=[+a||0,+b||0];var mi=document.getElementById("gpmin"),ma=document.getElementById("gpmax");if(mi)mi.value=PR[0]||"";if(ma)ma.value=PR[1]||"";[].forEach.call(document.querySelectorAll("[data-pr]"),function(b2){b2.classList.toggle("on",b2.dataset.pr==(a||0)+"-"+(b||""))});draw()}'
+          '["gpmin","gpmax"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",function(){PR=[+document.getElementById("gpmin").value||0,+document.getElementById("gpmax").value||0];[].forEach.call(document.querySelectorAll("[data-pr]"),function(b2){b2.classList.remove("on")});draw()})});'
+          'document.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-f],[data-s],[data-pr],#gvb,#gfx"):null;if(!t)return;'
+          'if(t.id=="gfx"){ev.preventDefault();F={};[].forEach.call(document.querySelectorAll("[data-f]"),function(b){b.classList.remove("on")});setPR(0,0);return}'
+          'if(t.dataset.pr!=null){var q=t.dataset.pr.split("-");if(t.classList.contains("on"))setPR(0,0);else setPR(q[0],q[1]);return}'
+          'if(t.dataset.f){var g=t.dataset.f,a=F[g]||[],k=a.indexOf(t.dataset.v);if(k>-1)a.splice(k,1);else a.push(t.dataset.v);F[g]=a;t.classList.toggle("on",k<0);draw()}'
           'else if(t.dataset.s){S=t.dataset.s;[].forEach.call(document.querySelectorAll("[data-s]"),function(b){b.classList.toggle("on",b==t)});draw()}'
           'else if(t.id=="gvb"){var R=C.map(function(i){return D[i]});var rows=[["판매가",function(x){return x.p.toLocaleString()+"원"}]];if(U)rows.push([U+"당",function(x){return x.up?x.up.toLocaleString()+"원":"-"}]);G.forEach(function(g){rows.push([g,function(x){return x.raw[g]?e(x.raw[g]):"-"}])});rows.push(["평소보다",function(x){return x.d?x.d.toLocaleString()+"원 내림":"-"}],["배송",function(x){return x.r?"로켓배송":"일반"}]);'
           'document.getElementById("gvt").innerHTML="<table class=gvt><tr><th></th>"+R.map(function(x){return"<td><b>"+e(x.n)+"</b></td>"}).join("")+"</tr>"+rows.map(function(r){return"<tr><th>"+e(r[0])+"</th>"+R.map(function(x){return"<td>"+r[1](x)+"</td>"}).join("")+"</tr>"}).join("")+"</table>"}});'
           'document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset&&t.dataset.i!=null){var i=+t.dataset.i,k=C.indexOf(i);if(t.checked&&k<0&&C.length<4)C.push(i);else if(!t.checked&&k>=0)C.splice(k,1);else t.checked=false;var v=document.getElementById("gvs");v.style.display=C.length?"flex":"none";document.getElementById("gvc").textContent=C.length}})})();</script>')
     h = (CSS + f'<section class="card" id="g2"><h2>{E(title or ((U + "당 싼 순서") if unit else "싼 순서"))} <small id="gfn" style="color:#9aa0c8;font-size:13px;font-weight:400">{len(rows)}개</small></h2>'
          + (f'<div class="gf">{fb}</div>' if fb else '')
+         + '<p class="gfcn" id="gfc">여러 조건을 같이 고를 수 있어요</p>'
          + f'<div class="gsort">{srt}</div><div id="gfl">{html_rows}</div><p class="sub" id="gf0" style="display:none">조건에 맞는 상품이 없어요. 버튼을 한 번 더 누르면 풀려요.</p>'
          '<div class="gvs" id="gvs"><span>비교함 <b id="gvc">0</b>개 (최대 4개)</span><button id="gvb" type="button">나란히 비교</button></div><div id="gvt"></div>'
          '<p class="sub" style="margin-top:8px">사양 버튼은 상품 이름에서 읽은 거예요. 정확한 사양·옵션은 쿠팡 상세 화면에서 확인하세요. 가격은 쿠팡 기준이고 바뀔 수 있어요. 이 링크로 사면 내시간에가 쿠팡 파트너스 수수료를 받을 수 있어요.</p></section>')
