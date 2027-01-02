@@ -842,10 +842,11 @@ def unify(out, active='/', side=None, rail_top=''):
     toc = ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[i % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(items[:16]))
     if grp:   # 여행처럼 도시가 많은 페이지: 지역별로 묶어 모두 보여 줘요
         gs = list(dict.fromkeys(g for _, _, g in grp))
+        toc = ('<details class="lgrp" open><summary><b>여행 준비·예약</b><em>' + str(min(len(items), 16)) + '개</em></summary>' + toc + '</details>') if toc else toc
         toc += '<style>.lgrp summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:13px;color:var(--muted,#9aa0c8)}.lgrp summary::-webkit-details-marker{display:none}.lgrp summary:after{content:" ▾";font-size:11px}.lgrp[open] summary:after{content:" ▴"}.lgrp summary b{font-weight:500;color:var(--ink,#e9ebff)}.lgrp summary em{font-style:normal;margin-left:4px;font-size:12px}</style>'
         for gi, g in enumerate(gs):
             xs = [(h, t) for h, t, gg in grp if gg == g]
-            toc += (f'<details class="lgrp"' + (' open' if gi < 2 else '') + f'><summary><b>{E(g)}</b><em>{len(xs)}곳</em></summary>'
+            toc += (f'<details class="lgrp"' + (' open' if gi < 1 else '') + f'><summary><b>{E(g)}</b><em>{len(xs)}곳</em></summary>'
                     + ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[(gi + i) % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(xs)) + '</details>')
     go = ''.join(f'<a href="{E(u)}"' + (' class="on"' if u == active and active != '/' else '') + f'><i></i><span>{E(t)}</span></a>' for u, t in UNI_GO)
     extra = ''.join(f'<div class="lt">{E(t)}</div><nav class="lnav go">' + ''.join(f'<a href="{E(h)}" style="--c:{_COLS[(i + 3) % 8]}"><i></i><span>{E(l)}</span>' + (f'<b>{E(b)}</b>' if b else '') + '</a>' for i, (h, l, b) in enumerate(lst)) + '</nav>' for t, lst in (side or []) if lst)

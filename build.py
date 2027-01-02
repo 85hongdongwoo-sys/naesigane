@@ -2681,6 +2681,10 @@ def main():
         import media_preview; media_preview.run(ROOT, OUT)
         sitewide.unify_price(OUT)
         try:
+            import fix_more_videos; fix_more_videos.run(ROOT, OUT)
+        except Exception:
+            import traceback; traceback.print_exc()
+        try:
             import item_guides as _ig
             _gu = _ig.build(ROOT, OUT, BASE)
             _smp = os.path.join(OUT, 'sitemap.xml'); _sm = open(_smp, encoding='utf-8').read()

@@ -123,8 +123,19 @@ def html(k, E, name):
     m = MORE.get(k)
     if not m:
         return '', []
-    c = ('<section class="rs" id="cause"><h2>' + E(name) + ' 원인별로 자세히</h2><p class="s">많이 생기는 원인부터 차례대로 정리했어요.</p>'
-         + ''.join(f'<div style="padding:12px 0;border-bottom:1px solid #33333f"><h3 style="margin:0 0 4px">{i + 1}. {E(a)}</h3><p style="margin:4px 0">{E(b)}</p><p style="margin:4px 0;color:#5fd4c4">확인하는 법 · {E(t)}</p></div>' for i, (a, b, t) in enumerate(m['causes']))
+    import json as _j, os as _o
+    try:
+        _cv = _j.load(open(_o.path.join(_o.path.dirname(__file__), '..', 'data', 'fix_more_videos.json'), encoding='utf-8'))['cause'].get(k, [])
+    except Exception:
+        _cv = []
+    def _vid(i):
+        v = _cv[i] if i < len(_cv) else None
+        if not v:
+            return ''
+        import preview_dark as _pd
+        return '<div class="cv1" style="margin-top:8px;max-width:420px">' + _pd.video_cards([v], '') + '</div>'
+    c = ('<section class="rs" id="cause"><h2>' + E(name) + ' 원인별로 자세히</h2><p class="s">많이 생기는 원인부터 차례대로 정리했어요. 원인마다 확인하는 영상을 붙였어요.</p>'
+         + ''.join(f'<div style="padding:12px 0;border-bottom:1px solid #33333f"><h3 style="margin:0 0 4px">{i + 1}. {E(a)}</h3><p style="margin:4px 0">{E(b)}</p><p style="margin:4px 0;color:#5fd4c4">확인하는 법 · {E(t)}</p>{_vid(i)}</div>' for i, (a, b, t) in enumerate(m['causes']))
          + '</section>'
          + f'<section class="rs" id="look"><h2>비슷한 경고등과 구별하기</h2><p>{E(m["similar"])}</p></section>'
          + '<section class="rs" id="mis"><h2>자주 하는 실수</h2><ul class="ck">' + ''.join(f'<li>{E(x)}</li>' for x in m['mistakes']) + '</ul></section>'
