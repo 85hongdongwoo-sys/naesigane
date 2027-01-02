@@ -1,0 +1,28 @@
+name: 키워드 연관어 펼치기 (결과는 파일로, 저장 없음)
+on:
+  workflow_dispatch:
+    inputs:
+      hints:
+        description: '쉼표로 구분한 씨앗 키워드'
+        required: true
+permissions:
+  contents: read
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: 펼치기
+        env:
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+          HINTS: ${{ github.event.inputs.hints }}
+        run: python3 tools/kw_expand.py
+      - name: 홍라이프 도구 사이트맵 주소 목록
+        run: curl -s https://honglife.co.kr/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > out/honglife_urls.txt; wc -l out/honglife_urls.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kw
+          path: out/
