@@ -76,6 +76,9 @@ def guard_deals(D, CATS=None):
                 c['nu'] = len(ok)
                 if ok and c.get('min') is not None:
                     c['min'] = min(ok)
+                ser = c.get('series') or []
+                if ser and ok and ser[-1][0] == c.get('d'):   # 오늘 점도 바로잡은 최저로
+                    ser[-1] = [ser[-1][0], min(ok)]
     return rep
 
 

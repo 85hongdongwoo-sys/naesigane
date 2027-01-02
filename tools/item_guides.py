@@ -88,6 +88,19 @@ def _aid(t):
 HEALTH_NOTE = '건강 상태에 따라 전문가와 상담하세요. 이 페이지는 가격 비교 정보예요. 병을 고치거나 막는다는 뜻이 아니고, 먹는 양·함께 먹는 약은 제품 표시와 전문가 안내를 따르세요.'
 
 
+def _clean_pts(S, ref=None):
+    """[[날짜, 값], …]에서 튀는 점(기준의 2배 넘거나 절반 아래) 빼기. 기준: 오늘 값(ref)이 있으면 그것, 없으면 최근 15번 가운데 값"""
+    if ref:
+        return [x for x in S if ref / 2 <= x[1] <= ref * 2]
+    if len(S) < 3:
+        return S
+    ref = statistics.median([v for _, v in S[-15:]])
+    K = [x for x in S if ref / 2 <= x[1] <= ref * 2]
+    if len(K) < len(S) * 0.6:
+        ref = S[-1][1]; K = [x for x in S if ref / 2 <= x[1] <= ref * 2]
+    return K
+
+
 def spark(pts, w=300, h=70):
     if len(pts) < 2:
         return ''
@@ -204,7 +217,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     is_h = fld == '건강'
 
     # 가격 흐름: 품목 전체(단위 최저 또는 가운데 가격) + 상품별 기록
-    ser = C.get('series') or []
+    ser = _clean_pts([list(x) for x in (C.get('series') or []) if x and x[1]], val(best) if unit else None)
     trend = ''
     if len(ser) >= 3:
         ps = [p for _, p in ser]
@@ -214,7 +227,10 @@ def page(k, C, D, H, V, BASE, today, tree=''):
         h = H.get(x['id'])
         if not h or len(h['p']) < 4 or trend.count('gd-tr"') >= 6:
             continue
-        ds = sorted(h['p']); ps = [h['p'][d] for d in ds]
+        _pp = _clean_pts([[d, h['p'][d]] for d in sorted(h['p']) if h['p'][d] and d < today] + [[today, x['p']]], x['p'])
+        if len(_pp) < 4:
+            continue
+        ds = [d for d, _ in _pp]; ps = [v for _, v in _pp]
         lo, mx, now = min(ps), max(ps), ps[-1]
         vd = '지금이 기록 중 가장 싸요' if now == lo else ('지금은 비싼 쪽이에요. 조금 기다려 보세요' if mx > lo and now >= mx * 0.95 else '중간 가격이에요')
         trend += (f'<div class="gd-tr"><b>{E(x["n"][:34])}</b>{spark(ps)}<p><span>최저 {lo:,}원</span><span>최고 {mx:,}원</span><span>지금 <i>{now:,}원</i></span></p><p class="gd-vd">{vd} · {len(ds)}일 기록</p></div>')
