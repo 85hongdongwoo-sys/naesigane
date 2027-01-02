@@ -6,7 +6,7 @@ on:
         description: '쉼표로 구분한 씨앗 키워드'
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   q:
     runs-on: ubuntu-latest
@@ -22,7 +22,6 @@ jobs:
         run: python3 tools/kw_expand.py
       - name: 홍라이프 도구 사이트맵 주소 목록
         run: curl -s https://honglife.co.kr/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > out/honglife_urls.txt; wc -l out/honglife_urls.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kw
-          path: out/
+      - name: 결과를 kw-out 가지에 올리기
+        run: |
+          cd out && git init -q && git checkout -q -b kw-out && git add . && git -c user.name=bot -c user.email=bot@naesigane.co.kr commit -qm "kw out" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" kw-out
