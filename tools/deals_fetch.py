@@ -223,6 +223,53 @@ def past(d):
     return sorted((k, v) for k, v in d.items() if cut <= k < TODAY)
 
 
+
+def clean_series(d):
+    """품목 가격 기록에서 튀는 날을 빼요: 가운데 값의 2배 넘거나 절반 아래인 날.
+    기준은 최근 15번의 가운데 값. 그렇게 빼면 40% 넘게 빠지는 품목(기록이 두 갈래로 섞인 품목)은 가장 최근 값을 기준으로 봐요."""
+    vs = [v for v in d.values() if v]
+    if len(vs) < 3:
+        return dict(d)
+    ref = med([d[k] for k in sorted(d) if d[k]][-15:])   # 최근 15번 기준 (값이 실제로 바뀐 품목은 차츰 새 값이 기준이 돼요)
+    keep = {k: v for k, v in d.items() if v and ref / 2 <= v <= ref * 2}
+    if len(keep) < len(vs) * 0.6:
+        ref = d[max(d)]
+        keep = {k: v for k, v in d.items() if v and ref / 2 <= v <= ref * 2}
+    return keep
+
+
+def day_unit(rows):
+    """그날 단위 가격: 그날 상품들 가운데 값의 절반~2배 안에서 가장 싼 값 (묶음 수를 잘못 읽은 상품 1~2개에 끌려가지 않게)"""
+    ups = [r['up'] for r in rows if r.get('up')]
+    m = med(ups)
+    ok = [u for u in ups if m / 2 <= u <= m * 2] if m else []
+    return min(ok) if ok else None
+
+
+REJ = {}
+
+
+def put_cat(slug, v):
+    """품목 값 기록. 최근 기록(5번 이상)의 가운데 값과 비교해 2배 넘거나 절반 아래면 그날은 기록하지 않아요.
+    같은 쪽으로 3번 연달아 벗어나면(값이 실제로 바뀐 것) 그때부터 받아들여요."""
+    if not v:
+        return
+    d = hist['cat'].setdefault(slug, {})
+    prev = [x for k, x in sorted(d.items()) if x and k < TODAY][-30:]
+    m = med(prev) if len(prev) >= 5 else None
+    if m and not (m / 2 <= v <= m * 2):
+        r = hist.setdefault('cat_rej', {}).setdefault(slug, [])
+        r[:] = [x for x in r if x[0] != TODAY][-5:] + [[TODAY, v]]
+        last3 = r[-3:]
+        if not (len(last3) == 3 and all(max(a[1], b[1]) <= min(a[1], b[1]) * 1.5 for a, b in zip(last3, last3[1:]))):
+            REJ[slug] = (round(v, 1), round(m, 1))
+            return
+        for k_, v_ in last3[:-1]:   # 값이 바뀐 것으로 보고 앞의 이틀도 기록에 넣어요
+            d[k_] = v_
+    hist.get('cat_rej', {}).pop(slug, None)
+    d[TODAY] = v
+
+
 def remember(row, slug):
     h = hist['items'].setdefault(row['id'], {'c': slug, 'p': {}})
     h['n'] = row['n'][:60]
@@ -311,7 +358,7 @@ while CP_CALLS < CP_MAX - 2 - MRES and done < n:
     rows = [remember(r, c['slug']) for r in rows]
     hist['last'][c['slug']] = {'d': TODAY, 't': NOWT, 'items': rows}
     if len(ups) >= 3:   # 단위 가격을 계산한 상품이 3개 이상일 때만 그날 값으로 기록 (1~2개면 튐)
-        hist['cat'].setdefault(c['slug'], {})[TODAY] = min(r['up'] for r in rows if r['up'])
+        put_cat(c['slug'], day_unit(rows))
     print(f"{c['slug']}: {len(rows)}개")
 hist['ptr'] = (ptr + done) % n
 
@@ -343,9 +390,9 @@ while CAT2 and calls2 < CAT2_PER_RUN and CP_CALLS < CP_MAX - 2 - MRES and (done2
     rows = [remember(r, c['slug']) for r in rows]
     LAST2[c['slug']] = {'d': TODAY, 't': NOWT, 'items': rows}
     if len(ups) >= 3:
-        hist['cat'].setdefault(c['slug'], {})[TODAY] = min(r['up'] for r in rows if r['up'])
+        put_cat(c['slug'], day_unit(rows))
     elif c.get('unit') in (None, 'none') and len(rows) >= 3:   # 단위가 없는 품목은 그날 가운데 가격을 기록
-        hist['cat'].setdefault(c['slug'], {})[TODAY] = med([r['p'] for r in rows])
+        put_cat(c['slug'], med([r['p'] for r in rows]))
     print(f"[분야] {c['slug']}: {len(rows)}개")
 hist['ptr2'] = (ptr2 + done2) % n2 if n2 else 0
 # 분야별 품목 중 단위가 없는 품목: 그날 품목 값이 빠진 날은 상품별 기록(hist['items'])의 그날 가운데 가격으로 채워요 (상품 3개 이상일 때만)
@@ -522,7 +569,7 @@ for c in CAT:
         out['cats'][slug] = {'n': 0, 'items': [], 'hot': [], 'gone': [], 'series': []}
         continue
     rows = L['items']
-    cs = past({k: v for k, v in hist['cat'].get(slug, {}).items() if v})
+    cs = past(clean_series({k: v for k, v in hist['cat'].get(slug, {}).items() if v}))
     _m = med([v for _, v in cs])
     if _m:   # 예전에 적게 잡혀 튄 날은 빼고 본다
         cs = [(k, v) for k, v in cs if _m / 1.8 <= v <= _m * 1.8]
@@ -549,7 +596,7 @@ for c in CAT:
         h = hist['items'].get(pid)
         if h and h.get('c') == slug and pid not in ids and L['d'] == TODAY:
             pp = past(h['p']); gone.append({'id': pid, 'n': h.get('n', ''), 'p': pp[-1][1] if pp else None})
-    day_min = min((r['up'] for r in rows if r.get('up')), default=None)
+    day_min = day_unit(rows)
     out['cats'][slug] = {'d': L['d'], 't': L['t'], 'n': len(rows), 'nu': len(ranked), 'min': day_min, 'typical': round(typical, 1) if typical else None,
                          'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_min]] if day_min and L['d'] == TODAY and len(ranked) >= 3 else []),
                          'items': ranked + [r for r in rows if not r.get('up')], 'hot': [r['id'] for _, r in hot], 'gone': gone[:10]}
@@ -559,11 +606,11 @@ for c in CAT2:
     L = LAST2.get(c['slug'])
     if not L:
         continue
-    cs = past({k: v for k, v in hist['cat'].get(c['slug'], {}).items() if v})
+    cs = past(clean_series({k: v for k, v in hist['cat'].get(c['slug'], {}).items() if v}))
     rows = L['items']
     ranked = sorted((r for r in rows if r.get('up')), key=lambda r: r['up'])
     none_u = c.get('unit') in (None, 'none')
-    day_v = (med([r['p'] for r in rows]) if len(rows) >= 3 else None) if none_u else min((r['up'] for r in rows if r.get('up')), default=None)
+    day_v = (med([r['p'] for r in rows]) if len(rows) >= 3 else None) if none_u else day_unit(rows)
     out['cats2'][c['slug']] = {'d': L['d'], 't': L['t'], 'n': len(rows), 'nu': len(ranked), 'min': day_v, 'f': c.get('group'),
                                'series': [[k, v] for k, v in cs[-29:]] + ([[L['d'], day_v]] if day_v and L['d'] == TODAY and (none_u or len(ranked) >= 3) else []),
                                'items': ranked + [r for r in rows if not r.get('up')] if not none_u else sorted(rows, key=lambda r: r['p'])}
@@ -613,8 +660,11 @@ for pid in list(hist['items']):
         h['p'] = {k: v for k, v in h['p'].items() if k >= _dcut or k in _keep}
     if not h['p'] or max(h['p']) < (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=30)).isoformat():
         del hist['items'][pid]
+_nbad = 0
 for s_ in hist['cat']:
-    hist['cat'][s_] = {k: v for k, v in hist['cat'][s_].items() if k >= cut}
+    _c0 = {k: v for k, v in hist['cat'][s_].items() if k >= cut}
+    hist['cat'][s_] = clean_series(_c0); _nbad += len(_c0) - len(hist['cat'][s_])
+print('품목 가격 기록 점검: 튀는 날', _nbad, '개 뺌 · 오늘 기록 안 한 품목', REJ or '없음')
 hist['hot'] = {k: v for k, v in hist['hot'].items() if k >= cut}
 
 # 모아둔 상품: 120일 동안 안 보이면 빼고, 사이트에는 최근 본 순서로 넘겨요

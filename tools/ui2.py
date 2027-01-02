@@ -30,6 +30,14 @@ GRAPH_JS = ('<script>(function(){[].forEach.call(document.querySelectorAll(".pg2
 def price_graph(series, title, unit_lab='', now=None, sid='g3p'):
     """series: [[YYYY-MM-DD, 값], ...] (hist.json 실제 기록만). 2개 미만이면 ''."""
     S = [[d, round(v, 1)] for d, v in sorted(series) if v]
+    if len(S) >= 3:   # 튀는 날(최근 15번 가운데 값의 2배 넘거나 절반 아래)은 그래프·평균·최고·최저에서 빼요
+        vs = sorted(v for _, v in S[-15:]); ref = vs[len(vs) // 2] if len(vs) % 2 else (vs[len(vs) // 2 - 1] + vs[len(vs) // 2]) / 2
+        K = [x for x in S if ref / 2 <= x[1] <= ref * 2]
+        if len(K) < len(S) * 0.6:
+            ref = S[-1][1]; K = [x for x in S if ref / 2 <= x[1] <= ref * 2]
+        S = K
+        if now and not (ref / 2 <= now <= ref * 2):   # 오늘 값도 튀면(묶음 수를 잘못 읽은 상품) 마지막 기록을 지금 값으로
+            now = None
     if len(S) < 2:
         return ''
     return (GRAPH_CSS + f'<section class="card" id="{sid}"><h2>{E(title)}</h2><div class="pg2" data-s="{E(json.dumps(S))}" data-u="{E(unit_lab)}" data-now="{now or ""}">'
