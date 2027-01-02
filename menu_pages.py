@@ -568,6 +568,8 @@ def build_menus(H):
             h += f'<h3>만드는 순서 · {m["t"]}분</h3><ol class="steps">' + ''.join(f'<li>{E(s)}</li>' for s in m['steps']) + '</ol>'
         if not h:
             h = '<p class="sub" style="margin-top:12px">이 메뉴는 집에서 만들기보다 배달·포장이 나아요. 위 \'특가·포장\'을 눌러 보세요.</p>'
+        if not (R and R.get('steps')):   # 배달 메뉴도 집에서 만드는 영상이 있으면 보여 줘요
+            h += mvideos(m)
         return h
 
     def long_html(m):
