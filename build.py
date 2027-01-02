@@ -2701,6 +2701,7 @@ def main():
             import fix_more_videos; fix_more_videos.run(ROOT, OUT)
             import fix_rich_pages as _frp; _frp.inject(OUT)
             import hub_pages as _hub; _hub.inject(OUT)
+            import importlib.util as _iu9; _s9 = _iu9.spec_from_file_location('photo_more', os.path.join(ROOT, 'tools', 'photo_more.py')); _m9 = _iu9.module_from_spec(_s9); _s9.loader.exec_module(_m9); _m9.run(ROOT, OUT)
         except Exception:
             import traceback; traceback.print_exc()
         try:
