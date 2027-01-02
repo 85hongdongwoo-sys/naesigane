@@ -256,6 +256,10 @@ def related_plan(menus):
         for k, v in got.items():
             if c not in k:
                 continue
+            if k.endswith(c) and 1 <= len(k) - len(c) <= 4:   # 앞에 말이 붙은 변형(폭탄계란찜·알감자조림) → 응용 칸
+                if not any(o != c and o in k for o in allc):
+                    cand.setdefault(mid, []).append((v or vol(k), k, k[:-len(c)], 'var'))
+                continue
             owner = next((o for o in allc if o in k), c)   # 더 긴 메뉴 이름이 들어 있으면 그 메뉴 몫
             if owner != c:
                 continue
@@ -286,6 +290,11 @@ def related_plan(menus):
                 h['keep'] = sp(suf); use.append((k, '정보형', '보관 소제목'))
             elif kind == 'buy' and 'buy' not in h and m.get('kit'):
                 h['buy'] = sp(suf); use.append((k, '구매형', '밀키트 버튼'))
+            elif kind == 'var':
+                t = next((a for a, b in R.get('var') or [] if suf in a.replace(' ', '')), None)
+                if t and t not in h.setdefault('var', {}):
+                    h['var'][t] = t if c in t.replace(' ', '') else f'{suf} {re.sub(r"\s*\+.*$", "", m["n"])}'
+                    use.append((k, '정보형', '응용 소제목'))
             elif kind == 'q' and 'q' not in h:
                 qa = next(((a, b) for a, b in R.get('faq') or [] if suf in a), None)
                 if qa:
@@ -564,7 +573,7 @@ def build_menus(H):
             _sc = (m.get('rel') or {}).get('h', {}).get('sauce')
             h += '<section class="sec lx"><h2>재료 고르는 법</h2><dl class="rxq">' + ''.join(f'<dt>🥕 {E(_sc[1] if _sc and a == _sc[0] else a)}</dt><dd>{E(b)}</dd>' for a, b in R['ingnote']) + '</dl>' + (f'<h3>장보기 요령</h3><p>{E(R["buy"])}</p>' if R.get('buy') else '') + '</section>'
         if R.get('var'):
-            h += f'<section class="sec lx"><h2>{E(nm)} 이렇게도 만들어요</h2><dl class="rxq">' + ''.join(f'<dt>🍳 {E(a)}</dt><dd>{E(b)}</dd>' for a, b in R['var']) + '</dl></section>'
+            h += f'<section class="sec lx"><h2>{E(nm)} 이렇게도 만들어요</h2><dl class="rxq">' + ''.join(f'<dt>🍳 {E(((m.get("rel") or {}).get("h", {}).get("var") or {}).get(a, a))}</dt><dd>{E(b)}</dd>' for a, b in R['var']) + '</dl></section>'
         if R.get('pair'):
             h += '<section class="sec lx"><h2>같이 먹으면 좋은 것</h2><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['pair']) + '</ul></section>'
         if R.get('faq'):
