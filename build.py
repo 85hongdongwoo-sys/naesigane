@@ -2703,6 +2703,7 @@ def main():
             import hub_pages as _hub; _hub.inject(OUT)
             import importlib.util as _iu9; _s9 = _iu9.spec_from_file_location('photo_more', os.path.join(ROOT, 'tools', 'photo_more.py')); _m9 = _iu9.module_from_spec(_s9); _s9.loader.exec_module(_m9); _m9.run(ROOT, OUT)
             _s10 = _iu9.spec_from_file_location('biz_inject', os.path.join(ROOT, 'tools', 'biz_inject.py')); _m10 = _iu9.module_from_spec(_s10); _s10.loader.exec_module(_m10); _m10.run(ROOT, OUT)
+            _s11 = _iu9.spec_from_file_location('fix_extra', os.path.join(ROOT, 'tools', 'fix_extra.py')); _m11 = _iu9.module_from_spec(_s11); _s11.loader.exec_module(_m11); _m11.run(ROOT, OUT)
         except Exception:
             import traceback; traceback.print_exc()
         try:
