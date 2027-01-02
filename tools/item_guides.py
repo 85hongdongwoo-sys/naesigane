@@ -15,6 +15,7 @@ from item_guides_data import G
 from item_guides_more import M, USE, WHY
 from item_guides_x import X, FIELDS, FIELD_OF
 import guide_filter as GF
+import item_guides_types as TY
 
 try:   # 네이버 연관 검색어 (tools/item_guides_rel.py 가 만들어요. 검색량 숫자는 없어요)
     REL = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'deals', 'guide_related.json'), encoding='utf-8'))['items']
@@ -36,6 +37,50 @@ def rel_match(k, items):
         if len(out) >= 6:
             break
     return out
+
+
+def type_of(k, n):
+    t = TY.TYPES.get(k)
+    if not t:
+        return None
+    if t.get('rx'):
+        m = re.search(t['rx'], n.replace(',', ''))
+        if m:
+            v = float(m.group(1))
+            for lab, rg, *_ in t['types']:
+                if rg[0] <= v <= rg[1]:
+                    return lab
+        return '기타'
+    for lab, rx, *_ in t['types']:
+        if re.search(rx, n):
+            return lab
+    return '기타'
+
+
+def brand_list(k, fld):
+    if k in TY.BRANDS:
+        return TY.BRANDS[k]
+    return TY.BRANDS.get(fld) if fld in TY.BRAND_FIELDS else None
+
+
+def brand_of(bl, n):
+    best = None   # 이름 앞쪽에 나온 회사 이름을 씀 ('호환'처럼 뒤에 붙은 다른 회사 이름은 무시)
+    for lab, rx in bl or []:
+        m = re.search(rx, n)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), lab)
+    return best[1] if best else '기타'
+
+
+def jo(w, a='은', b='는'):
+    c = (w or ' ')[-1]
+    if '가' <= c <= '힣':
+        return a if (ord(c) - 0xAC00) % 28 else b
+    return a if c.isdigit() and c in '013678' else b
+
+
+def _aid(t):
+    return 'b-' + re.sub(r'[^0-9A-Za-z가-힣]+', '-', t).strip('-')
 
 
 HEALTH_NOTE = '건강 상태에 따라 전문가와 상담하세요. 이 페이지는 가격 비교 정보예요. 병을 고치거나 막는다는 뜻이 아니고, 먹는 양·함께 먹는 약은 제품 표시와 전문가 안내를 따르세요.'
@@ -61,6 +106,7 @@ CSS = ('<style>.gd-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;al
        '.gd-txt{color:#cfd2ee;line-height:1.75;font-size:14.5px}.gd-q{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.gd-q summary{cursor:pointer;color:#e9ebff}.gd-q p{color:#cfd2ee;line-height:1.65;margin:8px 0 0}'
        '.gd-rel{display:flex;flex-wrap:wrap;gap:8px}.gd-rel a{padding:6px 12px;border-radius:999px;background:rgba(138,147,255,.12);color:#c9ccff;text-decoration:none;font-size:13.5px}'
        '.gd-note{border:1px solid rgba(255,212,59,.35);background:rgba(255,212,59,.07);border-radius:12px;padding:10px 12px;color:#f3e7b0;font-size:13.5px;line-height:1.6;margin:10px 0}'
+       '.gd-ty{border-top:1px solid rgba(255,255,255,.08);padding:12px 2px}.gd-ty h3{margin:0 0 6px;font-size:16px;font-weight:500;color:#e9ebff}.gd-ty p{margin:4px 0;color:#cfd2ee;font-size:14px;line-height:1.65}.gd-ty p b{color:#FFD43B;font-weight:500;margin-right:6px}.gd-ty ol{margin:6px 0 0;padding-left:20px;color:#cfd2ee;font-size:13.5px;line-height:1.7}'
        '@media (max-width:720px){.gd-hero,.gd-trs,.gd-how{grid-template-columns:1fr}.gd-big{font-size:28px}}</style>')
 
 
@@ -172,6 +218,99 @@ def page(k, C, D, H, V, BASE, today, tree=''):
                     + (f'. 같은 조건에서 가장 비싼 건 {won(max(val(x) for x in ps))}이라 {won(max(val(x) for x in ps) - val(c))} 차이가 나요' if len(ps) > 1 else '')
                     + f'. 위 싼 순서 목록의 ‘많이 찾는 조건’ 줄에서 ‘{E(mod)}’ 버튼을 누르면 이 상품들만 모아 볼 수 있어요.</p>')
         more += f'<section class="card" id="g2r"><h2>많이 찾는 {E(k)} 조건별 최저가</h2><p class="sub">검색을 많이 하는 조건으로 오늘 상품을 다시 묶었어요. 상품 이름에 적힌 말로 찾은 거라 정확한 사양은 쿠팡 화면에서 확인하세요.</p>{blk}</section>'
+    # ---- 종류별 비교 (상품 이름에서 판별, 못 하면 '기타')
+    T = TY.TYPES.get(k)
+    bl = brand_list(k, fld)
+    tsec = bsec = ''
+    if T:
+        by = {}
+        for x in items:
+            by.setdefault(type_of(k, x['n']), []).append(x)
+        cards = ''
+        for lab, _rg, who, pro, con in T['types']:
+            ps = sorted(by.get(lab, []), key=val)
+            if ps:
+                rk = ''.join(f'<li><a href="{E(x["l"])}" target="_blank" rel="nofollow sponsored noopener" style="color:#e9ebff">{E(x["n"][:46])}</a> — <b style="color:var(--price,#ff5c6c);font-weight:500">{won(val(x))}</b></li>' for x in ps[:5])
+                pv = [val(x) for x in ps]
+                rng = (f'오늘 이 종류는 {len(ps)}개이고 {won(min(pv))}부터 {won(max(pv))}까지예요' + (f', 가운데는 {won(statistics.median(pv))}이에요.' if len(ps) > 2 else '.'))
+            else:
+                rk = ''; rng = f'오늘 목록에는 이름에 ‘{lab}’ 표시가 있는 {k}가 없어서 순위를 내지 못했어요. 이 종류가 필요하면 쿠팡에서 ‘{lab} {k}’로 따로 찾아보세요.'
+            cards += (f'<div class="gd-ty"><h3 id="{_aid(k + "-" + lab)}">{E(lab)} {E(k)}</h3><p><b>이런 사람에게</b> {E(who)}</p><p><b>좋은 점</b> {E(pro)}</p><p><b>아쉬운 점</b> {E(con)}</p>'
+                      f'<p><b>가격대</b> {E(rng)}</p>' + (f'<ol>{rk}</ol>' if rk else '') + '</div>')
+        etc = sorted(by.get('기타', []), key=val)
+        if etc:
+            cards += (f'<div class="gd-ty"><h3>기타 (이름으로 종류를 알 수 없는 상품)</h3><p>오늘 {len(etc)}개예요. ' + ', '.join(f'{E(x["n"][:30])} {won(val(x))}' for x in etc[:4]) + '. 종류는 쿠팡 상세 화면에서 확인하세요.</p></div>')
+        tsec = (f'<section class="card" id="g2t"><h2>{E(k)} {E(T["name"])}별 비교</h2><p class="gd-txt">{E(k)}{jo(k)} {E(T["name"])}에 따라 맞는 사람과 가격이 크게 달라요. 종류마다 장단점과 오늘 상품 순위를 따로 정리했어요. 위 목록의 ‘종류’ 버튼으로도 나눠 볼 수 있어요.</p>{cards}</section>')
+    if bl:
+        byb = {}
+        for x in items:
+            byb.setdefault(brand_of(bl, x['n']), []).append(x)
+        named = sorted([(b, ps) for b, ps in byb.items() if b != '기타'], key=lambda z: (-len(z[1]), min(val(x) for x in z[1])))
+        if named:
+            rows = ''
+            relw = _nz(' '.join(w for w, _ in (REL.get(k) or {}).get('buy', [])))
+            for b, ps in named:
+                c = min(ps, key=val); pv = [val(x) for x in ps]
+                main_t = ''
+                if T:
+                    tc = {}
+                    for x in ps:
+                        tt = type_of(k, x['n'])
+                        if tt != '기타':
+                            tc[tt] = tc.get(tt, 0) + 1
+                    if tc:
+                        main_t = f' 오늘 상품 기준으로는 {max(tc, key=tc.get)} 제품이 가장 많아요.'
+                big = len(ps) >= 8 and _nz(b) in relw
+                rows += (f'<div class="gd-ty"><h3' + (f' id="{_aid(b + "-" + k)}"' if big else '') + f'>{E(b)} {E(k)}</h3><p>오늘 {len(ps)}개, ' + (f'{won(min(pv))}~{won(max(pv))}' if len(ps) > 1 else won(pv[0])) + f'이에요.{E(main_t)} 가장 싼 건 <a href="{E(c["l"])}" target="_blank" rel="nofollow sponsored noopener" style="color:#c9ccff">{E(c["n"][:44])}</a>, {won(val(c))}이에요.</p>'
+                         '</div>')
+            dom = [b for b, _ in named if TY.ORIGIN.get(b) == '국내']; fo = [b for b, _ in named if TY.ORIGIN.get(b) == '해외']; unk = [b for b, _ in named if not TY.ORIGIN.get(b)]
+            svc = ''
+            if dom:
+                svc += f'<p><b>국내 브랜드({E("·".join(dom))})</b> 본사가 국내에 있어 서비스센터·부품 문의처를 찾기 쉬운 편이에요. 그래도 보증 기간과 무상 수리 조건은 제품마다 달라요.</p>'
+            if fo:
+                svc += f'<p><b>해외 브랜드({E("·".join(fo))})</b> 국내 정식 판매품인지, 병행수입·해외직구인지에 따라 A/S 창구와 부품 구하기가 달라져요. 상세 화면의 A/S 안내를 먼저 보세요.</p>'
+            if unk:
+                svc += f'<p><b>그 밖의 브랜드({E("·".join(unk))})</b> 수리를 제조사·수입사·판매자 중 누가 맡는지 상세 화면에서 확인하세요.</p>'
+            rows += f'<div class="gd-ty"><h3>브랜드별 A/S·부품 확인할 점</h3>{svc}</div>'
+            ne = len(byb.get('기타', []))
+            bsec = (f'<section class="card" id="g2b"><h2>{E(k)} 브랜드별 비교</h2><p class="gd-txt">상품 이름에 적힌 회사 이름으로 오늘 상품을 나눴어요. 브랜드마다 상품 수·가격대·가장 싼 상품과 A/S 확인할 점을 적었어요.'
+                    + (f' 이름으로 브랜드를 알 수 없는 상품 {ne}개는 ‘기타’로 묶었어요.' if ne else '') + f'</p>{rows}</section>')
+    more += tsec + bsec
+    # ---- 전기요금 어림 (가전)
+    if k in TY.POWER_HOURS:
+        hrs = TY.POWER_HOURS[k]
+        ws = [(x, int(m.group(1))) for x in items for m in [re.search(r'(\d{2,4})\s*W(?![a-zA-Z])', x['n'])] if m and 5 <= int(m.group(1)) <= 3000]
+        def kwh(w):
+            return w / 1000 * hrs * 30
+        if ws:
+            lines = ''.join(f'<tr><td>{E(x["n"][:34])}</td><td>{w:,}W</td><td>{kwh(w):.1f}kWh</td><td>{round(kwh(w) * TY.ELEC["t1"]):,}~{round(kwh(w) * TY.ELEC["t2"]):,}원</td></tr>' for x, w in ws[:6])
+            tb = f'<table class="gd-t"><thead><tr><th>상품</th><th>이름에 적힌 소비전력</th><th>한 달 전기</th><th>한 달 전기요금 어림</th></tr></thead><tbody>{lines}</tbody></table>'
+        else:
+            tb = (f'<p class="gd-txt">오늘 상품 이름에는 소비전력(W)이 적힌 게 없어서, 예를 들어 소비전력 100W 제품이라면 한 달 {kwh(100):.1f}kWh, '
+                  f'약 {round(kwh(100) * TY.ELEC["t1"]):,}~{round(kwh(100) * TY.ELEC["t2"]):,}원이에요. 실제 소비전력은 제품 상세 화면이나 본체 라벨에서 확인해 같은 방법으로 계산하세요.</p>')
+        more += (f'<section class="card" id="g2k"><h2>{E(k)} 전기요금 얼마나 나올까?</h2><p class="gd-txt">계산 방법: 소비전력(W) ÷ 1,000 × 하루 {hrs:g}시간 × 30일 = 한 달 전기(kWh), 여기에 kWh당 단가를 곱해요. '
+                 f'하루 {hrs:g}시간 쓴다고 가정했고, 단가는 {E(TY.ELEC["src"])}를 썼어요. 집 전체 사용량이 어느 단계에 드느냐에 따라 같은 제품도 더 드는 범위로 적었어요. 기본요금·기후환경요금·연료비조정·부가세는 빠져 있어요.</p>{tb}'
+                 '<p class="sub" style="margin-top:8px">제품은 늘 최대 소비전력으로 돌지 않아서 실제로는 이보다 적게 나오는 경우가 많아요. 요금 단가는 바뀔 수 있으니 한전 요금표에서 다시 확인하세요.</p></section>')
+    # ---- 내 차 규격 (자동차)
+    if k in ('타이어', '와이퍼', '엔진오일'):
+        rows = ''
+        for mk, cars in TY.CAR_TIRE:
+            unk = []
+            for car, val_t, src in cars:
+                if k == '타이어' and val_t:
+                    rows += f'<tr><td style="white-space:nowrap">{E(mk)}</td><td style="white-space:nowrap">{E(car)}</td><td>{E(val_t)}</td><td style="font-size:12.5px;color:#9aa0c8">{E(src)}</td></tr>'
+                else:
+                    unk.append(car)
+            if unk:
+                rows += (f'<tr><td style="white-space:nowrap">{E(mk)}</td><td>{E(" · ".join(unk))}</td><td colspan="2" style="color:#b9bdd9">공식 자료로 숫자를 확인하지 못했어요. 차량 설명서, 운전석 문 옆 라벨'
+                         + (' 또는 ' + E(mk) + ' 누리집의 차량 정보' if TY.CAR_SRC.get(mk) else '') + '에서 확인하세요.</td></tr>')
+        what = {'타이어': '출고 타이어 규격', '와이퍼': '와이퍼 길이(운전석·조수석)와 장착 방식', '엔진오일': '권장 점도·규격과 오일 양'}[k]
+        head = '<th>회사</th><th>차</th><th>출고 타이어 규격</th><th>출처</th>' if k == '타이어' else '<th>회사</th><th>차</th><th colspan="2">확인하는 곳</th>'
+        more += (f'<section class="card" id="g6c"><h2>내 차에 맞는 {E(k)} 규격</h2><p class="gd-txt">{E(k)}{jo(k)} 값보다 내 차에 맞는 {E(what)}이 먼저예요. 많이 타는 차를 회사별로 묶었어요. '
+                 + ('숫자는 제조사 공식 제원 페이지에 적힌 출고 타이어 규격만 옮겼어요(2027년 1월 확인). 같은 차라도 연식·트림·휠 옵션마다 달라서 지금 끼워진 타이어 옆면 숫자(예: 205/55R16)와 꼭 맞춰 보세요. 공식 자료로 확인하지 못한 차는 숫자를 적지 않았어요.' if k == '타이어'
+                    else '이 값은 차마다, 연식·엔진마다 달라서 여기에는 숫자를 적지 않았어요. 차량 설명서나 제조사 누리집의 차량 정보에서 확인한 뒤 같은 값의 상품을 고르세요.') + '</p>'
+                 f'<div style="overflow-x:auto"><table class="gd-t"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+                 '<p class="sub" style="margin-top:8px">규격을 잘못 고르면 장착이 안 되거나 안전에 문제가 생길 수 있어요. 헷갈리면 정비소에 차량 번호로 확인을 부탁하세요.</p></section>')
     mon = ''
     _use = USE.get(k) if k in G else g.get('mon')
     if unit and _use:
@@ -210,7 +349,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'{k} {lab + " " if unit else ""}싼 순서', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['n']} for i, x in enumerate(items[:10])]}]
     vids = V.get(k) or []
-    secs = [('g1', '오늘 한 줄 결론'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
+    secs = [('g1', '오늘 한 줄 결론'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2t', '종류별 비교'), ('g2b', '브랜드별 비교'), ('g2k', '전기요금'), ('g6c', '내 차 규격'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
             ('g3', '가격 흐름'), ('g4', '고르는 법'), ('g4b', '보관·쓰는 법'), ('g4c', '자주 하는 실수'), ('g4d', '알아 둘 말'), ('g4e', '돈 아끼는 법'), ('g5', '상황별 추천'), ('g6', '영상'), ('g7', '자주 묻는 질문'), ('g8', '같이 보는 품목')]
     hnote = f'<p class="gd-note">※ {E(HEALTH_NOTE)}</p>' if is_h else ''
     title_h1 = (f'{E(k)} 최저가 · {unit}당 가격 비교 (오늘 {len(items)}개)' if unit else f'{E(k)} 최저가 · 오늘 싼 순서 {len(items)}개 비교')
@@ -221,7 +360,9 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             + (f'<div class="gd-kp"><div><b>{won(avg)}</b><span>{lab} 평균</span></div><div><b>{len(items)}개</b><span>비교한 상품</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>' if unit else
                f'<div class="gd-kp"><div><b>{won(midv)}</b><span>가운데 가격</span></div><div><b>{len(disc)}개</b><span>평소보다 내림</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>')
             + f'<p class="gd-txt" style="margin-top:10px">{E(summ)}</p></section>'
-            + GF.block(items + rest[:8], unit, k, fld, f'{lab} 싼 순서' if unit else '싼 순서', extra=[('많이 찾는 조건', [(mod, r'\s*'.join(map(re.escape, mod))) for _, mod, _ in rm])] if rm else None)
+            + GF.block(items + rest[:8], unit, k, fld, f'{lab} 싼 순서' if unit else '싼 순서', extra=[('많이 찾는 조건', [(mod, r'\s*'.join(map(re.escape, mod))) for _, mod, _ in rm if not (bl and brand_of(bl, mod) != '기타')])] if rm else None,
+                       tagfn=(lambda x: {**({'종류': type_of(k, x['n'])} if T else {}), **({'브랜드': brand_of(bl, x['n'])} if bl else {})}) if (T or bl) else None,
+                       tagg=(['종류'] if T else []) + (['브랜드'] if bl else []), drop=tuple(T.get('drop', [])) if T else ())
             + more + mon
             + (f'<section class="card" id="g3"><h2>지금 사도 될까? 가격 흐름</h2><p class="sub">매일 기록한 가격이에요. 빨간 점이 오늘이에요.</p><div class="gd-trs">{trend}</div></section>' if trend else '')
             + f'<section class="card" id="g4"><h2>{E(k)} {"종류와 " if ("종류" in rinfo or "차이" in rinfo) else ""}고르는 법 {len(g["how"])}가지</h2><div class="gd-how">{how}</div></section>'

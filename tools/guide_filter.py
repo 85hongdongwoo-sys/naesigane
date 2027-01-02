@@ -130,12 +130,19 @@ def _row(i, x, U, rank):
             f'<div class="sp">{sp}</div></div><div class="pr">{pr}<label><input type="checkbox" data-i="{i}"> 비교 담기</label></div></div>')
 
 
-def block(items, unit, k='물티슈', f=None, title=None, extra=None):
+def block(items, unit, k='물티슈', f=None, title=None, extra=None, tagfn=None, tagg=(), drop=()):
     """items: 정렬된 상품 목록. unit: '1L' 같은 단위 또는 None(가격으로 비교). extra: [(그룹, [(버튼, 정규식)])] 연관 검색어 버튼"""
-    gs = groups(k, f) + [g for g, _ in (extra or [])]
+    gs = list(tagg) + [g for g in groups(k, f) if g not in drop] + [g for g, _ in (extra or [])]
     rows = []
     for x in items:
         t, raw = specs(x['n'], k, f)
+        for g_ in drop:
+            t.pop(g_, None); raw.pop(g_, None)
+        if tagfn:
+            for g_, v_ in tagfn(x).items():
+                t[g_] = v_
+                if v_ != '기타':
+                    raw = {g_: v_, **raw}
         for g_, opts in (extra or []):
             for lab, rx in opts:
                 if re.search(rx, x['n'], re.I):
