@@ -26,11 +26,14 @@ def get(url, timeout=20):
 
 
 def js_obj(html, name):
-    m = re.search(r'(?:var\s+)?' + re.escape(name) + r'\s*=\s*(\{.+?\});\s*(?:var |</script>|window\[)', html, re.S)
-    if not m:
-        return None
+    i = html.find(name + ' = ')
+    if i < 0:
+        i = html.find(name + '=')
+        if i < 0:
+            return None
+    j = html.find('{', i)
     try:
-        return json.loads(m.group(1))
+        return json.JSONDecoder().raw_decode(html[j:])[0]
     except Exception:
         return None
 
@@ -80,30 +83,40 @@ def search(q):
     return out
 
 
+WHY = {}
+
+
 def ok_video(v):
     vid, title, vw, ch, ln = v
     s = secs(ln)
     if vw < 10000 or not (60 < s < 3600) or '#shorts' in title.lower() or 'shorts' in title.lower():
+        WHY['basic'] = WHY.get('basic', 0) + 1
         return False
-    if any(b in ch for b in BAD_CH) or any(b in title for b in BAD_W):
-        return False
-    if not re.search(r'[가-힣]', title):
+    if any(b in ch for b in BAD_CH) or any(b in title for b in BAD_W) or not re.search(r'[가-힣]', title):
+        WHY['channel_title'] = WHY.get('channel_title', 0) + 1
         return False
     try:
         get('https://www.youtube.com/oembed?' + urllib.parse.urlencode({'url': f'https://www.youtube.com/watch?v={vid}', 'format': 'json'}))
     except Exception:
+        WHY['oembed'] = WHY.get('oembed', 0) + 1
         return False
     try:
         w = get(f'https://www.youtube.com/watch?v={vid}&hl=ko')
     except Exception:
         return False
-    if 'paidContentOverlay' in w or '"isPaidPromotion":true' in w:
-        return False
     pr = js_obj(w, 'ytInitialPlayerResponse') or {}
+    if not pr:
+        WHY['parse'] = WHY.get('parse', 0) + 1
+        return False
+    if pr.get('paidContentOverlay') or '"isPaidPromotion":true' in w:   # '유료 광고 포함' 표시
+        WHY['paid'] = WHY.get('paid', 0) + 1
+        return False
     if not (pr.get('playabilityStatus') or {}).get('playableInEmbed', False):
+        WHY['embed'] = WHY.get('embed', 0) + 1
         return False
     desc = (pr.get('videoDetails') or {}).get('shortDescription', '')
     if any(b in desc for b in BAD_W):
+        WHY['desc_ad'] = WHY.get('desc_ad', 0) + 1
         return False
     return True
 
@@ -144,11 +157,12 @@ def main():
                     have.append(v + [summary(k, v[1], v[3])]); used.add(v[0]); got += 1
                     if got >= 1 or len(have) >= 3:
                         break
-                time.sleep(0.3)
+                time.sleep(0.2)
             time.sleep(0.5)
         if have:
             V[k] = have[:3]
-        print(k, len(have))
+        print(k, len(have), WHY)
+        json.dump(V, open(VP, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(V, open(VP, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('영상 있는 품목', sum(1 for v in V.values() if v), '영상', sum(len(v) for v in V.values()))
 
