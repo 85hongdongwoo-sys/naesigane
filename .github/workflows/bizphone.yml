@@ -27,12 +27,12 @@ jobs:
           restore-keys: bizphone-
       - name: 받기 (공공데이터포털 지자체 착한가격업소 파일 · 심평원 API)
         run: |
-          python3 tools/goodprice_phone_fetch.py
-          python3 tools/hira_phone_fetch.py
+          timeout 1500 python3 -u tools/goodprice_phone_fetch.py || true
+          timeout 300 python3 -u tools/hira_phone_fetch.py || true
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - name: 저장 (사이트 빌드가 꺼내 씀)
-        if: hashFiles('data/goodprice_phone.json', 'data/hira_phone.json') != ''
+        if: always() && hashFiles('data/goodprice_phone.json', 'data/hira_phone.json') != ''
         uses: actions/cache/save@v4
         with:
           path: |

@@ -21,7 +21,7 @@ ADDR_RX = re.compile(r'도로명|주소|소재지')
 
 def req(url, data=None):
     r = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None, headers=UA)
-    return urllib.request.urlopen(r, timeout=60).read()
+    return urllib.request.urlopen(r, timeout=25).read()
 
 
 def get(pk):
@@ -93,6 +93,8 @@ def main():
                 continue
             rows.append([r[ni].strip(), (r[ai].strip() if 0 <= ai < len(r) else ''), p, pk])
         print(pk, nm, len(rows) - n0)
+        if len(rows) >= 500:   # 중간에 끊겨도 받은 데까지는 남게
+            json.dump({'_fetched': fetched, '_src': src, 'rows': rows}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
     if len(rows) < 500:
         print('착한가격업소 전화번호: 너무 적어서 저장 안 함', len(rows)); return
     json.dump({'_fetched': fetched, '_src': src, 'rows': rows}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
