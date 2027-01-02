@@ -35,85 +35,11 @@ except Exception:
     CAT2 = []
 CAT2_PER_RUN = 8   # 실행마다 최대 8번 (하루 24번 실행 → 192번, 품목마다 하루 한 번)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unit_guard
+
 # ---------------------------------------------------------------- 이름에서 양 읽기
-NUM = r'(\d+(?:[.,]\d+)?)'
-RE_VOL = re.compile(NUM + r'\s*(ml|㎖|mL|ML|l|L|ℓ|리터)(?![a-zA-Z])')
-RE_WT = re.compile(NUM + r'\s*(kg|KG|Kg|킬로|g|G|그램)(?![a-zA-Z])')
-RE_CNT = re.compile(r'(\d+)\s*(개입|개|병|입|팩|캔|ea|EA|Ea|p|P|봉지|봉|구|T|매입|박스|BOX|box|세트|묶음|판|통|알|롤|매)(?![a-zA-Z가-힣])')
-RE_MUL = re.compile(r'[x×X\*]\s*(\d+)(?!\s*(?:ml|mL|L|l|g|kg|cm|mm|m)\b)')
-PACK_UNITS = {'개입', '개', '병', '입', '팩', '캔', 'ea', 'EA', 'Ea', 'p', 'P', '봉지', '봉', '구', 'T', '박스', 'BOX', 'box', '세트', '묶음', '판', '통', '알'}
-
-
-def fnum(s):
-    return float(s.replace(',', '.')) if s.count(',') == 1 and len(s.split(',')[1]) != 3 else float(s.replace(',', ''))
-
-
-def counts(t, units=PACK_UNITS):
-    """묶음 수: 'x' 곱하기가 있으면 서로 다른 숫자를 곱하고, 없으면 가장 큰 개수"""
-    cs = [int(n) for n, u in RE_CNT.findall(t) if u in units and 0 < int(n) <= 1000]
-    ms = [int(n) for n in RE_MUL.findall(t) if 0 < int(n) <= 200]
-    if '+' in t and len(cs) >= 2 and not ms:  # '신라면 5봉 + 안성탕면 5봉', '12p + 12p'
-        tot = sum(cs)
-        return tot if tot <= 2000 else None
-    if ms:
-        tot = 1
-        for v in dict.fromkeys(cs + ms):
-            tot *= v
-        return tot if tot <= 2000 else None
-    return max(cs) if cs else 1
-
-
-def parse_amount(title, unit):
-    t = title.replace('，', ',')
-    if unit == 'ml':
-        vs = {round(fnum(n) * (1 if u.lower() in ('ml', '㎖') else 1000)) for n, u in RE_VOL.findall(t)}
-        vs = {v for v in vs if 50 <= v <= 20000}
-        if len(vs) != 1:
-            return None
-        c = counts(t)
-        return vs.pop() * c if c else None
-    if unit == 'g':
-        ws = [round(fnum(n) * (1000 if u.lower() in ('kg', '킬로') else 1)) for n, u in RE_WT.findall(t)]
-        ws = [w for w in ws if 50 <= w <= 40000]
-        if not ws:
-            return None
-        if len(set(ws)) > 1:
-            return max(ws)  # '1kg(500g x 2)'처럼 합계가 같이 적힌 경우
-        c = counts(t)
-        return ws[0] * c if c else None
-    if unit == 'count':
-        gu = [int(n) for n, u in RE_CNT.findall(t) if u == '구']
-        pan = [int(n) for n, u in RE_CNT.findall(t) if u == '판' and int(n) <= 20]
-        if gu and pan:  # '30구 2판'
-            return max(gu) * max(pan)
-        if not RE_CNT.search(t) and not RE_MUL.search(t):
-            return None  # 이름에 개수가 없으면 단위 가격을 내지 않아요
-        c = counts(t)
-        return c if c and c > 1 else None  # '1세트·1박스'처럼 1개면 단위 가격을 내지 않아요
-    if unit == 'sheet':
-        ss = [int(n) for n, u in RE_CNT.findall(t) if u in ('매', '매입') and 5 <= int(n) <= 3000]
-        if not ss:
-            return None
-        rest = RE_CNT.sub(lambda m: '' if m.group(2) in ('매', '매입') else m.group(0), t)
-        c = counts(rest)
-        return max(ss) * c if c else None
-    if unit == 'roll':
-        toks = RE_CNT.findall(t)
-        rs = [int(n) for n, u in toks if u == '롤' and 1 <= int(n) <= 200]
-        if not rs:  # '30m, 30개입, 1개'처럼 롤 대신 개입으로 적은 화장지
-            rs = [int(n) for n, u in toks if u in ('개입', '입') and 4 <= int(n) <= 100]
-            if not rs and any(u in ('매', '매입') for _, u in toks):  # 키친타월 '150매, 8개' → 8롤
-                rs = [int(n) for n, u in toks if u == '개' and 2 <= int(n) <= 50][:1]
-                return rs[0] if rs else None
-            if not rs:
-                return None
-        tot = max(rs)
-        # 묶음 수: 'x 3' 또는 '30롤, 2개'·'30롤 3팩'의 개·팩 (같은 숫자는 한 번만)
-        ms = [int(n) for n in RE_MUL.findall(t)] + [int(n) for n, u in toks if u in ('개', '팩', '묶음', '세트', '박스', 'BOX', 'box')]
-        for m in dict.fromkeys(m for m in ms if 1 < m <= 20 and m not in rs):
-            tot *= m
-        return tot
-    return None
+from unit_parse import NUM, RE_VOL, RE_WT, RE_CNT, RE_MUL, PACK_UNITS, fnum, counts, parse_amount  # noqa: E402
 
 
 def match2(c, r):
@@ -238,10 +164,13 @@ def clean_series(d):
     return keep
 
 
+reparse = unit_guard.reparse
+
+
 def day_unit(rows):
     """그날 단위 가격: 그날 상품들 가운데 값의 절반~2배 안에서 가장 싼 값 (묶음 수를 잘못 읽은 상품 1~2개에 끌려가지 않게)"""
     ups = [r['up'] for r in rows if r.get('up')]
-    m = med(ups)
+    m = unit_guard.center(ups)
     ok = [u for u in ups if m / 2 <= u <= m * 2] if m else []
     return min(ok) if ok else None
 
@@ -568,7 +497,7 @@ for c in CAT:
     if not L:
         out['cats'][slug] = {'n': 0, 'items': [], 'hot': [], 'gone': [], 'series': []}
         continue
-    rows = L['items']
+    rows = reparse(L['items'], c)
     cs = past(clean_series({k: v for k, v in hist['cat'].get(slug, {}).items() if v}))
     _m = med([v for _, v in cs])
     if _m:   # 예전에 적게 잡혀 튄 날은 빼고 본다
@@ -607,7 +536,7 @@ for c in CAT2:
     if not L:
         continue
     cs = past(clean_series({k: v for k, v in hist['cat'].get(c['slug'], {}).items() if v}))
-    rows = L['items']
+    rows = reparse(L['items'], c)
     ranked = sorted((r for r in rows if r.get('up')), key=lambda r: r['up'])
     none_u = c.get('unit') in (None, 'none')
     day_v = (med([r['p'] for r in rows]) if len(rows) >= 3 else None) if none_u else day_unit(rows)
@@ -672,6 +601,8 @@ pcut = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=120)).isofo
 for pid in [p for p, e in pool.items() if e.get('s', '') < pcut]:
     del pool[pid]
 out['pool'] = [dict(id=pid, **{k: e.get(k) for k in ('n', 'p', 'l', 'i', 'r', 'k', 'f', 's', 'dk')}) for pid, e in sorted(pool.items(), key=lambda kv: kv[1].get('s', ''), reverse=True)]
+_ug = unit_guard.guard_deals(out)   # 1개당 가격을 잘못 읽은 상품은 1개당 가격을 숨기고 순위 뒤로
+print('1개당 가격 점검: 숨긴 상품', sum(_ug.values()), '개', _ug)
 os.makedirs(OUT, exist_ok=True)
 json.dump(out, open(os.path.join(OUT, 'deals.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(hist, open(os.path.join(OUT, 'hist.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

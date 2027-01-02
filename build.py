@@ -2419,6 +2419,7 @@ def shop_page():
 
 def main():
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    __import__('unit_guard').fix_file(os.path.join(ROOT, 'data', 'deals', 'live', 'deals.json'))   # 1개당 가격 잘못 읽은 상품 숨기기
     import preview_dark as _pdk0; _pdk0.CP_HREF = cp_href
     shops = load_shops()
     by_region = defaultdict(list)

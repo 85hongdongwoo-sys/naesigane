@@ -182,7 +182,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
         rest = []
         val = lambda x: x['p']
         lab = '판매가'
-    if len(items) < 3:
+    if len(items) < 3 and not (unit and len(items) >= 2 and len(items) + len(rest) >= 3):   # 1개당 가격을 숨긴 상품도 총가격으로는 보여 줘요
         return None
     PH_USED.clear()
     _fbp = ph('g:' + k)
