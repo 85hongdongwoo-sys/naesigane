@@ -71,7 +71,10 @@ def main():
         time.sleep(1.5)
         if not t:
             continue
-        R = [r for r in csv.reader(io.StringIO(t)) if len(r) > 2]
+        try:
+            R = [r for r in csv.reader(io.StringIO(t.replace('\r\n', '\n').replace('\r', '\n'), newline='')) if len(r) > 2]
+        except Exception as e:
+            print('읽기 실패', pk, e); continue
         if len(R) < 2:
             continue
         h = [s.strip() for s in R[0]]
