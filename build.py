@@ -2424,7 +2424,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS] + [cp_search(k) for k in ('캐리어', '해외 eSIM', '여행용 멀티어댑터', '보조배터리 20000mAh', '목베개', '여행용 파우치')])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS] + [cp_search(k) for k in __import__('fix_rich_pages').kws()] + [cp_search(k) for k in ('캐리어', '해외 eSIM', '여행용 멀티어댑터', '보조배터리 20000mAh', '목베개', '여행용 파우치')])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -2471,6 +2471,11 @@ def main():
             import traceback; traceback.print_exc()
     except Exception as _e:
         import traceback; traceback.print_exc(); print('travel_city 실패:', _e)
+    try:   # 혼자 고치기 자세한 상황 페이지 (fix_rich_pages.py)
+        import fix_rich_pages as _frp
+        _fr = _frp.build(ROOT, write, BASE, CFG.get('ga_id', ''), cp_href); BRAND_URLS.extend(_fr); print('혼자 고치기 상황 페이지:', len(_fr))
+    except Exception:
+        import traceback; traceback.print_exc()
     _kp = os.path.join(OUT, '키워드', 'index.html')
     if os.path.exists(_kp):   # 키워드 도구도 내시간에 머리글·메뉴를 그대로 (다른 창으로 넘어간 느낌 없게)
         _h = page('키워드', '', '/키워드/', '')
@@ -2684,6 +2689,7 @@ def main():
         sitewide.unify_price(OUT)
         try:
             import fix_more_videos; fix_more_videos.run(ROOT, OUT)
+            import fix_rich_pages as _frp; _frp.inject(OUT)
         except Exception:
             import traceback; traceback.print_exc()
         try:
