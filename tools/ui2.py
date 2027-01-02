@@ -22,12 +22,12 @@ GRAPH_JS = ('<script>(function(){[].forEach.call(document.querySelectorAll(".pg2
             '\'<polyline points="\'+pts.map(function(p){return p.join(",")}).join(" ")+\'" fill="none" stroke="#8a93ff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="\'+lp[0]+\'" cy="\'+lp[1]+\'" r="5" fill="#ff5c6c"/>\'+'
             '\'<text x="12" y="14" fill="#9aa0c8" font-size="12">\'+P[0][0].slice(5).replace("-","/")+\'</text><text x="\'+(W-12)+\'" y="14" fill="#9aa0c8" font-size="12" text-anchor="end">\'+P[P.length-1][0].slice(5).replace("-","/")+\'</text></svg>\';'
             'var lab=m+"개월";el.querySelector(".ps").innerHTML="<div><span>"+lab+" 최저</span><b>"+w(lo)+U+"</b></div><div><span>평균</span><b>"+w(av)+U+"</b></div><div><span>최고</span><b>"+w(hi)+U+"</b></div>";'
-            'var c=now||v[v.length-1],d=Math.round((c/av-1)*100);el.querySelector(".pv").innerHTML="지금은 평균보다 <b>"+(d===0?"비슷해요":Math.abs(d)+"% "+(d<0?"싸요":"비싸요"))+"</b>"+" <small style=\\"color:#9aa0c8\\">("+P.length+"번 기록)</small>";'
+            'var c=now||v[v.length-1],d=Math.round((c/av-1)*100);if(S.length<7){el.querySelector(".pv").innerHTML="가격 기록을 모으는 중이에요 <small style=\\"color:#9aa0c8\\">("+S.length+"일)</small>"}else el.querySelector(".pv").innerHTML="지금은 평균보다 <b>"+(d===0?"비슷해요":Math.abs(d)+"% "+(d<0?"싸요":"비싸요"))+"</b>"+" <small style=\\"color:#9aa0c8\\">("+P.length+"번 기록)</small>";'
             '[].forEach.call(el.querySelectorAll(".pb button"),function(b){b.classList.toggle("on",+b.dataset.m===m)})}'
             'var on=0;[].forEach.call(el.querySelectorAll(".pb button"),function(b){var m=+b.dataset.m;var need={1:0,3:31,6:92,12:183}[m];if(span<need){b.disabled=true}else{on=on||m;b.onclick=function(){draw(m)}}});draw(1)})})();</script>')
 
 
-def price_graph(series, title, unit_lab='', now=None, sid='g3p'):
+def price_graph(series, title, unit_lab='', now=None, sid='g3p', show_empty=False):
     """series: [[YYYY-MM-DD, 값], ...] (hist.json 실제 기록만). 2개 미만이면 ''."""
     S = [[d, round(v, 1)] for d, v in sorted(series) if v]
     if len(S) >= 3:   # 튀는 날(최근 15번 가운데 값의 2배 넘거나 절반 아래)은 그래프·평균·최고·최저에서 빼요
@@ -39,6 +39,9 @@ def price_graph(series, title, unit_lab='', now=None, sid='g3p'):
         if now and not (ref / 2 <= now <= ref * 2):   # 오늘 값도 튀면(묶음 수를 잘못 읽은 상품) 마지막 기록을 지금 값으로
             now = None
     if len(S) < 2:
+        if show_empty:   # 기록이 거의 없을 때도 칸은 두고 모으는 중이라고 알려요
+            return (f'<section class="card" id="{sid}"><h2>{E(title)}</h2><p class="sub">가격 기록을 모으는 중이에요 ({len(S)}일). '
+                    '내시간에가 매일 쿠팡 가격을 기록해서, 기록이 쌓이면 여기에 가격 그래프와 평균·최저·최고가 나와요.</p></section>')
         return ''
     return (GRAPH_CSS + f'<section class="card" id="{sid}"><h2>{E(title)}</h2><div class="pg2" data-s="{E(json.dumps(S))}" data-u="{E(unit_lab)}" data-now="{now or ""}">'
             '<div class="pb"><button type="button" data-m="1">1개월</button><button type="button" data-m="3">3개월</button><button type="button" data-m="6">6개월</button><button type="button" data-m="12">12개월</button></div>'

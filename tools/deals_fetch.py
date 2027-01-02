@@ -589,6 +589,19 @@ for pid in list(hist['items']):
         h['p'] = {k: v for k, v in h['p'].items() if k >= _dcut or k in _keep}
     if not h['p'] or max(h['p']) < (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=30)).isoformat():
         del hist['items'][pid]
+# 단위 읽기 규칙이 바뀌기 전 품목 기록 정리 (한 번): 오늘 새 규칙 값과 기준이 다르면 예전 기록을 빼요
+if hist.get('rule_v') != 2:
+    _nv = 0
+    for c in CAT + CAT2:
+        if c.get('unit') in (None, 'none'):
+            continue
+        _now = ((out['cats'].get(c['slug']) or out.get('cats2', {}).get(c['slug']) or {}).get('min'))
+        if not _now or c['slug'] not in hist['cat']:
+            continue
+        _o = hist['cat'][c['slug']]
+        hist['cat'][c['slug']] = unit_guard.align_old(_o, _now); _nv += len(_o) - len(hist['cat'][c['slug']])
+    hist['rule_v'] = 2
+    print('단위 읽기 규칙 바뀌기 전 품목 기록 정리:', _nv, '개 뺌')
 _nbad = 0
 for s_ in hist['cat']:
     _c0 = {k: v for k, v in hist['cat'][s_].items() if k >= cut}

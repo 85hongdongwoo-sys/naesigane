@@ -43,6 +43,37 @@ def guard_rows(rows, min_n=3):
     return bad
 
 
+RULE_DATE = '2027-01-03'   # 단위 읽기 규칙을 바꾼 날 — 이보다 앞선 품목 기록은 상품별 기록으로 새 규칙대로 다시 계산해요
+
+
+def load_cats(root):
+    CATS = {}
+    for fn in ('catalog_more.json', 'catalog.json'):
+        try:
+            CATS.update({c['slug']: c for c in json.load(open(os.path.join(root, 'data', 'deals', fn), encoding='utf-8'))['items']})
+        except Exception:
+            pass
+    return CATS
+
+
+def align_old(old, now):
+    """단위 읽기 규칙이 바뀌기 전(RULE_DATE 전) 품목 기록 정리.
+    - (절반~2배 안인 것 중) 마지막 예전 기록이 오늘 새 규칙 값과 15% 넘게 다르면 기준이 달라진 것으로 보고 예전 기록을 모두 빼요.
+    - 아니면 새 규칙 값의 절반~2배 안인 예전 기록만 남겨요."""
+    old = {d: v for d, v in (old or {}).items() if v}
+    if not now:
+        return old
+    new = {d: v for d, v in old.items() if d >= RULE_DATE}
+    ov = sorted(v for d, v in old.items() if d < RULE_DATE)
+    om = ov[len(ov) // 2] if ov else None   # 예전 기록끼리의 가운데 값 — 그날만 튄 값은 먼저 빼요
+    prev = {d: v for d, v in old.items() if d < RULE_DATE and now / 2 <= v <= now * 2 and om / 2 < v < om * 2}
+    allp = [v for d, v in sorted(prev.items())]   # 튀는 값은 빼고 본 마지막 예전 기록
+    if allp and abs(allp[-1] / now - 1) > 0.15:
+        return new
+    new.update(prev)
+    return new
+
+
 def reparse(rows, c):
     """받아 둔 상품도 지금 규칙으로 양·1개당 가격을 다시 읽어요 (예전에 잘못 읽은 값이 남지 않게)"""
     if not c or c.get('unit') in (None, 'none'):

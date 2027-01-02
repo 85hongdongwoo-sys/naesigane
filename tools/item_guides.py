@@ -127,6 +127,8 @@ CSS = ('<style>.gd-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;al
 
 SUBS = {}     # 품목 → 왼쪽 목록 하위 바로가기 [(이름, #앵커)]
 RELC = {'fix': None, 'menu': None}   # 관련 콘텐츠 (혼자 고치기·메뉴) 목록
+import unit_guard as _UG
+UCATS = {}    # 품목 설정(단위·기준량) — 예전 기록을 새 단위 읽기 규칙으로 다시 계산할 때 씀
 HCAT = {}     # 품목 → 날짜별 품목 가격(단위 최저 또는 가운데 값) 기록 (hist.json 'cat')
 ALT = {}      # 상품 번호 → 그 상품의 다른 사진 주소들 (깨질 때 대신)
 ROOT_ = ''
@@ -217,7 +219,13 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     is_h = fld == '건강'
 
     # 가격 흐름: 품목 전체(단위 최저 또는 가운데 가격) + 상품별 기록
-    ser = _clean_pts([list(x) for x in (C.get('series') or []) if x and x[1]], val(best) if unit else None)
+    # 품목 기록: 단위 읽기 규칙이 바뀌기 전 기록은 새 규칙 값과 맞는 것만 + 오늘 값
+    _gser = dict(_UG.align_old(HCAT.get(k), val(best)) if unit else (HCAT.get(k) or {}))
+    _tv = val(best) if unit else (statistics.median([x['p'] for x in items]) if items else None)
+    if _tv and C.get('d') and C['d'] not in _gser:
+        _gser[C['d']] = _tv
+    ser = [list(x) for x in (C.get('series') or []) if x and x[1] and (x[0] in _gser)]
+    ser = _clean_pts(ser, val(best) if unit else None)
     trend = ''
     if len(ser) >= 3:
         ps = [p for _, p in ser]
@@ -462,7 +470,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             + (f'<div class="gd-kp"><div><b>{won(avg)}</b><span>{lab} 평균</span></div><div><b>{len(items)}개</b><span>비교한 상품</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>' if unit else
                f'<div class="gd-kp"><div><b>{won(midv)}</b><span>가운데 가격</span></div><div><b>{len(disc)}개</b><span>평소보다 내림</span></div><div><b>{rocket}개</b><span>로켓배송</span></div></div></div>')
             + f'<p class="gd-txt" style="margin-top:10px">{E(summ)}</p></section>'
-            + UI2.price_graph(sorted(HCAT.get(k, {}).items()), f'{k} 가격 흐름 ' + (f'({lab} 최저)' if unit else '(상품 가운데 가격)'), f' ({lab})' if unit else '', round(val(best)) if unit else None)
+            + UI2.price_graph(sorted(_gser.items()), f'{k} 가격 흐름 ' + (f'({lab} 최저)' if unit else '(상품 가운데 가격)'), f' ({lab})' if unit else '', round(val(best)) if unit else None, show_empty=True)
             + GF.block(items + rest[:8], unit, k, fld, f'{lab} 싼 순서' if unit else '싼 순서', extra=[('많이 찾는 조건', [(mod, r'\s*'.join(map(re.escape, mod))) for _, mod, _ in rm if not (bl and brand_of(bl, mod) != '기타')])] if rm else None,
                        tagfn=(lambda x: {**({'종류': type_of(k, x['n'])} if T else {}), **({'브랜드': brand_of(bl, x['n'])} if bl else {})}) if (T or bl) else None,
                        tagg=(['종류'] if T else []) + (['브랜드'] if bl else []), drop=tuple(T.get('drop', [])) if T else ())
@@ -562,6 +570,7 @@ def build(ROOT, OUT, BASE):
     _HA0 = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
     H = _HA0.get('items', {})
     HCAT.clear(); HCAT.update(_HA0.get('cat') or {})
+    UCATS.clear(); UCATS.update(_UG.load_cats(ROOT))
     vp = os.path.join(ROOT, 'data', 'item_videos.json')
     V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
     shell = open(shell_p, encoding='utf-8').read()
