@@ -97190,6 +97190,10961 @@
      "comp": "높음"
     }
    ]
+  },
+  {
+   "keyword": "김치찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6560,
+   "mobile": 65200,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "돼지고기김치찌개",
+     "pc": 2880,
+     "mobile": 72500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개레시피",
+     "pc": 6290,
+     "mobile": 64800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치김치찌개",
+     "pc": 1850,
+     "mobile": 41900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찜",
+     "pc": 3040,
+     "mobile": 36800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지고기김치찜",
+     "pc": 1400,
+     "mobile": 31400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치콩나물국",
+     "pc": 970,
+     "mobile": 23300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "묵은지김치찜",
+     "pc": 920,
+     "mobile": 21200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어김치찜",
+     "pc": 640,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개맛집",
+     "pc": 530,
+     "mobile": 7860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찌개",
+     "pc": 270,
+     "mobile": 4790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가네김치찌개",
+     "pc": 630,
+     "mobile": 4400,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "김치말이국수",
+     "pc": 340,
+     "mobile": 2970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "묵은지김치찌개",
+     "pc": 190,
+     "mobile": 2700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찜",
+     "pc": 200,
+     "mobile": 2670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜맛집",
+     "pc": 160,
+     "mobile": 2140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치두루치기",
+     "pc": 190,
+     "mobile": 1430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "묵은지김치",
+     "pc": 380,
+     "mobile": 1210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치짜글이",
+     "pc": 170,
+     "mobile": 1280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개밀키트",
+     "pc": 270,
+     "mobile": 1170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "저집김치찌개",
+     "pc": 110,
+     "mobile": 960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고김치찌개",
+     "pc": 150,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개소스",
+     "pc": 140,
+     "mobile": 710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜에진심",
+     "pc": 110,
+     "mobile": 620,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "묵은김치",
+     "pc": 90,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개전문점",
+     "pc": 30,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개양념",
+     "pc": 50,
+     "mobile": 520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개분말",
+     "pc": 150,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고돼지고기김치찌개",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼겹살김치",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토핑폭탄김치찜",
+     "pc": 30,
+     "mobile": 280,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "돼지고기김치찌게",
+     "pc": 20,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜샵인샵",
+     "pc": 80,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개육수",
+     "pc": 20,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜밀키트",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오모리김치",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼청동김치찜",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개김치",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜소스",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개체인점",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜배달",
+     "pc": 40,
+     "mobile": 110,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "된장찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2810,
+   "mobile": 24300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "배추된장국",
+     "pc": 2200,
+     "mobile": 48600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "시금치된장국",
+     "pc": 1160,
+     "mobile": 28100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차돌된장찌개",
+     "pc": 840,
+     "mobile": 13300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우렁강된장",
+     "pc": 310,
+     "mobile": 5600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉이된장찌개",
+     "pc": 340,
+     "mobile": 4710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "차돌박이된장찌개",
+     "pc": 210,
+     "mobile": 3670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고깃집된장찌개",
+     "pc": 410,
+     "mobile": 2730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미소된장국",
+     "pc": 410,
+     "mobile": 2460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "된장찌개밀키트",
+     "pc": 600,
+     "mobile": 1050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고차돌된장찌개",
+     "pc": 90,
+     "mobile": 460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고된장찌개",
+     "pc": 80,
+     "mobile": 360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "된장찌개양념",
+     "pc": 70,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "된장찌개소스",
+     "pc": 60,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "된장찌개육수",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는된장찌개",
+     "pc": 10,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석된장국",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "된장찌개밀키트추천",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "된장국블럭",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동된장찌개",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "밀키트된장찌개",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고깃집된장찌개소스",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "된장찌개가격",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고된장국",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "CJ된장찌개",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "건조된장국",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1인된장찌개",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "풀무원된장국",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차돌박이된장찌개밀키트",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "순두부찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 4940,
+   "mobile": 83200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "순두부찌개끓이는법",
+     "pc": 460,
+     "mobile": 4500,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "부대찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 8700,
+   "mobile": 98700,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "부대찌개레시피",
+     "pc": 2600,
+     "mobile": 46300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개맛집",
+     "pc": 460,
+     "mobile": 8070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개양념장",
+     "pc": 290,
+     "mobile": 6370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의정부부대찌개맛집",
+     "pc": 320,
+     "mobile": 5200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개재료",
+     "pc": 490,
+     "mobile": 4030,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개밀키트",
+     "pc": 750,
+     "mobile": 2620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개햄",
+     "pc": 700,
+     "mobile": 2160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의정부부대찌개거리",
+     "pc": 200,
+     "mobile": 1910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뎅식당부대찌개",
+     "pc": 160,
+     "mobile": 1350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "의정부부대볶음",
+     "pc": 130,
+     "mobile": 980,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개소세지",
+     "pc": 110,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롱쓰부대찌개",
+     "pc": 90,
+     "mobile": 710,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "부대찌개황금레시피",
+     "pc": 30,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개만드는법",
+     "pc": 50,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "롱스부대찌개",
+     "pc": 60,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1인부대찌개",
+     "pc": 30,
+     "mobile": 210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개육수",
+     "pc": 20,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개용햄",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "공주부대찌개",
+     "pc": 30,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "경성부대찌개",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개체인점",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의정부부대찌개밀키트",
+     "pc": 30,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밀키트부대찌개",
+     "pc": 50,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개소시지",
+     "pc": 30,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "공주의정부부대찌개",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개용소세지",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개전문점",
+     "pc": "< 10",
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의정부부대찌개포장",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동탄역부대찌개",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개창업",
+     "pc": 30,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용부대찌개햄",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "의정부부대찌개택배",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개브랜드",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오뎅집부대찌개",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌게",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용부대찌개",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부대찌개프랜차이즈",
+     "pc": 20,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개샵인샵",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개체인",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부대찌개살라미",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "어묵탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2640,
+   "mobile": 15900,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "어묵",
+     "pc": 3960,
+     "mobile": 14600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵볶음",
+     "pc": 890,
+     "mobile": 11800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬치어묵",
+     "pc": 1640,
+     "mobile": 7860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산장돌이어묵",
+     "pc": 350,
+     "mobile": 4580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵꼬치",
+     "pc": 820,
+     "mobile": 3780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "범표어묵",
+     "pc": 590,
+     "mobile": 3870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵요리",
+     "pc": 290,
+     "mobile": 2140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵바",
+     "pc": 350,
+     "mobile": 2050,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼호어묵",
+     "pc": 380,
+     "mobile": 1710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고래사어묵선물세트",
+     "pc": 200,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일본어묵",
+     "pc": 240,
+     "mobile": 1680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꼬지어묵",
+     "pc": 330,
+     "mobile": 1510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "빨간어묵",
+     "pc": 220,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵국수",
+     "pc": 160,
+     "mobile": 1440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제어묵",
+     "pc": 220,
+     "mobile": 1360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "장돌이어묵",
+     "pc": 280,
+     "mobile": 1290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬치어묵탕",
+     "pc": 210,
+     "mobile": 1340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵선물세트",
+     "pc": 120,
+     "mobile": 1420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밀가루없는어묵",
+     "pc": 210,
+     "mobile": 1310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가마보꼬어묵",
+     "pc": 200,
+     "mobile": 1290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵탕밀키트",
+     "pc": 320,
+     "mobile": 1130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵우동",
+     "pc": 230,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운어묵",
+     "pc": 120,
+     "mobile": 1230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "사각어묵",
+     "pc": 300,
+     "mobile": 1010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵핫바",
+     "pc": 110,
+     "mobile": 1080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제부산어묵",
+     "pc": 50,
+     "mobile": 1090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵맛집",
+     "pc": 90,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "봉어묵",
+     "pc": 210,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "장도리어묵",
+     "pc": 90,
+     "mobile": 830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "착한어묵",
+     "pc": 100,
+     "mobile": 800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산깡통시장어묵",
+     "pc": 80,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산범표어묵",
+     "pc": 100,
+     "mobile": 790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼진어묵선물세트",
+     "pc": 160,
+     "mobile": 670,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치즈어묵",
+     "pc": 100,
+     "mobile": 720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵택배",
+     "pc": 50,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵전골",
+     "pc": 110,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가마보코어묵",
+     "pc": 60,
+     "mobile": 620,
+     "comp": "중간"
+    },
+    {
+     "keyword": "잡채어묵",
+     "pc": 140,
+     "mobile": 530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산초량어묵",
+     "pc": 50,
+     "mobile": 610,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고래어묵",
+     "pc": 90,
+     "mobile": 550,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "미역국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2680,
+   "mobile": 24900,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "소고기미역국",
+     "pc": 1910,
+     "mobile": 44600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역국레시피",
+     "pc": 1660,
+     "mobile": 21500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역",
+     "pc": 1520,
+     "mobile": 10200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물미역",
+     "pc": 1050,
+     "mobile": 8060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역국맛집",
+     "pc": 250,
+     "mobile": 3960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가자미미역국",
+     "pc": 220,
+     "mobile": 2590,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생미역",
+     "pc": 330,
+     "mobile": 2260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기장미역국",
+     "pc": 170,
+     "mobile": 2350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "산모미역",
+     "pc": 270,
+     "mobile": 2240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자른미역",
+     "pc": 500,
+     "mobile": 1670,
+     "comp": "중간"
+    },
+    {
+     "keyword": "서청미역",
+     "pc": 300,
+     "mobile": 1830,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "건미역",
+     "pc": 210,
+     "mobile": 1620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돌미역",
+     "pc": 190,
+     "mobile": 1430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기장산모미역",
+     "pc": 80,
+     "mobile": 1190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미역국끓이기",
+     "pc": 70,
+     "mobile": 1000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자연산돌미역",
+     "pc": 90,
+     "mobile": 920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역국밀키트",
+     "pc": 180,
+     "mobile": 770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "산모용미역",
+     "pc": 40,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고소고기미역국",
+     "pc": 100,
+     "mobile": 490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마른미역",
+     "pc": 80,
+     "mobile": 500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자연산미역",
+     "pc": 40,
+     "mobile": 470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진도미역",
+     "pc": 40,
+     "mobile": 380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미역냉국",
+     "pc": 20,
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기장하트미역",
+     "pc": 60,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산기장미역",
+     "pc": 30,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "독거도미역",
+     "pc": 30,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기장물미역",
+     "pc": 30,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미역국끓이는방법",
+     "pc": 20,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "완도산모미역",
+     "pc": 30,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곽도미역",
+     "pc": 10,
+     "mobile": 250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "기장생미역",
+     "pc": 10,
+     "mobile": 250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미역추천",
+     "pc": 100,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석미역국",
+     "pc": 50,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부드러운미역",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역국배달",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갯바위미역",
+     "pc": "< 10",
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는미역",
+     "pc": 10,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서청미역국",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "명품미역",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "산모미역추천",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "소고기무국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 4800,
+   "mobile": 119600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "소고기국밥",
+     "pc": 580,
+     "mobile": 7040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기국",
+     "pc": 340,
+     "mobile": 3960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소고기우거지국",
+     "pc": 100,
+     "mobile": 1200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소고기육개장",
+     "pc": 90,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소고기국밥밀키트",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "콩나물국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2120,
+   "mobile": 54000,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "콩나물무침",
+     "pc": 2420,
+     "mobile": 71400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치콩나물국",
+     "pc": 970,
+     "mobile": 23300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콩나물요리",
+     "pc": 860,
+     "mobile": 8540,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "떡국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6410,
+   "mobile": 69200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "떡국끓이는법",
+     "pc": 4730,
+     "mobile": 149500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "떡국떡",
+     "pc": 3880,
+     "mobile": 27200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "떡국밀키트",
+     "pc": 470,
+     "mobile": 1810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "컵떡국",
+     "pc": 210,
+     "mobile": 1030,
+     "comp": "중간"
+    },
+    {
+     "keyword": "백제우리쌀햅쌀떡국",
+     "pc": 60,
+     "mobile": 620,
+     "comp": "중간"
+    },
+    {
+     "keyword": "예쁜떡국떡",
+     "pc": 70,
+     "mobile": 600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "현미떡국",
+     "pc": 70,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "떡국만두",
+     "pc": 50,
+     "mobile": 450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모양떡국",
+     "pc": 50,
+     "mobile": 220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농떡국떡",
+     "pc": 40,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보리떡국떡",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "떡국선물",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오색떡국떡선물",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "영웅컵떡국",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "만둣국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1030,
+   "mobile": 9050,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "육개장",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 7730,
+   "mobile": 61400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "육개장사발면",
+     "pc": 3460,
+     "mobile": 19800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장레시피",
+     "pc": 830,
+     "mobile": 12800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "홍익육개장",
+     "pc": 520,
+     "mobile": 5280,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "육개장맛집",
+     "pc": 200,
+     "mobile": 3190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고육개장",
+     "pc": 430,
+     "mobile": 2400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장컵라면",
+     "pc": 550,
+     "mobile": 2270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장라면",
+     "pc": 320,
+     "mobile": 1740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육대장육개장",
+     "pc": 180,
+     "mobile": 1810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "농심육개장사발면",
+     "pc": 280,
+     "mobile": 1490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대파육개장",
+     "pc": 150,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소고기육개장",
+     "pc": 90,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장큰사발면",
+     "pc": 80,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장만드는법",
+     "pc": 60,
+     "mobile": 600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "농심육개장",
+     "pc": 150,
+     "mobile": 470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홍익궁중전통육개장",
+     "pc": 90,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장사발면24개",
+     "pc": 100,
+     "mobile": 450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장밀키트",
+     "pc": 120,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "교동육개장",
+     "pc": 50,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장체인점",
+     "pc": 10,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장사발면24",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용육개장",
+     "pc": 20,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동육개장",
+     "pc": 30,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장프랜차이즈",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "CJ육개장",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장사발면1박스",
+     "pc": 20,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는육개장",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장스프",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "홍익육개장밀키트",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장추천",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장밀키트추천",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홈쇼핑육개장",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장창업",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육개장택배",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "감자탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6530,
+   "mobile": 122000,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "감자탕레시피",
+     "pc": 1230,
+     "mobile": 31600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무청감자탕",
+     "pc": 4180,
+     "mobile": 6380,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "감자탕맛집",
+     "pc": 440,
+     "mobile": 10100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕집",
+     "pc": 190,
+     "mobile": 4590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순살감자탕",
+     "pc": 720,
+     "mobile": 3260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뼈다귀감자탕",
+     "pc": 150,
+     "mobile": 3140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "묵은지감자탕",
+     "pc": 130,
+     "mobile": 2070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고래감자탕",
+     "pc": 130,
+     "mobile": 1540,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "감자탕양념",
+     "pc": 70,
+     "mobile": 1170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우거지감자탕",
+     "pc": 120,
+     "mobile": 1100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕소스",
+     "pc": 80,
+     "mobile": 1130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "리얼감자탕",
+     "pc": 120,
+     "mobile": 890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뼈없는감자탕",
+     "pc": 180,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕밀키트",
+     "pc": 210,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "조프로감자탕",
+     "pc": 50,
+     "mobile": 550,
+     "comp": "중간"
+    },
+    {
+     "keyword": "무청시래기감자탕",
+     "pc": 20,
+     "mobile": 330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자탕창업",
+     "pc": 80,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕체인점",
+     "pc": 20,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕프랜차이즈",
+     "pc": 30,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "조프로뼈구이감자탕",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "모두감자탕",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자탕브랜드",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량감자탕",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자탕배달",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자탕택배",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕체인",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "여우감자탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "감자탕레토르트",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "무청감자탕창업",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "프랜차이즈감자탕",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "명가통뼈감자탕",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자탕집창업",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "청년감자탕창업",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "갈비탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 8480,
+   "mobile": 75300,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "닭갈비",
+     "pc": 6830,
+     "mobile": 99600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비찜",
+     "pc": 3100,
+     "mobile": 40700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비",
+     "pc": 2460,
+     "mobile": 38000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갈비탕끓이는법",
+     "pc": 790,
+     "mobile": 18300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소갈비찜",
+     "pc": 1770,
+     "mobile": 15500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "임성근갈비탕",
+     "pc": 1000,
+     "mobile": 15000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갈비탕맛집",
+     "pc": 530,
+     "mobile": 11500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비탕레시피",
+     "pc": 460,
+     "mobile": 5860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뼈없는갈비탕",
+     "pc": 600,
+     "mobile": 4870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "왕갈비탕",
+     "pc": 410,
+     "mobile": 4140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "박수홍갈비탕",
+     "pc": 220,
+     "mobile": 3470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고갈비탕",
+     "pc": 590,
+     "mobile": 2130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "갈비탕밀키트",
+     "pc": 350,
+     "mobile": 1980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "강순의갈비탕",
+     "pc": 40,
+     "mobile": 1120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우거지갈비탕",
+     "pc": 150,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우갈비탕",
+     "pc": 110,
+     "mobile": 950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "박수홍뼈없는갈비탕",
+     "pc": 60,
+     "mobile": 970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비탕고기",
+     "pc": 100,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비탕만들기",
+     "pc": 120,
+     "mobile": 830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소갈비탕",
+     "pc": 120,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용갈비탕",
+     "pc": 150,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "옥주부갈비탕",
+     "pc": 40,
+     "mobile": 490,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "갈비탕추천",
+     "pc": 80,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비탕육수",
+     "pc": 90,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쪽신치왕쪽갈비",
+     "pc": 30,
+     "mobile": 340,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "홈쇼핑갈비탕",
+     "pc": 40,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뼈없는갈비탕추천",
+     "pc": 40,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "갈비탕밀키트추천",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "본갈비탕",
+     "pc": 20,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동갈비탕",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "얼큰갈비탕",
+     "pc": 10,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지갈비찜밀키트",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는갈비탕",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "선암정갈비탕",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "대용량갈비탕",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고기많은갈비탕",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "왕갈비탕밀키트",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석갈비탕",
+     "pc": 30,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장갈비탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제갈비탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "삼계탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 5340,
+   "mobile": 62800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "누룽지삼계탕",
+     "pc": 1580,
+     "mobile": 27300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕맛집",
+     "pc": 330,
+     "mobile": 7590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "녹두삼계탕",
+     "pc": 180,
+     "mobile": 2720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "본죽삼계죽",
+     "pc": 210,
+     "mobile": 1560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭다리삼계탕",
+     "pc": 120,
+     "mobile": 1180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하림삼계탕",
+     "pc": 130,
+     "mobile": 900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계죽",
+     "pc": 110,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의정부삼계탕",
+     "pc": 90,
+     "mobile": 600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고삼계탕",
+     "pc": 80,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계닭",
+     "pc": 60,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "조선호텔삼계탕",
+     "pc": 50,
+     "mobile": 340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계탕밀키트",
+     "pc": 90,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계탕닭",
+     "pc": 30,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕끓이는법",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕가격",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "안성삼계탕맛집",
+     "pc": "< 10",
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "목우촌삼계탕",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올반삼계탕",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한알천삼계탕",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "경복궁영양삼계탕",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "든든한끼삼계탕",
+     "pc": "< 10",
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계탕추천",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이마트삼계탕",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼계탕생닭",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마니커삼계탕",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용삼계탕",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동삼계탕",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대림삼계탕",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "레토르트삼계탕",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕키트",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "교동삼계탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "금산인삼삼계탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "포장삼계탕",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕배달",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "하림삼계탕냉동",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "누룽지삼계탕밀키트",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼계탕레토르트",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하림즉석삼계탕",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석삼계탕",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하림삼계닭",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "청국장찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 590,
+   "mobile": 9870,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "청국장맛있게끓이는법",
+     "pc": 1560,
+     "mobile": 45800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장",
+     "pc": 3510,
+     "mobile": 35200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장가루",
+     "pc": 1100,
+     "mobile": 6410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장가루효능",
+     "pc": 240,
+     "mobile": 4180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장만들기",
+     "pc": 130,
+     "mobile": 2050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장환",
+     "pc": 240,
+     "mobile": 1450,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청국장가루추천",
+     "pc": 210,
+     "mobile": 920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생청국장",
+     "pc": 130,
+     "mobile": 910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쥐눈이콩청국장",
+     "pc": 20,
+     "mobile": 920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장분말",
+     "pc": 380,
+     "mobile": 460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청국장환효능",
+     "pc": 60,
+     "mobile": 730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국산청국장",
+     "pc": 50,
+     "mobile": 680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장가격",
+     "pc": 20,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쥐눈이콩청국장환",
+     "pc": 20,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제청국장",
+     "pc": 240,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냄새없는청국장",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청국장추천",
+     "pc": 30,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무염청국장",
+     "pc": 40,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냄새안나는청국장",
+     "pc": 40,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국산콩청국장",
+     "pc": 20,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쥐눈이콩청국장가루",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "국산청국장가루",
+     "pc": 30,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농청국장가루",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는청국장",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "두부청국장찌개",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유기농청국장",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "검은콩청국장",
+     "pc": "< 10",
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "분말청국장",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장파는곳",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전통청국장",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농청국장환",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "검은콩청국장가루",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장판매",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국환",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가루청국장",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "된장청국장",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청국장환추천",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대복식품청국장",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "고추장찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1520,
+   "mobile": 21100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "꽈리고추멸치볶음",
+     "pc": 420,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "보리고추장",
+     "pc": 30,
+     "mobile": 330,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "닭볶음탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 4150,
+   "mobile": 90600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "닭볶음탕레시피",
+     "pc": 2880,
+     "mobile": 59100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭볶음탕맛집",
+     "pc": 220,
+     "mobile": 3400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "남양주솥뚜껑닭볶음탕",
+     "pc": 70,
+     "mobile": 840,
+     "comp": "중간"
+    },
+    {
+     "keyword": "솥뚜껑닭볶음탕남양주본점",
+     "pc": 30,
+     "mobile": 360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭볶음탕밀키트",
+     "pc": 90,
+     "mobile": 250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭볶음탕전문점",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭볶음탕체인점",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭볶음탕창업",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭볶음탕프랜차이즈",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭볶음탕브랜드",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "동태찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1040,
+   "mobile": 16900,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "동태탕",
+     "pc": 4240,
+     "mobile": 65400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "동태탕맛집",
+     "pc": 450,
+     "mobile": 11800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동태",
+     "pc": 1420,
+     "mobile": 8980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김영희동태찜",
+     "pc": 360,
+     "mobile": 6000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김영희동태탕",
+     "pc": 150,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "동태탕밀키트",
+     "pc": 190,
+     "mobile": 950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "동태포",
+     "pc": 160,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김영희동태",
+     "pc": 30,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동태탕체인점",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동태탕창업",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동태탕프랜차이즈",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "칼국수",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 9050,
+   "mobile": 159100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "칼국수맛집",
+     "pc": 1410,
+     "mobile": 44000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "바지락칼국수",
+     "pc": 1640,
+     "mobile": 26600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭칼국수",
+     "pc": 2180,
+     "mobile": 25700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "해물칼국수",
+     "pc": 780,
+     "mobile": 16100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸치칼국수",
+     "pc": 1330,
+     "mobile": 12800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보말칼국수",
+     "pc": 700,
+     "mobile": 12800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "육개장칼국수",
+     "pc": 560,
+     "mobile": 8890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "얼큰이칼국수",
+     "pc": 260,
+     "mobile": 5120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "샤브칼국수",
+     "pc": 210,
+     "mobile": 3490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뼈칼국수",
+     "pc": 270,
+     "mobile": 3250,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "칼국수면",
+     "pc": 420,
+     "mobile": 2550,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마포칼국수",
+     "pc": 260,
+     "mobile": 2040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오양손칼국수",
+     "pc": 120,
+     "mobile": 2050,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "다선칼국수",
+     "pc": 250,
+     "mobile": 1880,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주도보말칼국수",
+     "pc": 320,
+     "mobile": 1630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "서귀포보말칼국수",
+     "pc": 120,
+     "mobile": 1610,
+     "comp": "중간"
+    },
+    {
+     "keyword": "칼국수반죽",
+     "pc": 120,
+     "mobile": 1220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칼국수밀키트",
+     "pc": 260,
+     "mobile": 1020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고향엄마손칼국수",
+     "pc": 90,
+     "mobile": 1140,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "메밀칼국수",
+     "pc": 80,
+     "mobile": 1040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "정동진칼국수",
+     "pc": 50,
+     "mobile": 850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "칼국수끓이는법",
+     "pc": 30,
+     "mobile": 700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생칼국수",
+     "pc": 70,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "칼국수생면",
+     "pc": 70,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칼국수육수",
+     "pc": 70,
+     "mobile": 500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생칼국수면",
+     "pc": 70,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수라칼국수",
+     "pc": 20,
+     "mobile": 460,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "풀무원장칼국수",
+     "pc": 50,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "들깨칼국수맛집",
+     "pc": 30,
+     "mobile": 440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "영래칼국수",
+     "pc": 30,
+     "mobile": 390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "칼국수창업",
+     "pc": 140,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생면칼국수",
+     "pc": 30,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "40년조면장장칼국수",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "모슬포보말칼국수",
+     "pc": 20,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용칼국수면",
+     "pc": 10,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "손칼국수면",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칼국수체인점",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칼국수전문점",
+     "pc": "< 10",
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "칼국수프랜차이즈",
+     "pc": 40,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "새마을칼국수",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "잔치국수",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2530,
+   "mobile": 27100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "잔치국수맛집",
+     "pc": 170,
+     "mobile": 3600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잔치국수밀키트",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잔치국수체인점",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "컵잔치국수",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "비빔국수",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 970,
+   "mobile": 11100,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "비빔밥",
+     "pc": 2440,
+     "mobile": 15800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔국수레시피",
+     "pc": 710,
+     "mobile": 14500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팔도비빔면",
+     "pc": 800,
+     "mobile": 4420,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비빔면",
+     "pc": 670,
+     "mobile": 3610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "진비빔면",
+     "pc": 210,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔막국수",
+     "pc": 210,
+     "mobile": 620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔장",
+     "pc": 130,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔면소스",
+     "pc": 110,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일산비빔국수",
+     "pc": 40,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "메밀비빔면",
+     "pc": 50,
+     "mobile": 300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔국수밀키트",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔면맛있게",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일산비빔마켓",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "세이면비빔면",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "비빔면밀키트",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "비빔면소스칼로리",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "저칼로리비빔면소스",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "저칼로리비빔소스",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "짜장면",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3000,
+   "mobile": 45800,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "짜장면맛집",
+     "pc": 370,
+     "mobile": 9420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장",
+     "pc": 490,
+     "mobile": 4950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유니짜장",
+     "pc": 670,
+     "mobile": 4520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간짜장",
+     "pc": 630,
+     "mobile": 4500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간짜장맛집",
+     "pc": 200,
+     "mobile": 3000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장라면",
+     "pc": 440,
+     "mobile": 2330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장만들기",
+     "pc": 160,
+     "mobile": 2350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "사천짜장",
+     "pc": 300,
+     "mobile": 2080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장밥",
+     "pc": 340,
+     "mobile": 1920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장면만들기",
+     "pc": 310,
+     "mobile": 1930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장면레시피",
+     "pc": 670,
+     "mobile": 1460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장소스",
+     "pc": 360,
+     "mobile": 1670,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장가루",
+     "pc": 230,
+     "mobile": 1310,
+     "comp": "중간"
+    },
+    {
+     "keyword": "3분짜장",
+     "pc": 240,
+     "mobile": 960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사천짜장면",
+     "pc": 60,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "매운짜장라면",
+     "pc": 20,
+     "mobile": 700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장밥만들기",
+     "pc": 60,
+     "mobile": 650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "직화짜장",
+     "pc": 60,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장분말",
+     "pc": 120,
+     "mobile": 380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장면밀키트",
+     "pc": 70,
+     "mobile": 410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간짜장소스",
+     "pc": 50,
+     "mobile": 170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유니짜장면",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "저당짜장소스",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장밀키트",
+     "pc": 20,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장면소스",
+     "pc": 30,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비건짜장",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용짜장소스",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "저당짜장",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장생면",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "직화짜장소스",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용짜장",
+     "pc": 20,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장면추천",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트짜장",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는짜장면",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짜장사리",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짜장양념",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마농짜장",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비건짜장소스",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "저칼로리짜장",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "비비드키친짜장",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "짬뽕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 5460,
+   "mobile": 81300,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "짬뽕맛집",
+     "pc": 1050,
+     "mobile": 25800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕만들기",
+     "pc": 410,
+     "mobile": 5160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕순두부",
+     "pc": 390,
+     "mobile": 5040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼선짬뽕",
+     "pc": 390,
+     "mobile": 4130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고기짬뽕",
+     "pc": 320,
+     "mobile": 3560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짬뽕밀키트",
+     "pc": 380,
+     "mobile": 2180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕국물만들기",
+     "pc": 120,
+     "mobile": 1930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕소스",
+     "pc": 260,
+     "mobile": 1120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짬뽕분말",
+     "pc": 320,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕면",
+     "pc": 110,
+     "mobile": 710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕스프",
+     "pc": 70,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홍야고기짬뽕",
+     "pc": 50,
+     "mobile": 220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "짬뽕체인점",
+     "pc": 10,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화정동짬뽕",
+     "pc": 30,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕창업",
+     "pc": 60,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕브랜드",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕프랜차이즈",
+     "pc": 30,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕프렌차이즈",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "짬뽕집창업",
+     "pc": 20,
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "우동",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2710,
+   "mobile": 29300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "투다리김치우동",
+     "pc": 1120,
+     "mobile": 8840,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우동맛집",
+     "pc": 410,
+     "mobile": 8240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동집",
+     "pc": 280,
+     "mobile": 5920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사누끼우동",
+     "pc": 590,
+     "mobile": 4900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치우동",
+     "pc": 790,
+     "mobile": 4250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "카레우동",
+     "pc": 630,
+     "mobile": 3510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가쓰오우동",
+     "pc": 290,
+     "mobile": 2500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동면",
+     "pc": 460,
+     "mobile": 2170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사누끼우동면",
+     "pc": 320,
+     "mobile": 2150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동사리",
+     "pc": 350,
+     "mobile": 1720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석우동",
+     "pc": 150,
+     "mobile": 1710,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일본우동",
+     "pc": 200,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵우동",
+     "pc": 230,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우불식당우동",
+     "pc": 100,
+     "mobile": 1250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우불식당즉석우동",
+     "pc": 160,
+     "mobile": 1130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉우동",
+     "pc": 120,
+     "mobile": 1150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이장우우동",
+     "pc": 90,
+     "mobile": 1130,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "히모카와우동",
+     "pc": 120,
+     "mobile": 950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "가락우동",
+     "pc": 110,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이나니와우동",
+     "pc": 110,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동우동면",
+     "pc": 120,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동밀키트",
+     "pc": 90,
+     "mobile": 360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우불우동",
+     "pc": 40,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "일본우동면",
+     "pc": 30,
+     "mobile": 340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우동전문점",
+     "pc": 30,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본식우동",
+     "pc": 30,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "납작우동",
+     "pc": 40,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "얇은우동면",
+     "pc": 20,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우동체인점",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동생면",
+     "pc": 30,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동창업",
+     "pc": 70,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "해장우동",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "우동추천",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이나니와우동면",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용우동",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동프랜차이즈",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동집창업",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우동컵",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "우불식당즉석우동봉지",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "이장우우동밀키트",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "냉면",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 4680,
+   "mobile": 19600,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "냉면맛집",
+     "pc": 270,
+     "mobile": 4910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면육수",
+     "pc": 470,
+     "mobile": 2230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔냉면양념장",
+     "pc": 110,
+     "mobile": 1850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔냉면",
+     "pc": 270,
+     "mobile": 1110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "물냉면",
+     "pc": 200,
+     "mobile": 920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "코다리냉면",
+     "pc": 70,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "승천냉면",
+     "pc": 70,
+     "mobile": 790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉면육수만들기",
+     "pc": 50,
+     "mobile": 790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운냉면",
+     "pc": 80,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불냉면",
+     "pc": 80,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동치미냉면육수",
+     "pc": 80,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "평양냉면육수",
+     "pc": 60,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉면다대기",
+     "pc": 10,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면밀키트",
+     "pc": 70,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신천해주냉면",
+     "pc": 50,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비빔냉면레시피",
+     "pc": 20,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면양념장",
+     "pc": 40,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면온육수",
+     "pc": 20,
+     "mobile": 220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "해주냉면택배",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "풀무원냉면",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면전문점",
+     "pc": 10,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔냉면소스",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면재료",
+     "pc": 30,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이순실평양냉면",
+     "pc": 20,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "해주냉면소스",
+     "pc": 10,
+     "mobile": 150,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "냉면소스",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면레시피",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉면쟁이",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "동치미물냉면",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용냉면육수",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이순실냉면",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "CJ냉면",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "곰취냉면",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운냉면소스",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "태백불냉면",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "함흥비빔냉면",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "업소용냉면",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "풀무원냉면육수",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "CJ동치미물냉면",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비빔냉면장",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "쫄면",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1280,
+   "mobile": 9130,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "쫄면맛집",
+     "pc": 100,
+     "mobile": 1770,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쫄면사리",
+     "pc": 210,
+     "mobile": 1070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "영주나드리쫄면",
+     "pc": 80,
+     "mobile": 1180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "영주쫄면",
+     "pc": 70,
+     "mobile": 640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쫄면면",
+     "pc": 40,
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "쫄면밀키트",
+     "pc": 70,
+     "mobile": 270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수원쫄면",
+     "pc": 20,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "창화당쫄면",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "매운쫄면",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "굵은쫄면",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "토마토파스타",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 790,
+   "mobile": 6040,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "토마토퓨레",
+     "pc": 1120,
+     "mobile": 6920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토마토스파게티",
+     "pc": 560,
+     "mobile": 5850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토마토소스",
+     "pc": 840,
+     "mobile": 4360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토마토파스타소스",
+     "pc": 180,
+     "mobile": 1200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토마토파스타밀키트",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제토마토소스",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "크림파스타",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1090,
+   "mobile": 8040,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "크림파스타소스",
+     "pc": 340,
+     "mobile": 2250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "샤워크림소스",
+     "pc": 100,
+     "mobile": 1210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크림소스",
+     "pc": 130,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "크림스파게티소스",
+     "pc": 80,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크림파스타밀키트",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "레몬크림",
+     "pc": 30,
+     "mobile": 100,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "볶음우동",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 730,
+   "mobile": 6120,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "비빔밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2440,
+   "mobile": 15800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "육회비빔밥",
+     "pc": 1550,
+     "mobile": 19300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔국수",
+     "pc": 970,
+     "mobile": 11100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비빔밥재료",
+     "pc": 990,
+     "mobile": 10400,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "김치볶음밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2180,
+   "mobile": 18900,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "스팸김치볶음밥",
+     "pc": 580,
+     "mobile": 9480,
+     "comp": "중간"
+    },
+    {
+     "keyword": "참치김치볶음밥",
+     "pc": 380,
+     "mobile": 8070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치치즈주먹밥",
+     "pc": 100,
+     "mobile": 910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반김치치즈주먹밥",
+     "pc": 110,
+     "mobile": 860,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동김치볶음밥",
+     "pc": 100,
+     "mobile": 570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살김치볶음밥",
+     "pc": 60,
+     "mobile": 530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치주먹밥",
+     "pc": 50,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트김치볶음밥",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용김치볶음밥",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "계란볶음밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 840,
+   "mobile": 13400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "간장계란밥",
+     "pc": 1090,
+     "mobile": 17600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "간장계란볶음밥",
+     "pc": 50,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살간장계란밥",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "제육덮밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 460,
+   "mobile": 2680,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "제육볶음레시피",
+     "pc": 5020,
+     "mobile": 106800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제육볶음",
+     "pc": 3230,
+     "mobile": 32300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제육볶음맛집",
+     "pc": 170,
+     "mobile": 3400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제육정식",
+     "pc": 20,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는제육볶음",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "오므라이스",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1340,
+   "mobile": 15900,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "카레라이스",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 330,
+   "mobile": 1450,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "일본식카레",
+     "pc": 290,
+     "mobile": 2150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "카레맛있게만드는법",
+     "pc": 40,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트카레",
+     "pc": 90,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "즉석카레",
+     "pc": 70,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "레토르트카레",
+     "pc": 40,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비건카레",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제카레",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "참치마요덮밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 510,
+   "mobile": 8780,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "규동",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1600,
+   "mobile": 10900,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "온더고규동",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사보텐규동",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "마파두부",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1560,
+   "mobile": 9770,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "마파두부레시피",
+     "pc": 1490,
+     "mobile": 29600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마파두부소스",
+     "pc": 270,
+     "mobile": 1910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마파두부덮밥",
+     "pc": 220,
+     "mobile": 1210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마파두부면",
+     "pc": 70,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "시추안마파두부",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마파두부요리",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마파두부덮밥소스",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "김밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 9690,
+   "mobile": 184700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "오공김밥",
+     "pc": 2780,
+     "mobile": 41300,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "싸다김밥",
+     "pc": 4750,
+     "mobile": 31700,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "애플꼬마김밥",
+     "pc": 750,
+     "mobile": 10700,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "묵은지김밥",
+     "pc": 610,
+     "mobile": 8760,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김밥맛집",
+     "pc": 380,
+     "mobile": 7230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치김밥",
+     "pc": 490,
+     "mobile": 6240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "묵은지참치김밥",
+     "pc": 490,
+     "mobile": 5890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란김밥",
+     "pc": 420,
+     "mobile": 4440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트김밥",
+     "pc": 410,
+     "mobile": 2530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동김밥",
+     "pc": 560,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "패밀리꼬마김밥",
+     "pc": 60,
+     "mobile": 590,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "김밥단무지",
+     "pc": 110,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "곤약김밥",
+     "pc": 110,
+     "mobile": 420,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살김밥",
+     "pc": 60,
+     "mobile": 450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬마김밥집",
+     "pc": "< 10",
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김밥전문점",
+     "pc": 20,
+     "mobile": 340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬마김밥맛집",
+     "pc": 20,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥집창업",
+     "pc": 60,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양배추계란김밥",
+     "pc": 30,
+     "mobile": 230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김밥다이어트",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비건김밥",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김밥체인점",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥프랜차이즈",
+     "pc": 50,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥브랜드",
+     "pc": 40,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥창업",
+     "pc": 40,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간편김밥",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트삼각김밥",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥밀키트",
+     "pc": 30,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김밥집창업비용",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "프리미엄김밥",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬마김밥창업",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "병아리꼬마김밥",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "김밥집인테리어",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥프렌차이즈",
+     "pc": 20,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥천국창업비용",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥장사",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김밥납품",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "냉동김밥만들기",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동키토김밥",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트키토김밥",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "유부초밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1990,
+   "mobile": 16100,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "유부초밥만들기",
+     "pc": 440,
+     "mobile": 6360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "정직유부초밥",
+     "pc": 240,
+     "mobile": 3000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유부초밥토핑",
+     "pc": 240,
+     "mobile": 2180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부우동",
+     "pc": 210,
+     "mobile": 1140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동유부",
+     "pc": 210,
+     "mobile": 840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "사각유부",
+     "pc": 90,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본유부",
+     "pc": 50,
+     "mobile": 570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "조미유부",
+     "pc": 90,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대왕유부초밥",
+     "pc": 50,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대왕유부",
+     "pc": 70,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사각유부초밥",
+     "pc": 50,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유부피",
+     "pc": 30,
+     "mobile": 230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유부초밥재료",
+     "pc": 40,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥전문점",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "말이용유부",
+     "pc": 20,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사각조미유부",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥대용량",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대용량유부",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥체인점",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼각유부",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대형유부",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유부초밥창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥프랜차이즈",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "조미사각유부",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥체인",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "정직유부창업",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "주먹밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1340,
+   "mobile": 8540,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "참치마요주먹밥",
+     "pc": 520,
+     "mobile": 11300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치주먹밥",
+     "pc": 290,
+     "mobile": 5080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주먹밥만들기",
+     "pc": 310,
+     "mobile": 3730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한끼통살주먹밥",
+     "pc": 250,
+     "mobile": 1660,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동주먹밥",
+     "pc": 340,
+     "mobile": 1090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우물주먹밥",
+     "pc": 240,
+     "mobile": 1130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치치즈주먹밥",
+     "pc": 100,
+     "mobile": 910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반김치치즈주먹밥",
+     "pc": 110,
+     "mobile": 860,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반주먹밥",
+     "pc": 120,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "후리가케주먹밥",
+     "pc": 90,
+     "mobile": 690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트주먹밥",
+     "pc": 110,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다신샵주먹밥",
+     "pc": 80,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "구운주먹밥",
+     "pc": 70,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살주먹밥",
+     "pc": 80,
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치주먹밥",
+     "pc": 50,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현미주먹밥",
+     "pc": 80,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주먹밥재료",
+     "pc": 60,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼각주먹밥",
+     "pc": 40,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우물구운주먹밥",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "곤약주먹밥",
+     "pc": 40,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오꾸밥주먹밥",
+     "pc": 30,
+     "mobile": 190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "현미곤약주먹밥",
+     "pc": 30,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아침주먹밥",
+     "pc": 30,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "단백질주먹밥",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "CJ주먹밥",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동주먹밥추천",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주먹감자라면",
+     "pc": "< 10",
+     "mobile": 90,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "다신샵현미주먹밥",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "주먹밥냉동",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "주먹밥추천",
+     "pc": 20,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "간편주먹밥",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한끼주먹밥",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한끼통살영양주먹밥",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전주비빔주먹밥",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트주먹밥추천",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햇반쿡반주먹밥",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오븐에구운주먹밥",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트냉동주먹밥",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    },
+    {
+     "keyword": "저칼로리주먹밥",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "교촌주먹밥",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "닭갈비",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6830,
+   "mobile": 99600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "닭갈비레시피",
+     "pc": 1540,
+     "mobile": 30000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "통나무집닭갈비",
+     "pc": 1900,
+     "mobile": 23600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "춘천닭갈비맛집",
+     "pc": 1240,
+     "mobile": 15700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숯불닭갈비",
+     "pc": 770,
+     "mobile": 10000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천통나무닭갈비",
+     "pc": 600,
+     "mobile": 8500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭갈비맛집",
+     "pc": 350,
+     "mobile": 7000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비양념장",
+     "pc": 110,
+     "mobile": 2660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비집",
+     "pc": 100,
+     "mobile": 1950,
+     "comp": "중간"
+    },
+    {
+     "keyword": "간장닭갈비",
+     "pc": 150,
+     "mobile": 1890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비볶음밥",
+     "pc": 170,
+     "mobile": 1250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치즈닭갈비",
+     "pc": 120,
+     "mobile": 970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비밀키트",
+     "pc": 230,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천닭갈비추천",
+     "pc": 70,
+     "mobile": 570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "의성마늘닭갈비",
+     "pc": 60,
+     "mobile": 500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "춘천닭갈비택배",
+     "pc": 60,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "춘천닭갈비포장",
+     "pc": 60,
+     "mobile": 410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천참닭갈비",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "춘천닭갈비밀키트",
+     "pc": 40,
+     "mobile": 270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "양념닭갈비",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비체인점",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동닭갈비",
+     "pc": 70,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭갈비택배",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소금닭갈비",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캠핑닭갈비",
+     "pc": 40,
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭갈비프랜차이즈",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비창업",
+     "pc": 40,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천닭갈비소스",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "밀키트닭갈비",
+     "pc": 40,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천원앙닭갈비",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "우리농닭갈비",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭갈비체인",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비전문점",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천닭갈비배달",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숯불닭갈비체인점",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비브랜드",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천닭갈비주문",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "춘천국물닭갈비",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭갈비도매",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "숯불닭갈비밀키트",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초벌닭갈비",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "불고기",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1480,
+   "mobile": 11900,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "소불고기양념",
+     "pc": 690,
+     "mobile": 16100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소불고기",
+     "pc": 1700,
+     "mobile": 12600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오삼불고기",
+     "pc": 860,
+     "mobile": 9530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불고기전골",
+     "pc": 670,
+     "mobile": 8290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소불고기전골",
+     "pc": 590,
+     "mobile": 7850,
+     "comp": "중간"
+    },
+    {
+     "keyword": "콩나물불고기",
+     "pc": 590,
+     "mobile": 4230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "뚝배기불고기",
+     "pc": 480,
+     "mobile": 4260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지불고기",
+     "pc": 510,
+     "mobile": 3190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고추장불고기",
+     "pc": 360,
+     "mobile": 2850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "석쇠불고기",
+     "pc": 170,
+     "mobile": 2780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불고기양념",
+     "pc": 230,
+     "mobile": 2620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불고기맛집",
+     "pc": 120,
+     "mobile": 2240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우불고기",
+     "pc": 490,
+     "mobile": 1750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구북성로연탄불고기",
+     "pc": 160,
+     "mobile": 1770,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불고기레시피",
+     "pc": 150,
+     "mobile": 1470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바싹불고기",
+     "pc": 210,
+     "mobile": 1200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간장불고기",
+     "pc": 200,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구연탄불고기",
+     "pc": 110,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불고기용소고기",
+     "pc": 100,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "북성로불고기",
+     "pc": 100,
+     "mobile": 640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한우불고기용",
+     "pc": 100,
+     "mobile": 520,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소불고기황금레시피",
+     "pc": 30,
+     "mobile": 450,
+     "comp": "중간"
+    },
+    {
+     "keyword": "양념소불고기",
+     "pc": 60,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양념불고기",
+     "pc": 130,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구석쇠불고기",
+     "pc": 30,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한우소불고기",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소불고기밀키트",
+     "pc": 80,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "직화불고기",
+     "pc": 40,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "호주산불고기",
+     "pc": 50,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우양념불고기",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지불고기맛집",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불고기밀키트",
+     "pc": 30,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수입소불고기",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "북성로석쇠불고기",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "불고기용한우",
+     "pc": "< 10",
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용소불고기",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "야채불고기",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우불고기세트",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "바싹소불고기",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "쇠고기불고기",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "수육",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2680,
+   "mobile": 22900,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "돼지고기수육",
+     "pc": 480,
+     "mobile": 8400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육국밥",
+     "pc": 360,
+     "mobile": 4650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육용돼지고기",
+     "pc": 320,
+     "mobile": 2560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육맛집",
+     "pc": 150,
+     "mobile": 2280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육고기",
+     "pc": 260,
+     "mobile": 1680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육용삼겹살",
+     "pc": 360,
+     "mobile": 1530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지수육",
+     "pc": 220,
+     "mobile": 1460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육용고기",
+     "pc": 200,
+     "mobile": 1350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보쌈수육",
+     "pc": 110,
+     "mobile": 870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼겹수육",
+     "pc": 120,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수비드수육",
+     "pc": 40,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육파는곳",
+     "pc": 10,
+     "mobile": 230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육밀키트",
+     "pc": 70,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산수육",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "양산수육맛집",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육배달",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "장유수육",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지수육국밥",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사직동수육",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용수육",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육주문",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산소머리수육",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삶은수육",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산수육배달",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수비드삼겹수육",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육택배",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육납품",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "부산수육주문",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산돼지수육",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "홍성수육",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "참피디수육",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    },
+    {
+     "keyword": "수육완제품",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    },
+    {
+     "keyword": "행사수육",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "돈가스",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2390,
+   "mobile": 28400,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "돈가스맛집",
+     "pc": 420,
+     "mobile": 11000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스소스",
+     "pc": 210,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "왕돈가스",
+     "pc": 90,
+     "mobile": 1360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "옛날돈가스",
+     "pc": 40,
+     "mobile": 580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치즈돈가스",
+     "pc": 80,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제돈가스",
+     "pc": 40,
+     "mobile": 500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동돈가스",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돈가스전문점",
+     "pc": 20,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일식돈가스",
+     "pc": 20,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본식돈가스",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돈가스체인점",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고구마치즈돈가스",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "등심돈가스",
+     "pc": 20,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용돈가스",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스재료",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돈가스프랜차이즈",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스창업",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스브랜드",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스베타믹스",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "돈가스체인",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가스납품",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "돈가스공장",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음",
+     "b2b": true
+    }
+   ]
+  },
+  {
+   "keyword": "스테이크",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 5080,
+   "mobile": 47600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "스테이크맛집",
+     "pc": 1880,
+     "mobile": 29100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크굽기",
+     "pc": 1730,
+     "mobile": 23700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스테이크",
+     "pc": 2050,
+     "mobile": 22600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찹스테이크",
+     "pc": 1540,
+     "mobile": 16600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "티본스테이크",
+     "pc": 1560,
+     "mobile": 8600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "안심스테이크",
+     "pc": 1290,
+     "mobile": 8500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부채살스테이크",
+     "pc": 710,
+     "mobile": 5520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크고기",
+     "pc": 1070,
+     "mobile": 5150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "포터하우스스테이크",
+     "pc": 640,
+     "mobile": 5010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "채끝스테이크",
+     "pc": 760,
+     "mobile": 4600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스테이크용소고기",
+     "pc": 690,
+     "mobile": 3870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "함박스테이크소스",
+     "pc": 320,
+     "mobile": 4150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "살치살스테이크",
+     "pc": 560,
+     "mobile": 3730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한우스테이크",
+     "pc": 510,
+     "mobile": 2600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "등심스테이크",
+     "pc": 370,
+     "mobile": 2690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크밀키트",
+     "pc": 670,
+     "mobile": 2320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기스테이크",
+     "pc": 420,
+     "mobile": 2420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "큐브스테이크",
+     "pc": 320,
+     "mobile": 2180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천안스테이크",
+     "pc": 290,
+     "mobile": 2050,
+     "comp": "중간"
+    },
+    {
+     "keyword": "립아이스테이크",
+     "pc": 300,
+     "mobile": 1910,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스테이크용고기",
+     "pc": 340,
+     "mobile": 1250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스테이크맛집",
+     "pc": 100,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우안심스테이크",
+     "pc": 290,
+     "mobile": 1240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크맛있게굽는법",
+     "pc": 140,
+     "mobile": 1230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우채끝스테이크",
+     "pc": 210,
+     "mobile": 1010,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기스테이크부위",
+     "pc": 180,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크전문점",
+     "pc": 120,
+     "mobile": 1000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수비드스테이크",
+     "pc": 160,
+     "mobile": 960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "채끝살스테이크",
+     "pc": 190,
+     "mobile": 920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "크리스마스스테이크",
+     "pc": 280,
+     "mobile": 780,
+     "comp": "중간"
+    },
+    {
+     "keyword": "T본스테이크",
+     "pc": 180,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우스테이크용",
+     "pc": 120,
+     "mobile": 850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스테이크고기추천",
+     "pc": 140,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엘본스테이크",
+     "pc": 100,
+     "mobile": 790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스테이크소고기",
+     "pc": 150,
+     "mobile": 650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "채끝등심스테이크",
+     "pc": 110,
+     "mobile": 620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우등심스테이크",
+     "pc": 200,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꽃등심스테이크",
+     "pc": 90,
+     "mobile": 610,
+     "comp": "높음"
+    },
+    {
+     "keyword": "집에서스테이크",
+     "pc": 130,
+     "mobile": 450,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스테이크용안심",
+     "pc": 100,
+     "mobile": 470,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "찜닭",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2640,
+   "mobile": 27700,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "찜닭레시피",
+     "pc": 570,
+     "mobile": 9870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "찜닭맛집",
+     "pc": 80,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭소스",
+     "pc": 180,
+     "mobile": 1250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭만들기",
+     "pc": 50,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭브랜드",
+     "pc": 40,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭배달",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭체인점",
+     "pc": 20,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭창업",
+     "pc": 30,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭샵인샵",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭프랜차이즈",
+     "pc": 20,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "배달찜닭",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭프렌차이즈",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아라치찜닭",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "안동찜닭프랜차이즈",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    },
+    {
+     "keyword": "찜닭체인",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "고등어구이",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1270,
+   "mobile": 15400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "고등어",
+     "pc": 3990,
+     "mobile": 26000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어조림",
+     "pc": 1130,
+     "mobile": 14100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순살고등어",
+     "pc": 1410,
+     "mobile": 7040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어회",
+     "pc": 1080,
+     "mobile": 6630,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이고등어",
+     "pc": 920,
+     "mobile": 5830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자반고등어",
+     "pc": 460,
+     "mobile": 4050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간고등어",
+     "pc": 440,
+     "mobile": 3000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비비고순살고등어",
+     "pc": 330,
+     "mobile": 1960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "가시제거고등어",
+     "pc": 180,
+     "mobile": 1890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고고등어구이",
+     "pc": 190,
+     "mobile": 1730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고고등어",
+     "pc": 350,
+     "mobile": 1360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주고등어",
+     "pc": 240,
+     "mobile": 1340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가시없는고등어",
+     "pc": 180,
+     "mobile": 1310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동고등어",
+     "pc": 370,
+     "mobile": 1080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "손질고등어",
+     "pc": 330,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어필렛",
+     "pc": 230,
+     "mobile": 1190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "안동고등어",
+     "pc": 120,
+     "mobile": 1290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뼈없는고등어",
+     "pc": 170,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순살고등어구이",
+     "pc": 140,
+     "mobile": 1000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생물고등어",
+     "pc": 180,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이고등어필렛",
+     "pc": 140,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생고등어",
+     "pc": 130,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산고등어",
+     "pc": 80,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이동삼안동간고등어",
+     "pc": 90,
+     "mobile": 690,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어자반",
+     "pc": 110,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어프라이어고등어",
+     "pc": 60,
+     "mobile": 640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이순살고등어",
+     "pc": 100,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "구운고등어",
+     "pc": 80,
+     "mobile": 550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어가격",
+     "pc": 110,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "반건조고등어",
+     "pc": 100,
+     "mobile": 490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참고등어",
+     "pc": 40,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주도고등어",
+     "pc": 60,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어순살",
+     "pc": 70,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어초절임",
+     "pc": 40,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이산고등어",
+     "pc": 60,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자렌지고등어",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이자반고등어",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "비비고순살고등어구이",
+     "pc": 70,
+     "mobile": 270,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어전자레인지",
+     "pc": 50,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자레인지고등어",
+     "pc": 60,
+     "mobile": 260,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "군만두",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 480,
+   "mobile": 2990,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "냉동군만두추천",
+     "pc": 10,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고기군만두",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "토스트",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2760,
+   "mobile": 27500,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "프렌치토스트",
+     "pc": 2110,
+     "mobile": 35200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스터기",
+     "pc": 5710,
+     "mobile": 9170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트기",
+     "pc": 2410,
+     "mobile": 11000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트만들기",
+     "pc": 990,
+     "mobile": 10700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이삭토스트창업비용",
+     "pc": 840,
+     "mobile": 5380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스터기추천",
+     "pc": 480,
+     "mobile": 3490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트기계",
+     "pc": 180,
+     "mobile": 1190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트기추천",
+     "pc": 130,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "이삭토스트가맹",
+     "pc": 150,
+     "mobile": 680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트가게",
+     "pc": 70,
+     "mobile": 750,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오븐토스터기",
+     "pc": 90,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트브랜드",
+     "pc": 90,
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트메이커",
+     "pc": 80,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오븐토스트기",
+     "pc": 40,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니토스트기",
+     "pc": 70,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트프랜차이즈",
+     "pc": 60,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트체인점",
+     "pc": 40,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트창업",
+     "pc": 40,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니오븐토스터기",
+     "pc": 40,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트전문점",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니토스터기",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스텐토스트기",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "베이글토스트기",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트가게창업",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이삭토스트체인점",
+     "pc": 20,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미니오븐토스트기",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오븐형토스트기",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "빵토스트기",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "스팀토스터",
+     "pc": 20,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "팝업토스터기",
+     "pc": 20,
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1구토스트기",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스텐토스터기",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토스트체인",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트기기",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1구토스터기",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "예쁜토스트기",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "석봉토스트창업",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토스트가맹점",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "1구토스터",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가성비토스트기",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "닭가슴살샐러드",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 390,
+   "mobile": 2060,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "닭가슴살요리",
+     "pc": 1800,
+     "mobile": 14800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동닭가슴살",
+     "pc": 1210,
+     "mobile": 6100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살삶는법",
+     "pc": 230,
+     "mobile": 5240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살스테이크",
+     "pc": 750,
+     "mobile": 3820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살소시지",
+     "pc": 3180,
+     "mobile": 1310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살소세지",
+     "pc": 800,
+     "mobile": 3380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생닭가슴살",
+     "pc": 630,
+     "mobile": 3310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수비드닭가슴살",
+     "pc": 620,
+     "mobile": 3190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살10KG",
+     "pc": 480,
+     "mobile": 1360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살도시락",
+     "pc": 370,
+     "mobile": 1440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "훈제닭가슴살",
+     "pc": 340,
+     "mobile": 1290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살다이어트",
+     "pc": 240,
+     "mobile": 1380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편의점닭가슴살",
+     "pc": 250,
+     "mobile": 1360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "헬스닭가슴살",
+     "pc": 220,
+     "mobile": 1150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살100G단백질",
+     "pc": 220,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살큐브",
+     "pc": 260,
+     "mobile": 970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "저염닭가슴살",
+     "pc": 210,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살단백질",
+     "pc": 180,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "스팀닭가슴살",
+     "pc": 200,
+     "mobile": 710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살볼",
+     "pc": 190,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "큐브닭가슴살",
+     "pc": 160,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살수비드",
+     "pc": 310,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살햄",
+     "pc": 110,
+     "mobile": 640,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살1KG",
+     "pc": 180,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트닭가슴살",
+     "pc": 130,
+     "mobile": 500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살100G",
+     "pc": 150,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무항생제닭가슴살",
+     "pc": 80,
+     "mobile": 550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살바",
+     "pc": 130,
+     "mobile": 490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는닭가슴살",
+     "pc": 110,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살요리법",
+     "pc": 40,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "굽네치킨닭가슴살",
+     "pc": 80,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살대용량",
+     "pc": 110,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살200G",
+     "pc": 110,
+     "mobile": 390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살150G",
+     "pc": 110,
+     "mobile": 380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살영양성분",
+     "pc": 90,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살브랜드",
+     "pc": 120,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살핫바",
+     "pc": 100,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는닭가슴살추천",
+     "pc": 70,
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살2KG",
+     "pc": 130,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살30팩",
+     "pc": 80,
+     "mobile": 280,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "김치전",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1910,
+   "mobile": 15500,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "김치전바삭하게",
+     "pc": 690,
+     "mobile": 15300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치부침개",
+     "pc": 310,
+     "mobile": 3830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치전반죽",
+     "pc": 100,
+     "mobile": 1420,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "해물파전",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 740,
+   "mobile": 6230,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "해물파전반죽",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "해물녹두전",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "오징어볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2770,
+   "mobile": 65800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "오징어볶음양념",
+     "pc": 90,
+     "mobile": 1910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "페스츄리바베큐오징어",
+     "pc": 60,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오징어볶음밀키트",
+     "pc": 40,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오징어가공공장",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음",
+     "b2b": true
+    }
+   ]
+  },
+  {
+   "keyword": "두부조림",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3150,
+   "mobile": 58500,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "두부조림양념장",
+     "pc": 390,
+     "mobile": 15300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "두부전",
+     "pc": 250,
+     "mobile": 2780,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마파두부반찬",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "월남쌈",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2330,
+   "mobile": 26800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "월남쌈만들기",
+     "pc": 180,
+     "mobile": 1320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "월남쌈만드는법",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "사케동",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 990,
+   "mobile": 7260,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "족발",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6910,
+   "mobile": 87800,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "족발맛집",
+     "pc": 620,
+     "mobile": 15200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발만드는법",
+     "pc": 470,
+     "mobile": 8720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순살족발",
+     "pc": 900,
+     "mobile": 3510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니족발",
+     "pc": 470,
+     "mobile": 2990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발보쌈",
+     "pc": 270,
+     "mobile": 2480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발공화국",
+     "pc": 190,
+     "mobile": 2380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉채족발",
+     "pc": 280,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불족발",
+     "pc": 260,
+     "mobile": 1870,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지족발",
+     "pc": 240,
+     "mobile": 1450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지족발삶는법",
+     "pc": 50,
+     "mobile": 1560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발레시피",
+     "pc": 160,
+     "mobile": 1230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발꾼",
+     "pc": 70,
+     "mobile": 1090,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "돼지생족발",
+     "pc": 130,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발밀키트",
+     "pc": 160,
+     "mobile": 820,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발삶는법",
+     "pc": 60,
+     "mobile": 880,
+     "comp": "중간"
+    },
+    {
+     "keyword": "매운족발",
+     "pc": 100,
+     "mobile": 780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발편육",
+     "pc": 110,
+     "mobile": 720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "생족발",
+     "pc": 170,
+     "mobile": 650,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발소스",
+     "pc": 90,
+     "mobile": 670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국내산족발",
+     "pc": 20,
+     "mobile": 620,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는족발",
+     "pc": 50,
+     "mobile": 550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "독일족발",
+     "pc": 100,
+     "mobile": 460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발양념",
+     "pc": 50,
+     "mobile": 440,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동족발",
+     "pc": 90,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신이내린족발",
+     "pc": 40,
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발배달",
+     "pc": 40,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발삶기",
+     "pc": 40,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발포장",
+     "pc": 30,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발가격",
+     "pc": 20,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무뼈족발",
+     "pc": 60,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양념족발",
+     "pc": 30,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "독일식족발",
+     "pc": 30,
+     "mobile": 240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "훈제족발",
+     "pc": 40,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "불족발소스",
+     "pc": 50,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세상에서가장맛있는족발",
+     "pc": 10,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발육수",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "족발창업",
+     "pc": 60,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "족발체인점",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국산족발",
+     "pc": "< 10",
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지족발가격",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "햄버거",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 7360,
+   "mobile": 69500,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "햄버거맛집",
+     "pc": 320,
+     "mobile": 3340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거만들기",
+     "pc": 440,
+     "mobile": 2970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거집",
+     "pc": 200,
+     "mobile": 2570,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제햄버거",
+     "pc": 210,
+     "mobile": 2080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거브랜드",
+     "pc": 240,
+     "mobile": 1130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거할인",
+     "pc": 160,
+     "mobile": 980,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제햄버거만들기",
+     "pc": 110,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거번",
+     "pc": 220,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거추천",
+     "pc": 200,
+     "mobile": 760,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거가게",
+     "pc": 100,
+     "mobile": 850,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동햄버거",
+     "pc": 220,
+     "mobile": 670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "편의점햄버거",
+     "pc": 140,
+     "mobile": 740,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거프랜차이즈",
+     "pc": 90,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매점햄버거",
+     "pc": 50,
+     "mobile": 300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한맥햄버거",
+     "pc": 70,
+     "mobile": 210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "목동햄버거",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거배달",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거체인점",
+     "pc": 10,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제햄버거집",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거밀키트",
+     "pc": 40,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "점보햄버거",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거창업",
+     "pc": 40,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거회사",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거프렌차이즈",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "학교햄버거",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "PC방햄버거",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "프랜차이즈햄버거",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마시따햄버거",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거체인",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거창업비용",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동햄버거추천",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "햄버거전문점",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거가맹점",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "수제햄버거창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "햄버거집창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제햄버거브랜드",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "피씨방햄버거",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "브랜드햄버거",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제햄버거프랜차이즈",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    },
+    {
+     "keyword": "햄버거가게창업",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "마라탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 9700,
+   "mobile": 138500,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "마라샹궈",
+     "pc": 5000,
+     "mobile": 29000,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라탕재료",
+     "pc": 1550,
+     "mobile": 12500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "라홍방마라탕",
+     "pc": 550,
+     "mobile": 12000,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "마라롱샤",
+     "pc": 1200,
+     "mobile": 9060,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라탕만들기",
+     "pc": 510,
+     "mobile": 5980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라엽떡",
+     "pc": 1170,
+     "mobile": 4730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라샹궈만들기",
+     "pc": 490,
+     "mobile": 4360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕소스",
+     "pc": 600,
+     "mobile": 4120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라룽샤",
+     "pc": 510,
+     "mobile": 4150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라소스",
+     "pc": 720,
+     "mobile": 3910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕밀키트",
+     "pc": 630,
+     "mobile": 3580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라샹궈재료",
+     "pc": 360,
+     "mobile": 2730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕맛집",
+     "pc": 170,
+     "mobile": 2360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕면",
+     "pc": 270,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "하이디라오마라탕소스",
+     "pc": 300,
+     "mobile": 2110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "라돌이마라탕",
+     "pc": 100,
+     "mobile": 2250,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "마라샹궈소스",
+     "pc": 270,
+     "mobile": 1500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양궈푸마라탕",
+     "pc": 180,
+     "mobile": 1410,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "하이디라오마라샹궈소스",
+     "pc": 160,
+     "mobile": 890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라당",
+     "pc": 70,
+     "mobile": 840,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "마라샹궈밀키트",
+     "pc": 130,
+     "mobile": 550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라소스추천",
+     "pc": 60,
+     "mobile": 570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라라면",
+     "pc": 80,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕체인점",
+     "pc": 40,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라재료",
+     "pc": 40,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕브랜드",
+     "pc": 40,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕창업",
+     "pc": 70,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕프랜차이즈",
+     "pc": 40,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꿔마마라탕",
+     "pc": "< 10",
+     "mobile": 140,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "려포성마라탕",
+     "pc": "< 10",
+     "mobile": 130,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "삼국지마라탕",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "마라수혈",
+     "pc": "< 10",
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라탕체인",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마라탕창업비용",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕샵인샵",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라체인점",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대한마라",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "마라탕집창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라탕요리",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마라프랜차이즈",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "초밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 6950,
+   "mobile": 106100,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "회전초밥",
+     "pc": 2620,
+     "mobile": 71200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥뷔페",
+     "pc": 1910,
+     "mobile": 22200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥맛집",
+     "pc": 990,
+     "mobile": 21700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥",
+     "pc": 1990,
+     "mobile": 16100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "연어초밥",
+     "pc": 610,
+     "mobile": 5900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대구초밥",
+     "pc": 350,
+     "mobile": 2830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산회전초밥",
+     "pc": 250,
+     "mobile": 2290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유부초밥토핑",
+     "pc": 240,
+     "mobile": 2180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥만들기",
+     "pc": 210,
+     "mobile": 2150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥재료",
+     "pc": 360,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "해운대초밥",
+     "pc": 110,
+     "mobile": 1440,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥네타",
+     "pc": 190,
+     "mobile": 930,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "초밥용새우",
+     "pc": 130,
+     "mobile": 740,
+     "comp": "중간"
+    },
+    {
+     "keyword": "계란초밥계란",
+     "pc": 60,
+     "mobile": 560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥전문점",
+     "pc": 40,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대왕유부초밥",
+     "pc": 50,
+     "mobile": 350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "사각유부초밥",
+     "pc": 50,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "인천송도초밥",
+     "pc": 40,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유부초밥재료",
+     "pc": 40,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥체인점",
+     "pc": 30,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수성구초밥맛집",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구서구초밥",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "회전초밥체인점",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥필렛",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥프랜차이즈",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥가루",
+     "pc": "< 10",
+     "mobile": 80,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥창업",
+     "pc": 40,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "회전초밥창업",
+     "pc": 30,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "회전초밥프랜차이즈",
+     "pc": 30,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥집창업",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "초밥체인",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥배우기",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥샵인샵",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초밥식자재",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "탕수육",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1640,
+   "mobile": 14200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "찹쌀탕수육",
+     "pc": 190,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동탕수육",
+     "pc": 150,
+     "mobile": 490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "닭가슴살탕수육",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용탕수육",
+     "pc": 20,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "CJ고메탕수육",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다이어트탕수육",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "탕수육파우더",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "탕수닭",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "참치김치찌개",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1850,
+   "mobile": 41900,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "김치찜",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3040,
+   "mobile": 36800,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "돼지고기김치찌개",
+     "pc": 2880,
+     "mobile": 72500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개",
+     "pc": 6560,
+     "mobile": 65200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개레시피",
+     "pc": 6290,
+     "mobile": 64800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "참치김치찌개",
+     "pc": 1850,
+     "mobile": 41900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지고기김치찜",
+     "pc": 1400,
+     "mobile": 31400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치콩나물국",
+     "pc": 970,
+     "mobile": 23300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "묵은지김치찜",
+     "pc": 920,
+     "mobile": 21200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어김치찜",
+     "pc": 640,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개맛집",
+     "pc": 530,
+     "mobile": 7860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찌개",
+     "pc": 270,
+     "mobile": 4790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돈가네김치찌개",
+     "pc": 630,
+     "mobile": 4400,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "묵은지김치찌개",
+     "pc": 190,
+     "mobile": 2700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찜",
+     "pc": 200,
+     "mobile": 2670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜맛집",
+     "pc": 160,
+     "mobile": 2140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "묵은지김치",
+     "pc": 380,
+     "mobile": 1210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치짜글이",
+     "pc": 170,
+     "mobile": 1280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개밀키트",
+     "pc": 270,
+     "mobile": 1170,
+     "comp": "중간"
+    },
+    {
+     "keyword": "저집김치찌개",
+     "pc": 110,
+     "mobile": 960,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찜에진심",
+     "pc": 110,
+     "mobile": 620,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "묵은김치",
+     "pc": 90,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개전문점",
+     "pc": 30,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개용김치",
+     "pc": 100,
+     "mobile": 500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "익은김치",
+     "pc": 50,
+     "mobile": 380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼겹살김치",
+     "pc": 40,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "토핑폭탄김치찜",
+     "pc": 30,
+     "mobile": 280,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "김치찜샵인샵",
+     "pc": 80,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기김치찌게",
+     "pc": 20,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "명품김치",
+     "pc": 20,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개육수",
+     "pc": 20,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜밀키트",
+     "pc": 50,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오모리김치",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "삼청동김치찜",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찌개김치",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숙성김치",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찜소스",
+     "pc": 20,
+     "mobile": 140,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치찜배달",
+     "pc": 40,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "김치찌개체인점",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오늘도김치찜",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "한근김치찜",
+     "pc": 20,
+     "mobile": 120,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "샵인샵김치찜",
+     "pc": "< 10",
+     "mobile": 120,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "배추된장국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2200,
+   "mobile": 48600,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "알배기배추겉절이",
+     "pc": 150,
+     "mobile": 4140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양배추김치",
+     "pc": 200,
+     "mobile": 2950,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "계란국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1150,
+   "mobile": 16300,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "북엇국",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 400,
+   "mobile": 3200,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "콩나물국밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 4730,
+   "mobile": 107300,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "콩나물국밥창업",
+     "pc": 120,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콩나물국밥체인점",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콩나물국밥프랜차이즈",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "닭곰탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2880,
+   "mobile": 31700,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "만두전골",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2610,
+   "mobile": 32700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "만두맛집",
+     "pc": 490,
+     "mobile": 7300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "손만두",
+     "pc": 580,
+     "mobile": 6300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미친만두",
+     "pc": 800,
+     "mobile": 5490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "굴림만두",
+     "pc": 510,
+     "mobile": 4480,
+     "comp": "중간"
+    },
+    {
+     "keyword": "교자만두",
+     "pc": 410,
+     "mobile": 3090,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자만두",
+     "pc": 320,
+     "mobile": 2430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "찐만두",
+     "pc": 250,
+     "mobile": 2420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제만두",
+     "pc": 360,
+     "mobile": 2280,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동만두",
+     "pc": 730,
+     "mobile": 1900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "원주만두",
+     "pc": 210,
+     "mobile": 1890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고기만두",
+     "pc": 320,
+     "mobile": 1700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동만두추천",
+     "pc": 220,
+     "mobile": 1350,
+     "comp": "중간"
+    },
+    {
+     "keyword": "찐빵만두",
+     "pc": 190,
+     "mobile": 1370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뚜기만두",
+     "pc": 180,
+     "mobile": 1240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용만두",
+     "pc": 180,
+     "mobile": 980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부추만두",
+     "pc": 140,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "얇은만두피",
+     "pc": 110,
+     "mobile": 920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신발원만두",
+     "pc": 110,
+     "mobile": 830,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "만두추천",
+     "pc": 140,
+     "mobile": 720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생만두피",
+     "pc": 90,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "푸르온만두",
+     "pc": 80,
+     "mobile": 550,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소고기만두",
+     "pc": 50,
+     "mobile": 470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전자레인지만두",
+     "pc": 50,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "만두전문점",
+     "pc": 20,
+     "mobile": 450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "맛있는만두",
+     "pc": 50,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "만두택배",
+     "pc": 60,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "만두전골밀키트",
+     "pc": 90,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원주손만두",
+     "pc": 40,
+     "mobile": 360,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "호떡만두",
+     "pc": 60,
+     "mobile": 290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는만두추천",
+     "pc": 40,
+     "mobile": 300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육즙만두",
+     "pc": 40,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대용량만두",
+     "pc": 70,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용왕만두",
+     "pc": 50,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "육즙가득고기만두",
+     "pc": 50,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "마포식품만두피",
+     "pc": 30,
+     "mobile": 250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제손만두",
+     "pc": 30,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "이영자만두",
+     "pc": 20,
+     "mobile": 250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "마포만두피",
+     "pc": 20,
+     "mobile": 230,
+     "comp": "중간"
+    },
+    {
+     "keyword": "왕교자만두",
+     "pc": 40,
+     "mobile": 210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "전국만두맛집",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "밀푀유나베",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3300,
+   "mobile": 32400,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "밀푀유나베소스",
+     "pc": 240,
+     "mobile": 4530,
+     "comp": "중간"
+    },
+    {
+     "keyword": "밀푀유나베육수",
+     "pc": 170,
+     "mobile": 2150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밀푀유나베밀키트",
+     "pc": 330,
+     "mobile": 1220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밀푀유나베만들기",
+     "pc": 80,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "밀푀유육수",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "수제비",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2550,
+   "mobile": 25700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "생수제비",
+     "pc": 80,
+     "mobile": 530,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용수제비",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "국수제조",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음",
+     "b2b": true
+    }
+   ]
+  },
+  {
+   "keyword": "돼지갈비찜",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3100,
+   "mobile": 40700,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "돼지갈비",
+     "pc": 5230,
+     "mobile": 83800,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지고기김치찌개",
+     "pc": 2880,
+     "mobile": 72500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기김치찜",
+     "pc": 1400,
+     "mobile": 31400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비맛집",
+     "pc": 760,
+     "mobile": 19200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기두루치기",
+     "pc": 560,
+     "mobile": 14200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기장조림",
+     "pc": 500,
+     "mobile": 12600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화화돼지왕갈비",
+     "pc": 1050,
+     "mobile": 10900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지고기수육",
+     "pc": 480,
+     "mobile": 8400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비양념",
+     "pc": 460,
+     "mobile": 8220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지불백",
+     "pc": 660,
+     "mobile": 6190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "매운돼지갈비찜",
+     "pc": 410,
+     "mobile": 4910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찌개",
+     "pc": 270,
+     "mobile": 4790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양념돼지갈비",
+     "pc": 420,
+     "mobile": 3680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기요리",
+     "pc": 470,
+     "mobile": 3450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지두루치기",
+     "pc": 220,
+     "mobile": 3680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지등갈비",
+     "pc": 490,
+     "mobile": 3300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지불고기",
+     "pc": 510,
+     "mobile": 3190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지앞다리살",
+     "pc": 520,
+     "mobile": 2840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지양념갈비",
+     "pc": 230,
+     "mobile": 2980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기부위",
+     "pc": 340,
+     "mobile": 2580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수육용돼지고기",
+     "pc": 320,
+     "mobile": 2560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지김치찜",
+     "pc": 200,
+     "mobile": 2670,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지생갈비",
+     "pc": 260,
+     "mobile": 2210,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지사태",
+     "pc": 310,
+     "mobile": 1990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지목살",
+     "pc": 380,
+     "mobile": 1860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "숯불돼지갈비",
+     "pc": 90,
+     "mobile": 1990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기앞다리살",
+     "pc": 290,
+     "mobile": 1450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지등심",
+     "pc": 270,
+     "mobile": 1470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기사태",
+     "pc": 170,
+     "mobile": 980,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기뒷다리살",
+     "pc": 190,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비찜용",
+     "pc": 140,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지양념구이",
+     "pc": 100,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생돼지갈비",
+     "pc": 90,
+     "mobile": 770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지갈비살",
+     "pc": 130,
+     "mobile": 680,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수입돼지고기",
+     "pc": 160,
+     "mobile": 590,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지고기목살",
+     "pc": 130,
+     "mobile": 600,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지갈비구이",
+     "pc": 60,
+     "mobile": 620,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지장족",
+     "pc": 140,
+     "mobile": 540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "돼지앞다리",
+     "pc": 110,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돼지뼈",
+     "pc": 100,
+     "mobile": 570,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "순대볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 990,
+   "mobile": 11600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "백순대볶음",
+     "pc": 480,
+     "mobile": 4510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "백순대",
+     "pc": 650,
+     "mobile": 3690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신림동순대타운",
+     "pc": 330,
+     "mobile": 2730,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림백순대",
+     "pc": 420,
+     "mobile": 2070,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순대곱창볶음",
+     "pc": 110,
+     "mobile": 1790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신림동백순대",
+     "pc": 190,
+     "mobile": 1470,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순대야채볶음",
+     "pc": 90,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "신림동백순대택배",
+     "pc": 20,
+     "mobile": 430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림백순대택배",
+     "pc": 40,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림동순대볶음",
+     "pc": 60,
+     "mobile": 330,
+     "comp": "중간"
+    },
+    {
+     "keyword": "호남집백순대",
+     "pc": 50,
+     "mobile": 340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "백순대밀키트",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순대볶음밀키트",
+     "pc": 30,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림동순대",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림동백순대볶음",
+     "pc": 30,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "곱창순대볶음",
+     "pc": 10,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "백순대볶음밀키트",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "백순대택배",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림동순대볶음택배",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "백순대곱창",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순대타운백순대",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순대곱창볶음밀키트",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "신림순대타운택배",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "오삼불고기",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 860,
+   "mobile": 9530,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "감바스",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 3500,
+   "mobile": 29200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "감바스알아히요",
+     "pc": 490,
+     "mobile": 4080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감바스만들기",
+     "pc": 430,
+     "mobile": 3790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감바스밀키트",
+     "pc": 370,
+     "mobile": 1410,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "함박스테이크",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2050,
+   "mobile": 22600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "함박스테이크소스",
+     "pc": 320,
+     "mobile": 4150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고관함박",
+     "pc": 460,
+     "mobile": 3360,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "함박스테이크맛집",
+     "pc": 100,
+     "mobile": 1480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제함박스테이크",
+     "pc": 50,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "치즈함박스테이크",
+     "pc": 60,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스텍",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스테이크추천",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "함박스테이크밀키트",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제함박",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "비프함박스테이크",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "열정함박스테이크",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "쿠즈락함박스테이크",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "잡채",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2580,
+   "mobile": 22800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "잡채만드는법",
+     "pc": 140,
+     "mobile": 1160,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "잡채밀키트",
+     "pc": 120,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "추석잡채",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "두부김치",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 830,
+   "mobile": 7480,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "차돌숙주볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 300,
+   "mobile": 7770,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "계란찜",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2040,
+   "mobile": 43200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "폭탄계란찜",
+     "pc": 240,
+     "mobile": 5080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "난각번호1번계란",
+     "pc": 450,
+     "mobile": 1920,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란가격",
+     "pc": 350,
+     "mobile": 1240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "동물복지계란",
+     "pc": 400,
+     "mobile": 1040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1번계란",
+     "pc": 70,
+     "mobile": 700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농계란",
+     "pc": 130,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1등급계란",
+     "pc": 90,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자연방사계란",
+     "pc": 30,
+     "mobile": 380,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란배달",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계란농장",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "방목계란",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "계란배송",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "친환경계란",
+     "pc": "< 10",
+     "mobile": 80,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부화용계란",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부산계란",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "계란말이",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1470,
+   "mobile": 11900,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "콩나물무침",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2420,
+   "mobile": 71400,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "콩나물국",
+     "pc": 2120,
+     "mobile": 54000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콩나물밥",
+     "pc": 1610,
+     "mobile": 23200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "김치콩나물국",
+     "pc": 970,
+     "mobile": 23300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "콩나물요리",
+     "pc": 860,
+     "mobile": 8540,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "감자조림",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1180,
+   "mobile": 21900,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "감자채볶음",
+     "pc": 850,
+     "mobile": 17400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자볶음",
+     "pc": 930,
+     "mobile": 14200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자요리",
+     "pc": 1520,
+     "mobile": 12400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자전",
+     "pc": 1060,
+     "mobile": 9720,
+     "comp": "중간"
+    },
+    {
+     "keyword": "알감자조림",
+     "pc": 150,
+     "mobile": 2060,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "애호박볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 750,
+   "mobile": 19500,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "시금치나물",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 530,
+   "mobile": 9990,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "시금치무침",
+     "pc": 2080,
+     "mobile": 71000,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "어묵볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 890,
+   "mobile": 11800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "어묵",
+     "pc": 3960,
+     "mobile": 14600,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵탕",
+     "pc": 2640,
+     "mobile": 15900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵요리",
+     "pc": 290,
+     "mobile": 2140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본어묵",
+     "pc": 240,
+     "mobile": 1680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꼬지어묵",
+     "pc": 330,
+     "mobile": 1510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬치어묵탕",
+     "pc": 210,
+     "mobile": 1340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "밀가루없는어묵",
+     "pc": 210,
+     "mobile": 1310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가마보꼬어묵",
+     "pc": 200,
+     "mobile": 1290,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵탕밀키트",
+     "pc": 320,
+     "mobile": 1130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵우동",
+     "pc": 230,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵맛집",
+     "pc": 90,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산깡통시장어묵",
+     "pc": 80,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "치즈어묵",
+     "pc": 100,
+     "mobile": 720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵택배",
+     "pc": 50,
+     "mobile": 760,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵전골",
+     "pc": 110,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "제주광어어묵",
+     "pc": 40,
+     "mobile": 540,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "부산수제어묵",
+     "pc": 40,
+     "mobile": 540,
+     "comp": "중간"
+    },
+    {
+     "keyword": "찐어묵",
+     "pc": 120,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵추천",
+     "pc": 90,
+     "mobile": 450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모듬어묵",
+     "pc": 110,
+     "mobile": 390,
+     "comp": "높음"
+    },
+    {
+     "keyword": "푸른바다어묵",
+     "pc": 80,
+     "mobile": 420,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "어묵종류",
+     "pc": 80,
+     "mobile": 390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "맛있는어묵",
+     "pc": 70,
+     "mobile": 360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "일본식어묵탕",
+     "pc": 60,
+     "mobile": 300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "다이어트어묵",
+     "pc": 20,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꽃어묵",
+     "pc": 40,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "프리미엄어묵",
+     "pc": 20,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "모둠어묵",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "어묵탕어묵",
+     "pc": 20,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산어묵탕",
+     "pc": 20,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "종합어묵",
+     "pc": 50,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "캠핑어묵탕",
+     "pc": 40,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산국제시장어묵",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "깡통시장부산어묵",
+     "pc": "< 10",
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "광어어묵",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오뎅탕어묵",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용어묵탕",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아워홈어묵",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "튀기지않은어묵",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "어묵탕세트",
+     "pc": 20,
+     "mobile": 30,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "멸치볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1320,
+   "mobile": 32100,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "꽈리고추멸치볶음",
+     "pc": 420,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고추장멸치볶음",
+     "pc": 290,
+     "mobile": 8510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잔멸치볶음",
+     "pc": 220,
+     "mobile": 7930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "지리멸치",
+     "pc": 420,
+     "mobile": 2550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "잔멸치",
+     "pc": 260,
+     "mobile": 2130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "멸치주먹밥",
+     "pc": 150,
+     "mobile": 2080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "견과류멸치볶음",
+     "pc": 80,
+     "mobile": 1660,
+     "comp": "높음"
+    },
+    {
+     "keyword": "볶음멸치",
+     "pc": 120,
+     "mobile": 920,
+     "comp": "중간"
+    },
+    {
+     "keyword": "볶음용멸치",
+     "pc": 110,
+     "mobile": 860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "세멸치",
+     "pc": 100,
+     "mobile": 540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "호두멸치볶음",
+     "pc": 20,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "소멸치",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "소시지야채볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 150,
+   "mobile": 3660,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "메추리알장조림",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1820,
+   "mobile": 58700,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "진미채볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1460,
+   "mobile": 54500,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "진미채무침",
+     "pc": 310,
+     "mobile": 11900,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "고등어조림",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1130,
+   "mobile": 14100,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "고등어무조림",
+     "pc": 1610,
+     "mobile": 44500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어",
+     "pc": 3990,
+     "mobile": 26000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어구이",
+     "pc": 1270,
+     "mobile": 15400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어김치찜",
+     "pc": 640,
+     "mobile": 11700,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순살고등어",
+     "pc": 1410,
+     "mobile": 7040,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이고등어",
+     "pc": 920,
+     "mobile": 5830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자반고등어",
+     "pc": 460,
+     "mobile": 4050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간고등어",
+     "pc": 440,
+     "mobile": 3000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가시제거고등어",
+     "pc": 180,
+     "mobile": 1890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주고등어",
+     "pc": 240,
+     "mobile": 1340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "가시없는고등어",
+     "pc": 180,
+     "mobile": 1310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "냉동고등어",
+     "pc": 370,
+     "mobile": 1080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "손질고등어",
+     "pc": 330,
+     "mobile": 1120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어필렛",
+     "pc": 230,
+     "mobile": 1190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "뼈없는고등어",
+     "pc": 170,
+     "mobile": 990,
+     "comp": "높음"
+    },
+    {
+     "keyword": "순살고등어구이",
+     "pc": 140,
+     "mobile": 1000,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생물고등어",
+     "pc": 180,
+     "mobile": 930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이고등어필렛",
+     "pc": 140,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어자반",
+     "pc": 110,
+     "mobile": 650,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어프라이어고등어",
+     "pc": 60,
+     "mobile": 640,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이순살고등어",
+     "pc": 100,
+     "mobile": 580,
+     "comp": "중간"
+    },
+    {
+     "keyword": "구운고등어",
+     "pc": 80,
+     "mobile": 550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어가격",
+     "pc": 110,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주도고등어",
+     "pc": 60,
+     "mobile": 370,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고등어순살",
+     "pc": 70,
+     "mobile": 350,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자렌지고등어",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어전자레인지",
+     "pc": 50,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자레인지고등어",
+     "pc": 60,
+     "mobile": 260,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노르웨이고등어특대",
+     "pc": 50,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "다대포고등어",
+     "pc": 50,
+     "mobile": 240,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동고등어구이",
+     "pc": 40,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국내산고등어",
+     "pc": 60,
+     "mobile": 190,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어구이용",
+     "pc": "< 10",
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "간고등어구이",
+     "pc": 10,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "제주간고등어",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "전자렌지고등어구이",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "고등어시세",
+     "pc": 20,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무염고등어",
+     "pc": 20,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "순살간고등어",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산간고등어",
+     "pc": "< 10",
+     "mobile": 90,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "감자전",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1060,
+   "mobile": 9720,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "감자조림",
+     "pc": 1180,
+     "mobile": 21900,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자옹심이",
+     "pc": 1240,
+     "mobile": 18200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자볶음",
+     "pc": 930,
+     "mobile": 14200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자채전",
+     "pc": 770,
+     "mobile": 9970,
+     "comp": "중간"
+    },
+    {
+     "keyword": "강릉감자옹심이",
+     "pc": 240,
+     "mobile": 3830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자떡",
+     "pc": 570,
+     "mobile": 3110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자만두",
+     "pc": 320,
+     "mobile": 2430,
+     "comp": "중간"
+    },
+    {
+     "keyword": "알감자조림",
+     "pc": 150,
+     "mobile": 2060,
+     "comp": "중간"
+    },
+    {
+     "keyword": "강원도감자떡",
+     "pc": 120,
+     "mobile": 1360,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자피만두",
+     "pc": 90,
+     "mobile": 780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "강릉감자떡",
+     "pc": 50,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자옹심이요리",
+     "pc": 20,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "냉동감자채전",
+     "pc": 40,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "강원도감자만두",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "금바위감자떡",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자송편",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "속초감자떡",
+     "pc": "< 10",
+     "mobile": 120,
+     "comp": "중간"
+    },
+    {
+     "keyword": "강원도감자전",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "주문진감자떡",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "콩감자떡",
+     "pc": 40,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자고기만두",
+     "pc": "< 10",
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자떡맛집",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "감자전밀키트",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "감자만두추천",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "생감자떡",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "부추전",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 800,
+   "mobile": 7910,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "나시고랭",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2260,
+   "mobile": 14400,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "나시고랭소스",
+     "pc": 80,
+     "mobile": 630,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "스팸마요덮밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 310,
+   "mobile": 5270,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "꼬마김밥",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2400,
+   "mobile": 45800,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "애플꼬마김밥",
+     "pc": 750,
+     "mobile": 10700,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥만들기",
+     "pc": 310,
+     "mobile": 4080,
+     "comp": "중간"
+    },
+    {
+     "keyword": "패밀리꼬마김밥",
+     "pc": 60,
+     "mobile": 590,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "역전꼬마김밥",
+     "pc": 40,
+     "mobile": 580,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥집",
+     "pc": "< 10",
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꼬마김밥김",
+     "pc": 40,
+     "mobile": 320,
+     "comp": "중간"
+    },
+    {
+     "keyword": "1989역전꼬마김밥",
+     "pc": 30,
+     "mobile": 280,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥맛집",
+     "pc": 20,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼시세끼꼬마김밥",
+     "pc": 10,
+     "mobile": 210,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥창업",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "병아리꼬마김밥",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "올리브꼬마김밥",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥전문점",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "선비꼬마김밥창업비용",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬마김밥체인점",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "꼬마김밥프랜차이즈",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "선비꼬마김밥창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "꼬마김밥체인",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "중간"
+    },
+    {
+     "keyword": "또또꼬마김밥창업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "꼬마김밥브랜드",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "알리오올리오",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 1870,
+   "mobile": 11100,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "에어프라이어군고구마",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 360,
+   "mobile": 5390,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "에어프라이어통삼겹",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 170,
+   "mobile": 1840,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "토마토달걀볶음",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 430,
+   "mobile": 5890,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "프렌치토스트",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 2110,
+   "mobile": 35200,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "소고기야채죽",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 190,
+   "mobile": 3990,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "소고기죽",
+     "pc": 220,
+     "mobile": 3020,
+     "comp": "높음"
+    },
+    {
+     "keyword": "한우소고기죽",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "오트밀죽",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 400,
+   "mobile": 3240,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "오트밀요리",
+     "pc": 320,
+     "mobile": 2680,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀포리지",
+     "pc": 210,
+     "mobile": 2560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "롤드오트",
+     "pc": 290,
+     "mobile": 1620,
+     "comp": "중간"
+    },
+    {
+     "keyword": "아기오트밀",
+     "pc": 70,
+     "mobile": 1250,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀죽레시피",
+     "pc": 90,
+     "mobile": 1200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농오트밀",
+     "pc": 110,
+     "mobile": 930,
+     "comp": "높음"
+    },
+    {
+     "keyword": "오트밀닭죽",
+     "pc": 100,
+     "mobile": 630,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀밥",
+     "pc": 80,
+     "mobile": 500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀미역죽",
+     "pc": 50,
+     "mobile": 460,
+     "comp": "중간"
+    },
+    {
+     "keyword": "국산유기농오트밀",
+     "pc": 80,
+     "mobile": 400,
+     "comp": "중간"
+    },
+    {
+     "keyword": "발보아오트죽",
+     "pc": 30,
+     "mobile": 340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트죽",
+     "pc": 30,
+     "mobile": 200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀닭가슴살죽",
+     "pc": 20,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "닭가슴살오트밀죽",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "컵오트밀",
+     "pc": 40,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "통오트밀",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유아식오트밀",
+     "pc": "< 10",
+     "mobile": 100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미역오트밀죽",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "오트밀컵",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "무농약오트밀",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "유아오트밀",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "간편오트밀",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미역오트죽",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "아침오트밀죽",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "올드패션드오트밀",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "중간"
+    }
+   ]
+  },
+  {
+   "keyword": "계란샌드위치",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 240,
+   "mobile": 3120,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "그릭요거트볼",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 100,
+   "mobile": 390,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "스크램블에그",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 450,
+   "mobile": 6190,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "누룽지탕",
+   "category": "아침·점심·저녁 메뉴",
+   "pc": 850,
+   "mobile": 7670,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "누룽지",
+     "pc": 4460,
+     "mobile": 26500,
+     "comp": "중간"
+    },
+    {
+     "keyword": "누룽지효능",
+     "pc": 160,
+     "mobile": 2890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "가마솥누룽지",
+     "pc": 160,
+     "mobile": 1910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "누룽지3KG",
+     "pc": 140,
+     "mobile": 780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수제누룽지",
+     "pc": 90,
+     "mobile": 570,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국산누룽지",
+     "pc": 80,
+     "mobile": 510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "노브랜드누룽지",
+     "pc": 50,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "아기누룽지",
+     "pc": 40,
+     "mobile": 490,
+     "comp": "중간"
+    },
+    {
+     "keyword": "누룽지추천",
+     "pc": 50,
+     "mobile": 300,
+     "comp": "중간"
+    },
+    {
+     "keyword": "누룽지뻥튀기",
+     "pc": 30,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "끓여먹는누룽지",
+     "pc": 50,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "얇은누룽지",
+     "pc": 30,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "국내산누룽지",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "옛날가마솥누룽지",
+     "pc": "< 10",
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "산아래누룽지",
+     "pc": 10,
+     "mobile": 150,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "잡곡누룽지",
+     "pc": 30,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "보리누룽지효능",
+     "pc": "< 10",
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "수제현미누룽지",
+     "pc": 10,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현미박사누룽지",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "국산쌀누룽지",
+     "pc": 10,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "누룽지맛집",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "고소한누룽지",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "중간"
+    },
+    {
+     "keyword": "유기농현미누룽지",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "누룽칩",
+     "pc": 20,
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "미친누룽지",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "미니누룽지",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "기와누룽지현미누룽지칩",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "토토미누룽지",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "누룽지사업",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "황실미가쌀누룽지",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "100%현미누룽지",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
   }
  ],
  "popular": [
@@ -97209,9 +108164,9 @@
   "노트북",
   "노트북",
   "크록스",
+  "김밥",
   "커피",
   "에어프라이어",
-  "에어프라이어",
-  "오메가3"
+  "에어프라이어"
  ]
 }
