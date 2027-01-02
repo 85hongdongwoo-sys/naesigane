@@ -202,7 +202,17 @@ def build(ROOT, OUT, BASE):
             main = main[:a1] + _gf.block(its, G[k]['unit']) + main[a2:]
             s = shell; a, b = s.find('<main class="in">'), s.find('</main>')
             s = s[:a] + '<main class="in"><p class="sub" style="color:#FFD43B">시안 · 검색에는 안 나와요</p>' + main + s[b:]
-            s = re.sub(r'(<nav class="lnav" id="unav">).*?(</nav>)', lambda m: m.group(1) + toc + m.group(2), s, count=1, flags=re.S)
+            TREE = [('먹거리', ['생수', '우유', '계란', '쌀', '참치캔', '닭가슴살', '라면', '즉석밥']), ('휴지·티슈', ['물티슈', '화장지', '키친타월', '각티슈']),
+                    ('세제·청소', ['세탁세제', '주방세제', '섬유유연제']), ('생활용품', ['건전지', '샴푸', '치약', '지퍼백', '쓰레기봉투'])]
+            tree = ''
+            for gi, (gname, ks) in enumerate(TREE):
+                have = [q for q in ks if q in D['cats']]
+                tree += (f'<details class="lgrp" open><summary><b>{gname}</b><em>{len(have)}개</em></summary>'
+                         + ''.join(f'<a href="/생필품/{U.quote(q)}/"' + (' class="on"' if q == k else '') + f' style="--c:{pdk._COLS[(gi + j) % 8]}"><i></i><span>{q}' + (' 최저가' if q in G else ' (준비 중)') + '</span></a>' for j, q in enumerate(have)) + '</details>')
+            tree = ('<style>.lgrp summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:13px;color:#9aa0c8}.lgrp summary::-webkit-details-marker{display:none}.lgrp summary b{font-weight:500;color:#e9ebff}.lgrp summary em{font-style:normal;margin-left:4px;font-size:12px}</style>'
+                    + tree + '<details class="lgrp"><summary><b>이 페이지 목차</b></summary>' + toc + '</details>')
+            s = re.sub(r'<div class="lt">이 페이지</div>', '<div class="lt">최저가 비교 분야</div>', s, count=1)
+            s = re.sub(r'(<nav class="lnav" id="unav">).*?(</nav>)', lambda m: m.group(1) + tree + m.group(2), s, count=1, flags=re.S)
             s = re.sub(r'<title>.*?</title>', '<title>물티슈 최저가 (다나와식 필터 시안) | 내시간에</title>', s, count=1, flags=re.S)
             s = re.sub(r'<link rel="canonical"[^>]*>', '', s).replace('<meta name="hl-index" content="1">', '').replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
             s = s.replace('</body>', '<style>' + pdk.VIDEO_CSS + '</style>' + pdk.VIDEO_JS + '</body>', 1)
