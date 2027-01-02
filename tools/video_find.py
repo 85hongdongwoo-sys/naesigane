@@ -111,8 +111,12 @@ def ok_video(v):
     if pr.get('paidContentOverlay') or '"isPaidPromotion":true' in w:   # '유료 광고 포함' 표시
         WHY['paid'] = WHY.get('paid', 0) + 1
         return False
-    if not (pr.get('playabilityStatus') or {}).get('playableInEmbed', False):
+    st = (pr.get('playabilityStatus') or {})
+    WHY['st_' + str(st.get('status'))] = WHY.get('st_' + str(st.get('status')), 0) + 1
+    if st.get('playableInEmbed') is False:
         WHY['embed'] = WHY.get('embed', 0) + 1
+        return False
+    if st.get('status') != 'OK':   # 봇 확인 화면 등으로 광고 표시·설명을 못 읽으면 넣지 않아요 (확인 못 한 영상은 빼요)
         return False
     desc = (pr.get('videoDetails') or {}).get('shortDescription', '')
     if any(b in desc for b in BAD_W):
