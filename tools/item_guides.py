@@ -225,6 +225,8 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     if _tv and C.get('d') and C['d'] not in _gser:
         _gser[C['d']] = _tv
     ser = [list(x) for x in (C.get('series') or []) if x and x[1] and (x[0] in _gser)]
+    if _tv and C.get('d') and C['d'] not in [a for a, _ in ser]:   # '오늘' 점은 오늘 값으로
+        ser = sorted(ser + [[C['d'], _tv]])
     ser = _clean_pts(ser, val(best) if unit else None)
     trend = ''
     if len(ser) >= 3:
