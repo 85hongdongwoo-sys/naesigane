@@ -191,5 +191,24 @@ def build(ROOT, OUT, BASE):
         if 'id="guides"' not in shell:
             j = shell.find('</main>')
             open(shell_p, 'w', encoding='utf-8').write(shell[:j] + box + shell[j:])
+    try:
+        import guide_filter as _gf
+        k = '물티슈'; C = D['cats'].get(k)
+        r = page(k, C, D, H, V, BASE, today) if C else None
+        if r:
+            main, toc, title, desc = r
+            a1 = main.find('<section class="card" id="g2">'); a2 = main.find('</section>', a1) + 10
+            its = sorted([x for x in C['items']], key=lambda x: x.get('up') or 1e9)
+            main = main[:a1] + _gf.block(its, G[k]['unit']) + main[a2:]
+            s = shell; a, b = s.find('<main class="in">'), s.find('</main>')
+            s = s[:a] + '<main class="in"><p class="sub" style="color:#FFD43B">시안 · 검색에는 안 나와요</p>' + main + s[b:]
+            s = re.sub(r'(<nav class="lnav" id="unav">).*?(</nav>)', lambda m: m.group(1) + toc + m.group(2), s, count=1, flags=re.S)
+            s = re.sub(r'<title>.*?</title>', '<title>물티슈 최저가 (다나와식 필터 시안) | 내시간에</title>', s, count=1, flags=re.S)
+            s = re.sub(r'<link rel="canonical"[^>]*>', '', s).replace('<meta name="hl-index" content="1">', '').replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
+            s = s.replace('</body>', '<style>' + pdk.VIDEO_CSS + '</style>' + pdk.VIDEO_JS + '</body>', 1)
+            d = os.path.join(OUT, 'preview', 'guide-물티슈-v2'); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
+    except Exception:
+        import traceback; traceback.print_exc()
     print('품목 가이드:', len(urls), '쪽')
     return urls
