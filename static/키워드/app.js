@@ -374,7 +374,7 @@ function render(keep) {
   else { if (q) S.tab = 'kw'; v = home(q); }
   if ($('#dlg').open && !keep) $('#dlg').close();
   $('#app').innerHTML = v[1]; $('#app').className = p[0] === 'blog' || p[0] === 'guide' ? 'p-' + p[0] : '';
-  document.title = (v[0] || (q ? q + ' 분석' : '생필품 키워드 분석')) + ' | 내시간에 키워드';
+  document.title = (v[0] || (q ? q + ' 분석' : '키워드 분석')) + ' | 내시간에 키워드';
   for (const a of document.querySelectorAll('.kwh nav a')) a.dataset.go === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   draw();
   if (keep) return;
