@@ -957,7 +957,7 @@ def build_deals(H):
              "function load(id,path,row,empty){var el=document.getElementById(id);if(!el)return;if(!N.api){el.innerHTML='<li class=\"ppe\">'+empty+'</li>';return}"
              "fetch(N.api+'/rest/v1/'+path,{headers:{apikey:N.key,Authorization:'Bearer '+N.key}}).then(function(r){return r.json()}).then(function(R){"
              "var ok=Array.isArray(R)&&R.length;el.innerHTML=ok?R.map(row).join(''):'<li class=\"ppe\">'+(empty||'불러오는 중…')+'</li>';if(!ok&&!empty)el.innerHTML='<li class=\"ppe\">아직 회원 제보가 없어요. 오늘 찾은 특가를 첫 번째로 올려 주세요! (+30P)</li>'}).catch(function(){el.innerHTML='<li class=\"ppe\">'+(empty||'아직 회원 제보가 없어요. 오늘 찾은 특가를 첫 번째로 올려 주세요! (+30P)')+'</li>'})}"
-             "load('pphot','deals_public?select=id,mall,title,price,ship,up,comments,created_at&ended=is.false&order=id.desc&limit=10',function(d){return '<li'+(d.up>=10?' class=\"hot\"':'')+'><a href=\"/핫딜/글/'+d.id+'/\">'+(d.up>=10?'<em class=\"tg r\">인기</em>':'')+'<b class=\"ml\">['+esc(d.mall)+']</b> '+esc(d.title)+' <span class=\"pc\">('+(+d.price||0).toLocaleString('ko-KR')+'원/'+esc(d.ship)+')</span>'+(d.comments?' <b class=\"cm\">'+d.comments+'</b>':'')+'</a><span class=\"mt\">'+when(d.created_at)+' · 추천 '+d.up+'</span></li>'},'');function auto(){var el=document.getElementById('pphot');if(!el||el.querySelector('li:not(.ppe)'))return;fetch('/auto-deals/').then(function(r){return r.json()}).then(function(j){var A=(j.items||[]).slice(0,10);if(!A.length){el.innerHTML='<li class=\"ppe\">아직 제보가 없어요. 첫 특가를 올려 주세요!</li>';return}el.innerHTML=A.map(function(d){return '<li><a href=\"'+esc(d.u)+'\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><em class=\"tg\">자동</em><b class=\"ml\">['+esc(d.m)+']</b> '+esc(d.n)+(d.p?' <span class=\"pc\">('+d.p.toLocaleString('ko-KR')+'원)</span>':'')+'</a><span class=\"mt\">'+esc(d.k)+'</span></li>'}).join('')}).catch(function(){})}setTimeout(auto,2500);"
+             "load('pphot','deals_public?select=id,mall,title,price,ship,up,comments,created_at&ended=is.false&order=id.desc&limit=10',function(d){return '<li'+(d.up>=10?' class=\"hot\"':'')+'><a href=\"/핫딜/글/'+d.id+'/\">'+(d.up>=10?'<em class=\"tg r\">인기</em>':'')+'<b class=\"ml\">['+esc(d.mall)+']</b> '+esc(d.title)+' <span class=\"pc\">('+(+d.price||0).toLocaleString('ko-KR')+'원/'+esc(d.ship)+')</span>'+(d.comments?' <b class=\"cm\">'+d.comments+'</b>':'')+'</a><span class=\"mt\">'+when(d.created_at)+(d.up?' · 추천 '+d.up:'')+'</span></li>'},'');function auto(){var el=document.getElementById('pphot');if(!el||el.querySelector('li:not(.ppe)'))return;fetch('/auto-deals/').then(function(r){return r.json()}).then(function(j){var A=(j.items||[]).slice(0,10);if(!A.length){el.innerHTML='<li class=\"ppe\">아직 제보가 없어요. 첫 특가를 올려 주세요!</li>';return}el.innerHTML=A.map(function(d){return '<li><a href=\"'+esc(d.u)+'\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><em class=\"tg\">자동</em><b class=\"ml\">['+esc(d.m)+']</b> '+esc(d.n)+(d.p?' <span class=\"pc\">('+d.p.toLocaleString('ko-KR')+'원)</span>':'')+'</a><span class=\"mt\">'+esc(d.k)+'</span></li>'}).join('')}).catch(function(){})}setTimeout(auto,2500);"
              "load('ppmk','market_public?select=*&order=id.desc&limit=6',function(d){return '<li><a href=\"/장터/글/'+d.id+'/\"><b class=\"ml\">['+esc(d.cat)+']</b> '+esc(d.title)+' <span class=\"pc\">'+(+d.price||0).toLocaleString('ko-KR')+'원</span></a><span class=\"mt\">'+esc(d.region||'지역 미정')+' · '+when(d.bumped_at||d.created_at)+'</span></li>'},'아직 글이 없어요.')"
              "})()</script>")
     body = (f'<div class="dl pp-home">{pp_head}<div class="ppg"><div class="ppm">'
@@ -982,9 +982,9 @@ def build_deals(H):
             pass
         if t.get('soldout') or not t.get('url'):
             continue
-        _auto.append({'m': '토스쇼핑', 'n': t.get('name', ''), 'u': t['url'], 'p': int(t.get('price') or 0), 'w': int(t.get('was') or 0), 'i': t.get('img', ''), 'v': t.get('views', ''), 'k': '선착순'})
+        _auto.append({'m': '토스쇼핑', 'n': t.get('name', ''), 'u': t['url'], 'p': int(t.get('price') or 0), 'w': int(t.get('was') or 0), 'i': t.get('img', ''), 'v': t.get('views', ''), 'k': '선착순', 's': '토스 앱'})
     for x in gold[:16]:
-        _auto.append({'m': '쿠팡', 'n': x['n'], 'u': x['l'], 'p': int(x.get('p') or 0), 'w': int(x.get('usual') or 0), 'i': x.get('i', ''), 'v': '', 'k': '골드박스'})
+        _auto.append({'m': '쿠팡', 'n': x['n'], 'u': x['l'], 'p': int(x.get('p') or 0), 'w': int(x.get('usual') or 0), 'i': x.get('i', ''), 'v': '', 'k': '골드박스', 's': '로켓배송' if x.get('r') else '판매자 배송'})
     # 카테고리 오른쪽 칸 '오늘 특가'용: 평소보다 많이 내린 상품 (가격 기록 기준)
     _sd = []
     for x in (D.get('hub') or []):
@@ -993,6 +993,12 @@ def build_deals(H):
         _sd.append({'n': x.get('n', ''), 'c': x.get('cn') or x.get('c', ''), 'u': x['l'], 'p': int(x['p']), 'd': int(x['s']), 'i': x.get('i', ''), 'm': x.get('m', '쿠팡')})
     write(url_path('side-deals'), json.dumps({'d': now.strftime('%Y-%m-%d'), 'items': _sd[:80]}, ensure_ascii=False, separators=(',', ':')))
     write(url_path('auto-deals'), json.dumps({'d': now.strftime('%Y-%m-%d'), 'items': _auto[:40]}, ensure_ascii=False, separators=(',', ':')))
+    # 핫딜 게시판 위 '인기 검색어' 칩 (키워드 검색량 순서만 쓰고 숫자는 넣지 않아요)
+    try:
+        _pk = list(dict.fromkeys(w for w in (_load('data/keywords/keywords.json', {}).get('popular') or []) if w))[:12]
+    except Exception:
+        _pk = []
+    write(url_path('hot-kw'), json.dumps({'d': now.strftime('%Y-%m-%d'), 'kw': _pk}, ensure_ascii=False, separators=(',', ':')))
     # 메인 검색용 목록 (상품 페이지 + 주요 페이지)
     _idx = [[x['n'], _pu(x['id']), int(x['p'])] for x in {**{y['id']: y for C in (D.get('cats') or {}).values() for y in C.get('items', []) if y.get('id')},
                                                           **{y['id']: y for B in ((D.get('best') or {}).get('cats') or {}).values() for y in B.get('items', []) if y.get('id')},

@@ -354,6 +354,7 @@ try:
     WANT_URLS = json.load(open(os.path.join(ROOT, 'data', 'deals', 'cp_wanted.json'), encoding='utf-8'))
 except Exception:
     WANT_URLS = []
+WANT_URLS = list(WANT_URLS) + ['https://www.coupang.com/np/goldbox']   # '오늘 쿠폰·할인' 페이지의 쿠팡 골드박스 공식 페이지 (제휴 링크로)
 miss = [u for u in WANT_URLS if u not in CPL]
 for i in range(0, len(miss), 20):
     if CP_CALLS >= CP_MAX - 3:

@@ -14,6 +14,7 @@ from html import escape as E
 from item_guides_data import G
 from item_guides_more import M, USE, WHY
 from item_guides_x import X, FIELDS, FIELD_OF
+from item_guides_care import CARE, FIXW
 import guide_filter as GF
 import item_guides_types as TY
 
@@ -107,9 +108,11 @@ CSS = ('<style>.gd-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;al
        '.gd-rel{display:flex;flex-wrap:wrap;gap:8px}.gd-rel a{padding:6px 12px;border-radius:999px;background:rgba(138,147,255,.12);color:#c9ccff;text-decoration:none;font-size:13.5px}'
        '.gd-note{border:1px solid rgba(255,212,59,.35);background:rgba(255,212,59,.07);border-radius:12px;padding:10px 12px;color:#f3e7b0;font-size:13.5px;line-height:1.6;margin:10px 0}'
        '.gd-ty{border-top:1px solid rgba(255,255,255,.08);padding:12px 2px}.gd-ty h3{margin:0 0 6px;font-size:16px;font-weight:500;color:#e9ebff}.gd-ty p{margin:4px 0;color:#cfd2ee;font-size:14px;line-height:1.65}.gd-ty p b{color:#FFD43B;font-weight:500;margin-right:6px}.gd-ty ol{margin:6px 0 0;padding-left:20px;color:#cfd2ee;font-size:13.5px;line-height:1.7}'
-       '@media (max-width:720px){.gd-hero,.gd-trs,.gd-how{grid-template-columns:1fr}.gd-him{max-width:260px;margin:0 auto}.gd-pic{flex-direction:column}.gd-pic img.rep{width:100%;height:auto;aspect-ratio:4/3}.gd-big{font-size:28px}}</style>')
+       '@media (max-width:720px){.gd-wv{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-hero,.gd-trs,.gd-how{grid-template-columns:1fr}.gd-him{max-width:260px;margin:0 auto}.gd-pic{flex-direction:column}.gd-pic img.rep{width:100%;height:auto;aspect-ratio:4/3}.gd-big{font-size:28px}}</style>')
 
 
+SUBS = {}     # 품목 → 왼쪽 목록 하위 바로가기 [(이름, #앵커)]
+RELC = {'fix': None, 'menu': None}   # 관련 콘텐츠 (혼자 고치기·메뉴) 목록
 ALT = {}      # 상품 번호 → 그 상품의 다른 사진 주소들 (깨질 때 대신)
 ROOT_ = ''
 PH_USED = []  # 이 페이지에 쓴 위키미디어 사진 (출처 표시)
@@ -313,7 +316,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
                     if tc:
                         main_t = f' 오늘 상품 기준으로는 {max(tc, key=tc.get)} 제품이 가장 많아요.'
                 big = len(ps) >= 8 and _nz(b) in relw
-                rows += (f'<div class="gd-ty"><h3' + (f' id="{_aid(b + "-" + k)}"' if big else '') + f'>{E(b)} {E(k)}</h3><div style="display:flex;gap:12px;align-items:center">{GF.IMG(c, size=80)}<div><p>오늘 {len(ps)}개, ' + (f'{won(min(pv))}~{won(max(pv))}' if len(ps) > 1 else won(pv[0])) + f'이에요.{E(main_t)} 가장 싼 건 <a href="{E(c["l"])}" target="_blank" rel="nofollow sponsored noopener" style="color:#c9ccff">{E(c["n"][:44])}</a>, {won(val(c))}이에요.</p></div></div>'
+                rows += (f'<div class="gd-ty"><h3 id="{_aid(b + "-" + k)}">{E(b)} {E(k)}</h3><div style="display:flex;gap:12px;align-items:center">{GF.IMG(c, size=80)}<div><p>오늘 {len(ps)}개, ' + (f'{won(min(pv))}~{won(max(pv))}' if len(ps) > 1 else won(pv[0])) + f'이에요.{E(main_t)} 가장 싼 건 <a href="{E(c["l"])}" target="_blank" rel="nofollow sponsored noopener" style="color:#c9ccff">{E(c["n"][:44])}</a>, {won(val(c))}이에요.</p></div></div>'
                          '</div>')
             dom = [b for b, _ in named if TY.ORIGIN.get(b) == '국내']; fo = [b for b, _ in named if TY.ORIGIN.get(b) == '해외']; unk = [b for b, _ in named if not TY.ORIGIN.get(b)]
             svc = ''
@@ -327,6 +330,30 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             ne = len(byb.get('기타', []))
             bsec = (f'<section class="card" id="g2b"><h2>{E(k)} 브랜드별 비교</h2><p class="gd-txt">상품 이름에 적힌 회사 이름으로 오늘 상품을 나눴어요. 브랜드마다 상품 수·가격대·가장 싼 상품과 A/S 확인할 점을 적었어요.'
                     + (f' 이름으로 브랜드를 알 수 없는 상품 {ne}개는 ‘기타’로 묶었어요.' if ne else '') + f'</p>{rows}</section>')
+    SUBS[k] = ([(f'{lab}', '#' + _aid(k + '-' + lab)) for lab, *_ in T['types'] if by.get(lab)] if T else []) + \
+              ([(f'{b} {k}', '#' + _aid(b + '-' + k)) for b, _ in named][:6] if (bl and named) else [])
+    # ---- 같이 많이 보는 상품 (같은 종류·브랜드·비슷한 가격대 규칙으로 골라요)
+    try:
+        import product_plus as _pp
+        _live = _pp.LIVE
+    except Exception:
+        _live = set()
+    _tb0 = type_of(k, best['n']) if T else None
+    _pick, _seen = [], {str(best.get('id'))}
+    for x in sorted(items, key=lambda x: (0 if (T and type_of(k, x['n']) == _tb0) else 1, abs(val(x) - val(best)))):
+        if str(x.get('id')) in _seen:
+            continue
+        _seen.add(str(x.get('id'))); _pick.append(x)
+        if len(_pick) >= 6:
+            break
+    if len(_pick) >= 3:
+        def _card(x):
+            href = f'/상품/{U.quote(str(x["id"]))}/' if str(x.get('id')) in _live else x['l']
+            rel_ = '' if str(x.get('id')) in _live else ' target="_blank" rel="nofollow sponsored noopener"'
+            why = ' · '.join(v for v in ((type_of(k, x['n']) if T else None), (brand_of(bl, x['n']) if bl else None)) if v and v != '기타')
+            return (f'<a class="gd-wc" href="{E(href)}"{rel_}>{GF.IMG(x)}<span class="nm">{E(x["n"][:40])}</span><b>{won(x["p"])}</b>' + (f'<small>{E(why)}</small>' if why else '') + '</a>')
+        more += (f'<section class="card" id="g2w"><h2>같이 많이 보는 상품</h2><p class="sub">오늘 가장 싼 상품과 같은 종류·비슷한 가격대의 {E(k)}{jo(k, "을", "를")} 골랐어요. 누르면 가격 기록 페이지(또는 쿠팡)로 가요.</p>'
+                 f'<div class="gd-wv">{"".join(_card(x) for x in _pick)}</div></section>')
     more += tsec + bsec
     # ---- 전기요금 어림 (가전)
     if k in TY.POWER_HOURS:
@@ -401,8 +428,8 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'{k} {lab + " " if unit else ""}싼 순서', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['n']} for i, x in enumerate(items[:10])]}]
     vids = V.get(k) or []
-    secs = [('g1', '오늘 한 줄 결론'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2t', '종류별 비교'), ('g2b', '브랜드별 비교'), ('g2k', '전기요금'), ('g6c', '내 차 규격'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
-            ('g3', '가격 흐름'), ('g4', '고르는 법'), ('g4b', '보관·쓰는 법'), ('g4c', '자주 하는 실수'), ('g4d', '알아 둘 말'), ('g4e', '돈 아끼는 법'), ('g5', '상황별 추천'), ('g6', '영상'), ('g7', '자주 묻는 질문'), ('g8', '같이 보는 품목')]
+    secs = [('g1', '오늘 한 줄 결론'), ('g2', f'{lab} 싼 순서' if unit else '싼 순서'), ('g2c', '상품별 분석'), ('g2d', '가격대 정리'), ('g2s', '사양별 가격'), ('g2f', '평소보다 내린 상품'), ('g2r', '조건별 최저가'), ('g2w', '같이 많이 보는 상품'), ('g2t', '종류별 비교'), ('g2b', '브랜드별 비교'), ('g2k', '전기요금'), ('g6c', '내 차 규격'), ('g2e', '한 달 비용'), ('g3b', '가격이 바뀌는 이유'),
+            ('g3', '가격 흐름'), ('g4', '고르는 법'), ('g4b', '보관·쓰는 법'), ('g4c', '자주 하는 실수'), ('g4d', '알아 둘 말'), ('g4e', '돈 아끼는 법'), ('g4f', '사용·관리·고장'), ('g5', '상황별 추천'), ('g6', '영상'), ('g7', '자주 묻는 질문'), ('g9', '관련 글'), ('g8', '같이 보는 품목')]
     hnote = f'<p class="gd-note">※ {E(HEALTH_NOTE)}</p>' if is_h else ''
     title_h1 = (f'{E(k)} 최저가 · {unit}당 가격 비교 (오늘 {len(items)}개)' if unit else f'{E(k)} 최저가 · 오늘 싼 순서 {len(items)}개 비교')
     main = (CSS + f'<h1>{title_h1}</h1><p class="sub">{E(g["lead"])}</p>{hnote}'
@@ -420,13 +447,15 @@ def page(k, C, D, H, V, BASE, today, tree=''):
             + f'<section class="card" id="g4"><h2>{E(k)} {"종류와 " if ("종류" in rinfo or "차이" in rinfo) else ""}고르는 법 {len(g["how"])}가지</h2>'
             + (f'<div class="gd-pic" style="margin-bottom:12px"><div><img class="rep" src="{E(_fbp["i"])}" alt="{E(k)} 실물 사진" loading="lazy"><div class="gd-cap">{E(k)} 실물 사진 · 위키미디어 공용 (출처는 맨 아래)</div></div><p class="gd-txt" style="margin:0">{E(k)}{jo(k, "을", "를")} 고를 때는 아래 네 가지를 차례로 보면 실수가 줄어요. 오늘 상품 목록의 사진·이름과 함께 비교해 보세요.</p></div>' if _fbp else '')
             + f'<div class="gd-how">{how}</div></section>'
+            + (f'<section class="card" id="g4f"><h2>{E(k)} 사용·관리·고장 대처</h2><div class="gd-how"><div><b>처음 쓸 때</b><p>{E(CARE[k][0])}</p></div><div><b>평소 관리</b><p>{E(CARE[k][1])}</p></div>'
+               f'<div><b>고장 같을 때 먼저 볼 것</b><p>{E(CARE[k][2])}</p></div><div><b>그래도 안 되면</b><p>보증 기간 안이면 제조사 서비스센터에 먼저 문의하세요. 직접 분해하면 무상 수리를 못 받을 수 있어요.</p></div></div>@@FIX@@</section>' if k in CARE else '')
             + more2
             + f'<section class="card" id="g5"><h2>{(E(k) + " 추천: ") if (k + "추천") in rinfo.replace(" ", "") else ""}이럴 땐 이렇게 고르세요</h2><table class="gd-t"><tbody>{use}</tbody></table></section>'
             + (f'<section class="card" id="g6"><h2>▶ {E(k)} 영상 {len(vids)}개</h2><p class="sub">누르면 이 페이지에서 재생돼요. 휴대폰은 옆으로 넘겨 보세요.</p>{pdk.video_cards([v[:5] for v in vids], k)}'
                + '<ul class="gd-txt" style="padding-left:18px;margin:10px 0 0">' + ''.join(f'<li><b style="font-weight:500;color:#e9ebff">{E(v[1][:60])}</b> — {E(v[5] if len(v) > 5 else v[3] + " 채널 영상이에요.")}</li>' for v in vids) + '</ul>'
                '<p class="sub" style="font-size:12.5px">영상은 각 채널의 영상을 유튜브 공식 퍼가기로 보여 드려요. 광고·협찬 표시가 있는 영상은 넣지 않았어요.</p></section>' if vids else '')
             + f'<section class="card" id="g7"><h2>자주 묻는 질문</h2>{faq_h}</section>'
-            '@@REL@@'
+            '@@RELC@@@@REL@@'
             + ('<section class="card" id="gcr"><h2>사진 출처</h2><p class="sub">상품 사진: 쿠팡 파트너스 제공. 품목·종류 예시 사진은 위키미디어 공용의 자유 이용 사진이에요.</p>' + pdk.credits_html(list(PH_USED)) + '</section>' if PH_USED else '')
             + GF.IMGFIX + (f'<script>window.HLFB={json.dumps(_fbp["i"])}</script>' if _fbp else '')
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
@@ -434,7 +463,7 @@ def page(k, C, D, H, V, BASE, today, tree=''):
     if len(_txt) < 4000:   # 글이 4,000자보다 짧으면(상품이 너무 적으면) 아직 안 만들어요 → 왼쪽 목록에 (준비 중)
         return None
     have = set(re.findall(r'id="(g\w+)"', main))
-    toc = ''.join(f'<a href="#{h}" style="--c:{pdk._COLS[i % 8]}"><i></i><span>{t}</span></a>' for i, (h, t) in enumerate(secs) if h in have or h == 'g8')
+    toc = ''.join(f'<a href="#{h}" style="--c:{pdk._COLS[i % 8]}"><i></i><span>{t}</span></a>' for i, (h, t) in enumerate(secs) if h in have or h in ('g8', 'g9'))
     if unit:
         title = f'{k} 최저가 {unit}당 가격 비교 · ' + (f'{rm[0][0]} | 내시간에' if rm else '오늘 싼 순서 | 내시간에')
         desc = f'{k} {len(items)}개를 {unit}당 가격으로 매일 비교해요. 오늘 최저 {won(val(best))}, 평균 {won(avg)}. 가격 흐름·고르는 법·자주 묻는 질문.'
@@ -486,7 +515,8 @@ def tree_html(k, built, pdk):
         if k in ks:
             cur = (fname, ks)
         out += (f'<details class="lgrp"{" open" if k in ks else ""}><summary><b>{fname}</b><em>{nb}개</em></summary>'
-                + ''.join((f'<a href="/생필품/{U.quote(q)}/"' + (' class="on"' if q == k else '') + f' style="--c:{pdk._COLS[(gi + j) % 8]}"><i></i><span>{E(q)} 최저가</span></a>') if q in built else
+                + ''.join((f'<a href="/생필품/{U.quote(q)}/"' + (' class="on"' if q == k else '') + f' style="--c:{pdk._COLS[(gi + j) % 8]}"><i></i><span>{E(q)} 최저가</span></a>'
+                           + (''.join(f'<a class="lsub" href="{E(h)}"><span>└ {E(t)}</span></a>' for t, h in SUBS.get(q, [])[:10]) if q == k else '')) if q in built else
                           f'<span class="loff"><i></i><span>{E(q)} (준비 중)</span></span>' for j, q in enumerate(ks)) + '</details>')
     mob = ''
     if cur:
@@ -494,7 +524,7 @@ def tree_html(k, built, pdk):
     mob += ''.join(f'<a href="/생필품/{U.quote(next(q for q in ks if q in built))}/"><span>{E(f2)}</span></a>'
                    for f2, ks in FIELDS if (not cur or f2 != cur[0]) and any(q in built for q in ks))
     return ('<style>.lgrp summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:13px;color:#9aa0c8}.lgrp summary::-webkit-details-marker{display:none}.lgrp summary b{font-weight:500;color:#e9ebff}.lgrp summary em{font-style:normal;margin-left:4px;font-size:12px}'
-            '.lgrp .loff{display:flex;align-items:center;gap:9px;padding:8px 10px;font-size:15px;line-height:1.35;color:#6f7498}.lgrp .loff i{width:8px;height:8px;border-radius:50%;background:#555a7a;flex:none}.lmob{display:none}'
+            '.lgrp .loff{display:flex;align-items:center;gap:9px;padding:8px 10px;font-size:15px;line-height:1.35;color:#6f7498}.lgrp .loff i{width:8px;height:8px;border-radius:50%;background:#555a7a;flex:none}.lmob{display:none}#unav a.lsub{padding:4px 10px 4px 30px;font-size:13px;color:#9aa0c8}'
             '@media (max-width:900px){#unav .lgrp{display:none}#unav .lmob{display:contents}}</style>' + out + f'<div class="lmob">{mob}</div>')
 
 
@@ -536,7 +566,38 @@ def build(ROOT, OUT, BASE):
             res[k] = r
     built = set(res)
     urls = []
+    # 관련 글: 혼자 고치기·메뉴 페이지 (이미 만든 페이지만)
+    fixes = []
+    fd = os.path.join(OUT, '고치기')
+    if os.path.isdir(fd):
+        for dn in sorted(os.listdir(fd)):
+            fp = os.path.join(fd, dn, 'index.html')
+            if os.path.exists(fp):
+                m_ = re.search(r'<title>([^<|]*)', open(fp, encoding='utf-8').read(30000))
+                fixes.append((dn, (m_.group(1).strip() if m_ else dn.replace('-', ' '))))
+    try:
+        MN = json.load(open(os.path.join(ROOT, 'data', 'menus', 'menus.json'), encoding='utf-8'))['menus']
+    except Exception:
+        MN = []
+    def relc(k):
+        words = [k] + FIXW.get(k, [])
+        fx = [(dn, t) for dn, t in fixes if any(w in dn or w in t for w in words)][:6]
+        mn = [m for m in MN if os.path.exists(os.path.join(OUT, '메뉴추천', m['id'], 'index.html')) and any(k in (i.get('n', '') + i.get('k', '')) for i in m.get('ing', []))][:6]
+        rc = os.path.exists(os.path.join(OUT, '추천', k, 'index.html'))
+        if not (fx or mn or rc):
+            return ''
+        h = f'<section class="card" id="g9"><h2>{E(k)} 관련 글 모음</h2>'
+        if fx:
+            h += '<h3 class="lt" style="margin:6px 0;color:#FFD43B;font-size:14px;font-weight:500">혼자 고치기</h3><div class="gd-lk">' + ''.join(f'<a href="/고치기/{U.quote(dn)}/">{E(t[:34])}</a>' for dn, t in fx) + '</div>'
+        if mn:
+            h += f'<h3 class="lt" style="margin:12px 0 6px;color:#FFD43B;font-size:14px;font-weight:500">{E(k)}{jo(k, "으로", "로")} 만드는 메뉴</h3><div class="gd-lk">' + ''.join(f'<a href="/메뉴추천/{U.quote(m["id"])}/">{E(m["n"])}</a>' for m in mn) + '</div>'
+        if rc:
+            h += f'<h3 class="lt" style="margin:12px 0 6px;color:#FFD43B;font-size:14px;font-weight:500">쇼핑 가이드</h3><div class="gd-lk"><a href="/추천/{U.quote(k)}/">{E(k)} 추천 상품 모음</a></div>'
+        return h + '</section>'
     for k, (main, toc, title, desc, fld) in res.items():
+        _fx = [(dn, t) for dn, t in fixes if any(w in dn or w in t for w in [k] + FIXW.get(k, []))][:3]
+        main = main.replace('@@FIX@@', ('<p class="gd-txt" style="margin-top:10px">관련 혼자 고치기: ' + ' · '.join(f'<a href="/고치기/{U.quote(dn)}/" style="color:#c9ccff">{E(t[:30])}</a>' for dn, t in _fx) + '</p>') if _fx else '')
+        main = main.replace('@@RELC@@', relc(k))
         same = [q for q in dict(FIELDS)[fld] if q in built and q != k] if fld in dict(FIELDS) else []
         other = [q for f2, ks in FIELDS if f2 != fld for q in ks[:1] if q in built]
         rel = ''.join(f'<a href="/생필품/{U.quote(o)}/">{E(o)} 최저가</a>' for o in (same[:8] + other[:6]))
@@ -568,7 +629,7 @@ def build(ROOT, OUT, BASE):
             if hv:
                 rows += (f'<h3 class="lt" style="margin:12px 0 6px;color:#FFD43B;font-size:14px;font-weight:500">{E(fname)}</h3><div class="gd-rel" style="display:flex;flex-wrap:wrap;gap:8px">'
                          + ''.join(f'<a href="{U.quote(f"/생필품/{q}/")}" style="{chip}">{E(q)} 최저가</a>' for q in hv) + '</div>')
-        box = ('<section class="card" id="guides"><h2>분야별 최저가 비교</h2><p class="sub">품목마다 싼 순서·평소보다 내린 상품·가격 흐름·고르는 법을 정리했어요.</p>' + rows + '</section>')
+        box = ('<section class="card" id="guides"><h2>분야별 최저가 비교</h2><p class="sub">품목마다 싼 순서·평소보다 내린 상품·가격 흐름·고르는 법을 정리했어요. 오늘 할인만 모아 보려면 <a href="/쿠폰/" style="color:#c9ccff">오늘 쿠폰·할인 모음</a>을 보세요.</p>' + rows + '</section>')
         if 'id="guides"' not in shell:
             j = shell.find('</main>')
             open(shell_p, 'w', encoding='utf-8').write(shell[:j] + box + shell[j:])
@@ -577,7 +638,7 @@ def build(ROOT, OUT, BASE):
         if '물티슈' in res:
             main, toc, title, desc, fld = res['물티슈']
             s = shell; a, b = s.find('<main class="in">'), s.find('</main>')
-            s = s[:a] + '<main class="in"><p class="sub" style="color:#FFD43B">시안 · 검색에는 안 나와요</p>' + main.replace('@@REL@@', '') + s[b:]
+            s = s[:a] + '<main class="in"><p class="sub" style="color:#FFD43B">시안 · 검색에는 안 나와요</p>' + main.replace('@@REL@@', '').replace('@@RELC@@', '').replace('@@FIX@@', '') + s[b:]
             s = re.sub(r'(<nav class="lnav" id="unav">).*?(</nav>)', lambda m: m.group(1) + tree_html('물티슈', built, pdk) + m.group(2), s, count=1, flags=re.S)
             s = re.sub(r'<title>.*?</title>', '<title>물티슈 최저가 (다나와식 필터 시안) | 내시간에</title>', s, count=1, flags=re.S)
             s = re.sub(r'<link rel="canonical"[^>]*>', '', s).replace('<meta name="hl-index" content="1">', '').replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
@@ -600,6 +661,12 @@ def build(ROOT, OUT, BASE):
             if t2 != t:
                 open(fp, 'w', encoding='utf-8').write(t2); fixed += 1
     print('상품 페이지 가이드 링크를 /생필품/ 으로 돌린 것:', fixed)
+    try:   # '오늘 쿠폰·할인' 페이지 (/쿠폰/)
+        import coupon_page as _cp
+        _HA = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
+        urls += _cp.build(ROOT, OUT, BASE, shell, D, _HA)
+    except Exception:
+        import traceback; traceback.print_exc()
     print('다른 품목이 섞여 빼낸 상품:', sum(len(v) for v in mixlog.values()), {k: len(v) for k, v in mixlog.items()})
     print('품목 가이드:', len(urls), '쪽', '/ 준비 중:', ', '.join(q for _, ks in FIELDS for q in ks if q not in built))
     return urls

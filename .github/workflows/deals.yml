@@ -47,6 +47,10 @@ jobs:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
         run: python3 tools/deal_links.py || echo "건너뜀"
+      - name: 핫딜 게시판 가격 다시 보기 (오른 딜은 종료)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 tools/deal_recheck.py deals-out/hist.json || echo "건너뜀"
       - name: 상품 DB(Supabase)에 넣기
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

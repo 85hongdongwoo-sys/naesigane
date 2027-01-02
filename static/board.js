@@ -50,12 +50,15 @@
   function dealList() {
     var cat = Q.get('c') || '전체', mall = Q.get('m') || '', page = +(Q.get('p') || 1), kw = Q.get('q') || '', noEnd = Q.get('e') !== '0', hot10 = Q.get('h') === '1';
     var f = ['select=*', 'order=id.desc', 'limit=30', 'offset=' + (page - 1) * 30];
-    if (cat === '🔥 인기' || hot10) f.push('up=gte.10'); else if (cat !== '전체') f.push('cat=eq.' + encodeURIComponent(cat));
+    // 🔥 인기: 추천·조회가 실제로 쌓인 글만 추천 많은 순 → 조회 많은 순 (지어낸 숫자 없음)
+    if (cat === '🔥 인기') { f[1] = 'order=up.desc,views.desc,id.desc'; f.push('or=(up.gt.0,views.gte.30)'); }
+    else if (hot10) f.push('up=gte.10'); else if (cat !== '전체') f.push('cat=eq.' + encodeURIComponent(cat));
     if (mall) f.push('mall=eq.' + encodeURIComponent(mall));
     if (noEnd) f.push('ended=is.false');
     if (kw) f.push('title=ilike.' + encodeURIComponent('*' + kw + '*'));
     root.innerHTML = '<div class="bd-wrap"><div><div class="bd-card bd-head"><b>▸ 핫딜 게시판</b><span>저렴하게 산 것·저렴하게 파는 것을 나누는 곳이에요.</span><a href="#rules">이용 규칙</a></div>' +
       '<div class="bd-tabs">' + CATS.map(function (c) { return '<a href="' + esc(link({ c: c === '전체' ? '' : c, m: mall })) + '" class="' + (c === cat ? 'on' : '') + (c.indexOf('인기') > -1 ? ' hot' : '') + '">' + esc(c) + '</a>'; }).join('') + '</div>' +
+      '<div class="bd-hk" id="bd-hk" style="display:none;margin:8px 0;gap:6px;flex-wrap:wrap;align-items:center"></div>' +
       '<div class="bd-card bd-malls"><b>쇼핑몰</b> <a href="' + esc(link({ c: cat === '전체' ? '' : cat })) + '">필터 초기화</a><div>' + MALLS.map(function (m) { return '<a class="bd-pill' + (m === mall ? ' on' : '') + '" href="' + esc(link({ c: cat === '전체' ? '' : cat, m: m === mall ? '' : m })) + '">' + esc(m) + '</a>'; }).join('') + '</div></div>' +
       '<div class="bd-opts"><label><input type="checkbox" id="bd-noend"' + (noEnd ? ' checked' : '') + '> 종료 상품 빼기</label><label><input type="checkbox" id="bd-hot"' + (hot10 ? ' checked' : '') + '> 추천 10개 이상</label><button type="button" class="bd-write" id="bd-w">✏ 특가 제보하기</button></div>' +
       '<table class="bd-tbl"><thead><tr><th class="n">번호</th><th></th><th class="t">제목</th><th class="w">글쓴이</th><th class="d">등록</th><th class="u">추천</th><th class="v">조회</th></tr></thead><tbody><tr><td colspan="7" class="bd-empty">불러오는 중…</td></tr></tbody></table>' +
@@ -66,6 +69,11 @@
     document.getElementById('bd-w').onclick = function () { need('특가를 제보하려면 로그인해 주세요').then(function (u) { if (u) location.href = link({ w: 1 }); }); };
     document.getElementById('bd-s').onsubmit = function (e) { e.preventDefault(); location.href = link({ q: this.q.value.trim() }); };
     fillMe();
+    fetch('/hot-kw/').then(function (r) { return r.json(); }).then(function (j) {
+      var K = (j.kw || []).slice(0, 12), el = document.getElementById('bd-hk'); if (!K.length || !el) return;
+      el.innerHTML = '<b style="font-size:13px;color:#9aa0c8;font-weight:400;margin-right:4px">인기 검색어</b>' + K.map(function (w) { return '<a class="bd-pill" href="' + esc(link({ q: w })) + '">' + esc(w) + '</a>'; }).join('');
+      el.style.display = 'flex';
+    }).catch(function () {});
     // 첫 쪽(전체·필터 없음)에는 내시간에가 매일 찾은 특가를 '자동' 표시로 위에 붙여요 (회원 글과 구분)
     var showAuto = page === 1 && cat === '전체' && !mall && !kw && !hot10;
     function addAuto() {
@@ -75,7 +83,7 @@
         var em = tb.querySelector('.bd-empty'); if (em) em.parentNode.remove();
         tb.insertAdjacentHTML('afterbegin', A.map(function (d) {
           return '<tr class="auto"><td class="n"><span class="bd-tag">자동</span></td><td class="im">' + (d.i ? '<img src="' + esc(d.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</td>' +
-            '<td class="t"><a href="' + esc(d.u) + '" target="_blank" rel="nofollow sponsored noopener"><b class="mall">[' + esc(d.m) + ']</b> ' + esc(d.n) + ' <span class="pr">(' + (d.p ? won(d.p) : '토스에서 가격 확인') + ')</span></a><div class="sub">[' + esc(d.k) + '] 내시간에가 찾은 오늘 특가</div></td>' +
+            '<td class="t"><a href="' + esc(d.u) + '" target="_blank" rel="nofollow sponsored noopener"><b class="mall">[' + esc(d.m) + ']</b> ' + esc(d.n) + ' <span class="pr">(' + (d.p ? won(d.p) : '토스에서 가격 확인') + (d.s ? '/' + esc(d.s) : '') + ')</span></a><div class="sub">[' + esc(d.k) + '] 내시간에가 찾은 오늘 특가</div></td>' +
             '<td class="w">내시간에</td><td class="d">오늘</td><td class="u">-</td><td class="v">' + esc(d.v || '-') + '</td></tr>';
         }).join(''));
       }).catch(function () {});
@@ -83,12 +91,13 @@
     get('deals_public?' + f.join('&')).catch(function () { return []; }).then(function (rows) {
       var tb = root.querySelector('tbody');
       if (!Array.isArray(rows) || !rows.length) { tb.innerHTML = '<tr><td colspan="7" class="bd-empty">아직 글이 없어요. 첫 특가를 제보해 주세요! (+30P)</td></tr>'; addAuto(); return; }
+      rows = rows.filter(function (d) { return !d.ended; }).concat(rows.filter(function (d) { return d.ended; }));   // 종료는 아래로
       tb.innerHTML = rows.map(function (d) {
         var hot = d.up >= 10;
         return '<tr class="' + (d.ended ? 'end' : '') + (hot ? ' hot' : '') + '"><td class="n">' + d.id + '</td><td class="im">' + (d.img ? '<img src="' + esc(d.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</td>' +
           '<td class="t"><a href="' + esc(link({ id: d.id })) + '">' + (hot ? '<span class="bd-tag red">인기</span> ' : '') + (d.ended ? '<span class="bd-tag gray">종료</span> ' : '') + (d.is_ad ? '<span class="bd-tag">광고</span> ' : '') +
           '<b class="mall">[' + esc(d.mall) + ']</b> ' + esc(d.title) + ' <span class="pr">(' + won(d.price) + '/' + esc(d.ship) + ')</span>' + (d.comments ? ' <b class="cm">' + d.comments + '</b>' : '') + '</a><div class="sub">[' + esc(d.cat) + ']</div></td>' +
-          '<td class="w">' + lvl(d.level) + ' ' + esc(d.nickname) + '</td><td class="d">' + when(d.created_at) + '</td><td class="u"><b>' + d.up + '</b> - ' + d.down + '</td><td class="v">' + d.views + '</td></tr>';
+          '<td class="w">' + lvl(d.level) + ' ' + esc(d.nickname) + '</td><td class="d">' + when(d.created_at) + '</td><td class="u">' + (d.up || d.down ? '<b>' + d.up + '</b> - ' + d.down : '') + '</td><td class="v">' + (d.views || '') + '</td></tr>';
       }).join('');
       addAuto();
       root.querySelector('.bd-pager').innerHTML = (page > 1 ? '<a href="' + esc(link({ c: cat === '전체' ? '' : cat, m: mall, q: kw, p: page - 1 })) + '">‹ 이전</a>' : '') + '<b>' + page + '</b>' + (rows.length === 30 ? '<a href="' + esc(link({ c: cat === '전체' ? '' : cat, m: mall, q: kw, p: page + 1 })) + '">다음 ›</a>' : '');
