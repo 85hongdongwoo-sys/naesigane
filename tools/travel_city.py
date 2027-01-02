@@ -104,7 +104,8 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
     tpl = open(os.path.join(ROOT, 'tools', 'brand.tpl.html'), encoding='utf-8').read()
     import importlib.util as _u
     sp_ = _u.spec_from_file_location('pdk', os.path.join(ROOT, 'tools', 'preview_dark.py')); pdk = _u.module_from_spec(sp_); sp_.loader.exec_module(pdk)
-    tpl = tpl.replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + '</style>', 1)
+    _sx = _u.spec_from_file_location('txe', os.path.join(ROOT, 'tools', 'travel_extra.py')); tx = _u.module_from_spec(_sx); _sx.loader.exec_module(tx)
+    tpl = tpl.replace('</style>', pdk.RECO_CSS + CSS + pdk.VIDEO_CSS + tx.CSS + '</style>', 1)
     ms, me = tpl.find('<main'), tpl.find('</main>') + 7
     hero = ph.get('도톤보리') if cname == '오사카' else next((ph[t] for t in C['spots'] if t in ph), None)
     mon = int(date[5:7])
@@ -128,9 +129,9 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
         if not i:
             continue
         spots += (f'<article class="sc"><button class="ph" data-src="{E(i["i"])}" data-cap="{E(t + " · " + i.get("cr", ""))}" aria-label="{E(t)} 사진 크게 보기">{pimg(t)}<span class="ar">{E(ar)}</span></button>'
-                  f'<div class="bd2"><h3>{E(t)}</h3><p>{E(d)}</p><dl><dt>머무는 시간</dt><dd>{E(tm)}</dd><dt>가는 법</dt><dd>{E(st)}</dd></dl><p class="cr2">사진 {E(i.get("cr", ""))}</p></div></article>')
+                  f'<div class="bd2"><h3>{E(t)}</h3><p>{E(d)}</p><dl><dt>머무는 시간</dt><dd>{E(tm)}</dd><dt>가는 법</dt><dd>{E(st)}</dd></dl><a class="go" href="{E(tx.agoda_search(t))}" target="_blank" rel="{tx.AG_REL}">근처 숙소 예약 바로가기</a><p class="cr2">사진 {E(i.get("cr", ""))}</p></div></article>')
     # 4 숙소 지역
-    areas = ''.join(f'<article class="ac"><div class="ph2">{pimg(pt)}</div><div class="bd2"><h3>{E(n)}</h3><p class="fit">이런 사람에게: {E(fit)}</p><ul>' + ''.join(f'<li class="g">{E(x)}</li>' for x in g) + ''.join(f'<li class="b">{E(x)}</li>' for x in b)
+    areas = ''.join(f'<article class="ac"><div class="ph2">{pimg(pt)}</div><div class="bd2"><h3>{E(n)}</h3><p class="fit">추천 대상: {E(fit)}</p><ul>' + ''.join(f'<li class="g">{E(x)}</li>' for x in tx.area_pros(C['name'], n, g)) + ''.join(f'<li class="b2">아쉬운 점: {E(x)}</li>' for x in b[:1])
                     + f'</ul>' + (f'<a class="go" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 {E(n)} 숙소 보기</a>' if agoda else '') + '</div></article>' for n, pt, fit, g, b in C['areas'])
     # 5 일정
     tabs = ''.join(f'<button class="{"on" if i == 0 else ""}" data-p="{i}">{E(k)}</button>' for i, k in enumerate(C['plans']))
@@ -164,16 +165,20 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
            *(C.get('faq') or [('일본 면세는 이제 어떻게 받아요?', '2026년 11월부터는 가게에서 세금을 포함한 값을 내고, 출국할 때 공항 면세 단말에 여권을 대 세관 확인을 받은 뒤 소비세를 돌려받아요. 짐을 맡기기 전에 먼저 확인을 받아야 해요.'),
            ('콘센트는 그대로 써도 돼요?', '일본은 100V에 납작한 2구 콘센트라 한국 플러그가 안 맞아요. 돼지코(변환 플러그)를 챙기세요. 휴대폰·노트북 충전기는 대부분 100~240V를 지원해요.')]),
            (f'공항에서 {N} 시내까지 어떻게 가요?', fact.get('공항 → 시내', ''))]
+    _seen = {q for q, _ in faq}
+    faq += [(q, a) for q, a in tx.hotel_faq(C, kwA, [t for t in C['spots'] if t in ph]) if q not in _seen and a]
+    faq = [(q, a) for q, a in faq if a]
     body = (f'<main class="in"><nav class="crumb2" aria-label="현재 위치"><a href="/">홈</a> › <a href="/여행/">여행</a> › <a href="/여행/">{E(C.get('country', '일본'))}</a> › <span>{E(C["name"])}</span></nav>'
             f'<section class="th">' + (f'<img src="{E(hero["i"])}" alt="{E(C["name"])} {E(hero["t"])}" referrerpolicy="no-referrer">' if hero else '')
             + f'<div class="tx"><h1>{E(C["name"])} 여행 가이드</h1><p>{E(pick(f"가볼만한 곳 {len([t for t in C['spots'] if t in ph])}곳, 숙소 지역 고르기, {' · '.join(C['plans'])} 일정, 월별 날씨와 옷차림{C.get('lead_tail', ', 바뀐 면세 제도')}까지 한 페이지에 모았어요.", f"{N}에 가기 전 궁금한 것들, 그러니까 어디를 보고 어디서 자고 며칠을 잡을지, 몇 월에 무엇을 입을지{C.get('lead_tail', ', 면세 받는 법')}까지 차례로 정리했어요.", f"처음 {N}에 가는 사람 눈높이로 명소·숙소 동네·일정·날씨{C.get('lead_tail', '·면세')}를 한 번에 볼 수 있게 묶었어요."))}</p>'
             + '<div class="cta">' + (f'<a class="p" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 {E(C["name"])} 숙소 보기</a>' if agoda else '') + '<a href="#s">가볼만한 곳</a><a href="#p">추천 일정</a></div></div></section>'
             + (f'<p class="cr">대표 사진: {E(hero.get("cr", ""))}</p>' if hero else '')
+            + tx.search_box(C)
             + '<nav class="toc" aria-label="이 페이지 목차"><a href="#q">빠르게 보기</a><a href="#w">월별 날씨</a><a href="#s">가볼만한 곳</a><a href="#a">숙소 지역</a><a href="#p">추천 일정</a><a href="#n">근교 당일치기</a><a href="#k">준비물</a>' + ('<a href="#t">' + E(C.get('t_label', '면세')) + '</a>') + '<a href="#f">자주 묻는 질문</a></nav>'
-            + f'<section class="rs" id="q"><h2>{E(C["name"])} 빠르게 살펴보기</h2><table class="qt"><tbody>{facts}</tbody></table></section>'
+            + f'<section class="rs" id="q"><h2>{E(C["name"])} 빠르게 살펴보기</h2><table class="qt"><tbody>{facts}</tbody></table>' + tx.info_card(C, mon) + '</section>'
             + f'<section class="rs" id="w"><h2>{E(C["name"])} 월별 날씨와 옷차림</h2><p class="s">{E(C.get('wx_src', '일본 기상청 ' + C['name'] + ' 평년값(1991~2020)'))}{E(pick('의 낮 최고·밤 최저 기온과 한 달 강수량이에요. 이번 달은 테두리로 표시했어요.', '으로 본 달마다의 기온과 비 양이에요. 지금 달에는 테두리를 쳤어요.', ' 기준 월별 기온·강수량이에요. 이번 달 칸을 따로 표시했어요.'))}</p><div class="wx">{wx}</div><div class="wxt">{wxt}</div></section>'
             + f'<section class="rs" id="s"><h2>{E(C["name"])} 가볼만한 곳</h2><p class="s">{E(C.get('s_note', '사진을 누르면 크게 볼 수 있어요. 머무는 시간과 가장 가까운 역을 같이 적었어요.'))}</p><div class="sp">{spots}</div></section>'
-            + f'<section class="rs" id="a"><h2>{E(C["name"])} 숙소, 어느 지역에 잡을까?</h2><p class="s">{E(C.get('a_note', '아고다처럼 지역마다 좋은 점과 아쉬운 점을 나눴어요. 버튼을 누르면 아고다 숙소 목록이 새 탭으로 열려요.'))}</p><div class="ar2">{areas}</div></section>'
+            + f'<section class="rs" id="a"><h2>{E(C["name"])} 숙소, 어느 지역에 잡을까?</h2><p class="s">{E(C.get('a_note', '아고다처럼 지역마다 좋은 점과 아쉬운 점을 나눴어요. 버튼을 누르면 아고다 숙소 목록이 새 탭으로 열려요.'))}</p><div class="ar2">{areas}</div>' + tx.style_cards(C) + '</section>' + tx.transit(C)
             + ((f'<section class="rs" id="v"><h2>{E(C["name"])} 여행 영상</h2><p class="s">{E(pick(f'조회수 20만 회가 넘는 한국어 {N} 여행 영상이에요. 누르면 이 페이지에서 바로 재생돼요.', f'한국 여행 유튜버들이 다녀온 {N} 영상이에요. 이 페이지 안에서 재생돼요.', f'{N}에 다녀온 한국 유튜버 영상을 모았어요. 눌러서 바로 보세요.'))}</p>' + pdk.video_cards(pdk.travel_videos(ROOT, C['name']), C['name']) + '</section>') if pdk.travel_videos(ROOT, C['name']) else '')
             + f'<section class="rs" id="p"><h2>{E(C["name"])} 추천 일정</h2><p class="s">{E(' · '.join(C['plans']))} 일정을 탭으로 바꿔 보세요.</p><div class="pt" role="tablist">{tabs}</div>{plans}</section>'
             + (f'<section class="rs" id="n"><h2>{E(C["name"])}에서 당일치기</h2><div class="ar2">{near}</div></section>' if near else '')
@@ -190,7 +195,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
     out = tpl[:ms] + body + tpl[me:]
     for kk, v in {'{{TITLE}}': E(f'{C["name"]} 여행 가이드 · 가볼만한 곳·숙소 지역·일정·월별 날씨 | 내시간에'),
                   '{{DESC}}': E(f'{C["name"]} 가볼만한 곳 {len(C["spots"])}곳과 숙소 지역 고르기, {" · ".join(C["plans"])} 일정, 월별 날씨·옷차림, ' + C.get('desc_tail', '2026년 11월 바뀐 면세 받는 법.')),
-                  '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': ''}.items():
+                  '{{HEAD}}': head, '{{HOME}}': '/', '<!--LD-->': tx.faq_ld(faq)}.items():
         out = out.replace(kk, v)
     others = [c['name'] for c in T['world'] if c.get('group') == city.get('group') and c['name'] != C['name']]
     m0 = next(w for w in C['wx'] if w[0] == mon)
