@@ -2409,6 +2409,8 @@ def shop_page():
                    crumbs=[('내시간에', '/'), ('쇼핑', p)], extra_head=SHOP_CSS, scripts=js)
 
 def main():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import preview_dark as _pdk0; _pdk0.CP_HREF = cp_href
     shops = load_shops()
     by_region = defaultdict(list)
     for s in shops:
@@ -2422,7 +2424,7 @@ def main():
     released = release_list(by_region, centers)
     RELEASED[:] = released
     missing = [r for r in CFG['released_regions'] if r not in released]
-    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS])
+    coupang_deeplinks([cp_search(pk['kw']) for F in FIX for pk in F['picks']] + [cp_search('공기청정기'), cp_search('공기청정기 필터')] + [cp_search(k) for k in all_product_kws()] + [cp_search(k) for k in __import__('deals_pages').CAR_KWS] + [cp_search(k) for k in __import__('deals_pages').CHARYE_KWS] + [cp_search(k) for k in __import__('boiler_pages').KWS] + [cp_search(k) for k in __import__('freeze_pages').KWS] + [cp_search(k) for k in __import__('wallpaper_pages').KWS] + [cp_search(k) for k in ('캐리어', '해외 eSIM', '여행용 멀티어댑터', '보조배터리 20000mAh', '목베개', '여행용 파우치')])
     globals()['CAR_TEASER'] = car_teaser()
     if os.path.exists(OUT):
         shutil.rmtree(OUT)

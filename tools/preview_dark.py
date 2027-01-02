@@ -5,6 +5,7 @@
 사용: build.py 끝에서 make(ROOT, OUT, CFG) 호출
 """
 import html, json, os, re, datetime
+from urllib.parse import quote
 
 E = html.escape
 
@@ -854,14 +855,31 @@ def unify(out, active='/', side=None, rail_top=''):
     spy = ('<script>(function(){var ls=[].slice.call(document.querySelectorAll("#unav a"));if(!ls.length||!("IntersectionObserver" in window))return;var m={};ls.forEach(function(a){m[a.getAttribute("href").slice(1)]=a});'
            'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(x){x.classList.remove("on")});var a=m[e.target.id];if(a){a.classList.add("on");if(innerWidth<900)a.scrollIntoView({inline:"center",block:"nearest"})}}})},{rootMargin:"-140px 0px -65% 0px"});'
            'Object.keys(m).forEach(function(id){var h=document.getElementById(id);if(h)io.observe(h)})})();</script>')
-    rail = ('<aside class="r2" aria-label="오늘의 특가">' + rail_top +
+    if active.startswith('/여행/'):
+        _cpf = globals().get('CP_HREF')
+        if not _cpf:
+            try:
+                _cpl = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'deals', 'live', 'hist.json'), encoding='utf-8')).get('cpl') or {}
+            except Exception:
+                _cpl = {}
+            _cpf = lambda k: _cpl.get('https://www.coupang.com/np/search?q=' + quote(k), 'https://www.coupang.com/np/search?q=' + quote(k))
+        _cp = _cpf
+        _kit = [('캐리어', '기내용·화물용'), ('해외 eSIM', '로밍보다 저렴'), ('여행용 멀티어댑터', '돼지코·만능 플러그'), ('보조배터리 20000mAh', '기내 반입'), ('목베개', '장거리 비행'), ('여행용 파우치', '짐 정리')]
+        _gd = [('도쿄', '일본'), ('오사카', '일본'), ('후쿠오카', '일본'), ('다낭', '베트남'), ('방콕', '태국'), ('발리', '인도네시아'), ('세부', '필리핀'), ('나트랑', '베트남'), ('싱가포르', '싱가포르'), ('괌', '미국령')]
+        rail = ('<aside class="r2" aria-label="여행 준비">' + rail_top +
+                '<div class="bx"><h3>도시별 여행 가이드<a href="/여행/">전체</a></h3><div class="rkl">' + ''.join(f'<a href="/여행/{quote(c)}/"><i>{i + 1}</i><div><strong>{E(c)}</strong><span>{E(n)} · 날씨·숙소·일정</span></div></a>' for i, (c, n) in enumerate(_gd)) + '</div></div>'
+                '<div class="bx"><h3>여행 준비물 최저가</h3><div class="rkl">' + ''.join(f'<a href="{E(_cp(k))}" target="_blank" rel="nofollow sponsored noopener"><i>{i + 1}</i><div><strong>{E(k)}</strong><span>{E(t)} · 쿠팡 가격 보기</span></div></a>' for i, (k, t) in enumerate(_kit)) + '</div></div>'
+                '<div class="bx cta"><h3>근처 숙소 예약 바로가기</h3><p>가고 싶은 도시를 고르면 그 도시 숙소 목록이 새 창으로 열려요.</p><a href="https://www.agoda.com/ko-kr/" target="_blank" rel="nofollow sponsored noopener">아고다 숙소 보기</a></div>'
+                '<div class="bx"><h3>다른 곳 특가</h3><div class="sh"><a href="/알리/" style="--im:url(/img/scene/direct.webp)"><b>알리 초특가</b>해외직구</a><a href="/아마존/" style="--im:url(/img/scene/deal.webp)"><b>아마존</b>해외직구</a><a href="/" style="--im:url(/img/scene/airport.webp)"><b>오늘 특가</b>쿠팡·토스</a><a href="/공짜/" style="--im:url(/img/scene/free.webp)"><b>1000원·공짜</b>선착순</a></div></div></aside>')
+    else:
+     rail = ('<aside class="r2" aria-label="오늘의 특가">' + rail_top +
             '<div class="bx"><h3>오늘 많이 내린 상품<a href="/핫딜/오늘-많이-내린-상품/">전체</a></h3><div class="rkl" id="r2d"><span>불러오는 중…</span></div></div>'
             '<div class="bx"><h3>1개당 최저가<a href="/생필품/">전체</a></h3><div class="rkl" id="r2u"></div></div>'
             '<div class="bx cta"><h3>카톡 핫딜방</h3><p>값이 크게 내린 먹거리·생활용품만 하루 몇 번 골라 보내 드려요.</p><a href="https://open.kakao.com/o/grwpTR0i" target="_blank" rel="noopener">방 들어가기</a></div>'
             '<div class="bx"><h3>다른 곳 특가</h3><div class="sh"><a href="/알리/" style="--im:url(/img/scene/direct.webp)"><b>알리 초특가</b>해외직구</a><a href="/아마존/" style="--im:url(/img/scene/deal.webp)"><b>아마존</b>해외직구</a><a href="/여행/" style="--im:url(/img/scene/airport.webp)"><b>호텔·여행</b>아고다</a><a href="/공짜/" style="--im:url(/img/scene/free.webp)"><b>1000원·공짜</b>선착순</a></div></div></aside>')
     rjs = ('<script>(function(){function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
            'fetch("/preview/hotdeal-dark/data.json").then(function(r){return r.json()}).then(function(D){var it=(D.items||[]).filter(function(x){return x.d>0&&!x.m}).sort(function(a,b){return b.d-a.d}).slice(0,6);'
-           'document.getElementById("r2d").innerHTML=it.map(function(x,i){return \'<a href="/상품/\'+e(x.id)+\'/"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.n)+\'</strong><span><b>-\'+x.d+\'%</b> \'+x.p.toLocaleString()+\'원</span></div></a>\'}).join("");'
+           'var _d=document.getElementById("r2d");if(!_d)return;_d.innerHTML=it.map(function(x,i){return \'<a href="/상품/\'+e(x.id)+\'/"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.n)+\'</strong><span><b>-\'+x.d+\'%</b> \'+x.p.toLocaleString()+\'원</span></div></a>\'}).join("");'
            'var u=(D.units||[]).slice(0,5);document.getElementById("r2u").innerHTML=u.map(function(x,i){return \'<a href="\'+e(x.l)+\'" target="_blank" rel="nofollow sponsored noopener"><i>\'+(i+1)+\'</i><img loading="lazy" src="\'+e(x.i)+\'" alt=""><div><strong>\'+e(x.k)+\' · \'+e(x.n)+\'</strong><span>\'+e(x.pl)+\' <b>\'+Math.round(x.up).toLocaleString()+\'원</b></span></div></a>\'}).join("")}).catch(function(){document.getElementById("r2d").innerHTML="<span>잠시 뒤 다시 보여 드려요</span>"})})();</script>')
     _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     rail = scene_photos(_R, rail)
