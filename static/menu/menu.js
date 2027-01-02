@@ -1,4 +1,4 @@
-/* 점심·저녁 메뉴 추천 — 고르면 바로 3개 추천, 메뉴를 누르면 장보기·특가·나가서 */
+/* 아침·점심·저녁 메뉴 추천 — 고르면 바로 3개 추천, 메뉴를 누르면 장보기·특가·나가서 */
 (function () {
   var MN = window.MN || [], F = window.MNF || {}, PRE = null, $ = function (id) { return document.getElementById(id) };
   if (!MN.length || !$('cards')) return;
@@ -25,7 +25,7 @@
     if (m.g) b += ' ' + badge('착한가격 ' + won(m.g) + '~', 'bdg-b');
     return '<button class="mc' + (on ? ' on' : '') + '" data-id="' + m.id + '"><img src="' + img(m.e) + '" alt="" width="72" height="72"><span><b>' + esc(m.n) + '</b><span class="why">' + esc(m.why) + '</span>' + b + '</span></button>';
   }
-  var ML = { lunch: '점심', dinner: '저녁' }, WL = { 1: '혼자', 2: '둘이', 4: '가족' }, HL = { home: '집밥', quick: '간단히', deli: '배달·포장', out: '나가서' };
+  var ML = { breakfast: '아침', lunch: '점심', dinner: '저녁' }, WL = { 1: '혼자', 2: '둘이', 4: '가족' }, HL = { home: '집밥', quick: '간단히', deli: '배달·포장', out: '나가서' };
   function rec() {
     seed = (Date.now() / 1000 | 0) % 233280;
     var L = MN.slice().map(function (m) { return [score(m), m] }).sort(function (a, b) { return b[0] - a[0] }).slice(0, 3).map(function (x) { return x[1] });

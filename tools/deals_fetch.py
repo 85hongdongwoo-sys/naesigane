@@ -371,7 +371,7 @@ MENU = hist.setdefault('menu', {})
 for k in list(MENU):
     if k not in MKW:
         del MENU[k]
-todo = [k for k in MKW if MENU.get(k, {}).get('d') != TODAY]
+todo = sorted([k for k in MKW if MENU.get(k, {}).get('d') != TODAY], key=lambda k: MENU.get(k, {}).get('d', ''))  # 한 번도 안 받은 것·오래된 것부터
 mcalls = 0
 for kw in todo:
     if mcalls >= 5 or CP_CALLS >= CP_MAX - 2:

@@ -1,4 +1,4 @@
-"""점심·저녁 메뉴 추천 (/메뉴추천/)
+"""아침·점심·저녁 메뉴 추천 (/메뉴추천/)
 
 - 메뉴 자료: data/menus/menus.json (사람이 쓴 것)
 - 재료 가격·쿠팡 파트너스 링크: deals 작업이 쿠팡 API로 받아 hist.json 의 'menu' 에 저장 (검색어마다 하루 한 번)
@@ -21,6 +21,8 @@ GP_MAP = {'김치찌개': '김치찌개', '된장찌개': '된장찌개', '순�
           '비빔국수': '국수', '김밥': '김밥', '라면': '라면', '냉면': '냉면', '돈가스': '돈가스', '삼겹살': '삼겹살',
           '짜장면': '짜장면', '짬뽕': '짬뽕', '갈비탕': '백반·정식', '육개장': '국밥'}
 SCEN = [  # 검색용 고정 쪽: (주소, 제목 앞부분, 설명, 거르기) — 네이버 월간 검색량(2026-12 조회) 기준으로 고름
+    ('아침메뉴-추천', '아침 메뉴 추천', '아침 뭐 먹을지 고민될 때', dict(meal='breakfast')),
+    ('간단한-아침메뉴', '간단한 아침 메뉴', '10~15분이면 끝나는 아침', dict(meal='breakfast', tmax=15)),
     ('저녁메뉴-추천', '오늘 저녁 메뉴 추천', '저녁 메뉴 고민될 때', dict(meal='dinner')),          # 저녁메뉴추천 84,500 · 저녁메뉴 30,410
     ('점심메뉴-추천', '오늘 점심 메뉴 추천', '점심 메뉴 고민될 때', dict(meal='lunch')),           # 점심메뉴추천 31,480 · 점심메뉴 8,860
     ('밀키트-추천', '밀키트 추천', '오늘 저녁 밀키트로 해결', dict(kit=True)),                   # 밀키트 30,600
@@ -150,12 +152,146 @@ def resolve(menus, hist):
                     tot += it['p']; n += 1
         m['cost'] = tot if n and n == sum(1 for i in m['ing'] if i['k']) else None  # 일부만 있으면 합계를 보여주지 않아요
         m['cost_full'] = bool(n and n == sum(1 for i in m['ing'] if i['k']))
+        m['pp'] = serving_cost(m) if m['cost_full'] else None
         m['kit_it'] = None
         if m.get('kit'):
             it = pick_item(api_rows(m['kit']) or from_pool(m['kit']))
             if it:
                 m['kit_it'] = {'n': it['n'][:60], 'p': it['p'], 'l': it['l'], 'i': it.get('i', ''), 'r': bool(it.get('r'))}
     return menus
+
+
+_UNIT = {'g': 1, 'kg': 1000, 'ml': 1, 'l': 1000, 'L': 1000}
+
+
+def _pack_amt(name):
+    """상품 이름에서 전체 용량(g·ml) 또는 개수(구·개입) — 못 읽으면 None"""
+    t = name.replace(',', ' ').replace('×', 'x').replace('X', 'x').replace('*', 'x')
+    best = 0
+    for m_ in re.finditer(r'(\d+(?:\.\d+)?)\s*(kg|g|ml|L|l)(?![a-zA-Z])(?:\s*[x]\s*(\d+))?', t):
+        v = float(m_.group(1)) * _UNIT[m_.group(2)] * (int(m_.group(3)) if m_.group(3) else 1)
+        best = max(best, v)
+    if best:
+        return ('w', best)
+    m_ = re.search(r'(\d+)\s*(구|개입|알)', t)
+    if m_:
+        return ('n', float(m_.group(1)))
+    return None
+
+
+def _use_amt(q):
+    """레시피 양에서 쓰는 양(g·ml) 또는 개수"""
+    m_ = re.search(r'(\d+(?:\.\d+)?)\s*(kg|g|ml|L|l)(?![a-zA-Z])', q)
+    if m_:
+        return ('w', float(m_.group(1)) * _UNIT[m_.group(2)])
+    m_ = re.match(r'\s*(\d+)(?:/(\d+))?\s*(개|알)', q)
+    if m_:
+        return ('n', float(m_.group(1)) / (float(m_.group(2)) if m_.group(2) else 1))
+    return None
+
+
+def serving_cost(m):
+    """1인분 재료비 — 메뉴 목록(tools/dinner_preview.portion)과 같은 셈: 재료마다 (쓰는 양 / 상품 용량) × 가격.
+    재료 하나라도 양을 못 읽으면 None (틀린 어림보다 안 보여 주는 게 나아요)"""
+    try:
+        import importlib.util as _u
+        _s = _u.spec_from_file_location('dpv', os.path.join(ROOT, 'tools', 'dinner_preview.py')); _d = _u.module_from_spec(_s); _s.loader.exec_module(_d)
+    except Exception:
+        return None
+    _sv = re.search(r'(\d+)(?:~(\d+))?인분', m.get('sv') or '')
+    sv = int((_sv.group(2) or _sv.group(1)) if _sv else 2)
+    ps = []
+    for i in m['ing']:
+        if not i['k']:
+            continue
+        x = _d.portion(i)
+        if x:
+            i['use'] = max(10, int(round(x / 10.0)) * 10)
+        ps.append(x)
+    if not ps or not all(x and x <= 9000 for x in ps):
+        return None
+    return max(10, int(round(sum(ps) / sv / 10.0)) * 10)
+
+# ---------------------------------------------------------------- 연관 검색어 → 페이지 구성 (2027-01)
+# 네이버 연관어(data/keywords/keywords.json 'related', all.json)에서 메뉴마다 ① 정보형 ② 구매형 ③ 질문형을 골라
+# 소제목·재료 표·FAQ에 실제 답이 있는 곳에만 붙여요. 한 연관어는 한 메뉴에만 (페이지끼리 겹쳐 노리지 않게). 검색량은 화면에 안 보여요.
+REL_RECIPE = ('황금레시피', '레시피', '만드는법', '만들기', '끓이는법', '하는법', '황금비율', '쉽게', '간단')
+REL_TIPS = ('바삭하게', '부드럽게', '맛있게', '비법', '꿀팁')
+REL_SAUCE = ('양념장', '양념', '소스', '비율')
+REL_KEEP = ('보관법', '보관', '유통기한')
+REL_ING = ('재료',)
+REL_BUY = ('밀키트',)
+REL_Q = ('차이', '뭐', '언제', '왜', '칼로리')
+
+
+def search_core(m, A):
+    c = [re.sub(r'\s|\+.*', '', x) for x in (m['id'], m['n'])]
+    return max(c, key=lambda k: ((A.get(k) or [0, 0])[0] + (A.get(k) or [0, 0])[1], -len(k)))
+
+
+def related_plan(menus):
+    """메뉴 id → {'core', 'use': [(연관어, 종류, 붙인 곳)], 'h': {붙일 곳: 보여 줄 말}}"""
+    try:
+        K = json.load(open(os.path.join(ROOT, 'data', 'keywords', 'keywords.json'), encoding='utf-8')).get('keywords') or []
+    except Exception:
+        K = []
+    try:
+        A = json.load(open(os.path.join(ROOT, 'data', 'keywords', 'all.json'), encoding='utf-8')).get('k') or {}
+    except Exception:
+        A = {}
+    vol = lambda k: sum(x if isinstance(x, int) else 5 for x in (A.get(k) or [0, 0])[:2])
+    rel = {}
+    for x in K:
+        for r in x.get('related') or []:
+            k = r['keyword'].replace(' ', '')
+            rel.setdefault(x['keyword'].replace(' ', ''), {})[k] = sum(v if isinstance(v, int) else 5 for v in (r.get('pc'), r.get('mobile')))
+    cores = {m['id']: search_core(m, A) for m in menus}
+    allc = sorted(set(cores.values()), key=len, reverse=True)
+    cand = {}
+    for mid, c in cores.items():
+        got = dict(rel.get(c) or {})
+        for k in A:
+            if c in k and k != c:
+                got.setdefault(k, vol(k))
+        for k, v in got.items():
+            if c not in k:
+                continue
+            owner = next((o for o in allc if o in k), c)   # 더 긴 메뉴 이름이 들어 있으면 그 메뉴 몫
+            if owner != c:
+                continue
+            suf = k.replace(c, '', 1)
+            kind = ('recipe' if suf in REL_RECIPE else 'tips' if suf in REL_TIPS else 'sauce' if suf in REL_SAUCE else
+                    'keep' if suf in REL_KEEP else 'ing' if suf in REL_ING else 'buy' if suf in REL_BUY else 'q' if suf in REL_Q else None)
+            if kind:
+                cand.setdefault(mid, []).append((v or vol(k), k, suf, kind))
+    plan = {}
+    for m in menus:
+        mid, c = m['id'], cores[m['id']]
+        R = m.get('rx') or {}
+        L = sorted(cand.get(mid) or [], reverse=True)
+        use, h = [], {}
+        sp = lambda suf: f'{re.sub(r"\s*\+.*$", "", m["n"])} {suf}'
+        for v, k, suf, kind in L:
+            if kind == 'recipe' and 'steps' not in h and R.get('steps'):
+                h['steps'] = sp(suf); use.append((k, '정보형', '만드는 법 소제목'))
+            elif kind == 'ing' and 'ing' not in h and any(i['k'] for i in m['ing']):
+                h['ing'] = sp(suf); use.append((k, '구매형', '재료 표 소제목·쿠팡 버튼'))
+            elif kind == 'tips' and 'tips' not in h and R.get('tips'):
+                h['tips'] = sp(suf) + ' 만드는 요령'; use.append((k, '정보형', '요령 소제목'))
+            elif kind == 'sauce' and 'sauce' not in h:
+                t = next((a for a, b in R.get('ingnote') or [] if re.search('양념|소스', a)), '')
+                if t:
+                    h['sauce'] = (t, sp(suf)); use.append((k, '정보형', '양념 문단 소제목'))
+            elif kind == 'keep' and 'keep' not in h and R.get('keep'):
+                h['keep'] = sp(suf); use.append((k, '정보형', '보관 소제목'))
+            elif kind == 'buy' and 'buy' not in h and m.get('kit'):
+                h['buy'] = sp(suf); use.append((k, '구매형', '밀키트 버튼'))
+            elif kind == 'q' and 'q' not in h:
+                qa = next(((a, b) for a, b in R.get('faq') or [] if suf in a), None)
+                if qa:
+                    h['q'] = qa[0]; use.append((k, '질문형', 'FAQ'))
+        plan[mid] = {'core': c, 'use': use, 'h': h, 'top': [k for k, _, _ in use][:2]}
+    return plan
 
 
 def toss_for(menus):
@@ -212,6 +348,22 @@ def pick(menus, f, k, salt=''):
     seed = random.Random(TODAY.isoformat() + salt)
     return sorted(menus, key=lambda m: -score(m, f, seed))[:k]
 
+# 재료로 찾기: (보여 줄 이름, 재료 이름에서 찾는 말)
+ING_VOC = [('계란', r'계란|달걀|메추리알'), ('두부', r'두부'), ('김치', r'김치|묵은지'), ('돼지고기', r'돼지|삼겹|앞다리|목살|스팸|햄|베이컨|소시지|수육|족발|순대'), ('소고기', r'소고기|차돌|불고기용|국거리|스테이크|우삼겹|다짐육'),
+           ('닭고기', r'닭'), ('참치캔', r'참치'), ('어묵', r'어묵'), ('해산물', r'새우|오징어|바지락|홍합|해물|조개|연어|고등어|동태|황태|북어|멸치|진미채|꽁치'),
+           ('감자', r'감자'), ('고구마', r'고구마'), ('양파', r'양파'), ('대파', r'대파|쪽파'), ('애호박', r'애호박|호박'), ('배추', r'배추'), ('양배추', r'양배추'), ('무', r'^무$|^무\s|무\(| 무$'),
+           ('콩나물·숙주', r'콩나물|숙주'), ('시금치', r'시금치'), ('가지', r'가지'), ('부추', r'부추'), ('버섯', r'버섯'), ('토마토', r'토마토'), ('당근', r'당근'), ('오이', r'오이'),
+           ('밥·쌀', r'밥|쌀|누룽지'), ('면', r'면|국수|스파게티|파스타|우동|사리|칼국수|당면'), ('떡', r'떡'), ('만두', r'만두'), ('빵', r'빵|식빵|토스트|바게트'), ('치즈', r'치즈'), ('우유·요거트', r'우유|요거트|요구르트'),
+           ('오트밀', r'오트밀|귀리')]
+
+
+def ing_tags(m):
+    tags = []
+    for lab, rx in ING_VOC:
+        if any(re.search(rx, i['n']) for i in m['ing']):
+            tags.append(lab)
+    return tags
+
 
 CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 :root{--seed-color-bg-brand-solid:#1B64DA;--seed-color-bg-brand-solid-pressed:#1450B8;--seed-color-fg-brand:#1B64DA}
@@ -260,7 +412,10 @@ CSS = '''<link rel="stylesheet" href="/menu/seed.css"><style>
 .bar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.bar[hidden]{display:none!important}
 .bar .bs{display:flex;flex-direction:column;min-width:0;flex:1}.bar .bs small{font-size:12.5px;color:#767676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .bs b{font-size:19px;color:#111}.bar a{flex:none;min-width:46%}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags a{padding:7px 12px;border:1px solid #DDD;border-radius:999px;color:#333;font-size:14px;text-decoration:none}
-#res,#detail,#ask{scroll-margin-top:132px}.lic{font-size:11.5px;color:#8B95A1;margin-top:8px}
+.mc .fit{display:inline-block;margin-right:6px;font-size:12.5px;color:#8B95A1}.fich{gap:6px!important}
+@media(max-width:520px){.ing{table-layout:fixed}.ing td.it{width:50px}.ing td.q{width:64px;white-space:normal;word-break:keep-all}.ing td.p{width:74px;white-space:normal}.ing .pn{max-width:100%}.ing td{overflow-wrap:anywhere}}
+.lx p{margin:0 0 10px;line-height:1.75;color:#333D4B;font-size:15px}.lx h2{margin-bottom:10px}.sum.pp{margin-top:6px}.sum.pp b{font-size:19px}
+#res,#detail,#ask,#fi{scroll-margin-top:132px}.lic{font-size:11.5px;color:#8B95A1;margin-top:8px}
 </style>'''
 AB = 'seed-action-button seed-action-button--size_large seed-action-button--layout_withText seed-action-button--size_large-layout_withText'
 ABS = 'seed-action-button seed-action-button--size_small seed-action-button--layout_withText seed-action-button--size_small-layout_withText'
@@ -312,6 +467,12 @@ def build_menus(H):
         RX = {}
     for m in menus:
         m['rx'] = RX.get(m['id'])
+        m['tags'] = ing_tags(m)
+    PLAN = related_plan(menus)
+    for m in menus:
+        m['rel'] = PLAN.get(m['id']) or {'h': {}, 'use': [], 'top': []}
+    _o0 = os.path.join(H['OUT'], 'menu'); os.makedirs(_o0, exist_ok=True)
+    json.dump({k: {'core': v['core'], 'use': v['use']} for k, v in PLAN.items()}, open(os.path.join(_o0, 'related.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     toss, coupons = toss_for(menus)
     gps = goodprice_stats()
     for m in menus:
@@ -336,14 +497,15 @@ def build_menus(H):
     def shop_html(m):
         h = ''
         if any(i['k'] for i in m['ing']):
-            h += f'<h3 id="ing">{E(m["sv"])} 장보기 <small style="font-weight:400;color:#8B95A1;font-size:12.5px">재료마다 누르면 그 상품으로 가요</small></h3><table class="ing">'
+            _hi = (m.get('rel') or {}).get('h', {}).get('ing')
+            h += f'<h3 id="ing">{E(_hi + " · " if _hi else "")}{E(m["sv"])} 장보기 <small style="font-weight:400;color:#8B95A1;font-size:12.5px">재료마다 누르면 그 상품으로 가요</small></h3><table class="ing">'
             for i in m['ing']:
                 it = i['it']
                 if not i['k']:
                     price = '<span class="hm">집에 있는 것</span>'; nm = ''
                 elif it:
                     price = f'<a class="ingb" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener">{won(it["p"])}<small>쿠팡 ›</small></a>'
-                    nm = f'<span class="pn">{E(it["n"])}</span>'
+                    nm = f'<span class="pn">{E(it["n"])}</span>' + (f'<span class="pn">쓰는 양 약 {won(i["use"])}</span>' if m.get('pp') and i.get('use') else '')
                 else:
                     price = '<span class="hm">가격 준비 중</span>'; nm = ''
                 th = (f'<a class="ingi" href="{E(it["l"])}" target="_blank" rel="sponsored nofollow noopener"><img src="{E(it["i"])}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>' if it and it.get('i') else '<span class="ingi">🥢</span>')
@@ -353,6 +515,8 @@ def build_menus(H):
                 h += '<p class="sub" style="font-size:12.5px;margin-top:8px">나머지 재료 가격은 매일 조금씩 채워져요. 모든 재료 가격이 나오면 합계를 보여 드려요.</p>'
             if m.get('cost'):
                 h += f'<div class="sum"><span>재료비 합계 · {TODAY.month}/{TODAY.day} 쿠팡 가격</span><b>{"약 " if not m["cost_full"] else ""}{won(m["cost"])}</b></div>'
+                if m.get('pp'):
+                    h += f'<div class="sum pp"><span>1인분 재료비 · 쓰는 양만큼 나눠 셈</span><b>약 {won(m["pp"])}</b></div><p class="sub" style="font-size:12.5px;margin-top:4px">재료 한 봉지를 다 쓰지 않으니, 상품 용량 가운데 이번에 쓰는 양만큼만 가격을 나눠 1인분으로 어림했어요. 집에 있는 양념값은 빼고 셌어요.</p>'
             if m.get('kit_it') and m.get('cost'):
                 h += f'<div class="vs"><div class="best"><small>직접 해 먹기</small><b>{won(m["cost"])}</b></div><div><small>밀키트로 사면</small><b>{won(m["kit_it"]["p"])}</b></div></div>'
             got = [i for i in m['ing'] if i.get('it')]
@@ -365,7 +529,8 @@ def build_menus(H):
                   f'{E(m["n"])} 밀키트 {won(k["p"])}<span class="adt">광고</span></a>')
         R = m.get('rx')
         if R and R.get('steps'):
-            h += f'<h3>만드는 법 · {len(R["steps"])}단계 · 약 {m["t"]}분</h3>'
+            _RH = (m.get('rel') or {}).get('h', {})
+            h += f'<h3>{E(_RH.get("steps") or "만드는 법")} · {len(R["steps"])}단계 · 약 {m["t"]}분</h3>'
             if R.get('intro'):
                 h += f'<p class="rxi">{E(R["intro"])}</p>'
             h += '<ol class="rx">' + ''.join(
@@ -375,20 +540,57 @@ def build_menus(H):
                 for n, st in enumerate(R['steps'], 1)) + '</ol>'
             h += mvideos(m)
             if R.get('tips'):
-                h += '<h3>맛있게 만드는 요령</h3><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['tips']) + '</ul>'
+                h += f'<h3>{E(_RH.get("tips") or "맛있게 만드는 요령")}</h3><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['tips']) + '</ul>'
             if R.get('fail'):
                 h += '<h3>이럴 땐 이렇게</h3><dl class="rxq">' + ''.join(f'<dt>😥 {E(a)}</dt><dd>{E(b)}</dd>' for a, b in R['fail']) + '</dl>'
             if R.get('swap'):
                 h += '<h3>재료가 없으면</h3><ul class="rxl">' + ''.join(f'<li><b>{E(a)}</b> 대신 {E(b)}</li>' for a, b in R['swap']) + '</ul>'
             if R.get('keep'):
-                h += f'<p class="rxk">🧊 남으면 · {E(R["keep"])}</p>'
+                h += f'<p class="rxk">🧊 {E(_RH["keep"] + " · ") if _RH.get("keep") else "남으면 · "}{E(R["keep"])}</p>'
         elif m['steps']:
             h += f'<h3>만드는 순서 · {m["t"]}분</h3><ol class="steps">' + ''.join(f'<li>{E(s)}</li>' for s in m['steps']) + '</ol>'
         if not h:
             h = '<p class="sub" style="margin-top:12px">이 메뉴는 집에서 만들기보다 배달·포장이 나아요. 위 \'특가·포장\'을 눌러 보세요.</p>'
         return h
 
+    def long_html(m):
+        """메뉴 쪽 아래 자세한 설명: 어떤 음식·재료 고르는 법·응용·곁들이기·자주 묻는 질문 (data/menus/rx.json)"""
+        R = m.get('rx') or {}
+        nm = re.sub(r'\s*\+.*$', '', m['n'])
+        h = ''
+        if R.get('about'):
+            h += f'<section class="sec lx"><h2>{E(nm)}, 이런 음식이에요</h2>' + ''.join(f'<p>{E(t)}</p>' for t in R['about']) + '</section>'
+        if R.get('ingnote'):
+            _sc = (m.get('rel') or {}).get('h', {}).get('sauce')
+            h += '<section class="sec lx"><h2>재료 고르는 법</h2><dl class="rxq">' + ''.join(f'<dt>🥕 {E(_sc[1] if _sc and a == _sc[0] else a)}</dt><dd>{E(b)}</dd>' for a, b in R['ingnote']) + '</dl>' + (f'<h3>장보기 요령</h3><p>{E(R["buy"])}</p>' if R.get('buy') else '') + '</section>'
+        if R.get('var'):
+            h += f'<section class="sec lx"><h2>{E(nm)} 이렇게도 만들어요</h2><dl class="rxq">' + ''.join(f'<dt>🍳 {E(a)}</dt><dd>{E(b)}</dd>' for a, b in R['var']) + '</dl></section>'
+        if R.get('pair'):
+            h += '<section class="sec lx"><h2>같이 먹으면 좋은 것</h2><ul class="rxl">' + ''.join(f'<li>{E(t)}</li>' for t in R['pair']) + '</ul></section>'
+        if R.get('faq'):
+            h += f'<section class="sec lx" id="faq"><h2>{E(nm)} 자주 묻는 질문</h2><dl class="rxq">' + ''.join(f'<dt>Q. {E(a)}</dt><dd>{E(b)}</dd>' for a, b in R['faq']) + '</dl></section>'
+        return h
+
+    def menu_ld(m):
+        R = m.get('rx') or {}
+        if not R.get('steps'):
+            return []
+        nm = re.sub(r'\s*\+.*$', '', m['n'])
+        _p = mphoto(m)
+        rec = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': nm, 'description': R.get('intro') or m['why'],
+               'recipeYield': m['sv'], 'totalTime': f'PT{m["t"]}M', 'recipeCategory': '아침·점심·저녁', 'recipeCuisine': '가정식',
+               'recipeIngredient': [f'{i["n"]} {i["q"]}' for i in m['ing']],
+               'recipeInstructions': [{'@type': 'HowToStep', 'name': st['t'], 'text': st['d']} for st in R['steps']],
+               'author': {'@type': 'Organization', 'name': '내시간에'}}
+        if _p:
+            rec['image'] = [_p['i']]
+        out = [rec]
+        if R.get('faq'):
+            out.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in R['faq']]})
+        return out
+
     def deal_html(m):
+
         rows = m['toss'] or coupons
         h = '<h3>오늘 토스 선착순 특가</h3>'
         if rows:
@@ -439,9 +641,33 @@ def build_menus(H):
     _o = os.path.join(H['OUT'], 'menu'); os.makedirs(_o, exist_ok=True)
     json.dump(pre, open(os.path.join(_o, 'pre.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     hour = NOW.hour
-    meal0 = 'lunch' if hour < 15 else 'dinner'
+    meal0 = 'breakfast' if 5 <= hour < 10 else ('lunch' if hour < 15 else 'dinner')
+    ML = {'breakfast': '아침', 'lunch': '점심', 'dinner': '저녁'}
     first3 = pick(menus, {'meal': meal0, 'who': 2, 'how': 'home'}, 3)
     m0 = first3[0]
+
+    def finder_html():
+        """재료로 찾기 — 가진 재료를 고르면 그 재료로 만들 수 있는 메뉴 (화면에서 바로 걸러요)"""
+        cnt = {}
+        for m in menus:
+            for t in m['tags']:
+                cnt[t] = cnt.get(t, 0) + 1
+        labs = [l for l, _ in ING_VOC if cnt.get(l, 0) >= 2]
+        data = [[m['id'], m['n'], m['url'], mimg(m), m['meal'], m['t'], m['tags'], (m.get('pp') or 0)] for m in menus if m['tags']]
+        return ('<section class="sec" id="fi"><h2>재료로 찾기</h2><p class="sub">냉장고에 있는 재료를 눌러 보세요. 고른 재료가 많이 들어가는 메뉴부터 보여 드려요. 아침 메뉴도 같이 찾아요.</p>'
+                + '<div class="row" data-fm style="margin-top:12px">' + ''.join(f'<button class="{CH}" data-v="{v}"{" data-checked" if v == "" else ""}><span class="{CL}">{l}</span></button>' for v, l in (('', '전체'), ('breakfast', '아침'), ('lunch', '점심'), ('dinner', '저녁'))) + '</div>'
+                + '<div class="row fich" style="margin-top:10px">' + ''.join(f'<button class="{CH}" data-i="{E(l)}"><span class="{CL}">{E(l)}</span></button>' for l in labs) + '</div>'
+                + '<p class="sub" id="fin" style="margin-top:12px;font-size:13.5px">재료를 하나 이상 고르면 메뉴가 나와요.</p><div id="fir"></div>'
+                + f'<script>window.MNI={json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>'
+                + """<script>(function(){var D=window.MNI||[],S=[],ML='',r=document.getElementById('fir'),n=document.getElementById('fin');if(!r)return;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){if(!S.length){r.innerHTML='';n.textContent='재료를 하나 이상 고르면 메뉴가 나와요.';return}
+var L=D.filter(function(m){return(!ML||m[4].indexOf(ML)>=0)}).map(function(m){var h=S.filter(function(x){return m[6].indexOf(x)>=0});return[h.length,m,h]}).filter(function(x){return x[0]>0});
+L.sort(function(a,b){return(b[0]-a[0])||((a[1][6].length-a[0])-(b[1][6].length-b[0]))||(a[1][5]-b[1][5])});
+n.textContent='고른 재료 '+S.join(', ')+' · 메뉴 '+L.length+'개';
+r.innerHTML=L.slice(0,30).map(function(x){var m=x[1],more=m[6].filter(function(t){return x[2].indexOf(t)<0});return '<a class="mc" href="'+esc(m[2])+'"><img src="'+esc(m[3])+'" alt="'+esc(m[1])+'" width="72" height="72" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:12px"><span><b>'+esc(m[1])+'</b><span class="why">있는 재료 '+x[2].join('·')+(more.length?' · 더 필요: '+more.join('·'):' · 다 있어요')+'</span>'+(m[5]?'<span class="fit">'+m[5]+'분</span>':'')+(m[7]?'<span class="fit">1인분 약 '+Number(m[7]).toLocaleString('ko-KR')+'원</span>':'')+'</span></a>'}).join('')||'<p class="sub">고른 재료가 들어가는 메뉴가 없어요. 재료를 바꿔 보세요.</p>'}
+document.querySelector('#fi .fich').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.i,k=S.indexOf(v);if(k<0)S.push(v);else S.splice(k,1);b.toggleAttribute('data-checked',k<0);draw()});
+document.querySelector('#fi [data-fm]').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.querySelectorAll('button'),function(x){x.toggleAttribute('data-checked',x===b)});ML=b.dataset.v;draw()});})()</script></section>""")
 
     def app_page(path, h1, desc_t, f, title):
         f = dict(f)
@@ -449,10 +675,9 @@ def build_menus(H):
         L = pick(menus, dict(f, meal=meal) if 'meal' not in f else f, 3, path)
         m1 = L[0]
         tab = {'deli': 'deli', 'out': 'out'}.get(f.get('how'), 'home')
-        seg = (f'<div class="{SEG}" style="--segment-count:2;--segment-index:{0 if meal == "lunch" else 1};max-width:220px" data-k="meal">'
+        seg = (f'<div class="{SEG}" style="--segment-count:3;--segment-index:{["breakfast", "lunch", "dinner"].index(meal)};max-width:300px" data-k="meal">'
                '<div class="seed-segmented-control__indicator"></div>'
-               f'<button class="seed-segmented-control__item" data-v="lunch"{" data-checked" if meal == "lunch" else ""}>점심</button>'
-               f'<button class="seed-segmented-control__item" data-v="dinner"{" data-checked" if meal == "dinner" else ""}>저녁</button></div>')
+               + ''.join(f'<button class="seed-segmented-control__item" data-v="{v}"{" data-checked" if meal == v else ""}>{ML[v]}</button>' for v in ('breakfast', 'lunch', 'dinner')) + '</div>')
         body = (f'<div class="mn"><section class="hero" style="padding-bottom:0">{seg}<h1 id="h1">{E(h1)}</h1>'
                 f'<div class="row" style="margin:8px 0 2px">{badge(date_s)}{badge("겨울" if SEASON == "cold" else ("여름" if SEASON == "hot" else "오늘"))}</div>'
                 f'<p class="sub">{E(desc_t)} 누가·어떻게 먹을지 고르면 메뉴 3개를 바로 골라 드려요. 집밥이면 재료와 오늘 쿠팡 가격, 나가서 먹으면 착한가격 가게 값까지 보여 드려요.</p>'
@@ -465,6 +690,7 @@ def build_menus(H):
                 f'<div id="cards">{"".join(card(m, i == 0, False) for i, m in enumerate(L))}</div>'
                 f'<button class="{AB} ab-line w100" id="again">다른 메뉴 3개</button></section>'
                 f'<section class="sec" id="detail">{detail(m1, tab)}</section>'
+                + (finder_html() if path == url_path('메뉴추천') else '') +
                 '<section class="sec"><h2>메뉴 전체 보기</h2><p class="sub">메뉴마다 재료와 오늘 가격을 따로 정리했어요.</p><div class="tags" style="margin-top:12px">'
                 + ''.join(f'<a href="{E(m["url"])}">{E(m["n"])}</a>' for m in menus) + '</div></section>'
                 '<section class="sec"><h2>상황별 메뉴</h2><div class="tags" style="margin-top:10px">'
@@ -473,14 +699,14 @@ def build_menus(H):
                 bar_html(m1, tab) + '</div>'
                 f'<script>window.MN={json.dumps(lite, ensure_ascii=False, separators=(",", ":"))};'
                 f'window.MNF={json.dumps(dict(f, meal=meal, tab=tab, first=[m["id"] for m in L]), ensure_ascii=False)};window.MNS="{SEASON}";window.MND="{TODAY.isoformat()}"</script>'
-                '<script src="/menu/menu.js?v=1" defer></script>')
+                '<script src="/menu/menu.js?v=2" defer></script>')
         return page(title, desc_t + ' · ' + ', '.join(m['n'] for m in L) + ' 등 오늘 추천 메뉴와 재료비, 착한가격 가게 값을 한 번에 보여 드려요.',
-                    path, body, [('홈', '/'), ('점심·저녁 메뉴', url_path('메뉴추천'))] + ([(h1, path)] if path != url_path('메뉴추천') else []),
+                    path, body, [('홈', '/'), ('아침·점심·저녁 메뉴', url_path('메뉴추천'))] + ([(h1, path)] if path != url_path('메뉴추천') else []),
                     extra_head=CSS)
 
     p = url_path('메뉴추천')
-    write(p, app_page(p, '오늘 ' + ('점심' if meal0 == 'lunch' else '저녁') + ' 뭐 먹지?', '오늘 점심·저녁 메뉴 고민될 때.', {},
-                      f'오늘 점심·저녁 메뉴 추천 ({TODAY.month}/{TODAY.day}) - 재료비·착한가격 가게까지 | 내시간에'))
+    write(p, app_page(p, '오늘 ' + ML[meal0] + ' 뭐 먹지?', '오늘 아침·점심·저녁 메뉴 고민될 때.', {},
+                      f'오늘 아침·점심·저녁 메뉴 추천 ({TODAY.month}/{TODAY.day}) - 1인분 재료비·영상 레시피 | 내시간에'))
     urls.append(p)
     for slug, t, d, f in SCEN:
         p = url_path('메뉴추천', slug)
@@ -498,14 +724,20 @@ def build_menus(H):
                 f'<section class="sec">{shop_html(m)}</section>'
                 + (f'<section class="sec">{deal_html(m)}</section>' if (m['toss'] or coupons or m.get('kit_it')) else '') +
                 f'<section class="sec">{out_html(m)}</section>'
+                + long_html(m) +
                 '<section class="sec"><h2>같이 보면 좋은 메뉴</h2>' + ''.join(card(r) for r in rel) + '</section>'
                 f'<section class="sec"><a class="{AB} ab-line w100" style="margin-top:0" href="{E(url_path("메뉴추천"))}">다른 메뉴 추천받기</a></section>'
                 + LIC + bar_html(m) + '</div>')
         cost = f" {m['sv']} 재료비 {'약 ' if not m['cost_full'] else ''}{won(m['cost'])}" if m.get('cost') else ''
-        title = (f"{m['n']} 재료{cost} - 장보기 목록·만드는 순서 | 내시간에" if m['steps'] else f"{m['n']} 추천 - 오늘 특가·밀키트 | 내시간에")
+        _top = [k.replace(m['rel'].get('core', ''), '', 1) for k in m['rel'].get('top') or []]
+        _nm = re.sub(r'\s*\+.*$', '', m['n'])
+        if m.get('rx') and m['rx'].get('about'):   # 자세한 글이 있는 메뉴: 연관 검색어 1~2개를 제목에
+            title = f"{_nm} {'·'.join(_top) if _top else '만드는 법'} - 재료·1인분 재료비·영상 | 내시간에"
+        else:
+            title = (f"{m['n']} 재료{cost} - 장보기 목록·만드는 순서 | 내시간에" if m['steps'] else f"{m['n']} 추천 - 오늘 특가·밀키트 | 내시간에")
         desc = (f"{m['n']} {m['sv']} 재료 {', '.join(i['n'] for i in m['ing'])}." + (f" 오늘 쿠팡 가격으로 재료비{' 약' if not m['cost_full'] else ''} {won(m['cost'])}." if m.get('cost') else '')
                 + (f" 착한가격업소 {m['gp']['name']} 가장 저렴한 곳 {won(m['gp']['min'])}." if m.get('gp') else '') + ' 만드는 순서까지 정리했어요.')
-        write(m['url'], page(title, desc, m['url'], body + (_MPH.VIDEO_JS if (_MPH and m['n'] in (_MV or {})) else ''), [('홈', '/'), ('점심·저녁 메뉴', url_path('메뉴추천')), (m['n'], m['url'])], extra_head=CSS + (('<style>' + _MPH.VIDEO_CSS + '</style>') if (_MPH and m['n'] in (_MV or {})) else '')))
+        write(m['url'], page(title, desc, m['url'], body + (_MPH.VIDEO_JS if (_MPH and m['n'] in (_MV or {})) else ''), [('홈', '/'), ('아침·점심·저녁 메뉴', url_path('메뉴추천')), (m['n'], m['url'])], jsonld=menu_ld(m), extra_head=CSS + (('<style>' + _MPH.VIDEO_CSS + '</style>') if (_MPH and m['n'] in (_MV or {})) else '')))
         urls.append(m['url'])
-    print(f'점심·저녁 메뉴: 메뉴 {len(menus)}개 · 재료 가격 {sum(1 for m in menus for i in m["ing"] if i.get("it"))}/{sum(1 for m in menus for i in m["ing"] if i["k"])} · 페이지 {len(urls)}쪽')
+    print(f'아침·점심·저녁 메뉴: 메뉴 {len(menus)}개 · 재료 가격 {sum(1 for m in menus for i in m["ing"] if i.get("it"))}/{sum(1 for m in menus for i in m["ing"] if i["k"])} · 페이지 {len(urls)}쪽')
     return urls
