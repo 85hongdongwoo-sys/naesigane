@@ -36,6 +36,22 @@ def pages():
                 if fx:
                     P['faq'] = list(P['faq']) + list(fx)
                 _PS.append(P)
+        try:   # 네이버 연관 검색어 반영 (tools/fix_rich_kw.py)
+            from fix_rich_kw import KW
+        except ImportError:
+            KW = {}
+        for P in _PS:
+            k = KW.get(P['slug'])
+            if not k:
+                continue
+            if k.get('title'):
+                P['title'] = k['title']
+            if k.get('info'):
+                P['secs'] = list(P['secs']) + [(f'{P["name"]}, 많이 찾는 것 바로 답해요', [b for _, h, a in k['info'] for b in (('h3', h), ('p', [a]))])]
+            if k.get('buy'):
+                P['picks'] = list(P.get('picks', [])) + [(n, q, w) for _, n, q, w in k['buy']]
+            if k.get('faq'):
+                P['faq'] = list(P['faq']) + [(q, a) for _, q, a in k['faq']]
     return _PS
 
 
