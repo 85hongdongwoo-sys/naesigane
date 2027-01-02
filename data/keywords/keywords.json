@@ -53235,6 +53235,1487 @@
    ]
   },
   {
+   "keyword": "식기세척기고장",
+   "category": "가전·차 고장",
+   "pc": "< 10",
+   "mobile": 60,
+   "comp": "중간",
+   "related": [
+    {
+     "keyword": "식기세척기12인용",
+     "pc": 780,
+     "mobile": 2930,
+     "comp": "중간"
+    },
+    {
+     "keyword": "초음파식기세척기",
+     "pc": 470,
+     "mobile": 1040,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기설치",
+     "pc": 240,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성식기세척기이전설치",
+     "pc": 80,
+     "mobile": 510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기설치비용",
+     "pc": 80,
+     "mobile": 400,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기이전설치",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG식기세척기이전설치",
+     "pc": 80,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성식기세척기설치",
+     "pc": 60,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용초음파식기세척기",
+     "pc": 80,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG식기세척기설치",
+     "pc": 60,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "누마스타식기세척기",
+     "pc": 40,
+     "mobile": 160,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기수리",
+     "pc": 20,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성식기세척기설치비용",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기누수",
+     "pc": 10,
+     "mobile": 160,
+     "comp": "중간"
+    },
+    {
+     "keyword": "SK매직식기세척기설치",
+     "pc": 10,
+     "mobile": 150,
+     "comp": "중간"
+    },
+    {
+     "keyword": "지멘스식기세척기",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "돌핀식기세척기AS",
+     "pc": 10,
+     "mobile": 130,
+     "comp": "중간"
+    },
+    {
+     "keyword": "식기세척기원상복구",
+     "pc": 30,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기이사",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기이전설치비용",
+     "pc": 20,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기AS",
+     "pc": "< 10",
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용식기세척기수리",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기분리",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "SK식기세척기이전설치",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "중간"
+    },
+    {
+     "keyword": "엘지식기세척기설치",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "SK식기세척기설치",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "빌트인식기세척기철거",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG식기세척기이전",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "업소용식기세척기AS",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성식기세척기재설치",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기해체",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기6인용설치",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기설치비",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기연결",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엘지식기세척기부품",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG식기세척기수리",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "식기세척기이전",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "SK식기세척기이전",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "식기세척기설치업체",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "대구식기세척기설치",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "식기세척기배수",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 90,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "에어컨고장",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 70,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "에어컨필터",
+     "pc": 1550,
+     "mobile": 7290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "시스템에어컨설치비용",
+     "pc": 760,
+     "mobile": 2840,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천장형에어컨",
+     "pc": 820,
+     "mobile": 2730,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어콘",
+     "pc": 360,
+     "mobile": 1540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨실외기",
+     "pc": 310,
+     "mobile": 1280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "캐리어에어컨AS",
+     "pc": 350,
+     "mobile": 1010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨중고",
+     "pc": 620,
+     "mobile": 740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "FCU에어컨",
+     "pc": 360,
+     "mobile": 870,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천정형에어컨",
+     "pc": 320,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨배관",
+     "pc": 250,
+     "mobile": 890,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에어컨배수펌프",
+     "pc": 390,
+     "mobile": 740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG에어컨AS",
+     "pc": 240,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG에어컨서비스센터",
+     "pc": 160,
+     "mobile": 420,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨냉매",
+     "pc": 130,
+     "mobile": 430,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구에어컨수리",
+     "pc": 150,
+     "mobile": 340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "휘센에어컨",
+     "pc": 100,
+     "mobile": 380,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에어컨매립배관수리",
+     "pc": 70,
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨PCB수리",
+     "pc": 180,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엘지에어컨AS",
+     "pc": 100,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨실내기",
+     "pc": 80,
+     "mobile": 220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "분당에어컨수리",
+     "pc": 10,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "벽걸이에어컨설치",
+     "pc": 70,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성에어컨실외기",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "중간"
+    },
+    {
+     "keyword": "에어컨해체",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "천정에어컨",
+     "pc": 40,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG휘센에어컨AS",
+     "pc": 50,
+     "mobile": 150,
+     "comp": "높음"
+    },
+    {
+     "keyword": "LG에어컨수리",
+     "pc": 100,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "용인에어컨수리",
+     "pc": 10,
+     "mobile": 180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨콤프레셔",
+     "pc": 50,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "삼성에어컨수리",
+     "pc": 50,
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨컴프레셔",
+     "pc": 60,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨부품",
+     "pc": 30,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨에바",
+     "pc": 50,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨곰팡이제거",
+     "pc": 20,
+     "mobile": 130,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨냄새",
+     "pc": 30,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "엘지휘센에어컨AS",
+     "pc": 40,
+     "mobile": 110,
+     "comp": "중간"
+    },
+    {
+     "keyword": "LG시스템에어컨AS",
+     "pc": 50,
+     "mobile": 70,
+     "comp": "높음"
+    },
+    {
+     "keyword": "WHISEN에어컨",
+     "pc": "< 10",
+     "mobile": 110,
+     "comp": "높음"
+    },
+    {
+     "keyword": "시스템에어컨수리",
+     "pc": 60,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "에어컨물떨어짐",
+     "pc": 20,
+     "mobile": 90,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "에어컨CH05",
+   "category": "가전·차 고장",
+   "pc": 10,
+   "mobile": 40,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "냉장고고장",
+   "category": "가전·차 고장",
+   "pc": 40,
+   "mobile": 600,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "냉장고수리",
+     "pc": 100,
+     "mobile": 950,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대우냉장고AS",
+     "pc": 100,
+     "mobile": 560,
+     "comp": "중간"
+    },
+    {
+     "keyword": "부성냉장고",
+     "pc": 100,
+     "mobile": 120,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구냉장고수리",
+     "pc": 10,
+     "mobile": 70,
+     "comp": "중간"
+    },
+    {
+     "keyword": "구미냉장고수리",
+     "pc": 10,
+     "mobile": 30,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "대구업소용냉장고수리",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "중간"
+    },
+    {
+     "keyword": "대우냉장고수리",
+     "pc": "< 10",
+     "mobile": 30,
+     "comp": "낮음"
+    },
+    {
+     "keyword": "대구냉장고",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대구우성냉장고",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부천냉장고수리",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "낮음"
+    }
+   ]
+  },
+  {
+   "keyword": "냉장고성에",
+   "category": "가전·차 고장",
+   "pc": 90,
+   "mobile": 480,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "건조기고장",
+   "category": "가전·차 고장",
+   "pc": 30,
+   "mobile": 220,
+   "comp": "중간",
+   "related": []
+  },
+  {
+   "keyword": "세탁기고장",
+   "category": "가전·차 고장",
+   "pc": 30,
+   "mobile": 470,
+   "comp": "높음",
+   "related": []
+  },
+  {
+   "keyword": "자동차배터리교체",
+   "category": "가전·차 고장",
+   "pc": 2010,
+   "mobile": 20200,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "자동차배터리",
+     "pc": 4600,
+     "mobile": 23100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차밧데리교체",
+     "pc": 760,
+     "mobile": 9940,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리수명",
+     "pc": 1170,
+     "mobile": 8540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체비용",
+     "pc": 590,
+     "mobile": 5180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주자동차배터리",
+     "pc": 130,
+     "mobile": 4720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리가격",
+     "pc": 240,
+     "mobile": 3860,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리수명",
+     "pc": 180,
+     "mobile": 2510,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리출장교체",
+     "pc": 330,
+     "mobile": 2080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "현대자동차부품",
+     "pc": 880,
+     "mobile": 1410,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리가격",
+     "pc": 210,
+     "mobile": 1790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리교체비용",
+     "pc": 100,
+     "mobile": 1290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리교체시기",
+     "pc": 90,
+     "mobile": 960,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체시기",
+     "pc": 140,
+     "mobile": 800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체출장",
+     "pc": 110,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리전문점",
+     "pc": 70,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대전자동차배터리교체",
+     "pc": 420,
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차중고배터리",
+     "pc": 100,
+     "mobile": 580,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리할인점",
+     "pc": 40,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리종류",
+     "pc": 140,
+     "mobile": 500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리출장",
+     "pc": 70,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "출장자동차밧데리",
+     "pc": 40,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리용량",
+     "pc": 60,
+     "mobile": 490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교환",
+     "pc": 40,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리판매점",
+     "pc": 30,
+     "mobile": 370,
+     "comp": "중간"
+    },
+    {
+     "keyword": "청주자동차검사",
+     "pc": 80,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체가격",
+     "pc": 30,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리종류",
+     "pc": 30,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리추천",
+     "pc": 70,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리가격비교",
+     "pc": 30,
+     "mobile": 310,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수원자동차밧데리",
+     "pc": "< 10",
+     "mobile": 330,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부산자동차배터리",
+     "pc": 70,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원주자동차배터리",
+     "pc": 50,
+     "mobile": 280,
+     "comp": "높음"
+    },
+    {
+     "keyword": "광주자동차배터리",
+     "pc": 40,
+     "mobile": 250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리전문점",
+     "pc": 20,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차밧데리교체가격",
+     "pc": 20,
+     "mobile": 260,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차재생배터리",
+     "pc": 50,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주자동차배터리교체",
+     "pc": 40,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "부천자동차배터리",
+     "pc": 80,
+     "mobile": 190,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수원자동차배터리교체",
+     "pc": 30,
+     "mobile": 240,
+     "comp": "높음"
+    },
+    {
+     "keyword": "동탄자동차배터리",
+     "pc": 60,
+     "mobile": 180,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "차배터리교체",
+   "category": "가전·차 고장",
+   "pc": 60,
+   "mobile": 1210,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "자동차배터리",
+     "pc": 4600,
+     "mobile": 23100,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차배터리교체",
+     "pc": 2010,
+     "mobile": 20200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리수명",
+     "pc": 1170,
+     "mobile": 8540,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체비용",
+     "pc": 590,
+     "mobile": 5180,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주자동차배터리",
+     "pc": 130,
+     "mobile": 4720,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리출장교체",
+     "pc": 330,
+     "mobile": 2080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리가격",
+     "pc": 210,
+     "mobile": 1790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체출장",
+     "pc": 110,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "차배터리",
+     "pc": 70,
+     "mobile": 810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리전문점",
+     "pc": 70,
+     "mobile": 690,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리할인점",
+     "pc": 40,
+     "mobile": 630,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리출장",
+     "pc": 70,
+     "mobile": 560,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교환",
+     "pc": 40,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교체가격",
+     "pc": 30,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리추천",
+     "pc": 70,
+     "mobile": 270,
+     "comp": "높음"
+    },
+    {
+     "keyword": "청주자동차배터리교체",
+     "pc": 40,
+     "mobile": 230,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리구매",
+     "pc": 40,
+     "mobile": 90,
+     "comp": "중간"
+    },
+    {
+     "keyword": "출장자동차배터리",
+     "pc": 10,
+     "mobile": 100,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리교환비용",
+     "pc": 10,
+     "mobile": 90,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리업체",
+     "pc": 10,
+     "mobile": 80,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "자동차배터리판매",
+     "pc": 10,
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "영등포자동차배터리",
+     "pc": 10,
+     "mobile": 40,
+     "comp": "중간"
+    },
+    {
+     "keyword": "자동차배터리사이즈",
+     "pc": "< 10",
+     "mobile": 40,
+     "comp": "높음"
+    },
+    {
+     "keyword": "자동차배터리구입",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "변기물이안차요",
+   "category": "가전·차 고장",
+   "pc": 400,
+   "mobile": 6030,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "변기막혔을때",
+     "pc": 1230,
+     "mobile": 29300,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기뚫는법",
+     "pc": 1540,
+     "mobile": 28500,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기커버",
+     "pc": 3470,
+     "mobile": 16200,
+     "comp": "중간"
+    },
+    {
+     "keyword": "변기",
+     "pc": 2880,
+     "mobile": 14800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양변기",
+     "pc": 3230,
+     "mobile": 9460,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기부속품",
+     "pc": 1490,
+     "mobile": 10700,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기교체",
+     "pc": 1230,
+     "mobile": 10800,
+     "comp": "높음"
+    },
+    {
+     "keyword": "좌변기",
+     "pc": 1120,
+     "mobile": 5210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기뚫어뻥",
+     "pc": 910,
+     "mobile": 4360,
+     "comp": "중간"
+    },
+    {
+     "keyword": "화장실변기막힘",
+     "pc": 360,
+     "mobile": 4470,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기교체비용",
+     "pc": 500,
+     "mobile": 4250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "대림변기",
+     "pc": 870,
+     "mobile": 3830,
+     "comp": "중간"
+    },
+    {
+     "keyword": "막힌변기뚫는법",
+     "pc": 210,
+     "mobile": 4250,
+     "comp": "높음"
+    },
+    {
+     "keyword": "좌변기양변기",
+     "pc": 450,
+     "mobile": 3390,
+     "comp": "중간"
+    },
+    {
+     "keyword": "소변기",
+     "pc": 1140,
+     "mobile": 2340,
+     "comp": "중간"
+    },
+    {
+     "keyword": "변기청소",
+     "pc": 420,
+     "mobile": 2520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기수리",
+     "pc": 260,
+     "mobile": 2520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양변기부속품",
+     "pc": 450,
+     "mobile": 1910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기가막혔을때",
+     "pc": 60,
+     "mobile": 2170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기관통기",
+     "pc": 410,
+     "mobile": 1790,
+     "comp": "중간"
+    },
+    {
+     "keyword": "화장실변기교체",
+     "pc": 250,
+     "mobile": 1810,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기부속품교체",
+     "pc": 210,
+     "mobile": 1490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "남자소변기",
+     "pc": 340,
+     "mobile": 1290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장실변기",
+     "pc": 300,
+     "mobile": 1220,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기종류",
+     "pc": 220,
+     "mobile": 1080,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기레버",
+     "pc": 310,
+     "mobile": 970,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기부속",
+     "pc": 270,
+     "mobile": 1010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "화장실변기부품",
+     "pc": 160,
+     "mobile": 1070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기뚫기",
+     "pc": 130,
+     "mobile": 1060,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기뚫는비용",
+     "pc": 110,
+     "mobile": 1050,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기가격",
+     "pc": 140,
+     "mobile": 1010,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원피스변기",
+     "pc": 220,
+     "mobile": 910,
+     "comp": "높음"
+    },
+    {
+     "keyword": "계림변기",
+     "pc": 210,
+     "mobile": 900,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양변기종류",
+     "pc": 210,
+     "mobile": 890,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기수리업체",
+     "pc": 80,
+     "mobile": 1010,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "양변기부속",
+     "pc": 290,
+     "mobile": 790,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원피스양변기",
+     "pc": 280,
+     "mobile": 780,
+     "comp": "높음"
+    },
+    {
+     "keyword": "양변기설치",
+     "pc": 170,
+     "mobile": 880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "수세식변기",
+     "pc": 150,
+     "mobile": 820,
+     "comp": "높음"
+    },
+    {
+     "keyword": "변기정심",
+     "pc": 210,
+     "mobile": 740,
+     "comp": "높음"
+    }
+   ]
+  },
+  {
+   "keyword": "싱크대냄새",
+   "category": "가전·차 고장",
+   "pc": 120,
+   "mobile": 540,
+   "comp": "높음",
+   "related": [
+    {
+     "keyword": "싱크대수전교체",
+     "pc": 1180,
+     "mobile": 8450,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수구",
+     "pc": 980,
+     "mobile": 4520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대수전헤드",
+     "pc": 760,
+     "mobile": 3770,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수구교체",
+     "pc": 930,
+     "mobile": 3220,
+     "comp": "중간"
+    },
+    {
+     "keyword": "싱크대하수구냄새",
+     "pc": 250,
+     "mobile": 1880,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대트랩",
+     "pc": 400,
+     "mobile": 1510,
+     "comp": "중간"
+    },
+    {
+     "keyword": "싱크대냄새제거",
+     "pc": 170,
+     "mobile": 1550,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대수전교체비용",
+     "pc": 160,
+     "mobile": 1210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대호스교체",
+     "pc": 160,
+     "mobile": 1140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대하부장냄새",
+     "pc": 120,
+     "mobile": 1070,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대하수구트랩",
+     "pc": 330,
+     "mobile": 830,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수구트랩",
+     "pc": 230,
+     "mobile": 810,
+     "comp": "중간"
+    },
+    {
+     "keyword": "싱크대배관교체",
+     "pc": 120,
+     "mobile": 740,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배관막힘",
+     "pc": 70,
+     "mobile": 710,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대부품",
+     "pc": 120,
+     "mobile": 480,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수관교체",
+     "pc": 110,
+     "mobile": 490,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대막힘비용",
+     "pc": 70,
+     "mobile": 520,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수구냄새",
+     "pc": 100,
+     "mobile": 290,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수관청소",
+     "pc": 50,
+     "mobile": 340,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대냄새차단",
+     "pc": 60,
+     "mobile": 320,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대업체",
+     "pc": 60,
+     "mobile": 230,
+     "comp": "높음",
+     "b2b": true
+    },
+    {
+     "keyword": "싱크대악취",
+     "pc": 30,
+     "mobile": 210,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대하수구냄새제거",
+     "pc": 40,
+     "mobile": 200,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대수전설치",
+     "pc": 30,
+     "mobile": 170,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대공사",
+     "pc": 30,
+     "mobile": 140,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대밑냄새",
+     "pc": "< 10",
+     "mobile": 60,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대배수구냄새제거",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대냄새제거제",
+     "pc": 10,
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대역류비용",
+     "pc": "< 10",
+     "mobile": 50,
+     "comp": "높음"
+    },
+    {
+     "keyword": "원룸싱크대냄새",
+     "pc": 10,
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대호수교체",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "중간"
+    },
+    {
+     "keyword": "싱크대배수구악취",
+     "pc": "< 10",
+     "mobile": 20,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대트랩설치",
+     "pc": 10,
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대냄새방지",
+     "pc": "< 10",
+     "mobile": 10,
+     "comp": "높음"
+    },
+    {
+     "keyword": "싱크대수전교환",
+     "pc": "< 10",
+     "mobile": "< 10",
+     "comp": "높음"
+    }
+   ]
+  },
+  {
    "keyword": "스팸",
    "category": "쿠팡-식품",
    "pc": 4570,
