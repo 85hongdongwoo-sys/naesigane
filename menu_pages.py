@@ -299,7 +299,7 @@ def related_plan(menus):
                 qa = next(((a, b) for a, b in R.get('faq') or [] if suf in a), None)
                 if qa:
                     h['q'] = qa[0]; use.append((k, '질문형', 'FAQ'))
-        plan[mid] = {'core': c, 'use': use, 'h': h, 'top': [k for k, _, _ in use][:2]}
+        plan[mid] = {'core': c, 'use': use, 'h': h, 'top': [k for k, _, w in use if w in ('만드는 법 소제목', '재료 표 소제목·쿠팡 버튼', '밀키트 버튼')][:2]}
     return plan
 
 
