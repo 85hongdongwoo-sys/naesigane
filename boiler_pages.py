@@ -18,6 +18,7 @@ BRANDS = [  # (키, 이름, 주소 조각, 고객센터, 다른 이름들)
     ('kiturami', '귀뚜라미', '귀뚜라미', '1588-9000', '귀뚜라미보일러'),
     ('celtic', '대성쎌틱', '대성쎌틱', '1588-8577', '대성셀틱 셀틱'),
     ('rinnai', '린나이', '린나이', '1544-3651', '린나이보일러'),
+    ('lotte', '롯데', '롯데', '', '롯데보일러 롯데기공'),
 ]
 # 위험도: stop = 바로 끄고 접수, check = 집에서 먼저 확인, call = 기사 점검 필요
 # 분류(cat): gas, freeze, water, cond(응축수), None
@@ -139,23 +140,27 @@ def build_boiler(H):
     for bk, al in ALIAS.items():
         for a, t in al.items():
             data[bk][norm(a)] = data[bk][norm(t)]
-    rinnai_html = ('<h2 style="margin:0 0 6px">린나이는 설명서로 확인해 주세요</h2><p class="sub">린나이는 기종마다 코드 뜻이 달라요. 이 페이지는 제조사 공식 자료로 확인한 코드만 보여 드려서, 린나이 코드는 아직 싣지 않았어요.</p>'
-                   '<ol class="steps"><li>보일러 옆면 스티커에서 모델명(예: RC600)을 확인해요.</li><li>린나이 공식 홈페이지 고객지원에서 그 모델의 사용설명서를 열고 \'고장 표시\' 표를 봐요.</li>'
-                   '<li>가스 밸브·전원·응축수 호스처럼 집에서 볼 수 있는 것부터 확인해요.</li></ol>'
-                   '<h3>고객센터</h3><p class="sub">린나이 <a href="tel:1544-3651"><b>1544-3651</b></a></p>' + picks_html(None))
+    def nocode_html(nm, tel, ex):
+        return (f'<h2 style="margin:0 0 6px">{E(nm)}는 설명서로 확인해 주세요</h2><p class="sub">{E(nm)} 보일러는 기종마다 코드 뜻이 달라요. 이 페이지는 제조사 공식 자료로 확인한 코드만 보여 드려서, {E(nm)} 코드 뜻은 싣지 않았어요. {E(ex)}</p>'
+                '<ol class="steps"><li>보일러 옆면이나 앞면 아래 스티커에서 모델명을 확인해요.</li><li>제조사 공식 홈페이지 고객지원이나 제품 설명서에서 그 모델의 \'고장 표시(자가진단)\' 표를 봐요.</li>'
+                '<li>가스 밸브·전원·응축수 호스·물 보충처럼 집에서 볼 수 있는 것부터 확인해요.</li></ol>'
+                + (f'<h3>고객센터</h3><p class="sub">{E(nm)} <a href="tel:{tel}"><b>{tel}</b></a></p>' if tel else '<h3>고객센터</h3><p class="sub">보일러 스티커나 설명서에 적힌 고객센터·시공 대리점으로 연락하세요.</p>') + picks_html(None))
+    NOCODE = {'rinnai': nocode_html('린나이', '1544-3651', '린나이는 가스보일러 외에 온수기·가스레인지도 만들어서, 보일러 모델명을 꼭 확인하고 찾아야 해요.'),
+              'lotte': nocode_html('롯데', '', '롯데 보일러는 가스보일러와 기름보일러가 모두 있어서, 연료 종류에 따라 점검할 곳도 달라요.')}
+    rinnai_html = NOCODE['rinnai']
     _o = __import__('os').path.join(H['OUT'], 'menu'); __import__('os').makedirs(_o, exist_ok=True)
-    json.dump({'d': data, 'rinnai': rinnai_html}, open(_o + '/boiler.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'d': data, 'rinnai': rinnai_html, 'nc': NOCODE}, open(_o + '/boiler.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
     def tab_list(bk):
-        if bk == 'rinnai':
-            return rinnai_html
+        if bk in NOCODE:
+            return NOCODE[bk]
         rows = ''.join(f'<tr><td class="q" style="font-weight:700;color:#111">{E(c[0])}</td><td><a href="#{E(norm(c[0]))}" data-code="{E(c[0])}">{E(c[1])}</a></td><td class="p">{badge(SEV[c[2]][0], SEV[c[2]][1])}</td></tr>' for c in CODES[bk])
         return f'<table class="ing">{rows}</table>'
 
     chips = ''.join(f'<button class="seed-chip__root seed-chip__root--variant_outlineStrong seed-chip__root--size_medium seed-chip__root--size_medium-layout_withText" data-b="{b[0]}"{" data-checked" if i == 0 else ""}><span class="seed-chip__label seed-chip__label--variant_outlineStrong seed-chip__label--size_medium">{b[1]}</span></button>' for i, b in enumerate(BRANDS))
     JS = '''<script>(function(){var B=((document.querySelector('[data-b][data-checked]')||{}).dataset||{}).b||'navien',D=null,$=function(i){return document.getElementById(i)};
 function n(c){return String(c).toLowerCase().replace(/[^0-9a-z]/g,'')}
-function find(){var c=n($('code').value),r=$('res');if(!D)return;if(B==='rinnai'){r.innerHTML=D.rinnai;r.hidden=false;return}
+function find(){var c=n($('code').value),r=$('res');if(!D)return;if(D.nc&&D.nc[B]){r.innerHTML=D.nc[B];r.hidden=false;return}
 if(!c){r.hidden=true;return}var t=D.d[B],h=t[c]||t['e'+c]||t[c.replace(/^0+/,'')]||t['0'+c];
 r.innerHTML=h||'<p class="sub">이 코드는 아직 확인한 자료에 없어요. 보일러 옆면 스티커의 모델명으로 설명서를 확인하거나 고객센터에 문의해 주세요.</p>';r.hidden=false}
 document.querySelectorAll('[data-b]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-b]').forEach(function(x){x.toggleAttribute('data-checked',x===b)});B=b.dataset.b;
@@ -176,6 +181,11 @@ fetch('/menu/boiler.json').then(function(r){return r.json()}).then(function(j){D
                 f'<button class="{AB} ab-main" id="go" style="min-width:96px">찾기</button></form></section>'
                 '<section class="sec" id="res" hidden></section>'
                 f'<section class="sec">{lists}</section>'
+                '<section class="sec" id="fuel"><h2>가스·기름·전기 보일러, 에러 볼 때 다른 점</h2>'
+                '<ul class="steps" style="list-style:none;padding-left:0"><li><b>가스보일러</b> · 점화 에러가 가장 흔해요. 가스 중간밸브, 가스레인지도 불이 붙는지(공급 문제), 바깥 배기구 막힘·고드름을 봐요. 가스 냄새가 나면 아무것도 켜지 말고 밸브를 잠근 뒤 밖에서 신고해요.</li>'
+                '<li><b>기름보일러</b> · 기름통 잔량과 기름 배관 밸브가 열렸는지 먼저 봐요. 기름이 떨어졌다 다시 채운 뒤에는 배관에 공기가 차서 점화가 안 되기도 해요. 버너·노즐·기름 필터 손질은 기름 냄새와 화재 위험이 있어 기사에게 맡겨요.</li>'
+                '<li><b>전기보일러</b> · 불꽃 대신 히터로 데워서 점화 에러는 없지만, 분전반 전용 차단기가 내려가거나 누전 차단기가 작동하는 경우가 많아요. 차단기가 바로 다시 내려가면 올리기를 반복하지 말고 전기 기사나 제조사에 점검을 맡겨요.</li></ul>'
+                '<p class="sub" style="font-size:13px">같은 회사라도 연료와 기종(콘덴싱·일반, 연식)에 따라 코드 뜻이 달라요. 보일러 스티커의 모델명으로 설명서를 꼭 함께 확인하세요.</p></section>'
                 f'<section class="sec"><h2>코드가 없을 때 먼저 볼 것</h2><ol class="steps"><li>전원 플러그를 뽑고 1분 뒤 다시 꽂아요.</li><li>가스 중간밸브가 열려 있는지 봐요.</li><li>한파 뒤라면 바깥 응축수 배관이 얼지 않았는지 봐요.</li><li>특정 방만 차가우면 분배기 그 방 밸브가 잠기지 않았는지 봐요.</li></ol>'
                 f'<a class="{AB} ab-line w100" href="{E(url_path("고치기", "보일러-에러"))}">보일러 고장 혼자 해결하는 순서 보기</a></section>'
                 '<p class="lic">버튼·칩: <a href="/menu/SEED-LICENSE.txt">SEED Design (Apache License 2.0)</a></p>'
@@ -193,6 +203,8 @@ fetch('/menu/boiler.json').then(function(r){return r.json()}).then(function(j){D
                     [('홈', '/'), ('혼자 고치기', url_path('고치기')), ('보일러 에러코드', hub)], faq, extra_head=CSS + XCSS))
     urls.append(hub)
     for b in BRANDS:
+        if not b[3]:   # 코드 자료가 없는 회사는 따로 얇은 페이지를 만들지 않고 찾기 칸 안에서만 안내
+            continue
         p = url_path('고치기', '보일러-에러코드', b[2])
         top = ', '.join(c[0] for c in CODES.get(b[0], [])[:6])
         desc = (f'{b[1]} 보일러 에러코드 {top} 뜻과 집에서 먼저 확인할 것, 고객센터 {b[3]}. 제조사 설명서 기준으로 정리했어요.' if b[0] in CODES
