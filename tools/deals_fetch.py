@@ -374,11 +374,14 @@ try:
 except Exception:
     _MN = []
 MKW = list(dict.fromkeys([i['k'] for m in _MN for i in m['ing'] if i.get('k')] + [m['kit'] for m in _MN if m.get('kit')]))
+# '이 메뉴 관련 상품'(밀키트·완제품) 검색어: 메뉴 이름 그대로, 7일에 한 번만
+PKW = [k for k in dict.fromkeys(re.sub(r'\s*\+.*$', '', m['n']) for m in _MN) if k not in MKW]
+_WEEK = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=7)).isoformat()
 MENU = hist.setdefault('menu', {})
 for k in list(MENU):
-    if k not in MKW:
+    if k not in MKW and k not in PKW:
         del MENU[k]
-todo = sorted([k for k in MKW if MENU.get(k, {}).get('d') != TODAY], key=lambda k: MENU.get(k, {}).get('d', ''))  # 한 번도 안 받은 것·오래된 것부터
+todo = sorted([k for k in MKW if MENU.get(k, {}).get('d') != TODAY] + [k for k in PKW if MENU.get(k, {}).get('d', '') <= _WEEK], key=lambda k: MENU.get(k, {}).get('d', ''))  # 한 번도 안 받은 것·오래된 것부터
 mcalls = 0
 for kw in todo:
     if mcalls >= 5 or CP_CALLS >= CP_MAX - 2:

@@ -2615,7 +2615,7 @@ def main():
     from wallpaper_pages import build_wallpaper
     urls += build_wallpaper({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT, 'cp_href': cp_href})
     from menu_pages import build_menus
-    urls += build_menus({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT})
+    urls += build_menus({'page': page, 'E': E, 'url_path': url_path, 'write': write, 'OUT': OUT, 'cp_href': cp_href})
     from goodprice_pages import build_goodprice
     urls += build_goodprice({'page': page, 'E': E, 'url_path': url_path, 'faq_html': faq_html, 'faq_ld': faq_ld, 'write': write})
     _hd = '/'

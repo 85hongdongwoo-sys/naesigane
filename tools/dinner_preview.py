@@ -109,11 +109,11 @@ def build(ROOT, write, path, kwA):
     cnt = {}
     for t in tags.values():
         for x in t: cnt[x] = cnt.get(x, 0) + 1
-    labs = [l for l, _ in M.ING_VOC if cnt.get(l, 0) >= 2]
+    labs = [l for l, _ in M.ING_VOC if cnt.get(l, 0) >= 1]
     fdata = [[m['n'], f'/메뉴추천/{m["id"]}/', m['_img'], m['meal'], m['t'] or 0, tags[m['id']], int(m['_pc'] or 0)] for m in D if tags[m['id']]]
     finder = ('<section class="rs" id="i"><h2>냉장고 재료로 메뉴 찾기</h2><p class="s">집에 있는 재료를 누르세요. 고른 재료가 많이 들어가는 메뉴부터 보여 드려요. 아침 메뉴도 같이 찾아요.</p>'
               '<div class="ft" role="group" aria-label="끼니" id="fim"><button class="on" data-v="">전체</button><button data-v="breakfast">아침</button><button data-v="lunch">점심</button><button data-v="dinner">저녁</button></div>'
-              '<div class="ft" role="group" aria-label="재료" id="fii">' + ''.join(f'<button data-v="{E(l)}">{E(l)}</button>' for l in labs) + '</div>'
+              '<div class="ft" role="group" aria-label="재료" id="fii"><span class="s" style="flex-basis:100%;margin:4px 0 2px">빨리 써야 하는 재료 (생선·고기·두부·나물·유제품)</span>' + ''.join(f'<button data-v="{E(l)}">{E(l)}</button>' for l in labs if l in M.ING_FAST) + '<span class="s" style="flex-basis:100%;margin:10px 0 2px">그 밖의 재료</span>' + ''.join(f'<button data-v="{E(l)}">{E(l)}</button>' for l in labs if l not in M.ING_FAST) + f'</div><p class="s" style="font-size:12.5px">재료 {len(labs)}가지 · 유통기한이 짧은 재료를 앞에 두었어요. <a href="/메뉴추천/재료/">재료별 손질·보관법 보기</a></p>'
               '<p class="s" id="fin">재료를 하나 이상 고르면 메뉴가 나와요.</p><div class="ml" id="fir"></div>'
               f'<script>window.MNI={json.dumps(fdata, ensure_ascii=False, separators=(",", ":"))}</script>'
               '<script>(function(){var D=window.MNI||[],S=[],MM="",r=document.getElementById("fir"),n=document.getElementById("fin");if(!r)return;'
