@@ -497,3 +497,15 @@ CITIES['푸꾸옥'] = {
          ('푸꾸옥은 언제 가야 해요?', '11~4월 건기가 맑고 바다가 잔잔해요. 8월은 비가 가장 많아 스노클링 투어가 취소되는 날이 많아요.')],
  'desc_tail': '섬 전용 무비자·야시장.',
 }
+
+
+def _more(fn):   # 2차·3차 도시 파일 (travel_cities_world2.py·world3.py)을 불러 합쳐요
+    import importlib.util as _u, os as _o
+    _s = _u.spec_from_file_location(fn, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), fn + '.py')); _m = _u.module_from_spec(_s)
+    _m._wx, _m._box, _m._x = _wx, _box, _x
+    _s.loader.exec_module(_m)
+    return _m.CITIES
+
+
+for _fn in ('travel_cities_world2', 'travel_cities_world3'):
+    CITIES.update(_more(_fn))

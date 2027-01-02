@@ -113,7 +113,7 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
         i = ph.get(t)
         return f'<img loading="lazy" src="{E(i["i"])}" alt="{E(t)}" referrerpolicy="no-referrer">' if i else ''
     # 검색어
-    kws = sorted([(v[0], k) for k, v in kwA.items() if C['name'] in k], reverse=True)
+    kws = sorted([(v[0], k) for k, v in kwA.items() if k.startswith(C['name']) or k.endswith(C['name'])], reverse=True)   # '해파리'·'아로마' 같은 엉뚱한 말 빼기
     vol = lambda k: (kwA.get(k) or [0])[0]
     # 1 빠르게 보기
     facts = ''.join(f'<tr><th>{E(a)}</th><td>{E(b)}</td></tr>' for a, b in C['facts'])
@@ -194,7 +194,11 @@ def build(ROOT, write, path, products, kwA, date, noindex=True, ga='', cname='�
         out = out.replace(kk, v)
     others = [c['name'] for c in T['world'] if c.get('group') == city.get('group') and c['name'] != C['name']]
     m0 = next(w for w in C['wx'] if w[0] == mon)
-    side = [(f'{city.get("group", "")} 다른 도시', [((f'/여행/{n}/' if n in ('오사카', '도쿄', '후쿠오카', '교토', '삿포로', '오키나와') else '/여행/'), n, '가이드' if n in ('오사카', '도쿄', '후쿠오카', '교토', '삿포로', '오키나와') else '') for n in others[:8]]), ('많이 찾는 검색어', [(f'/키워드/#/?q={k}', k, f'{v:,}') for v, k in kws[:6]])]
+    import importlib.util as _u4
+    _G = {'오사카'}   # 가이드가 있는 도시 (일본 + 해외)
+    for _fn in ('travel_cities_jp', 'travel_cities_world'):
+        _s4 = _u4.spec_from_file_location(_fn, os.path.join(ROOT, 'tools', _fn + '.py')); _m4 = _u4.module_from_spec(_s4); _s4.loader.exec_module(_m4); _G |= set(_m4.CITIES)
+    side = [(f'{city.get("group", "")} 다른 도시', [((f'/여행/{n}/' if n in _G else '/여행/'), n, '가이드' if n in _G else '') for n in others[:8]]), ('많이 찾는 검색어', [(f'/키워드/#/?q={k}', k, f'{v:,}') for v, k in kws[:6]])]
     rt = (f'<div class="bx"><h3>이번 달 {E(C["name"])} 날씨<small>{mon}월 평년</small></h3><dl class="kv"><dt>낮 최고</dt><dd>{m0[1]}°</dd><dt>밤 최저</dt><dd>{m0[2]}°</dd><dt>강수량</dt><dd>{m0[3]}mm</dd><dt>옷차림</dt><dd>{E(C["wx_tip"][mon])}</dd></dl></div>'
           + (f'<div class="bx"><h3>{E(C["name"])} 숙소</h3><dl class="kv">' + ''.join(f'<dt>{E(n)}</dt><dd>{E(fit)}</dd>' for n, _, fit, _, _ in C['areas'][:4]) + f'</dl><a class="btn" href="{E(agoda)}" target="_blank" rel="nofollow sponsored noopener">아고다에서 숙소 보기</a></div>' if agoda else ''))
     write(path, pdk.unify(out, '/여행/', side, rt))
