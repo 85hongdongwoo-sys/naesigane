@@ -128,9 +128,9 @@ except Exception:
     pass
 # 메뉴 재료 사전 실물 사진 (/메뉴추천/재료/, 2027-01-02)
 PHOTOS.update({'j:감자': 'Potato', 'j:양파': 'Onion', 'j:두부': 'Tofu', 'j:계란': 'Egg as food', 'j:대파': 'Welsh onion', 'j:애호박': 'Zucchini',
- 'j:당근': 'Carrot', 'j:양배추': 'Cabbage', 'j:무': 'Daikon', 'j:콩나물': 'Soybean sprout', 'j:숙주': 'Mung bean sprout', 'j:시금치': 'Spinach',
- 'j:배추': 'Napa cabbage', 'j:김치': 'Kimchi', 'j:마늘': 'Garlic', 'j:청양고추': 'q:green chili peppers korean', 'j:버섯': 'Shiitake', 'j:오이': 'Cucumber',
+ 'j:당근': 'Carrot', 'j:양배추': 'Cabbage', 'j:무': 'Daikon', 'j:콩나물': 'Soybean sprout', 'j:숙주': 'Mung bean sprout', 'j:시금치': 'q:spinach leaves',
+ 'j:배추': 'Napa cabbage', 'j:김치': 'Kimchi', 'j:마늘': 'f:Garlic.jpg', 'j:청양고추': 'q:green chili peppers korean', 'j:버섯': 'Shiitake', 'j:오이': 'Cucumber',
  'j:토마토': 'Tomato', 'j:가지': 'Eggplant', 'j:깻잎': 'q:perilla leaves', 'j:고구마': 'Sweet potato', 'j:파프리카': 'Bell pepper',
- 'j:돼지고기': 'q:raw pork meat cuts', 'j:삼겹살': 'Pork belly', 'j:소고기': 'q:raw beef meat', 'j:닭고기': 'q:raw chicken meat', 'j:오징어': 'Squid as food',
- 'j:새우': 'Shrimp and prawn as food', 'j:바지락': 'Venerupis philippinarum', 'j:고등어': 'q:mackerel fish market', 'j:멸치': 'q:dried anchovies',
- 'j:어묵': 'q:eomuk fish cake', 'j:떡': 'Tteok', 'j:쌀': 'Rice', 'j:소면': 'Sōmen', 'j:우유': 'Milk', 'j:치즈': 'Cheese', 'j:참치캔': 'q:canned tuna', 'j:부추': 'Allium tuberosum'})
+ 'j:돼지고기': 'q:raw pork', 'j:삼겹살': 'Pork belly', 'j:소고기': 'q:raw beef', 'j:닭고기': 'q:raw chicken thighs', 'j:오징어': 'q:fresh squid',
+ 'j:새우': 'Shrimp and prawn as food', 'j:바지락': 'Venerupis philippinarum', 'j:고등어': 'q:mackerel fish', 'j:멸치': 'q:dried anchovy',
+ 'j:어묵': 'q:fish cake skewers', 'j:떡': 'Tteok', 'j:쌀': 'q:white rice grains', 'j:소면': 'Sōmen', 'j:우유': 'Milk', 'j:치즈': 'Cheese', 'j:참치캔': 'q:canned tuna', 'j:부추': 'Allium tuberosum'})
