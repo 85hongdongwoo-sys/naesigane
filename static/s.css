@@ -867,3 +867,5 @@ main:has(.ppgx){max-width:1180px}
 .rl .rl-cp{flex:none;padding:6px 12px;border-radius:3px;font-size:13px;font-weight:700;background:#E52528;color:#fff}
 .pk-one{grid-template-columns:1fr!important}
 .pk-photo .pk-pn{display:block;font-weight:500}.pk-photo .pk-pp{display:block;font-style:normal;font-weight:800;color:#D9302C;font-size:16px;margin-top:2px}.pk-photo small{display:block;font-size:11.5px;color:#9A9DB3}
+
+@media(max-width:480px){.tbl.apt5 table{font-size:13.5px}.tbl.apt5 th,.tbl.apt5 td{padding:8px 5px}.tbl.apt5 th{white-space:normal;word-break:keep-all}.tbl.apt5 td:first-child{min-width:5.5em}.tbl.apt5 td small{display:block;font-size:11.5px}}

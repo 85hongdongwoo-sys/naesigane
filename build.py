@@ -830,7 +830,7 @@ def apt_table(kind, region, apts, lim=50):
                    f'<td>{(f"{a[3]:,}" if a[3] else "")}</td><td>{E((a[4] or "").replace("개별난방", "개별").replace("지역난방", "지역").replace("중앙난방", "중앙"))}</td></tr>' for a in L)
     more = f'<p class="muted">{len(apts)}곳 중 오래된 단지 {len(L)}곳만 보여 드려요.</p>' if len(apts) > len(L) else ''
     return (f'<section class="card"><h2>{E(gu)} 오래된 아파트 단지부터 보기</h2>'
-            f'<div class="tbl"><table><thead><tr><th scope="col">단지</th><th scope="col">동</th><th scope="col">지은 해</th><th scope="col">세대</th><th scope="col">난방</th></tr></thead><tbody>{rows}</tbody></table></div>{more}'
+            f'<div class="tbl apt apt5"><table><thead><tr><th scope="col">단지</th><th scope="col">동</th><th scope="col">지은 해</th><th scope="col">세대</th><th scope="col">난방</th></tr></thead><tbody>{rows}</tbody></table></div>{more}'
             f'<p class="source">공동주택관리정보시스템(K-apt) 관리비 공개 단지 기준</p></section>')
 
 def region_story(kind, region, ctx):

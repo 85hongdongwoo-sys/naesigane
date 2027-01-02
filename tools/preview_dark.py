@@ -863,6 +863,7 @@ def unify(out, active='/', side=None, rail_top=''):
             xs = [(h, t) for h, t, gg in grp if gg == g]
             toc += (f'<details class="lgrp"' + (' open' if gi < 1 else '') + f'><summary><b>{E(g)}</b><em>{len(xs)}곳</em></summary>'
                     + ''.join(f'<a href="#{E(h)}" style="--c:{_COLS[(gi + i) % 8]}"><i></i><span>{E(t)}</span></a>' for i, (h, t) in enumerate(xs)) + '</details>')
+        toc += '<script>(function(){if(innerWidth>=900)return;[].slice.call(document.querySelectorAll("#unav details.lgrp")).forEach(function(d){[].slice.call(d.querySelectorAll("a")).forEach(function(a){d.parentNode.insertBefore(a,d)});d.parentNode.removeChild(d)})})()</script>'
     go = ''.join(f'<a href="{E(u)}"' + (' class="on"' if u == active and active != '/' else '') + f'><i></i><span>{E(t)}</span></a>' for u, t in UNI_GO)
     extra = ''.join(f'<div class="lt">{E(t)}</div><nav class="lnav go">' + ''.join(f'<a href="{E(h)}" style="--c:{_COLS[(i + 3) % 8]}"><i></i><span>{E(l)}</span>' + (f'<b>{E(b)}</b>' if b else '') + '</a>' for i, (h, l, b) in enumerate(lst)) + '</nav>' for t, lst in (side or []) if lst)
     aside = f'<aside class="l" aria-label="이 페이지 목차"><div class="lt">이 페이지</div><nav class="lnav" id="unav">{toc}</nav>{extra}<div class="lt">바로 가기</div><nav class="lnav go">{go}</nav></aside>'
